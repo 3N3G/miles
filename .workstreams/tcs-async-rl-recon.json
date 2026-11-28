@@ -3,6 +3,14 @@
   "id": "tcs-async-rl-recon",
   "sources": [
     {
+      "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/732c50d692072a76c62a2870b087ebab64e44aa3/miles/gsm8k-cispo-v2",
+      "label": "Final asynchronous control: all613 artifacts hash-verified; no checkpoints uploaded."
+    },
+    {
+      "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/gsm8k-cispo-261128-142334-989-native",
+      "label": "Finished CISPO:250 training rows,14 evaluations,20,250 scalars verified."
+    },
+    {
       "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/a5629569af75f609a3a50e78c74c41e354a21223/miles/gsm8k-reference-v4",
       "label": "Completed reference, audits and paired uncertainty plot; all 608 artifacts verified."
     },
@@ -328,6 +336,18 @@
     }
   ],
   "evidence": [
+    {
+      "path": "experiments/tcs_async_rl/RESULTS_GSM8K_CONTROL_20261128.md",
+      "label": "Both completed controls: final accuracy and uncertainty"
+    },
+    {
+      "path": "experiments/tcs_async_rl/GSM8K_CONTROL_AUDIT_20261128.md",
+      "label": "Complete optimizer, replay, logging and raw-reward audit"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/gsm8k_cispo_final_20261128.json",
+      "label": "Verified CISPO final results, exact artifact hashes and publication receipt"
+    },
     {
       "path": "experiments/tcs_async_rl/GSM8K_CONTROL_PLAN_20261126.md",
       "label": "Prepared two-stage exact-reward GSM8K control proposal"
@@ -4576,15 +4596,22 @@
       "actor": "codex",
       "summary": "Both250-update controls complete. Gains uncertain. Checkpoints, W&B and immutable HF artifacts verified.",
       "revision": 474
+    },
+    {
+      "id": "b3878cd0-0ebd-442d-b169-48beddfb2c8a",
+      "at": "2026-11-28T14:50:14.548042Z",
+      "actor": "codex",
+      "summary": "Completed approved GSM8K controls and all terminal publication checks; reliable learning remains unestablished",
+      "revision": 475
     }
   ],
   "projectId": "understanding",
   "title": "Validate the RL pipeline with an exact-reward GSM8K control",
   "endpoint": "Run the approved exact-reward GSM8K reference and conditional CISPO stages within four total eight-GPU node-hours. Supervise through final evaluation, proof checks and verified HF/W&B publication.",
-  "state": "running",
-  "summary": "Both250-update controls complete. Gains uncertain. Checkpoints, W&B and immutable HF artifacts verified.",
-  "nextAction": "Finish this structured record. No required run work remains. A matched-setting comparison or training-seed replication needs a separate research decision.",
+  "state": "finished",
+  "summary": "Both250-update controls complete. Reference67.2% to72.3%; async65.6% to69.1%. Both gain intervals include zero. All final artifacts verified.",
+  "nextAction": "No GPU jobs or required finalization work remain. A matched-setting comparison or training-seed replication is a separate research decision.",
   "owner": "Codex",
-  "revision": 474,
-  "updatedAt": "2026-11-28T14:50:13.121068Z"
+  "revision": 475,
+  "updatedAt": "2026-11-28T14:50:14.548042Z"
 }
