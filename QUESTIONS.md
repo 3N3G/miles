@@ -1,15 +1,5 @@
 # Open questions
 
-## 2026-11-27: GSM8K CISPO scheduling versus resource changes
-
-- Question: keep the approved eight-MI350 job queued, or approve a smaller resource variant?
-- Evidence: [resource choices](experiments/tcs_async_rl/gsm8k_cispo_resources.proposed_20261127.json). Their test-only queue forecasts are historical snapshots for matching new requests. They are not guarantees or estimates assigned to job 562347. Current observations for that existing job are recorded in the [job registry](experiments/tcs_async_rl/jobs.jsonl). All test-only calls submitted zero jobs.
-- Current options: keep the existing eight-MI350 job, or use one shared MI350 GPU with retract-style pauses. The four-MI210 proposal is withdrawn because the current runtime failed there.
-- Correction after checking prior runtime tests: withdraw the four-MI210 recommendation. The exact current image already failed basic tensor operations on MI210 in prior tests. A different vLLM-only image passed, but lacks the training stack. See the [negative runtime evidence](experiments/tcs_async_rl/evidence/gsm8k_mi210_resource_withdrawal_20261128.json). Keep the original eight-MI350 job. A one-MI350 alternative remains available for explicit approval, with colocation and `retract` pauses. The [earlier choices](experiments/tcs_async_rl/evidence/gsm8k_cispo_resource_choices_20261128.json) preserve the historical, now-withdrawn recommendation. No resource variant is approved or submitted.
-- Unchanged in either proposed variant: model, data, prompt, reward, optimizer, sampling, four questions x32 answers and250-update maximum. The119-minute request plus34 seconds already used remains within the two-hour arm cap.
-- Blocks: submitting a resource variant. The approved eight-GPU retry563768 remains queued and supervised. Its predecessor562347 failed before inference after34 seconds. The [validated CLI repair](experiments/tcs_async_rl/evidence/gsm8k_cispo_cli_repair_20261128.json) preserves all scientific settings.
-- Permission basis: global AGENTS.md reserves experiment changes and new GPU jobs for the user. Colocation requires `pause_generation_mode=retract` in this framework, so a one-GPU run would change more than the GPU count.
-
 ## 2026-11-24: Implicit monotonicity in an auction proof
 
 - Question: does the auction payment item require an explicit single-bidder monotonicity argument when the candidate states the correct formula?
@@ -311,3 +301,16 @@
 
 - Answer: approved on 2026-11-26. User: “approved, run it”. One initial seed and four total eight-GPU node-hours cover the reference and conditional CISPO stages.
 
+# Withdrawn questions
+
+## 2026-11-27: GSM8K CISPO resource choice — withdrawn on 2026-11-28
+
+- Question: keep the approved eight-MI350 job queued, or approve a smaller resource variant?
+- Evidence: [resource choices](experiments/tcs_async_rl/gsm8k_cispo_resources.proposed_20261127.json). Their test-only queue forecasts are historical snapshots for matching new requests. They are not guarantees or estimates assigned to job 562347. Current observations for that existing job are recorded in the [job registry](experiments/tcs_async_rl/jobs.jsonl). All test-only calls submitted zero jobs.
+- Options considered: keep the existing eight-MI350 job, or use one shared MI350 GPU with retract-style pauses. The four-MI210 proposal is withdrawn because the current runtime failed there.
+- Correction after checking prior runtime tests: withdraw the four-MI210 recommendation. The exact current image already failed basic tensor operations on MI210 in prior tests. A different vLLM-only image passed, but lacks the training stack. See the [negative runtime evidence](experiments/tcs_async_rl/evidence/gsm8k_mi210_resource_withdrawal_20261128.json). Keep the original eight-MI350 job. A one-MI350 alternative remains available for explicit approval, with colocation and `retract` pauses. The [earlier choices](experiments/tcs_async_rl/evidence/gsm8k_cispo_resource_choices_20261128.json) preserve the historical, now-withdrawn recommendation. No resource variant is approved or submitted.
+- Unchanged in either proposed variant: model, data, prompt, reward, optimizer, sampling, four questions x32 answers and250-update maximum. The119-minute request plus34 seconds already used remains within the two-hour arm cap.
+- Historical blocker: submitting a resource variant required a decision. The original eight-GPU retry did not depend on that answer. Its predecessor562347 failed before inference after34 seconds. The [validated CLI repair](experiments/tcs_async_rl/evidence/gsm8k_cispo_cli_repair_20261128.json) preserves all scientific settings.
+- Permission basis: global AGENTS.md reserves experiment changes and new GPU jobs for the user. Colocation requires `pause_generation_mode=retract` in this framework, so a one-GPU run would change more than the GPU count.
+- Final status: closed without a user decision. The original eight-MI350 retry563768 completed all250 updates. No resource variant was approved or submitted. No answer was inferred from the unanswered question.
+- Remaining blocker: none for the approved control. Its final report is [here](experiments/tcs_async_rl/RESULTS_GSM8K_CONTROL_20261128.md).

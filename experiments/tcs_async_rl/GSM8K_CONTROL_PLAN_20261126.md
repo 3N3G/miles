@@ -6,10 +6,12 @@ No GPU inference or training had run at approval.
 
 ## TLDR
 
-The reference completed 250 updates. Fixed-validation accuracy rose from 172/256 (67.2%) to 185/256 (72.3%).
-The paired 95% interval for the change includes zero. This single-seed result passes the predeclared gate, but does not establish repeatable improvement.
-The fresh-weight CISPO stage is queued. No CISPO inference or training has run. Its original eight-MI350 setup remains authorized.
-The approved cap remains four total AMD node-hours on eight GPUs, with no paid judge.
+Both configurations completed 250 updates. Reference accuracy rose from 172/256 (67.2%) to 185/256 (72.3%).
+Fresh-weight CISPO rose from 168/256 (65.6%) to 177/256 (69.1%). Both gain intervals include zero.
+These single-seed results pass the predeclared point-estimate gates, but do not establish reliable improvement.
+The [final report](RESULTS_GSM8K_CONTROL_20261128.md) and [process audit](GSM8K_CONTROL_AUDIT_20261128.md) give the results and limits.
+Final checkpoint metadata, W&B histories and immutable uploads were verified. The original eight-MI350 layout was used throughout.
+The control used 4,201 allocated node-seconds, below the 14,400-second cap. Paid judge cost was zero.
 
 ## Background / motivation
 
@@ -79,11 +81,18 @@ The [machine-readable result](evidence/gsm8k_reference_final_20261127.json) owns
 
 The first CISPO attempt failed during argument parsing, before inference, after 34 allocated seconds.
 The [validated CLI repair](evidence/gsm8k_cispo_cli_repair_20261128.json) removes an unsupported switch. Native parsing derives the same approved support-replay setting from top-p and top-k.
-All scientific settings remain unchanged. The corrected original eight-GPU job is queued.
-The [updated resource choice](evidence/gsm8k_cispo_resource_choices_20261128.json) remains open. No resource variant has been submitted.
-This positive 0.5B reference result does not validate the original TCS CISPO bundle, Qwen3.5 kernels, long responses, or the proof judge.
+All scientific settings remained unchanged. The corrected original eight-GPU job completed 250 updates and consumed 32,000 answers.
+Its final accuracy was 177/256, versus 168/256 initially. The gain was 3.52 points, with a paired 95% interval of −2.34 to 9.38 points.
+Thirty-four questions improved and 25 regressed. The exact paired p-value was 0.2976, or 0.5952 after correction.
+All three local direction checks were positive. All six engines agreed across 251 weight publications, including initialization.
+Checkpoint iteration 249 matched 250 completed updates. Metadata was inspected; checkpoint reload was not tested.
+W&B matched all 20,194 native training scalars and 56 evaluation scalars.
+The [immutable CISPO archive](https://huggingface.co/datasets/3N3G/internalization-runs/tree/732c50d692072a76c62a2870b087ebab64e44aa3/miles/gsm8k-cispo-v2) contains 613 verified artifacts.
+The [verified CISPO measurements](evidence/gsm8k_cispo_final_20261128.json) link the exact result and audit records by hash.
+No resource variant was submitted. The optional resource question was withdrawn after the original allocation completed.
+These small-model results do not validate Qwen3.5 kernels, long responses, or the TCS proof judge.
 
-Plots (reference complete, CISPO pending):
+Plots (both configurations complete):
 - Exact training reward and fixed-validation accuracy versus optimizer update, shown separately.
 - Valid-box and capped-response fractions versus update.
 - Entropy, reference divergence, trainer/rollout mismatch and gradient norm, one quantity per panel.
@@ -91,16 +100,15 @@ Plots (reference complete, CISPO pending):
 
 ## Global takeaways
 
-Interpretation remains open. The measured reference gain passes the declared gate. The CISPO stage has not run.
+Both measured gains pass the declared point-estimate and local-direction gates. Neither gain interval excludes zero.
+Interpretation remains open. Reliable improvement across training seeds has not been established.
 
 ## Next steps
 
-1. Keep the approved CISPO job queued and supervised while the resource-variant question is pending.
-2. Run CISPO from fresh original weights, using either the original allocation or an explicitly approved resource variant.
-3. Inspect its final checkpoint, matched-question accuracy, optimizer diagnostics and raw answers.
-4. Verify all W&B scalars and the immutable result archive before reporting completion.
+All approved runs, checks and uploads are complete. No more GPU jobs are queued for this control.
+A matched-setting comparison or training-seed replication remains a new research decision.
 
 ## Questions
 
-The small-model, one-seed control and four-hour total eight-GPU cap were approved. The original resource plan remains authorized.
-A smaller-resource variant needs the user's decision because it changes scheduling or hardware. See [the recorded choices](gsm8k_cispo_resources.proposed_20261127.json).
+The approved original resource plan completed within its cap. The optional smaller-resource question is withdrawn.
+No alternative-layout approval was inferred. The earlier MI210 recommendation was [withdrawn after checking prior runtime failures](evidence/gsm8k_mi210_resource_withdrawal_20261128.json).

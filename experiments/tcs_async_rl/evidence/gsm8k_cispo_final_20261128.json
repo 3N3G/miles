@@ -1,0 +1,243 @@
+{
+  "recorded_at_utc": "2026-11-28T14:46:03.414914+00:00",
+  "status": "completed_and_final_artifacts_verified",
+  "run": "gsm8k-cispo-v2",
+  "source_commit": "8ca13a3fe660417a3f781c622b32ad585c4f9a7e",
+  "native_wrapper_fix_commit": "eab856ba",
+  "approved_configuration": "experiments/tcs_async_rl/gsm8k_control.approved_20261126.json",
+  "publication": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/732c50d692072a76c62a2870b087ebab64e44aa3",
+    "path": "miles/gsm8k-cispo-v2",
+    "verified": true,
+    "verified_files": 613,
+    "verified_bytes": 113145916,
+    "local_files": 613,
+    "previously_evicted_files": 0,
+    "checkpoints_uploaded": false
+  },
+  "results": {
+    "optimizer_updates": 250,
+    "paired": {
+      "questions": 256,
+      "before_accuracy": 0.65625,
+      "after_accuracy": 0.69140625,
+      "change": 0.03515625,
+      "wrong_to_right": 34,
+      "right_to_wrong": 25,
+      "mcnemar_two_sided_exact_p": 0.2975952082844287,
+      "bonferroni_two_comparisons_p": 0.5951904165688574,
+      "paired_problem_bootstrap_95_interval": [
+        -0.0234375,
+        0.09375
+      ],
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 20261126,
+      "uncertainty_unit": "Validation questions. One training seed. Not training-seed uncertainty."
+    },
+    "direction_checks": [
+      0.0005784540648363645,
+      0.0012160008240122977,
+      0.0003534082258527249
+    ],
+    "mean_direction_gain": 0.000715954371567129,
+    "gate_passed": true,
+    "baseline": {
+      "optimizer_updates": 0,
+      "rollout_id": 0,
+      "answers": 256,
+      "correct": 168,
+      "accuracy": 0.65625,
+      "valid_box_fraction": 0.98046875,
+      "capped_fraction": 0.0078125,
+      "mean_response_tokens": 282.97265625,
+      "responses": "evaluations/baseline.jsonl.gz",
+      "sha256": "8067021da23a22cdebec83072f4c4231de33f8e974a7bf6944cd5b0986b78b31"
+    },
+    "final": {
+      "optimizer_updates": 250,
+      "rollout_id": 249,
+      "answers": 256,
+      "correct": 177,
+      "accuracy": 0.69140625,
+      "valid_box_fraction": 1,
+      "capped_fraction": 0,
+      "mean_response_tokens": 208.59375,
+      "responses": "evaluations/updates-000250.jsonl.gz",
+      "sha256": "15ef7f9fb3a3fa932b224cd2f100382fb07595527a73c8ea9e2ab5f4961bb639"
+    }
+  },
+  "runtime_audit": {
+    "checked_at_utc": "2026-11-28T14:40:32.207738+00:00",
+    "optimizer_updates": 250,
+    "native_optimizer_coordinates_verified": true,
+    "weight_publications": 251,
+    "engines_per_publication": 6,
+    "engine_checksum_mismatches": 0,
+    "unchanged_after_updates": [],
+    "checkpoint": {
+      "tracker": "249",
+      "iterations": [
+        {
+          "name": "iter_0000249",
+          "files": 4,
+          "bytes": 6917933279
+        }
+      ]
+    },
+    "checkpoint_reload_tested": false,
+    "training": {
+      "answers": 32000,
+      "correct": 19266,
+      "capped": 58,
+      "valid_box": 31836,
+      "response_tokens": 8411078,
+      "groups": 1000,
+      "varied_groups": 805,
+      "all_zero_groups": 45,
+      "all_one_groups": 150
+    },
+    "unique_training_questions": 1000,
+    "training_validation_overlap": 0,
+    "all_training_labels_match_pinned_partition": true,
+    "all_consumed_batch_hashes_rewards_and_group_sizes_verified": true,
+    "metrics": {
+      "train/grad_norm": {
+        "first": 1.4719935655593872,
+        "last": 2.237926721572876,
+        "minimum": 0.0,
+        "maximum": 3.5841033458709717,
+        "mean": 1.3891498334407806
+      },
+      "train/full_policy_entropy": {
+        "first": 0.18047967553138733,
+        "last": 0.1297934502363205,
+        "minimum": 0.08813106268644333,
+        "maximum": 0.3476131558418274,
+        "mean": 0.16919597765803338
+      },
+      "train/sampling_entropy": {
+        "first": 0.1396457701921463,
+        "last": 0.10259385406970978,
+        "minimum": 0.06866814196109772,
+        "maximum": 0.27014321088790894,
+        "mean": 0.13144169121980667
+      },
+      "train/kl_loss": {
+        "first": 3.1342088212954478e-12,
+        "last": 0.06485413014888763,
+        "minimum": 3.1342088212954478e-12,
+        "maximum": 0.07463088631629944,
+        "mean": 0.023475789957692346
+      },
+      "train/train_rollout_kl": {
+        "first": 0.0002924713189713657,
+        "last": 0.0005028266459703445,
+        "minimum": 0.0001717270934022963,
+        "maximum": 0.0006698291981592774,
+        "mean": 0.0003937658067443408
+      },
+      "train/ess_ratio": {
+        "first": 0.9994160532951355,
+        "last": 0.9990008473396301,
+        "minimum": 0.9986181259155273,
+        "maximum": 0.9996652007102966,
+        "mean": 0.9992151377201081
+      },
+      "train/pg_clipfrac": {
+        "first": 0.0,
+        "last": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "mean": 0.0
+      },
+      "train/num_microbatches": {
+        "first": 3,
+        "last": 2,
+        "minimum": 2,
+        "maximum": 4,
+        "mean": 2.956
+      },
+      "rollout/fully_async/max_staleness": {
+        "first": 0,
+        "last": 2,
+        "minimum": 0,
+        "maximum": 4,
+        "mean": 2.032
+      },
+      "rollout/fully_async/token_weighted_staleness": {
+        "first": 0.0,
+        "last": 1.3584588911738689,
+        "minimum": 0.0,
+        "maximum": 2.1662623238527847,
+        "mean": 1.2321411667654456
+      },
+      "rollout/episode_raw_reward": {
+        "first": 0.609375,
+        "last": 0.75,
+        "minimum": 0.171875,
+        "maximum": 1.0,
+        "mean": 0.6020625
+      }
+    },
+    "limitations": [
+      "Native checksums verify the reported parameter tensors. No new checkpoint reload was run.",
+      "Statistical uncertainty uses one observed baseline and one final evaluation, not repeated training seeds.",
+      "Reference and CISPO differ in prompt count, samples per prompt, filtering, sampling and scheduling. This does not isolate CISPO alone."
+    ]
+  },
+  "wandb_verification": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/gsm8k-cispo-261128-142334-989-native",
+    "state": "finished",
+    "history_rows": 264,
+    "native_training_points": 250,
+    "wandb_training_rows": 250,
+    "native_scalars_checked": 20194,
+    "evaluation_rows": 14,
+    "evaluation_scalars_checked": 56,
+    "conflicting_coordinates": [],
+    "missing_native_scalars": [],
+    "differing_native_scalars": [],
+    "evaluation_errors": [],
+    "unexpected_training_steps": [],
+    "passed": true
+  },
+  "numeric_audit": {
+    "scope": "Independent exact arithmetic on native-extracted values. Does not independently validate box extraction or benchmark labels.",
+    "validation_checkpoints": 14,
+    "counts": {
+      "responses": 3584,
+      "decimal": 3531,
+      "missing_parsed_box": 17,
+      "fraction": 22,
+      "unsupported_expression": 9,
+      "squared_radical": 5
+    },
+    "mismatches": [],
+    "rewards_changed": false
+  },
+  "artifact_sha256": {
+    "control-results.json": "05fdff7855487485c88e4beefca46963daf18647d04bd50a16e8f76572ddc4ac",
+    "terminal-runtime-audit.json": "c6d326432876d0087aad67828bde999ac5ce691a27f7084894eb182f7d2a66de",
+    "terminal-finalization-audit.json": "e5999092ad9d882c577861c00e42cea76dca94e065a74a52017031c89f5ae749",
+    "wandb-full-verification.json": "c7a49fce548db1d99ff5a34c323bddee2964585c184293f0cc92f82b61ccd686",
+    "fresh-initialization-comparison.json": "fb30731a5d6a37537ab3ef7e9d5a87459fd6a769f013fc7d5a69cfcfe07d056b",
+    "fresh-baseline-comparison.json": "ef29f5127f26e70f952c6c6bf486b72bbd64b582fea4a9fe461587524a309d24",
+    "reward-group-audit.json": "a8c8bb9fc899258693f7dc8e40bd85e554460086a25c1a1eab16bd11d486c65e",
+    "sampling-support-structural-audit.json": "756fae3d56ee271d171e6acd9fb6fd8cd2ea0d183ca615f6e730d890e5847d99",
+    "sampling-support-final-batch-audit.json": "532f1fbfd18e83ae3bc95375c2cf507177adba5746fdb5eadf93074733c19747",
+    "zero-gradient-update-audit.json": "183bbe4993360380f066a6aaf08340f15e6892ac5c09ca86688e7a3fd65e9a27",
+    "independent-numeric-audit.json": "fe22172e0569ef14b1ab55ef546f66176d82dca8fde04db76cc0c98ef60bbd40",
+    "symbolic-box-review.json": "6bbdf5552e6f17862bd6d784f35da3e434ebe507df78c2b5dd9ba926d9219201",
+    "paired-raw-answer-audit.json": "8e9e2504a79a728cfa95d7bdb0e6f49b965b1d8d6eb14d4cbcedefef0bb95563",
+    "boxed-arithmetic-improvement-example.json": "f7e858a7466082bde757704e7e88a0b20cf4f02c2a89f7239085f29ecc3a8ed9",
+    "uniform-training-examples.json": "3d68855f5024b9b17d47ba367b54eb1999c8fd7cac82999f59a5654ad69e5518",
+    "benchmark-wording-ambiguity.json": "b9e9bb5f9bb5987418af25d111e860a226691254eec483977ef0ded8f293bfeb"
+  },
+  "limitations": [
+    "Both final gain intervals include zero. One training seed per arm.",
+    "The numeric audit checks values after native box extraction, and does not independently validate benchmark labels. Nine unsupported boxes received an unblinded assistant contract review.",
+    "One ambiguous benchmark wording case was found in a seeded raw-training example. Labels, data membership and rewards were left unchanged.",
+    "The checkpoint was inspected by metadata, not reloaded.",
+    "Reference and CISPO change multiple settings. Differences cannot be assigned to CISPO alone."
+  ]
+}
