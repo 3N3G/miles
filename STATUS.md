@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): CISPO queued with zero updates. Monitor healthy and VM space stable. Tentative start15:33 Eastern. Jobs: hpcfund/563768 PENDING; hpcfund/562347 FAILED
-  Next: Keep foreground supervision of563768 and observer1903615 through final artifacts. Check original initial weights, native replay, nonconstant groups and optimizer diagnostics on sta
+- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): Reference67.2% to72.3%, gain interval includes zero. CISPO queued. Monitor healthy. Tentative start12:33 Eastern. Jobs: hpcfund/563768 PENDING; hpcfund/562347 FAILED
+  Next: Supervise563768 and observer1903615 through terminal state and final artifacts. On start compare fresh weights and inspect native replay, reward groups and optimizer diagnostics. O
 
 ## Next / blocked
 
