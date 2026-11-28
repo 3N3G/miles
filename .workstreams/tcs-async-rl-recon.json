@@ -4548,15 +4548,22 @@
       "actor": "codex",
       "summary": "CISPO repair retry running on eight MI350 GPUs. Inspecting startup and baseline. Reference gained5.1 points.",
       "revision": 470
+    },
+    {
+      "id": "05ccb94a-c32d-4619-9755-d992538484c3",
+      "at": "2026-11-28T14:24:36.582927Z",
+      "actor": "codex",
+      "summary": "CISPO native CLI repair confirmed on AMD. Correct support replay and batch128 parsed. Startup continues.",
+      "revision": 471
     }
   ],
   "projectId": "understanding",
   "title": "Validate the RL pipeline with an exact-reward GSM8K control",
   "endpoint": "Run the approved exact-reward GSM8K reference and conditional CISPO stages within four total eight-GPU node-hours. Supervise through final evaluation, proof checks and verified HF/W&B publication.",
   "state": "running",
-  "summary": "CISPO repair retry running on eight MI350 GPUs. Inspecting startup and baseline. Reference gained5.1 points.",
-  "nextAction": "Watch563768 and observer1903615 through actual native parsing, fresh-weight checksums, baseline, nonconstant groups and optimizer progress. Preserve the two-hour arm cap and finish terminal checkpoint/HF/W&B audits.",
+  "summary": "CISPO native CLI repair confirmed on AMD. Correct support replay and batch128 parsed. Startup continues.",
+  "nextAction": "Watch563768 and observer1903615 with foreground guard1955025. Compare initial weights, then baseline, varied groups and real optimizer diagnostics. Finish terminal checkpoint/HF/W&B audits within the arm cap.",
   "owner": "Codex",
-  "revision": 470,
-  "updatedAt": "2026-11-28T14:23:40.646402Z"
+  "revision": 471,
+  "updatedAt": "2026-11-28T14:24:36.582927Z"
 }
