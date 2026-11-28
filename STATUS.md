@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): Reference67.2% to72.3%, gain interval includes zero. CISPO queued. Monitor healthy. Tentative start12:33 Eastern. Jobs: hpcfund/563768 PENDING; hpcfund/562347 FAILED
-  Next: Supervise563768 and observer1903615 through terminal state and final artifacts. On start compare fresh weights and inspect native replay, reward groups and optimizer diagnostics. O
+- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): CISPO repair retry running on eight MI350 GPUs. Inspecting startup and baseline. Reference gained5.1 points. Jobs: hpcfund/563768 RUNNING; hpcfund/562347 FAILED
+  Next: Watch563768 and observer1903615 through actual native parsing, fresh-weight checksums, baseline, nonconstant groups and optimizer progress. Preserve the two-hour arm cap and finish
 
 ## Next / blocked
 

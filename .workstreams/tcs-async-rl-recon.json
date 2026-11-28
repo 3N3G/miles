@@ -997,7 +997,7 @@
     {
       "id": "563768",
       "cluster": "hpcfund",
-      "status": "PENDING"
+      "status": "RUNNING"
     },
     {
       "id": "562347",
@@ -4541,15 +4541,22 @@
       "actor": "codex",
       "summary": "Reference67.2% to72.3%, gain interval includes zero. CISPO queued. Monitor healthy. Tentative start12:33 Eastern.",
       "revision": 469
+    },
+    {
+      "id": "08cda530-cb88-4c34-8c32-bfcf30493667",
+      "at": "2026-11-28T14:23:40.646402Z",
+      "actor": "codex",
+      "summary": "CISPO repair retry running on eight MI350 GPUs. Inspecting startup and baseline. Reference gained5.1 points.",
+      "revision": 470
     }
   ],
   "projectId": "understanding",
   "title": "Validate the RL pipeline with an exact-reward GSM8K control",
   "endpoint": "Run the approved exact-reward GSM8K reference and conditional CISPO stages within four total eight-GPU node-hours. Supervise through final evaluation, proof checks and verified HF/W&B publication.",
   "state": "running",
-  "summary": "Reference67.2% to72.3%, gain interval includes zero. CISPO queued. Monitor healthy. Tentative start12:33 Eastern.",
-  "nextAction": "Supervise563768 and observer1903615 through terminal state and final artifacts. On start compare fresh weights and inspect native replay, reward groups and optimizer diagnostics. Optional one-MI350/retract choice remains open.",
+  "summary": "CISPO repair retry running on eight MI350 GPUs. Inspecting startup and baseline. Reference gained5.1 points.",
+  "nextAction": "Watch563768 and observer1903615 through actual native parsing, fresh-weight checksums, baseline, nonconstant groups and optimizer progress. Preserve the two-hour arm cap and finish terminal checkpoint/HF/W&B audits.",
   "owner": "Codex",
-  "revision": 469,
-  "updatedAt": "2026-11-28T13:54:34.598071Z"
+  "revision": 470,
+  "updatedAt": "2026-11-28T14:23:40.646402Z"
 }
