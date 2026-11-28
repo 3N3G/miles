@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): CISPO finished250 updates:65.6% to69.1%,95% gain interval-2.3 to9.4 points. Checkpoint and W&B audits pass. Jobs: hpcfund/563768 COMPLETED; hpcfund/562347 FAILED
-  Next: Publish and hash-verify all CISPO artifacts, write the two-arm result and process audit, close the obsolete resource question and finish structured state. No more GPU jobs or chang
+- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): Both250-update controls complete. Gains uncertain. Checkpoints, W&B and immutable HF artifacts verified. Jobs: hpcfund/563768 COMPLETED; hpcfund/562347 FAILED
+  Next: Finish this structured record. No required run work remains. A matched-setting comparison or training-seed replication needs a separate research decision.
 
 ## Next / blocked
 

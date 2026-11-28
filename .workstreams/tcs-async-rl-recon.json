@@ -4569,15 +4569,22 @@
       "actor": "codex",
       "summary": "CISPO finished250 updates:65.6% to69.1%,95% gain interval-2.3 to9.4 points. Checkpoint and W&B audits pass.",
       "revision": 473
+    },
+    {
+      "id": "72e6f71f-7401-4e24-9c56-971877010e4c",
+      "at": "2026-11-28T14:50:13.121068Z",
+      "actor": "codex",
+      "summary": "Both250-update controls complete. Gains uncertain. Checkpoints, W&B and immutable HF artifacts verified.",
+      "revision": 474
     }
   ],
   "projectId": "understanding",
   "title": "Validate the RL pipeline with an exact-reward GSM8K control",
   "endpoint": "Run the approved exact-reward GSM8K reference and conditional CISPO stages within four total eight-GPU node-hours. Supervise through final evaluation, proof checks and verified HF/W&B publication.",
   "state": "running",
-  "summary": "CISPO finished250 updates:65.6% to69.1%,95% gain interval-2.3 to9.4 points. Checkpoint and W&B audits pass.",
-  "nextAction": "Publish and hash-verify all CISPO artifacts, write the two-arm result and process audit, close the obsolete resource question and finish structured state. No more GPU jobs or changed research settings.",
+  "summary": "Both250-update controls complete. Gains uncertain. Checkpoints, W&B and immutable HF artifacts verified.",
+  "nextAction": "Finish this structured record. No required run work remains. A matched-setting comparison or training-seed replication needs a separate research decision.",
   "owner": "Codex",
-  "revision": 473,
-  "updatedAt": "2026-11-28T14:43:40.500649Z"
+  "revision": 474,
+  "updatedAt": "2026-11-28T14:50:13.121068Z"
 }
