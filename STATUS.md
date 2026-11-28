@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): CISPO80-update validation186/256 versus168 baseline. Intermediate only. Fresh weights and native replay checks pass. Jobs: hpcfund/563768 RUNNING; hpcfund/562347 FAILED
-  Next: Continue to approved final checkpoint with full diagnostics. Monitor563768, observer1903615, W&B readback and VM reserve. Use final-minus-baseline accuracy, then complete checkpoin
+- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): CISPO finished250 updates:65.6% to69.1%,95% gain interval-2.3 to9.4 points. Checkpoint and W&B audits pass. Jobs: hpcfund/563768 COMPLETED; hpcfund/562347 FAILED
+  Next: Publish and hash-verify all CISPO artifacts, write the two-arm result and process audit, close the obsolete resource question and finish structured state. No more GPU jobs or chang
 
 ## Next / blocked
 

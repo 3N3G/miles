@@ -997,7 +997,7 @@
     {
       "id": "563768",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     },
     {
       "id": "562347",
@@ -4562,15 +4562,22 @@
       "actor": "codex",
       "summary": "CISPO80-update validation186/256 versus168 baseline. Intermediate only. Fresh weights and native replay checks pass.",
       "revision": 472
+    },
+    {
+      "id": "a43e445d-4179-48dd-a05c-0a81ca5d7645",
+      "at": "2026-11-28T14:43:40.500649Z",
+      "actor": "codex",
+      "summary": "CISPO finished250 updates:65.6% to69.1%,95% gain interval-2.3 to9.4 points. Checkpoint and W&B audits pass.",
+      "revision": 473
     }
   ],
   "projectId": "understanding",
   "title": "Validate the RL pipeline with an exact-reward GSM8K control",
   "endpoint": "Run the approved exact-reward GSM8K reference and conditional CISPO stages within four total eight-GPU node-hours. Supervise through final evaluation, proof checks and verified HF/W&B publication.",
   "state": "running",
-  "summary": "CISPO80-update validation186/256 versus168 baseline. Intermediate only. Fresh weights and native replay checks pass.",
-  "nextAction": "Continue to approved final checkpoint with full diagnostics. Monitor563768, observer1903615, W&B readback and VM reserve. Use final-minus-baseline accuracy, then complete checkpoint and immutable HF/W&B verification.",
+  "summary": "CISPO finished250 updates:65.6% to69.1%,95% gain interval-2.3 to9.4 points. Checkpoint and W&B audits pass.",
+  "nextAction": "Publish and hash-verify all CISPO artifacts, write the two-arm result and process audit, close the obsolete resource question and finish structured state. No more GPU jobs or changed research settings.",
   "owner": "Codex",
-  "revision": 472,
-  "updatedAt": "2026-11-28T14:30:33.667161Z"
+  "revision": 473,
+  "updatedAt": "2026-11-28T14:43:40.500649Z"
 }
