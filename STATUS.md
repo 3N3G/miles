@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): CISPO native CLI repair confirmed on AMD. Correct support replay and batch128 parsed. Startup continues. Jobs: hpcfund/563768 RUNNING; hpcfund/562347 FAILED
-  Next: Watch563768 and observer1903615 with foreground guard1955025. Compare initial weights, then baseline, varied groups and real optimizer diagnostics. Finish terminal checkpoint/HF/W&
+- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): CISPO80-update validation186/256 versus168 baseline. Intermediate only. Fresh weights and native replay checks pass. Jobs: hpcfund/563768 RUNNING; hpcfund/562347 FAILED
+  Next: Continue to approved final checkpoint with full diagnostics. Monitor563768, observer1903615, W&B readback and VM reserve. Use final-minus-baseline accuracy, then complete checkpoin
 
 ## Next / blocked
 

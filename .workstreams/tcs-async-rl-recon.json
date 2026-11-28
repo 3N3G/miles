@@ -4555,15 +4555,22 @@
       "actor": "codex",
       "summary": "CISPO native CLI repair confirmed on AMD. Correct support replay and batch128 parsed. Startup continues.",
       "revision": 471
+    },
+    {
+      "id": "0d15d7ae-c89e-4725-b25b-0f511cc7edd9",
+      "at": "2026-11-28T14:30:33.667161Z",
+      "actor": "codex",
+      "summary": "CISPO80-update validation186/256 versus168 baseline. Intermediate only. Fresh weights and native replay checks pass.",
+      "revision": 472
     }
   ],
   "projectId": "understanding",
   "title": "Validate the RL pipeline with an exact-reward GSM8K control",
   "endpoint": "Run the approved exact-reward GSM8K reference and conditional CISPO stages within four total eight-GPU node-hours. Supervise through final evaluation, proof checks and verified HF/W&B publication.",
   "state": "running",
-  "summary": "CISPO native CLI repair confirmed on AMD. Correct support replay and batch128 parsed. Startup continues.",
-  "nextAction": "Watch563768 and observer1903615 with foreground guard1955025. Compare initial weights, then baseline, varied groups and real optimizer diagnostics. Finish terminal checkpoint/HF/W&B audits within the arm cap.",
+  "summary": "CISPO80-update validation186/256 versus168 baseline. Intermediate only. Fresh weights and native replay checks pass.",
+  "nextAction": "Continue to approved final checkpoint with full diagnostics. Monitor563768, observer1903615, W&B readback and VM reserve. Use final-minus-baseline accuracy, then complete checkpoint and immutable HF/W&B verification.",
   "owner": "Codex",
-  "revision": 471,
-  "updatedAt": "2026-11-28T14:24:36.582927Z"
+  "revision": 472,
+  "updatedAt": "2026-11-28T14:30:33.667161Z"
 }
