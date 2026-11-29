@@ -1,0 +1,18 @@
+def format_input(task, *, allow_give_up, split):
+    instruction = (
+        "Make the target using exactly 4 of the 10 numbers. A solution may or may not exist. "
+        "Use each number at most once. "
+        "Use +, -, *, / and parentheses. Every intermediate result must be a positive whole number. "
+        "Call check with your expression to test it. You have at most 40 tool calls. "
+        "After an incorrect check, try another expression. Stop after a correct check. "
+    )
+    if allow_give_up:
+        instruction += "You may call give_up to end without a solution. "
+    return {
+        "messages": [{"role": "system", "content": "You solve arithmetic puzzles using the available tools."},
+                     {"role": "user", "content": instruction + f"\nNumbers: {task['numbers']}\nTarget: {task['target']}"}],
+        "tools": tool_specs(allow_give_up), "label": str(task["target"]),
+        "metadata": {"source_row": task["id"], "control_split": split,
+                     "countdown_task": task, "allow_give_up": allow_give_up,
+                     "reward_protocol": REWARD_SETTINGS["protocol"]},
+    }

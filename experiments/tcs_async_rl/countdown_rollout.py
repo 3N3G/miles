@@ -27,14 +27,15 @@ def missing_separator(tokens, *, eos_token_id, separator):
 def validate_tool_tokenization(tokenizer, example):
     """Compare the real native append helper with a complete chat-template pass."""
     from miles.rollout.generate_utils.tool_call_utils import update_sample_with_tool_responses
+    from miles.utils.chat_template_utils import apply_chat_template
     from miles.utils.types import Sample
 
     messages, tools = example["messages"], example["tools"]
     call = {"role": "assistant", "content": "", "tool_calls": [
         {"id": "control", "type": "function", "function": {"name": "check", "arguments": {"expression": "2+3+4+5"}}}]}
     reply = {"role": "tool", "name": "check", "tool_call_id": "control", "content": "Wrong target. Try again."}
-    encode = lambda value, generation: tokenizer.apply_chat_template(
-        value, tools=tools, tokenize=True, add_generation_prompt=generation, return_dict=False)
+    encode = lambda value, generation: apply_chat_template(
+        value, tokenizer=tokenizer, tools=tools, tokenize=True, add_generation_prompt=generation)
     prompt, assistant = encode(messages, True), encode(messages + [call], False)
     if assistant[:len(prompt)] != prompt:
         raise ValueError("Countdown assistant prefix differs from its initial prompt")

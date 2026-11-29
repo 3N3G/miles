@@ -1,0 +1,30 @@
+{
+  "at_utc": "2026-11-29T09:43:24.496170+00:00",
+  "failed_qualification": "574543",
+  "baseline": {
+    "solvable_solved": 0,
+    "solvable_questions": 32,
+    "total_questions": 40,
+    "invalid_calls": 1600,
+    "tool_calls": 1600
+  },
+  "raw_example": {
+    "selection": "Random solvable row with seed20261129",
+    "id": "cd_fresh_101_737",
+    "target": 1365,
+    "band": "b0_easy",
+    "subsets": 12,
+    "behavior": "Alternated an expression using all10 numbers with narration of its own error. Repeated for40 turns."
+  },
+  "repair": "Strengthen four-number selection and tool-only instructions. Include one failure/correction worked example from unused fresh seed100 training candidates.",
+  "demonstration_task": "cd_fresh_100_74",
+  "demonstration_pair_overlap_with_optimized_train_development_or_protected_eval": false,
+  "old_prompt_source": "countdown_prompt.before_fewshot_20261129.txt",
+  "training_data_membership_changed": false,
+  "reward_changed": false,
+  "model_changed": false,
+  "screen_rows_changed": false,
+  "new_prompt_protocol": "countdown_fresh_demo_v1",
+  "logging_repair": "Save the production Dataset chat rendering, including normalized tool definitions, as formatted-prompt.txt.",
+  "authority": "Standing authorization permits prompt changes and affected diagnostic GPU reruns within this approved experiment."
+}

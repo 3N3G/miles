@@ -207,6 +207,11 @@ def run_gpu(cli, config):
                                            tools=example.get("tools"))
     if prompt != (cli.run_dir / "expected-prompt.txt").read_text():
         raise ValueError("Allocation tokenizer differs from the prepared pinned example")
+    from miles.utils.chat_template_utils import apply_chat_template
+
+    # Dataset uses this production normalization, including SGLang Tool defaults.
+    prompt = apply_chat_template(example["messages"], tokenizer=tokenizer, tools=example.get("tools"),
+                                 tokenize=False, add_generation_prompt=True)
     (cli.run_dir / "formatted-prompt.txt").write_text(prompt)
     if config.get("benchmark") == "countdown":
         from experiments.tcs_async_rl.countdown_env import REWARD_SETTINGS

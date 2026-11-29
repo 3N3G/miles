@@ -1,0 +1,28 @@
+{
+  "source": "Fresh seed100 training candidate pool. Pair excluded from optimized train, development and all protected eval sets.",
+  "task": {
+    "id": "cd_fresh_100_74",
+    "kind": "countdown",
+    "target": "1168",
+    "n": 4,
+    "numbers": [
+      6,
+      31,
+      34,
+      51,
+      52,
+      63,
+      72,
+      80,
+      87,
+      92
+    ],
+    "band": "b0_easy",
+    "subsets": 8
+  },
+  "invalid_expression": "6 + 31 + 34 + 51 + 52 + 63 + 72 + 80 + 87 + 92",
+  "invalid_feedback": "Invalid: use exactly 4 of the numbers. Your expression uses 10.",
+  "correct_expression": "31 * (6 + 34) - 72",
+  "correct_feedback": "Correct: 31 * (6 + 34) - 72 = 1168.",
+  "overlap_with_optimized_train_dev_or_protected": false
+}

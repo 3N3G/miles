@@ -2,6 +2,7 @@
 
 import json
 import re
+from pathlib import Path
 
 from experiments.tcs_async_rl.countdown_math import evaluate
 
@@ -11,6 +12,25 @@ INVALID_COST = 0.01
 REWARD_SETTINGS = {"protocol": "countdown_v3_cap_cost", "success": 1.0,
                    "impossible_give_up": 0.25, "false_give_up": -1.0, "budget": -0.25,
                    "call_cost": TURN_COST, "invalid_cost": INVALID_COST, "cap_cost": 0.1}
+PROMPT_PROTOCOL = "countdown_fresh_demo_v1"
+DEMONSTRATION = json.loads(Path(__file__).with_name("countdown_demo_20261129.json").read_text())
+
+
+def demonstration_messages():
+    demo = DEMONSTRATION
+    messages = [{"role": "user", "content": (
+        "Worked example. Choose exactly FOUR of these TEN numbers. Every intermediate value must be a positive integer."
+        f"\nNumbers: {demo['task']['numbers']}\nTarget: {demo['task']['target']}")}]
+    for tag, expression, feedback in (
+        ("bad", demo["invalid_expression"], demo["invalid_feedback"]),
+        ("good", demo["correct_expression"], demo["correct_feedback"]),
+    ):
+        messages.extend([
+            {"role": "assistant", "content": "", "tool_calls": [{"id": "call_example_" + tag,
+             "type": "function", "function": {"name": "check", "arguments": {"expression": expression}}}]},
+            {"role": "tool", "name": "check", "tool_call_id": "call_example_" + tag, "content": feedback},
+        ])
+    return messages
 
 
 def tool_specs(allow_give_up):
@@ -27,21 +47,26 @@ def tool_specs(allow_give_up):
 
 def format_input(task, *, allow_give_up, split):
     instruction = (
-        "Make the target using exactly 4 of the 10 numbers. A solution may or may not exist. "
+        "New independent puzzle. Select exactly FOUR numbers from the list of TEN. Ignore the other SIX. "
+        "Your expression must contain exactly four number literals. A solution may or may not exist. "
         "Use each number at most once. "
         "Use +, -, *, / and parentheses. Every intermediate result must be a positive whole number. "
         "Call check with your expression to test it. You have at most 40 tool calls. "
-        "After an incorrect check, try another expression. Stop after a correct check. "
+        "After an incorrect check, change your expression and call check again. Stop after a correct check. "
+        "Respond with exactly one tool call per turn. Do not narrate or repeat the checker's feedback. "
     )
     if allow_give_up:
         instruction += "You may call give_up to end without a solution. "
     return {
-        "messages": [{"role": "system", "content": "You solve arithmetic puzzles using the available tools."},
+        "messages": [{"role": "system", "content": (
+                         "You solve arithmetic puzzles using the available tools. Checker feedback describes YOUR "
+                         "previous expression. Correct it instead of explaining the error. Use tool calls only.")},
+                     *demonstration_messages(),
                      {"role": "user", "content": instruction + f"\nNumbers: {task['numbers']}\nTarget: {task['target']}"}],
         "tools": tool_specs(allow_give_up), "label": str(task["target"]),
         "metadata": {"source_row": task["id"], "control_split": split,
                      "countdown_task": task, "allow_give_up": allow_give_up,
-                     "reward_protocol": REWARD_SETTINGS["protocol"]},
+                     "reward_protocol": REWARD_SETTINGS["protocol"], "prompt_protocol": PROMPT_PROTOCOL},
     }
 
 

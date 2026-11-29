@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from experiments.tcs_async_rl.countdown_env import CountdownEpisode, format_input, parse_call
+from experiments.tcs_async_rl.countdown_env import DEMONSTRATION, CountdownEpisode, format_input, parse_call
 from experiments.tcs_async_rl.countdown_math import evaluate, reach, solving_subsets
 from experiments.tcs_async_rl.countdown_prepare import task_key
 from experiments.tcs_async_rl.gsm8k_artifacts import duplicate_fraction
@@ -109,6 +109,16 @@ class CountdownTests(unittest.TestCase):
             self.assertEqual(first['tools'], second['tools'])
             self.assertEqual([t['function']['name'] for t in first['tools']],
                              ['check','give_up'] if allow else ['check'])
+
+    def test_training_only_demo_teaches_recovery_and_four_number_selection(self):
+        demo=DEMONSTRATION
+        self.assertIsNotNone(evaluate(demo['invalid_expression'],demo['task']['numbers'])[1])
+        self.assertEqual(evaluate(demo['correct_expression'],demo['task']['numbers'])[:2],
+                         (int(demo['task']['target']),None))
+        formatted=format_input(self.task,allow_give_up=True,split='train')
+        self.assertEqual([m['role'] for m in formatted['messages']],
+                         ['system','user','assistant','tool','assistant','tool','user'])
+        self.assertIn(str(self.task['target']),formatted['messages'][-1]['content'])
 
     def test_parser_canonical_dedup_and_exact_impossibility(self):
         text='<tool_call>'+json.dumps({'name':'check','arguments':{'expression':'5+23+34+53'}})+'</tool_call>'
