@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-cd-qwen35-4b-fp32head-qualification-v2: 4 updates and every source trace verified Jobs: hpcfund/576923 COMPLETED; hpcfund/576965 SUBMITTED
-  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-4b-mixed-giveup-grpo-s1701-v3 as576974 within the eight-GPU window Jobs: hpcfund/576974 SUBMITTED; hpcfund/576923 COMPLETED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
