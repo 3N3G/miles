@@ -5407,15 +5407,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-cd-3b-small-target-probe-v1 as575975 within the eight-GPU window",
       "revision": 559
+    },
+    {
+      "id": "af287f86-b32b-405b-8d5f-5366907b9149",
+      "at": "2026-11-29T12:07:42.225131Z",
+      "actor": "codex",
+      "summary": "Validated Countdown cap penalty on1152 saved trajectories; historical rewards replay exactly",
+      "revision": 560
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-cd-3b-small-target-probe-v1 as575975 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "Validated Countdown cap penalty on1152 saved trajectories; historical rewards replay exactly",
+  "nextAction": "Inspect the small-target probe, then freeze matched version4 training settings before submission.",
   "owner": "Codex",
-  "revision": 559,
-  "updatedAt": "2026-11-29T12:02:11.928796Z"
+  "revision": 560,
+  "updatedAt": "2026-11-29T12:07:42.225131Z"
 }
