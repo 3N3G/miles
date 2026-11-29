@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-4b-det-fp32-probe-s1702-v1 as577015 within the eight-GPU window Jobs: hpcfund/577015 SUBMITTED; hpcfund/577012 SUBMITTED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Six Countdown runs remain healthy. Identical initial weights still give25/96 greedy correctness disagreements. Two repeatability probes are queued. All six longer GSM runs are finalized, pending commo Jobs: hpcfund/577015 SUBMITTED; hpcfund/577012 SUBMITTED
+  Next: Qualify repeatable measurement, cold-reload the positive control, then finish the primary matrix and common checkpoint evaluation within20:22 UTC.
 
 ## Next / blocked
 

@@ -6065,15 +6065,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-cd-4b-det-fp32-probe-s1702-v1 as577015 within the eight-GPU window",
       "revision": 633
+    },
+    {
+      "id": "4f101ce6-fd0d-4fca-ab05-78bb762677c7",
+      "at": "2026-11-29T15:52:15.748363Z",
+      "actor": "codex",
+      "summary": "Measured initial-policy evaluation instability and prepared gated common-backend confirmations",
+      "revision": 634
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-cd-4b-det-fp32-probe-s1702-v1 as577015 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "Six Countdown runs remain healthy. Identical initial weights still give25/96 greedy correctness disagreements. Two repeatability probes are queued. All six longer GSM runs are finalized, pending common cold confirmation.",
+  "nextAction": "Qualify repeatable measurement, cold-reload the positive control, then finish the primary matrix and common checkpoint evaluation within20:22 UTC.",
   "owner": "Codex",
-  "revision": 633,
-  "updatedAt": "2026-11-29T15:39:51.058329Z"
+  "revision": 634,
+  "updatedAt": "2026-11-29T15:52:15.748363Z"
 }
