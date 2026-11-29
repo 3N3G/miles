@@ -5,9 +5,17 @@ import unittest
 from experiments.tcs_async_rl.toy_countdown_analysis import timed_points
 from experiments.tcs_async_rl.toy_countdown_stochastic_prepare import replicated_validation
 from experiments.tcs_async_rl.countdown_rollout import evaluation_turn_seed
+from experiments.tcs_async_rl.toy_countdown_stochastic_analysis import paired_change
 
 
 class CountdownTimingTests(unittest.TestCase):
+    def test_uncertainty_resamples_original_questions_instead_of_replicas(self):
+        result = paired_change({'q1': 0, 'q2': 0}, {'q1': 1, 'q2': 0}, resamples=1000)
+        self.assertEqual(result['questions'], 2)
+        self.assertEqual(result['change'], .5)
+        self.assertEqual(result['paired_question_bootstrap_95_interval'], [0, 1])
+        with self.assertRaises(ValueError): paired_change({'q1': 0}, {'different': 1})
+
     def test_replicas_keep_prompts_and_original_question_identity(self):
         row = {'messages': [{'role': 'user', 'content': 'target42'}],
                'metadata': {'source_row': 'question', 'countdown_task': {'id': 'question'}}}
