@@ -1,0 +1,14 @@
+{
+  "publication": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/68108d213e191997306fb7ac042031b4fce493ed",
+    "verified_files": 2,
+    "verified_bytes": 23891466,
+    "verified": true
+  },
+  "batches": 12,
+  "answers": 768,
+  "independently_verified_solves": 451,
+  "masked_observation_tokens": 63482,
+  "assistant_tokens": 7383610,
+  "new_optimizer_updates": 0
+}
