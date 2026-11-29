@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-cd-4b-mixed-giveup-cispo-s1701-v3: 19 updates and every source trace verified Jobs: hpcfund/576975 COMPLETED; hpcfund/576974 COMPLETED
-  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-gsm-common-grpo-s1701-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim Jobs: hpcfund/577104 COMPLETED; hpcfund/576975 COMPLETED
+  Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
 
