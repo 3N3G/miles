@@ -1,0 +1,103 @@
+{
+  "proof": {
+    "source_commit": "733d54abc0d3696277640c1b9e7150912380dad6",
+    "regression_tests_passed": 36,
+    "gpu_jobs_modified": false,
+    "latest": {
+      "toy-gsm-grpo-long-s1701-v1": {
+        "checked_at_utc": "2026-11-29T12:22:22.037761+00:00",
+        "scheduler": {
+          "state": "RUNNING",
+          "exit_code": "0:0",
+          "elapsed": "01:50:38",
+          "start_cluster_time": "2026-11-29T04:31:13",
+          "end_cluster_time": "Unknown"
+        },
+        "verified_optimizer_updates": 690,
+        "archived_trace_files": 665,
+        "remaining_trace_files": 0,
+        "last_error_type": null
+      },
+      "toy-gsm-cispo-long-s1701-v1": {
+        "checked_at_utc": "2026-11-29T12:22:26.015302+00:00",
+        "scheduler": {
+          "state": "RUNNING",
+          "exit_code": "0:0",
+          "elapsed": "01:50:36",
+          "start_cluster_time": "2026-11-29T04:31:44",
+          "end_cluster_time": "Unknown"
+        },
+        "verified_optimizer_updates": 647,
+        "archived_trace_files": 646,
+        "remaining_trace_files": 29,
+        "last_error_type": null
+      }
+    }
+  },
+  "restarts": {
+    "restarts": [
+      {
+        "run": "toy-gsm-cispo-overfit64-s1701-v1",
+        "old_pid": 2138367,
+        "new_pid": 2143293,
+        "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+        "at_utc": "2026-11-29T12:11:27.471675+00:00",
+        "reason": "Flush partial live trace batches with pending source files",
+        "safe_old_phase": "waiting"
+      },
+      {
+        "run": "toy-gsm-grpo-overfit64-s1701-v1",
+        "old_pid": 2136027,
+        "new_pid": 2143294,
+        "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+        "at_utc": "2026-11-29T12:11:27.476356+00:00",
+        "reason": "Flush partial live trace batches with pending source files",
+        "safe_old_phase": "waiting"
+      },
+      {
+        "run": "toy-cd-3b-small-target-probe-v1",
+        "old_pid": 2140740,
+        "new_pid": 2143295,
+        "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+        "at_utc": "2026-11-29T12:11:27.479894+00:00",
+        "reason": "Flush partial live trace batches with pending source files",
+        "safe_old_phase": "waiting"
+      },
+      {
+        "run": "toy-gsm-cispo-long-s1701-v1",
+        "old_pid": 2104567,
+        "new_pid": 2143296,
+        "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+        "at_utc": "2026-11-29T12:11:27.483614+00:00",
+        "reason": "Flush partial live trace batches with pending source files",
+        "safe_old_phase": "waiting"
+      },
+      {
+        "run": "toy-gsm-cispo-kl1e2-s1701-v1",
+        "old_pid": 2133545,
+        "new_pid": 2143297,
+        "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+        "at_utc": "2026-11-29T12:11:27.488247+00:00",
+        "reason": "Flush partial live trace batches with pending source files",
+        "safe_old_phase": "waiting"
+      },
+      {
+        "run": "toy-gsm-grpo-long-s1701-v1",
+        "old_pid": 2104451,
+        "new_pid": 2143349,
+        "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+        "at_utc": "2026-11-29T12:11:41.494349+00:00",
+        "reason": "Flush partial live trace batches with pending source files",
+        "safe_old_phase": "waiting"
+      }
+    ],
+    "still_pending": [],
+    "source_commit": "9030f0927a7b57422b61ae81ad9d0c015743c519"
+  },
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/5b20a9e6d0b4a2d10158fc3c9528135d41e356c2",
+    "verified_files": 2,
+    "verified_bytes": 3183,
+    "verified": true
+  }
+}
