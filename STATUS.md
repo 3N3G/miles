@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived zero-update3B preflight failure; corrected-dimension qualifier575193 is queued Jobs: hpcfund/575082 FAILED; hpcfund/575193 SUBMITTED
-  Next: Watch all eight bounded follow-ups and inspect the first completed Countdown trajectories. No protected evaluation access.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Requested a clean checkpoint stop after higher-rate GRPO degraded by27.7 percentage points Jobs: hpcfund/574980 RUNNING; hpcfund/575082 FAILED
+  Next: Verify the saved endpoint and full publication. Watch CISPO and the Countdown/reproducibility qualifiers.
 
 ## Next / blocked
 
