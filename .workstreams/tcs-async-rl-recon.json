@@ -1027,6 +1027,11 @@
   ],
   "jobs": [
     {
+      "id": "574344",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "574343",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -4715,15 +4720,22 @@
       "actor": "codex",
       "summary": "MI300 qualification running; matched GRPO follow-up574343 depends on its successful completion",
       "revision": 485
+    },
+    {
+      "id": "db7ded77-2a79-4193-8216-01cd8075e7ac",
+      "at": "2026-11-29T08:54:44.664128Z",
+      "actor": "codex",
+      "summary": "Record dependent MI300 CISPO574344; parent qualification failed before inference on an invalid GPU kernel image",
+      "revision": 486
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "MI300 qualification running; matched GRPO follow-up574343 depends on its successful completion",
-  "nextAction": "Queue matched MI300 CISPO and Countdown qualification, then inspect baseline and gradients.",
+  "summary": "Record dependent MI300 CISPO574344; parent qualification failed before inference on an invalid GPU kernel image",
+  "nextAction": "Cancel only this session's dependent MI300 trials and run a bounded basic Torch library probe. MI350 trials remain queued.",
   "owner": "Codex",
-  "revision": 485,
-  "updatedAt": "2026-11-29T08:53:51.493675Z"
+  "revision": 486,
+  "updatedAt": "2026-11-29T08:54:44.664128Z"
 }
