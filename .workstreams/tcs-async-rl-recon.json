@@ -1027,6 +1027,11 @@
   ],
   "jobs": [
     {
+      "id": "574147",
+      "cluster": "hpcfund",
+      "status": "RUNNING"
+    },
+    {
       "id": "574437",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -1063,11 +1068,6 @@
     },
     {
       "id": "574249",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "574147",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -4779,15 +4779,22 @@
       "actor": "codex",
       "summary": "Countdown reward-v2 qualification574437 queued; original reward and failure artifacts remain preserved",
       "revision": 492
+    },
+    {
+      "id": "c6d44e21-3c38-42e2-a0bb-e27063e47bb5",
+      "at": "2026-11-29T09:08:18.847402Z",
+      "actor": "codex",
+      "summary": "MI350 one-GPU qualification574147 is running; exact reward controls and45 CPU tests pass",
+      "revision": 493
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Countdown reward-v2 qualification574437 queued; original reward and failure artifacts remain preserved",
-  "nextAction": "Watch basic Torch probe574347 and MI350 qualification574147. Start learning comparisons after hardware qualification.",
+  "summary": "MI350 one-GPU qualification574147 is running; exact reward controls and45 CPU tests pass",
+  "nextAction": "Inspect baseline, finite gradients, weight publication and final save. Main Countdown comparisons use reward-v3 and matched prompts.",
   "owner": "Codex",
-  "revision": 492,
-  "updatedAt": "2026-11-29T09:01:39.106435Z"
+  "revision": 493,
+  "updatedAt": "2026-11-29T09:08:18.847402Z"
 }

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Countdown reward-v2 qualification574437 queued; original reward and failure artifacts remain preserved Jobs: hpcfund/574437 SUBMITTED; hpcfund/574269 CANCELLED
-  Next: Watch basic Torch probe574347 and MI350 qualification574147. Start learning comparisons after hardware qualification.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): MI350 one-GPU qualification574147 is running; exact reward controls and45 CPU tests pass Jobs: hpcfund/574147 RUNNING; hpcfund/574437 SUBMITTED
+  Next: Inspect baseline, finite gradients, weight publication and final save. Main Countdown comparisons use reward-v3 and matched prompts.
 
 ## Next / blocked
 
