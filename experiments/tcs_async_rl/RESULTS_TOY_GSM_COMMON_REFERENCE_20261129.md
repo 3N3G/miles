@@ -2,6 +2,8 @@
 
 The saved policies improved mean development accuracy by 5.08 percentage points with GRPO and 4.95 with CISPO. Neither loss is an established winner. This checks learned weights after training, using the same inference setup for every policy.
 
+GRPO means group relative policy optimization. CISPO means clipped importance sampling policy optimization.
+
 Six fresh Qwen2.5-0.5B-Instruct policies trained on 7,217 GSM8K questions. Each update used 32 prompt draws and 8 answers per draw, batch 256, learning rate 1e-6 and exact boxed-answer rewards. Both losses used asynchronous scheduling. Each allocation used one MI350 GPU for about116 minutes, including initialization, evaluation and saving. The official test remained unread.
 
 Two fresh common reference engines matched all 256 full token sequences and correctness verdicts. Both scored 173/256, 67.6%. This numerical reference disables AITER and graph replay, with deterministic Triton attention and BF16 output projection. Each saved policy reloaded with exact parameter checksums. These checks performed zero new optimizer updates. The six learned policies were not each repeated under this new runtime.

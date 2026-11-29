@@ -1,0 +1,240 @@
+{
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/63d064a289671fbb44120a0add733d42957a177b",
+    "verified_files": 3,
+    "verified_bytes": 1275854,
+    "verified": true
+  },
+  "rows": [
+    {
+      "variant": "base",
+      "loss": "grpo",
+      "initial": 166,
+      "final": 184,
+      "questions": 256,
+      "optimizer_updates": 149,
+      "allocation_elapsed": "00:27:48",
+      "paired_gain_interval": [
+        0.01171875,
+        0.12890625
+      ],
+      "source_hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/423582de437d321d3d8f603fbb439b8ded01275c",
+        "verified_files": 207,
+        "verified_bytes": 24295687,
+        "verified": true
+      }
+    },
+    {
+      "variant": "base",
+      "loss": "cispo",
+      "initial": 166,
+      "final": 183,
+      "questions": 256,
+      "optimizer_updates": 149,
+      "allocation_elapsed": "00:27:43",
+      "paired_gain_interval": [
+        0.0078125,
+        0.125
+      ],
+      "source_hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/aa1acb147fd6f83f37627a480eba59f20b48f8cd",
+        "verified_files": 206,
+        "verified_bytes": 24188739,
+        "verified": true
+      }
+    },
+    {
+      "variant": "lr1e5",
+      "loss": "grpo",
+      "initial": 170,
+      "final": 124,
+      "questions": 256,
+      "optimizer_updates": 59,
+      "allocation_elapsed": "00:15:01",
+      "paired_gain_interval": [
+        -0.2421875,
+        -0.1171875
+      ],
+      "source_hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/d501d3e8332f4cac001ea4a3b873f81fd26f4e49",
+        "verified_files": 111,
+        "verified_bytes": 16483731,
+        "verified": true
+      }
+    },
+    {
+      "variant": "lr1e5",
+      "loss": "cispo",
+      "initial": 168,
+      "final": 65,
+      "questions": 256,
+      "optimizer_updates": 48,
+      "allocation_elapsed": "00:14:01",
+      "paired_gain_interval": [
+        -0.46875,
+        -0.3359375
+      ],
+      "source_hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/2cbbcdfdf40dbdc31a9e1a715cf76190dc38dd97",
+        "verified_files": 99,
+        "verified_bytes": 15475890,
+        "verified": true
+      }
+    },
+    {
+      "variant": "b512",
+      "loss": "grpo",
+      "initial": 165,
+      "final": 184,
+      "questions": 256,
+      "optimizer_updates": 64,
+      "allocation_elapsed": "00:28:07",
+      "paired_gain_interval": [
+        0.0234375,
+        0.125
+      ],
+      "source_hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/b91dd68c84c5791a8cfac0b63a5bc824b4373a7e",
+        "verified_files": 112,
+        "verified_bytes": 19078665,
+        "verified": true
+      }
+    },
+    {
+      "variant": "b512",
+      "loss": "cispo",
+      "initial": 172,
+      "final": 171,
+      "questions": 256,
+      "optimizer_updates": 84,
+      "allocation_elapsed": "00:27:55",
+      "paired_gain_interval": [
+        -0.05859375,
+        0.05078125
+      ],
+      "source_hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/e7a717f5671f588549c9ff1215618403365e77c4",
+        "verified_files": 133,
+        "verified_bytes": 21657499,
+        "verified": true
+      }
+    },
+    {
+      "variant": "det",
+      "loss": "grpo",
+      "initial": 174,
+      "final": 175,
+      "questions": 256,
+      "optimizer_updates": 94,
+      "allocation_elapsed": "00:27:51",
+      "paired_gain_interval": [
+        -0.046875,
+        0.0546875
+      ],
+      "source_hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/cdaa5367d1fb4617eccb58faff81f137e199b94d",
+        "verified_files": 143,
+        "verified_bytes": 19296297,
+        "verified": true
+      }
+    },
+    {
+      "variant": "det",
+      "loss": "cispo",
+      "initial": 174,
+      "final": 179,
+      "questions": 256,
+      "optimizer_updates": 126,
+      "allocation_elapsed": "00:27:46",
+      "paired_gain_interval": [
+        -0.03515625,
+        0.07421875
+      ],
+      "source_hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/177794be07298aae75004b2c0f581c9545870ab3",
+        "verified_files": 178,
+        "verified_bytes": 22489287,
+        "verified": true
+      }
+    },
+    {
+      "variant": "ent1e3",
+      "loss": "grpo",
+      "initial": 174,
+      "final": 178,
+      "questions": 256,
+      "optimizer_updates": 122,
+      "allocation_elapsed": "00:27:40",
+      "paired_gain_interval": [
+        -0.03125,
+        0.06640625
+      ],
+      "source_hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/7499ea11f9f47b244330bea2ae5e1545d29fdf7f",
+        "verified_files": 173,
+        "verified_bytes": 22016936,
+        "verified": true
+      }
+    },
+    {
+      "variant": "ent1e3",
+      "loss": "cispo",
+      "initial": 174,
+      "final": 179,
+      "questions": 256,
+      "optimizer_updates": 96,
+      "allocation_elapsed": "00:27:49",
+      "paired_gain_interval": [
+        -0.02734375,
+        0.0703125
+      ],
+      "source_hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/c07cd361f11d0d1009b272d64fad4152301f15aa",
+        "verified_files": 145,
+        "verified_bytes": 19593264,
+        "verified": true
+      }
+    },
+    {
+      "variant": "kl1e2",
+      "loss": "grpo",
+      "initial": 174,
+      "final": 182,
+      "questions": 256,
+      "optimizer_updates": 90,
+      "allocation_elapsed": "00:28:00",
+      "paired_gain_interval": [
+        -0.01953125,
+        0.08203125
+      ],
+      "source_hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/794685c26af276fc4fde6ce9ab9726323e108937",
+        "verified_files": 140,
+        "verified_bytes": 19038499,
+        "verified": true
+      }
+    },
+    {
+      "variant": "kl1e2",
+      "loss": "cispo",
+      "initial": 174,
+      "final": 177,
+      "questions": 256,
+      "optimizer_updates": 126,
+      "allocation_elapsed": "00:27:45",
+      "paired_gain_interval": [
+        -0.0390625,
+        0.0625
+      ],
+      "source_hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/0ed76a01fe9c184b476a63303a28ed9fc50e3f53",
+        "verified_files": 178,
+        "verified_bytes": 22958802,
+        "verified": true
+      }
+    }
+  ],
+  "no_significance_claims": true,
+  "single_seed": 1701
+}
