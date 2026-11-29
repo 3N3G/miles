@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-gsm-cispo-overfit64-s1701-v2: 182 updates and every source trace verified Jobs: hpcfund/576359 COMPLETED; hpcfund/576772 SUBMITTED
-  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived one-update Countdown4B failure: unchunked entropy exhausted288GiB; repair576772 is queued Jobs: hpcfund/576600 FAILED; hpcfund/576359 COMPLETED
+  Next: Verify fused-head repair before any dependent main training starts.
 
 ## Next / blocked
 
