@@ -23,21 +23,23 @@ PUBLIC_TRAINING_ARGUMENTS = frozenset("""
     accumulate_allreduce_grads_in_fp32 actor_num_gpus_per_node actor_num_nodes
     adam_beta1 adam_beta2 advantage_estimator apply_chat_template apply_chat_template_kwargs
     async_data_buffer_capacity_factor async_max_concurrent_samples async_unused_samples_handler
-    attention_backend attention_dropout balance_data bf16 ckpt_format clip_grad context_parallel_size
+    attention_backend attention_dropout balance_data bf16 calculate_per_token_loss ckpt_format clip_grad colocate context_parallel_size
+    custom_generate_function_path custom_rollout_log_function_path dynamic_sampling_filter_path
     enable_mtp_training entropy_coef eps_clip eps_clip_high fully_async global_batch_size group_rm grpo_std_normalization
     hidden_dropout kl_coef kl_loss_coef kl_loss_type linear_attention_backend log_probs_backend
     log_probs_chunk_size lr lr_decay_style max_position_embeddings max_tokens_per_gpu
     max_weight_staleness mtp_detach_heads mtp_loss_scaling_factor mtp_num_layers n_samples_per_prompt normalize_advantages
-    num_gpus_per_node num_rollout observe_training_entropy observe_update_direction_steps
-    optimizer pause_generation_mode pipeline_model_parallel_size policy_loss_type
+    num_gpus_per_node num_rollout num_steps_per_rollout observe_training_entropy observe_update_direction_steps
+    offload_train offload_rollout offload_rollout_level optimizer over_sampling_batch_size pause_generation_mode pipeline_model_parallel_size policy_loss_type
     recompute_granularity recompute_method recompute_num_layers rollout_batch_size
     rollout_max_context_len rollout_max_response_len rollout_num_gpus rollout_num_gpus_per_engine
-    rollout_shuffle rollout_skip_special_tokens rollout_temperature rollout_top_k rollout_top_p
+    rollout_sample_filter_path rollout_shuffle rollout_skip_special_tokens rollout_temperature rollout_top_k rollout_top_p
+    rm_type reward_key eval_reward_key
     reset_rollout_state rewards_normalization rollout_seed save_interval seed seq_length sequence_parallel
     sglang_context_length sglang_enable_prefill_weight_versions sglang_max_running_requests
     sglang_mem_fraction_static single_checkpoint skip_actor_forward_only tensor_model_parallel_size
     stop_after_save_trigger train_backend use_checkpoint_opt_param_scheduler use_distributed_optimizer use_dynamic_batch_size
-    use_kl_loss use_rollout_logprobs use_sampling_support_replay weight_decay
+    update_weights_interval use_kl_loss use_rollout_logprobs use_sampling_support_replay weight_decay
     """.split())
 
 CURATED_METRICS = {

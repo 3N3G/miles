@@ -47,7 +47,7 @@ def provenance_config(directory, resolved, approved):
         "resume": {key: approved.get("resume", {}).get(key) for key in ("source_run", "iteration")},
         "allocation": {
             key: approved.get("allocation", {}).get(key)
-            for key in ("partition", "nodes", "gpus", "cpus_per_task", "walltime")
+            for key in ("partition", "nodes", "gpus", "physical_gpus", "actor_gpus", "rollout_gpus", "cpus_per_task", "walltime")
         },
         "container_uri": manifest.get("qualification", {}).get("container", {}).get("uri"),
         "runtime_versions": resolved.get("runtime_versions", {}),
