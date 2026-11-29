@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Record dependent MI300 CISPO574344; parent qualification failed before inference on an invalid GPU kernel image Jobs: hpcfund/574344 SUBMITTED; hpcfund/574343 SUBMITTED
-  Next: Cancel only this session's dependent MI300 trials and run a bounded basic Torch library probe. MI350 trials remain queued.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): MI300 qualification failed before any rollout; dependent trials cancelled and Torch-only diagnosis prepared Jobs: hpcfund/574325 FAILED; hpcfund/574344 SUBMITTED
+  Next: Test basic kernels under both ROCm library modes. Continue MI350 qualification if neither mode works.
 
 ## Next / blocked
 
