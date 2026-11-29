@@ -1,0 +1,66 @@
+{
+  "run": "toy-gsm-checkpoint-reload-v2",
+  "job_id": "575885",
+  "scheduler": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:04:43",
+    "start_cluster_time": "2026-11-29T05:39:50",
+    "end_cluster_time": "2026-11-29T05:44:33"
+  },
+  "optimizer_updates": 0,
+  "evaluation_only": true,
+  "coverage": {
+    "all_source_traces_covered": true,
+    "remote_trace_files": 1,
+    "remote_trace_bytes": 944199
+  },
+  "evaluation": {
+    "optimizer_updates": 0,
+    "rollout_id": 3,
+    "answers": 256,
+    "correct": 179,
+    "accuracy": 0.69921875,
+    "valid_box_fraction": 0.98828125,
+    "capped_fraction": 0.0078125,
+    "mean_response_tokens": 287.47265625,
+    "responses": "evaluations/baseline.jsonl.gz",
+    "sha256": "8599779b40fa0cf3123857ab7bcd83529ffe5ed911371da4529e4e23921181a9"
+  },
+  "wandb": {
+    "training_rows_expected": 0,
+    "reason": "No optimizer update occurred"
+  },
+  "reload": {
+    "source": {
+      "run": "toy-gsm-deterministic-s1701-v1",
+      "checkpoint_iteration": 3,
+      "expected_new_optimizer_updates": 0
+    },
+    "questions": 256,
+    "exact_matching_questions": 247,
+    "all_tokens_and_rewards_equal": false,
+    "changed_response_ids": [
+      "947",
+      "2723",
+      "2875",
+      "2899",
+      "3690",
+      "4360",
+      "5019",
+      "5415",
+      "5609"
+    ],
+    "changed_reward_ids": [],
+    "all_rewards_equal": true,
+    "strict_diagnostic_passed": false,
+    "published_weight_checksums_equal": true,
+    "published_weight_digest": "bdb58416478273b1ffe88c46d06d0ea6ae1785a0d3083d3e424581f324e678d4"
+  },
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/2d359014c1345b880e8c0a6180c1e69c8836cf18",
+    "verified_files": 45,
+    "verified_bytes": 11027120,
+    "verified": true
+  }
+}
