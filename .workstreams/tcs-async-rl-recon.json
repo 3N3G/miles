@@ -1027,6 +1027,11 @@
   ],
   "jobs": [
     {
+      "id": "574250",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "574249",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -4667,15 +4672,22 @@
       "actor": "codex",
       "summary": "Queued matched GSM8K GRPO trial574249 behind one-GPU qualification",
       "revision": 481
+    },
+    {
+      "id": "e1ff4be4-c56a-4b6b-b09b-34811448bcc1",
+      "at": "2026-11-29T08:43:45.300232Z",
+      "actor": "codex",
+      "summary": "Both matched GSM8K losses queued behind qualification574147; exact Countdown data matching repaired",
+      "revision": 482
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Queued matched GSM8K GRPO trial574249 behind one-GPU qualification",
-  "nextAction": "Queue matched CISPO, finish fresh Countdown data checks, and supervise qualification574147.",
+  "summary": "Both matched GSM8K losses queued behind qualification574147; exact Countdown data matching repaired",
+  "nextAction": "Complete fresh development split, validate Countdown token masks in its GPU qualification, and inspect live GSM8K metrics.",
   "owner": "Codex",
-  "revision": 481,
-  "updatedAt": "2026-11-29T08:43:21.408812Z"
+  "revision": 482,
+  "updatedAt": "2026-11-29T08:43:45.300232Z"
 }
