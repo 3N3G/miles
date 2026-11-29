@@ -73,6 +73,8 @@ def load_policy(directory):
     source = directory.parent/policy['source_policy']
     config = json.loads((source/'approved-config.json').read_text())
     validated = json.loads((source/'validated-native-arguments.json').read_text())['validated']
+    if policy['seed'] != config['seed']:
+        raise ValueError('An inference seed must not be counted as another training replicate')
     per_token = config['shared'].get('calculate_per_token_loss', False)
     if validated['calculate_per_token_loss'] != per_token:
         raise ValueError('Actual training reduction differs from its frozen proposal')

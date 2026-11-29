@@ -1,0 +1,12 @@
+{
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/fdbc7548f21d824d7635ab63e849c5499b4a2775",
+    "verified_files": 1,
+    "verified_bytes": 47144,
+    "verified": true
+  },
+  "evicted_bytes": 102685763,
+  "files": 141,
+  "only_checksum_verified_terminal_copies": true,
+  "active_logs_and_main_checksum_events_retained": true
+}

@@ -49,6 +49,8 @@ def load(directory):
     point = json.loads((directory/'evaluations/baseline.json').read_text())
     if len(point['scores']) != 256:
         raise ValueError('Require all256 fixed development questions')
+    if point['correct'] != sum(point['scores'].values()) or point['accuracy'] != point['correct']/256:
+        raise ValueError('Published accuracy differs from its question scores')
     rows = read_trace(directory, point['responses'])
     by_id = {str(row['metadata']['source_row']): row for row in rows}
     if len(by_id) != 256 or {key: row['reward'] for key, row in by_id.items()} != point['scores']:

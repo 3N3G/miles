@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-cd-4b-solvable-std-grpo-s1701-v5: 22 updates and every source trace verified Jobs: hpcfund/577078 COMPLETED; hpcfund/577196 COMPLETED
-  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Countdown v4 failed92/96 tokens with1 changed verdict. Protected sets remain unused. Std GRPO22 updates fully finalized. Six GSM token-average sources running/queued for paired3-seed reducer compariso Jobs: hpcfund/577078 COMPLETED; hpcfund/577196 COMPLETED
+  Next: Finalize std CISPO and six GSM replicas, then12 common cold policy evaluations, full audits/reports and final physical-GPU ledger.
 
 ## Next / blocked
 

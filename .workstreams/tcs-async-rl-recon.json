@@ -6747,15 +6747,22 @@
       "actor": "codex",
       "summary": "Fully finalized toy-cd-4b-solvable-std-grpo-s1701-v5: 22 updates and every source trace verified",
       "revision": 709
+    },
+    {
+      "id": "2f8cf854-eafc-4cf4-be34-0c225b41eff9",
+      "at": "2026-11-29T18:32:38.226795Z",
+      "actor": "codex",
+      "summary": "Final Countdown qualification failed and is archived. Finish three-seed GSM reducer comparison.",
+      "revision": 710
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Fully finalized toy-cd-4b-solvable-std-grpo-s1701-v5: 22 updates and every source trace verified",
-  "nextAction": "Continue the authorized toy comparisons within the original deadline and GPU cap.",
+  "summary": "Countdown v4 failed92/96 tokens with1 changed verdict. Protected sets remain unused. Std GRPO22 updates fully finalized. Six GSM token-average sources running/queued for paired3-seed reducer comparison.",
+  "nextAction": "Finalize std CISPO and six GSM replicas, then12 common cold policy evaluations, full audits/reports and final physical-GPU ledger.",
   "owner": "Codex",
-  "revision": 709,
-  "updatedAt": "2026-11-29T18:30:46.231178Z"
+  "revision": 710,
+  "updatedAt": "2026-11-29T18:32:38.226795Z"
 }
