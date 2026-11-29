@@ -1,0 +1,9 @@
+# Repair the reload diagnostic's initialization mode
+
+The first reload allocation failed before evaluation or optimization. It successfully read source checkpoint iteration3, then the startup broadcast check compared its learned policy against the original Hugging Face initialization. The diagnostic inherited finetune=True from fresh-training controls. That flag resets the restored iteration tozero, so the existing resumed-policy equality path did not run. Differences of up to7.6e-6 in the shown tensors are expected after four training updates. This failure does not yet show whether saving preserved the policy exactly.
+
+Preserve the failed source, configuration, logs and zero-update outcome. In a fresh version2 diagnostic, set finetune=False. Keep no_load_optim=True and no_load_rng=True because this test checks policy weights only. Add reset_rollout_state=True so the inference probe does not inherit training producers or historical events. The native actor then reports the restored iteration and the existing check_initial_weight_update snapshots, clears and republishes restored weights before comparison. Keep that equality guard enabled.
+
+Keep the original model, actual iteration3 checkpoint, deterministic Triton backend, seed and256 development questions. The evaluation-only driver still exits before any optimizer update. Require exact agreement between the source's final and the reloaded engine's weight checksums, complete response token sequences and numerical rewards. No official test or protected Countdown data enters this repair.
+
+Request at most20 minutes on one MI350 within the original twelve-hour/eight-reservation window. This repairs an approved inference test under standing authorization. Record and archive its outcome whether it succeeds or fails. Weight reload does not qualify optimizer-state resumption.
