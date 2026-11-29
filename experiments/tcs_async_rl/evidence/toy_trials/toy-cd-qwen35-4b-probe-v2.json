@@ -1,0 +1,90 @@
+{
+  "run": "toy-cd-qwen35-4b-probe-v2",
+  "job_id": "576540",
+  "scheduler": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:07:54",
+    "start_cluster_time": "2026-11-29T06:58:14",
+    "end_cluster_time": "2026-11-29T07:06:08"
+  },
+  "optimizer_updates": 0,
+  "evaluation_only": true,
+  "coverage": {
+    "all_source_traces_covered": true,
+    "remote_trace_files": 1,
+    "remote_trace_bytes": 5581790
+  },
+  "evaluation": {
+    "optimizer_updates": 0,
+    "rollout_id": 0,
+    "answers": 64,
+    "correct": 39,
+    "accuracy": 0.609375,
+    "capped_fraction": 0.390625,
+    "mean_response_tokens": 6826.578125,
+    "metrics": {
+      "solvable_questions": 64,
+      "impossible_questions": 0,
+      "solvable_solve_rate": 0.609375,
+      "impossible_give_up_rate": 0.0,
+      "false_give_up_rate": 0,
+      "mixed_terminal_accuracy": 0.609375,
+      "mean_shaped_return": 0.299125,
+      "mean_tool_calls": 2.546875,
+      "mean_invalid_calls": 1.21875,
+      "budget_exhausted_fraction": 0.390625,
+      "mean_assistant_tokens": 6756.359375,
+      "mean_unique_checks": 2.5,
+      "mean_unique_valid_expressions": 1.328125,
+      "mean_exact_repeated_check_fraction": 0.0,
+      "solve_rate_b0_easy": 1,
+      "solve_rate_b1_4-7": 0.75,
+      "solve_rate_b2_2-3": 0.4375,
+      "solve_rate_b3_1": 0.25
+    },
+    "responses": "evaluations/baseline.jsonl.gz",
+    "sha256": "96e33786d36857891da0d173f1feba8b1eb95768207c932e0d4c928ba82f126f"
+  },
+  "wandb": {
+    "training_rows_expected": 0,
+    "reason": "No optimizer update occurred"
+  },
+  "replay": {
+    "exact_replayed_trajectories": 64,
+    "recomputed": {
+      "answers": 64,
+      "correct": 39,
+      "accuracy": 0.609375,
+      "capped_fraction": 0.390625,
+      "mean_response_tokens": 6826.578125,
+      "metrics": {
+        "solvable_questions": 64,
+        "impossible_questions": 0,
+        "solvable_solve_rate": 0.609375,
+        "impossible_give_up_rate": 0.0,
+        "false_give_up_rate": 0,
+        "mixed_terminal_accuracy": 0.609375,
+        "mean_shaped_return": 0.299125,
+        "mean_tool_calls": 2.546875,
+        "mean_invalid_calls": 1.21875,
+        "budget_exhausted_fraction": 0.390625,
+        "mean_assistant_tokens": 6756.359375,
+        "mean_unique_checks": 2.5,
+        "mean_unique_valid_expressions": 1.328125,
+        "mean_exact_repeated_check_fraction": 0.0,
+        "solve_rate_b0_easy": 1,
+        "solve_rate_b1_4-7": 0.75,
+        "solve_rate_b2_2-3": 0.4375,
+        "solve_rate_b3_1": 0.25
+      }
+    },
+    "raw_examples": "audited-raw-examples.json"
+  },
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/cdaf1c6deb7167048d64921b352c4a9a66c8cd84",
+    "verified_files": 37,
+    "verified_bytes": 9414460,
+    "verified": true
+  }
+}
