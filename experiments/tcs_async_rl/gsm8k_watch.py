@@ -7,12 +7,15 @@ import json
 import os
 import shutil
 import time
+import traceback
 from contextlib import nullcontext
 from pathlib import Path
 
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.native_metrics import read_native_metrics
-from experiments.tcs_async_rl.rl_archive import archive_chunks, read_index, trace_paths
+from experiments.tcs_async_rl.rl_archive import (
+    TRACE_BATCH_BYTES, VM_RESERVE_BYTES, archive_chunks, read_index, trace_paths,
+)
 from experiments.tcs_async_rl.watch_group import ACTIVE, remote_state
 from experiments.tcs_async_rl.watch_rl import sync_native_wandb, sync_outputs
 
@@ -51,12 +54,13 @@ def stage_outputs(directory, submission, *, bounded, terminal):
     # Serialize only staging and verified eviction. A remote history-indexing
     # delay must not retain raw traces or block other trials' observations.
     lock_context = (directory.parent / ".toy-monitor.lock").open("a") if bounded else nullcontext()
+    reserve = VM_RESERVE_BYTES + TRACE_BATCH_BYTES if bounded else 2 * 2**30
     with lock_context as lock:
         if bounded:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            archive_ready(directory, force=shutil.disk_usage(directory).free < 2 * 2**30)
-        if shutil.disk_usage(directory).free < 2 * 2**30:
-            raise RuntimeError("VM reserve below2 GiB. Foreground storage diagnosis required before syncing.")
+            archive_ready(directory, force=shutil.disk_usage(directory).free < reserve)
+        if shutil.disk_usage(directory).free < reserve:
+            raise RuntimeError(f"VM reserve below{reserve} bytes. Foreground storage diagnosis required before syncing.")
         remaining = sync_outputs(submission["remote_run"], directory, bounded=bounded)
         if bounded:
             archive_ready(directory, force=terminal)
@@ -112,6 +116,7 @@ def main():
             # separate evidence. Foreground supervision owns their diagnosis.
             heartbeat(args.directory, "needs_foreground_diagnosis", last_error_type=type(error).__name__)
             print(json.dumps({"error_type": type(error).__name__}), flush=True)
+            traceback.print_exc()
         time.sleep(args.interval)
 
 

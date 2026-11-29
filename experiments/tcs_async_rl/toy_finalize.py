@@ -87,6 +87,7 @@ def finalize(directory):
     write_json(directory / "final-publication.json", publication)
     repo = Path(__file__).resolve().parents[2]
     evidence = repo / "experiments/tcs_async_rl/evidence/toy_trials" / f"{directory.name}.json"
+    evidence.parent.mkdir(exist_ok=True)
     write_json(evidence, {**summary, "hf": publication})
     relative = str(evidence.relative_to(repo))
     subprocess.run(["git", "add", relative], cwd=repo, check=True)
