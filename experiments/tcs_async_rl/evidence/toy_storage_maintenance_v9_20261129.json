@@ -1,0 +1,13 @@
+{
+  "run": "toy-storage-maintenance-v9",
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/eedd5e22bfe036d1a3e0e8341821b10aa634f684",
+    "verified_files": 2,
+    "verified_bytes": 2511,
+    "verified": true
+  },
+  "evicted_bytes": 49371196,
+  "files": 6,
+  "free_vm_bytes": 1235439616,
+  "scope": "Only duplicate completed training text logs. Native events, checkpoints, raw traces and failure logs remain. Original AMD and checksum-verified immutable HF copies remain."
+}
