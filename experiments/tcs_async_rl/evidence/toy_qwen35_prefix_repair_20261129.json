@@ -1,0 +1,7 @@
+{
+  "real_tokenizer_prefix_passed": true,
+  "native_append_token_equivalence": true,
+  "alternate_eos_append_equal": true,
+  "prompt_tokens": 785,
+  "runtime": "transformers5.19.0 CPU tokenizer only"
+}

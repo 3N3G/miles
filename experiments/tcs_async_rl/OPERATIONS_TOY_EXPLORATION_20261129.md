@@ -4,6 +4,12 @@ This is an operational handoff. Live scheduler checks override this snapshot. Th
 
 **Scheduling:** all three temporary holds were released after both diagnostics started. [toy_queue_priority_20261129.json](toy_queue_priority_20261129.json) records the completed action. Keep the original20:22:26 UTC deadline.
 
+**Latest at12:57 UTC:** both original long runs are fully finalized. GRPO719 updates,166→178/256, HF00e782176b6bddca6b5634a9895a8dc416dfa074. CISPO674 updates,170→194/256, HF84b0239bb4f8c49286be62c50878634d9b80543c. Four seed replications are prepared under PLAN_TOY_GSM_LONG_REPLICATIONS_20261129.md. The64-question GRPO diagnostic reached59/64 at update120. CISPO cache-repair576359 passed its first backward and reached32 updates. KL CISPO575890 completed126 updates,174→177/256, awaiting final publication.
+
+The FP32 inference projection reload is finalized in HF84a1df502988882e12bc44df820425e0041f592c. All parameters and all256 correctness verdicts match. Full response tokens match254/256. Strict response reproducibility still failed. This flag does not change the training head to FP32.
+
+Qwen3.5-4B probe576445 failed its synthetic preflight before inference. The token-stable reasoning repair and byte-identical v2 inputs are prepared. Preserve the original failed archive02a0039b37a6791ce3abc9c7dc2d09894ddabd8f. No Countdown4B answer or training update has run yet.
+
 **Active reward changed:** new Countdown training must use version4, cap_cost0.5. The queued small-target inference probe is frozen under version3. Historical replay now selects each sample's recorded protocol. Preserve every used input. When staging version4 training from the old tool-only scaffold, write new files with updated reward metadata. Never rewrite hardlinked used inputs.
 
 ## Authorization and ownership

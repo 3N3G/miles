@@ -51,7 +51,9 @@ def validate_tool_tokenization(tokenizer, example):
     from miles.utils.types import Sample
 
     messages, tools = example["messages"], example["tools"]
-    call = {"role": "assistant", "content": "", "tool_calls": [
+    # Nonempty reasoning keeps the generated thinking prefix token-stable.
+    # Empty reasoning merges its two adjacent newlines in Qwen3.5's tokenizer.
+    call = {"role": "assistant", "content": "", "reasoning_content": "Check the expression.", "tool_calls": [
         {"id": "control", "type": "function", "function": {"name": "check", "arguments": {"expression": "2+3+4+5"}}}]}
     reply = {"role": "tool", "name": "check", "tool_call_id": "control", "content": "Wrong target. Try again."}
     encode = lambda value, generation: apply_chat_template(
@@ -77,7 +79,8 @@ def validate_tool_tokenization(tokenizer, example):
         raise ValueError("Tool response token bookkeeping differs")
     alternate = tokenizer.pad_token_id
     content = "dummy" + tokenizer.decode([alternate])
-    alternate_messages = messages + [{"role": "assistant", "content": content}]
+    alternate_messages = messages + [{"role": "assistant", "content": content,
+                                      "reasoning_content": "Check the expression."}]
     canonical = encode(alternate_messages, False)
     emitted = canonical[:-len(separator)-1]
     if emitted[-1] != alternate:
