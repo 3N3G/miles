@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 from experiments.tcs_async_rl import gsm8k_driver
 from experiments.tcs_async_rl import gsm8k_watch
 from experiments.tcs_async_rl.gsm8k_control import (
-    CONFIG, configure_bridge_cache, forwarded_runtime_environment, render_job, resolved_args,
+    CONFIG, configure_bridge_cache, configured_cache_namespace, forwarded_runtime_environment, render_job, resolved_args,
     validate_derived_arguments,
 )
 from experiments.tcs_async_rl.rl_smoke import initial_optimizer_updates, native_argv
@@ -24,6 +24,14 @@ from experiments.tcs_async_rl.toy_finalize_inference import verify_zero_updates
 
 
 class GsmControlTests(unittest.TestCase):
+    def test_cache_isolation_preserves_legacy_layout_and_refuses_path_escape(self):
+        config={'allocation':{'partition':'mi3501x'}}
+        self.assertEqual(configured_cache_namespace(config),'mi3501x')
+        config['allocation']['jit_cache_namespace']='mi3501x-toy-repair'
+        self.assertEqual(configured_cache_namespace(config),'mi3501x-toy-repair')
+        config['allocation']['jit_cache_namespace']='../../another-job'
+        with self.assertRaisesRegex(ValueError,'safe path'):configured_cache_namespace(config)
+
     def test_live_partial_trace_batch_flushes_when_the_next_atomic_file_cannot_fit(self):
         with tempfile.TemporaryDirectory() as name:
             root=Path(name)/'run';folder=root/'rollout_data';folder.mkdir(parents=True)

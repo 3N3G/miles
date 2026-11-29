@@ -2,7 +2,7 @@
 
 This is an operational handoff. Live scheduler checks override this snapshot. The job registry and immutable per-run configurations own submission facts.
 
-**Current scheduling action:** [toy_queue_priority_20261129.json](toy_queue_priority_20261129.json) holds575890,575914,575932. Release all three once575975 and576071 have both started. These are this session's own jobs. Keep the original20:22:26 UTC deadline. Do not forget the held jobs during compaction.
+**Scheduling:** all three temporary holds were released after both diagnostics started. [toy_queue_priority_20261129.json](toy_queue_priority_20261129.json) records the completed action. Keep the original20:22:26 UTC deadline.
 
 **Active reward changed:** new Countdown training must use version4, cap_cost0.5. The queued small-target inference probe is frozen under version3. Historical replay now selects each sample's recorded protocol. Preserve every used input. When staging version4 training from the old tool-only scaffold, write new files with updated reward metadata. Never rewrite hardlinked used inputs.
 

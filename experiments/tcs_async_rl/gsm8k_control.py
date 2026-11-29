@@ -9,6 +9,7 @@ import datetime
 import importlib.metadata
 import json
 import os
+import re
 import shlex
 import shutil
 import subprocess
@@ -32,6 +33,14 @@ def configure_bridge_cache(work_dir):
     directory.mkdir(parents=True, exist_ok=True)
     os.environ["MEGATRON_CONFIG_LOCK_DIR"] = str(directory)
     return directory
+
+
+def configured_cache_namespace(config):
+    allocation = config["allocation"]
+    namespace = allocation.get("jit_cache_namespace", allocation["partition"])
+    if not isinstance(namespace, str) or re.fullmatch(r"[a-zA-Z0-9_.-]+", namespace) is None:
+        raise ValueError("GPU cache namespace must be one safe path component")
+    return namespace
 
 
 def forwarded_runtime_environment(environment):
@@ -144,16 +153,18 @@ def run_host(cli, config):
     image = cli.work_dir / "containers" / (qualification["container"]["uri"].split("sha256:")[1] + ".sandbox")
     if not (image / ".miles-ready").is_file() or shutil.disk_usage(cli.work_dir).free < 40 * 2**30:
         raise RuntimeError("Container cache or storage preflight failed")
+    cache_namespace = configured_cache_namespace(config)
     write_json(cli.run_dir / "manifest.json", {
         "job_id": os.environ["SLURM_JOB_ID"], "commit": commit,
         "started_at_utc": datetime.datetime.now(datetime.UTC).isoformat(),
         "training_proposal": config, "qualification": qualification, "arm": cli.arm,
+        "jit_cache_namespace": cache_namespace,
     })
     runtime = cli.run_dir / "ray"
     runtime.mkdir(exist_ok=True)
     prefix = container_prefix(image=image, repo=ROOT, work_dir=cli.work_dir,
                               isolate_processes=True, runtime_dir=runtime,
-                              cache_namespace=config["allocation"]["partition"])
+                              cache_namespace=cache_namespace)
     # Preserve the original control's margin; short toy trials declare their own.
     def request_save():
         if not (cli.run_dir / "training-finished.json").exists():
