@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576925",
+      "cluster": "hpcfund",
+      "status": "RUNNING"
+    },
+    {
       "id": "576924",
       "cluster": "hpcfund",
       "status": "RUNNING"
@@ -1119,11 +1124,6 @@
       "id": "576772",
       "cluster": "hpcfund",
       "status": "FAILED"
-    },
-    {
-      "id": "576925",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
     },
     {
       "id": "576603",
@@ -6100,15 +6100,22 @@
       "actor": "codex",
       "summary": "Requested safe checkpoint for576924 with measured evaluation time reserved",
       "revision": 638
+    },
+    {
+      "id": "02c5c77d-4278-435c-98b4-5064345da337",
+      "at": "2026-11-29T16:26:20.027840Z",
+      "actor": "codex",
+      "summary": "Requested safe checkpoint for576925 with measured evaluation time reserved",
+      "revision": 639
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Requested safe checkpoint for576924 with measured evaluation time reserved",
+  "summary": "Requested safe checkpoint for576925 with measured evaluation time reserved",
   "nextAction": "Watch final checkpoint publication, final evaluation and terminal archive.",
   "owner": "Codex",
-  "revision": 638,
-  "updatedAt": "2026-11-29T16:23:43.511041Z"
+  "revision": 639,
+  "updatedAt": "2026-11-29T16:26:20.027840Z"
 }
