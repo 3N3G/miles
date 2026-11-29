@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified metadata archive for unstarted reservation toy-cd-qualification-v2 Jobs: hpcfund/574437 CANCELLED; hpcfund/574344 CANCELLED
-  Next: Finish the complete result index and final report. All GPU jobs are terminal.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): All111 reservations terminal and archived. GSM optimization worked, with no established loss/reducer winner. Countdown numerical comparison remains unqualified. Actual use45.19 GPU-hours, peak7. Jobs: hpcfund/574437 CANCELLED; hpcfund/574344 CANCELLED
+  Next: Publish the final overview, sync the AMD code checkout, and finish this bounded exploration record.
 
 ## Next / blocked
 

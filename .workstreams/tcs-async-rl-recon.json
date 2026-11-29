@@ -7092,15 +7092,22 @@
       "actor": "codex",
       "summary": "Verified metadata archive for unstarted reservation toy-cd-qualification-v2",
       "revision": 749
+    },
+    {
+      "id": "732d5cab-4de1-4c1b-ae09-1558d342cd44",
+      "at": "2026-11-29T19:20:39.050206Z",
+      "actor": "codex",
+      "summary": "Completed every GPU job and verified all111 immutable archives; final overview ready",
+      "revision": 750
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Verified metadata archive for unstarted reservation toy-cd-qualification-v2",
-  "nextAction": "Finish the complete result index and final report. All GPU jobs are terminal.",
+  "summary": "All111 reservations terminal and archived. GSM optimization worked, with no established loss/reducer winner. Countdown numerical comparison remains unqualified. Actual use45.19 GPU-hours, peak7.",
+  "nextAction": "Publish the final overview, sync the AMD code checkout, and finish this bounded exploration record.",
   "owner": "Codex",
-  "revision": 749,
-  "updatedAt": "2026-11-29T19:16:20.498465Z"
+  "revision": 750,
+  "updatedAt": "2026-11-29T19:20:39.050206Z"
 }

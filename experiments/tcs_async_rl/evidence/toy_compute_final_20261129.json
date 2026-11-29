@@ -1,0 +1,30 @@
+{
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/2a40ba253563349ddacd8ac43dd237e87de484cc",
+    "verified_files": 6,
+    "verified_bytes": 142969,
+    "verified": true
+  },
+  "summary": {
+    "jobs": 111,
+    "physical_gpu_hours": 45.187777777777775,
+    "maximum_simultaneous_physical_gpus_observed": 7,
+    "all_terminal": true
+  },
+  "verification": {
+    "checked_at_utc": "2026-11-29T19:16:50.876191+00:00",
+    "all_own_jobs_terminal_in_accounting_and_absent_from_live_queue": true,
+    "scheduler_states": {
+      "COMPLETED": 93,
+      "CANCELLED": 10,
+      "FAILED": 8
+    },
+    "all_cancellations_before_allocation": true,
+    "last_allocation_end_utc": "2026-11-29T19:09:59+00:00",
+    "authorization_deadline_utc": "2026-11-29T20:22:26+00:00",
+    "actual_physical_gpu_hours": 45.187777777777775,
+    "authorized_maximum_physical_gpu_hours": 96.0,
+    "peak_physical_gpus": 7,
+    "observer_process_check": "No matching toy submit/finalize/watch process remained at closeout inspection."
+  }
+}

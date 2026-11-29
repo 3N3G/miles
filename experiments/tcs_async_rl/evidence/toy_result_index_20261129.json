@@ -1,0 +1,26 @@
+{
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/c8dc5bc4b6d5e7d1845e85ff6745183621d065cd",
+    "verified_files": 1,
+    "verified_bytes": 129509,
+    "verified": true
+  },
+  "publication_coverage": {
+    "submitted_jobs": 111,
+    "verified_job_archives": 111,
+    "all_have_matching_immutable_readbacks": true
+  },
+  "auxiliary_archives": 50,
+  "compute": {
+    "jobs": 111,
+    "physical_gpu_hours": 45.187777777777775,
+    "maximum_simultaneous_physical_gpus_observed": 7,
+    "all_terminal": true
+  },
+  "limits": [
+    "Scheduler COMPLETED means the script ended, not that its scientific qualification passed.",
+    "Failed qualifications and canceled-before-start reservations remain in the index.",
+    "Some early receipts use the preserved legacy schema.",
+    "Checkpoints remain on AMD and are excluded from result uploads."
+  ]
+}

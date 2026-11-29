@@ -36,7 +36,7 @@ Report paired problem-bootstrap 95% intervals with seed 20261129. With three see
 
 ## Results
 
-Pending. Do not infer results from prepared examples or submitted jobs.
+Completed within the original authorization. The [standalone overview](RESULTS_TOY_EXPLORATION_20261129.md) links the actual runs, full results and limits. GSM8K optimization controls improved, with no established loss/reducer winner across three training seeds. Eight fresh-data Qwen3.5-4B Countdown runs completed, but their common numerical measurement failed qualification. The protected Countdown sets and official GSM test received no model inference. Actual allocation totaled 45.19 physical GPU-hours with peak 7 GPUs. Later model, reward, precision and runtime repairs have separate frozen plans/configurations. Unsubmitted conditional Countdown sampled/protected checks remained blocked by their failed gate. The exact original plan bytes are preserved in PLAN_TOY_EXPLORATION_20261129.before_final_results.md.
 
 Plots: development accuracy versus allocated GPU time, one claim per panel; Countdown solve and abstention rates in separate panels; entropy and divergence versus optimizer updates; reward variation, token use and update-direction diagnostics. Show intervals where supported and label single-seed curves.
 
