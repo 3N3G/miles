@@ -1031,17 +1031,17 @@
   ],
   "jobs": [
     {
+      "id": "575914",
+      "cluster": "hpcfund",
+      "status": "PENDING"
+    },
+    {
       "id": "575890",
       "cluster": "hpcfund",
       "status": "PENDING"
     },
     {
       "id": "575932",
-      "cluster": "hpcfund",
-      "status": "PENDING"
-    },
-    {
-      "id": "575914",
       "cluster": "hpcfund",
       "status": "PENDING"
     },
@@ -5482,15 +5482,22 @@
       "actor": "codex",
       "summary": "Released own queued training trial575890 after both diagnostic allocations started",
       "revision": 569
+    },
+    {
+      "id": "5b1993cf-128a-462f-88b4-d3972637a28d",
+      "at": "2026-11-29T12:28:36.887116Z",
+      "actor": "codex",
+      "summary": "Released own queued training trial575914 after both diagnostic allocations started",
+      "revision": 570
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Released own queued training trial575890 after both diagnostic allocations started",
+  "summary": "Released own queued training trial575914 after both diagnostic allocations started",
   "nextAction": "Finalize both long controls and the small-target probe, then inspect actual failures before more Countdown training.",
   "owner": "Codex",
-  "revision": 569,
-  "updatedAt": "2026-11-29T12:28:35.527873Z"
+  "revision": 570,
+  "updatedAt": "2026-11-29T12:28:36.887116Z"
 }
