@@ -1,0 +1,14 @@
+{
+  "publication": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/4dd94c25fe7c6235288ef05458e810144d5255b4",
+    "verified_files": 2,
+    "verified_bytes": 3848463,
+    "verified": true
+  },
+  "answers_scanned": 768,
+  "capped_failures": 316,
+  "solvable_capped_failures": 180,
+  "valid_unsubmitted_candidates": 3,
+  "limit": "Incomplete candidate extraction. A miss does not prove no valid expression exists in the prose.",
+  "reward_unchanged": true
+}

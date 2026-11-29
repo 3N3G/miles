@@ -27,7 +27,7 @@ info=subprocess.check_output(['scontrol','show','job',job,'-o'],text=True)
 field=lambda name: re.search(r'(?:^|\\s)'+name+r'=(\\S+)',info)[1]
 if field('Comment') != COMMENT: raise ValueError('Live scheduler ownership differs')
 state=field('JobState')
-now=datetime.datetime.now(datetime.UTC)
+now=datetime.datetime.now(datetime.timezone.utc)
 result={'job_id':job,'run':NAME,'checked_at_utc':now.isoformat(),'state':state,'requested':False}
 if state == 'RUNNING':
  end=datetime.datetime.fromisoformat(field('EndTime')).replace(tzinfo=ZoneInfo('America/Chicago'))
