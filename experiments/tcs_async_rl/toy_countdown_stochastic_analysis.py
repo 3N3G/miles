@@ -40,7 +40,8 @@ def summarize(directory):
     if (validated['eval_temperature'] != 1 or validated['eval_top_k'] != -1
             or validated['eval_top_p'] != 1 or validated['eval_max_response_len'] != 16384):
         raise ValueError('Stochastic sampler differs from the declared protocol')
-    inputs = [json.loads(line) for line in (directory/'validation.jsonl').open()]
+    with (directory/'validation.jsonl').open() as stream:
+        inputs = [json.loads(line) for line in stream]
     summary = json.loads((directory/'evaluations/baseline.json').read_text())
     outcomes = summary['outcomes']
     if set(outcomes) != {str(row['metadata']['source_row']) for row in inputs}:

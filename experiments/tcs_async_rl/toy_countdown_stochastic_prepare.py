@@ -34,7 +34,8 @@ def prepare(name, source_run, *, initial=False):
     assert config['benchmark'] == 'countdown'
     allow = config['condition'] == 'mixed-giveup'
     common = RUNS / f"toy-cd-4b-{'mixed-giveup' if allow else 'mixed'}-grpo-s1701-v3"
-    rows = [json.loads(line) for line in (common / 'validation.jsonl').open()]
+    with (common / 'validation.jsonl').open() as stream:
+        rows = [json.loads(line) for line in stream]
     assert len(rows) == 128 and len({row['metadata']['source_row'] for row in rows}) == 128
     directory, config_path = RUNS / name, ROOT / f'{name}.json'
     if directory.exists() or config_path.exists():
