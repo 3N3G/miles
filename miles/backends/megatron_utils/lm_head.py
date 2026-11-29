@@ -363,6 +363,24 @@ def install_mtp_loss() -> None:
 # ---------------------------------------------------------------------------
 
 
+def _lm_head_owner(chunk):
+    """Resolve Bridge's known forwarding wrapper without accepting arbitrary ``**kwargs`` models.
+
+    Qwen3VLModel forwards its extra kwargs to Qwen3VLGPTModel, including the output processor.
+    Its output layer belongs to that language model, rather than the multimodal wrapper.
+    """
+    if isinstance(chunk, megatron_gpt_model.GPTModel):
+        return chunk
+    from megatron.bridge.models.qwen_vl.modelling_qwen3_vl.model import Qwen3VLModel
+
+    if isinstance(chunk, Qwen3VLModel):
+        language_model = chunk.language_model
+        if not isinstance(language_model, megatron_gpt_model.GPTModel):
+            raise ValueError("fused_lm_head requires Qwen3VLModel's language model to inherit GPTModel")
+        return language_model
+    return chunk
+
+
 def setup_lm_head(args: Namespace, model: Sequence[torch.nn.Module]) -> None:
     """Fail unless every chunk holding the LM head can hand back its input; route its MTP loss; log it."""
     if args.log_probs_backend != "fused_lm_head":
@@ -370,6 +388,7 @@ def setup_lm_head(args: Namespace, model: Sequence[torch.nn.Module]) -> None:
     for chunk in unwrap_model(list(model)):
         if not getattr(chunk, "post_process", False):
             continue
+        chunk = _lm_head_owner(chunk)
         if "output_processor" not in inspect.signature(type(chunk).forward).parameters:
             raise ValueError(
                 f"--log-probs-backend fused_lm_head needs a model whose forward takes output_processor; "
