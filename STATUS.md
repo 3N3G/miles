@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Requested safe checkpoint for576975 with measured evaluation time reserved Jobs: hpcfund/576975 RUNNING; hpcfund/577091 SUBMITTED
-  Next: Watch final checkpoint publication, final evaluation and terminal archive.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-gsm-overfit64-cispo-cold-reload-v1: zero new updates. Reload weights match=True; exact responses=35/64 Jobs: hpcfund/577077 COMPLETED; hpcfund/576975 RUNNING
+  Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
 

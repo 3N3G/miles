@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "577077",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
       "id": "576975",
       "cluster": "hpcfund",
       "status": "RUNNING"
@@ -1067,11 +1072,6 @@
     },
     {
       "id": "577078",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "577077",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -6185,15 +6185,22 @@
       "actor": "codex",
       "summary": "Requested safe checkpoint for576975 with measured evaluation time reserved",
       "revision": 648
+    },
+    {
+      "id": "2ea7073d-e86b-4ee9-9e29-5ba77c93720e",
+      "at": "2026-11-29T16:43:53.649494Z",
+      "actor": "codex",
+      "summary": "Archived toy-gsm-overfit64-cispo-cold-reload-v1: zero new updates. Reload weights match=True; exact responses=35/64",
+      "revision": 649
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Requested safe checkpoint for576975 with measured evaluation time reserved",
-  "nextAction": "Watch final checkpoint publication, final evaluation and terminal archive.",
+  "summary": "Archived toy-gsm-overfit64-cispo-cold-reload-v1: zero new updates. Reload weights match=True; exact responses=35/64",
+  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
   "owner": "Codex",
-  "revision": 648,
-  "updatedAt": "2026-11-29T16:42:31.134041Z"
+  "revision": 649,
+  "updatedAt": "2026-11-29T16:43:53.649494Z"
 }
