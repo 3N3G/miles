@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576965",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "576902",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -5932,15 +5937,22 @@
       "actor": "codex",
       "summary": "Fully finalized toy-cd-qwen35-4b-qualification-v3: 4 updates and every source trace verified",
       "revision": 619
+    },
+    {
+      "id": "a484c1da-479a-44f7-9da8-eccd8789f3e4",
+      "at": "2026-11-29T14:50:01.560071Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-cd-4b-mixed-cispo-s1701-v3 as576965 within the eight-GPU window",
+      "revision": 620
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Fully finalized toy-cd-qwen35-4b-qualification-v3: 4 updates and every source trace verified",
-  "nextAction": "Continue the authorized toy comparisons within the original deadline and GPU cap.",
+  "summary": "Submitted planned toy trialtoy-cd-4b-mixed-cispo-s1701-v3 as576965 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 619,
-  "updatedAt": "2026-11-29T14:46:38.960774Z"
+  "revision": 620,
+  "updatedAt": "2026-11-29T14:50:01.560071Z"
 }
