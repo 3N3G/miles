@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-gsm-reducer-response-cispo-s1701-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim Jobs: hpcfund/577272 COMPLETED; hpcfund/577244 COMPLETED
-  Next: Continue the authorized toy exploration and inspect actual solves.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Four token-average GSM sources finalized. Last seed pair runs. Countdown numerical comparisons failed qualification. All eight Countdown training sources finalized. Jobs: hpcfund/577272 COMPLETED; hpcfund/577244 COMPLETED
+  Next: Finish the last GSM source pair and twelve common-runtime saved-policy checks, then archive paired reducer results and compute accounting.
 
 ## Next / blocked
 
