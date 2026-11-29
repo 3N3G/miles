@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-gsm-reference2-initial-s1702-v1: zero new updates. Every source inference trace archived Jobs: hpcfund/577161 COMPLETED; hpcfund/577160 COMPLETED
-  Next: Continue the authorized toy exploration and inspect actual solves.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Common GSM numerical reference passed256/256 token sequences and every correctness verdict Jobs: hpcfund/577161 COMPLETED; hpcfund/577160 COMPLETED
+  Next: Finish learned-policy common reference checks and4B numerical qualification. Protected Countdown remains unused.
 
 ## Next / blocked
 

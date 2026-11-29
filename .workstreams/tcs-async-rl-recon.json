@@ -6522,15 +6522,22 @@
       "actor": "codex",
       "summary": "Archived toy-gsm-reference2-initial-s1702-v1: zero new updates. Every source inference trace archived",
       "revision": 684
+    },
+    {
+      "id": "8f3165af-1055-4c94-b6cf-585e812472b8",
+      "at": "2026-11-29T17:45:30.807923Z",
+      "actor": "codex",
+      "summary": "Common GSM numerical reference passed256/256 token sequences and every correctness verdict",
+      "revision": 685
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived toy-gsm-reference2-initial-s1702-v1: zero new updates. Every source inference trace archived",
-  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
+  "summary": "Common GSM numerical reference passed256/256 token sequences and every correctness verdict",
+  "nextAction": "Finish learned-policy common reference checks and4B numerical qualification. Protected Countdown remains unused.",
   "owner": "Codex",
-  "revision": 684,
-  "updatedAt": "2026-11-29T17:44:11.296308Z"
+  "revision": 685,
+  "updatedAt": "2026-11-29T17:45:30.807923Z"
 }
