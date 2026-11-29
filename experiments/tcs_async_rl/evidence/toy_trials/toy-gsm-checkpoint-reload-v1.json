@@ -1,0 +1,22 @@
+{
+  "run": "toy-gsm-checkpoint-reload-v1",
+  "job_id": "575481",
+  "scheduler": {
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "elapsed": "00:05:29",
+    "start_cluster_time": "2026-11-29T05:29:20",
+    "end_cluster_time": "2026-11-29T05:34:49"
+  },
+  "optimizer_updates": 0,
+  "evaluation_answers": 0,
+  "failure": "Fresh-run finetune flag reset restored iteration, causing the startup guard to compare learned checkpoint weights with original HF weights.",
+  "repair_plan": "PLAN_TOY_CHECKPOINT_RELOAD_REPAIR_20261129.md",
+  "source_checkpoint_modified": false,
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/76c48b1efd76da1a18534c63e88e7a1f56d6049c",
+    "verified_files": 28,
+    "verified_bytes": 9823325,
+    "verified": true
+  }
+}
