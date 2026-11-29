@@ -1027,6 +1027,11 @@
   ],
   "jobs": [
     {
+      "id": "574250",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
       "id": "574249",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1095,11 +1100,6 @@
       "id": "574325",
       "cluster": "hpcfund",
       "status": "FAILED"
-    },
-    {
-      "id": "574250",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
     },
     {
       "id": "563768",
@@ -4886,15 +4886,22 @@
       "actor": "codex",
       "summary": "Completed toy-gsm-grpo-s1701-v1: 149 updates, checkpoint inspected, all W&B scalars and HF snapshot verified",
       "revision": 503
+    },
+    {
+      "id": "ff5041c3-fbea-4a04-8293-c4480d26e5b9",
+      "at": "2026-11-29T10:03:11.339391Z",
+      "actor": "codex",
+      "summary": "Completed toy-gsm-cispo-s1701-v1: 149 updates, checkpoint inspected, all W&B scalars and HF snapshot verified",
+      "revision": 504
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Completed toy-gsm-grpo-s1701-v1: 149 updates, checkpoint inspected, all W&B scalars and HF snapshot verified",
+  "summary": "Completed toy-gsm-cispo-s1701-v1: 149 updates, checkpoint inspected, all W&B scalars and HF snapshot verified",
   "nextAction": "Supervise the remaining GSM8K seeds and the Countdown prompt-repair qualifier. Compare solve rates separately from shaped returns.",
   "owner": "Codex",
-  "revision": 503,
-  "updatedAt": "2026-11-29T10:03:09.948529Z"
+  "revision": 504,
+  "updatedAt": "2026-11-29T10:03:11.339391Z"
 }

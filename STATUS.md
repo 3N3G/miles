@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Completed toy-gsm-grpo-s1701-v1: 149 updates, checkpoint inspected, all W&B scalars and HF snapshot verified Jobs: hpcfund/574249 COMPLETED; hpcfund/574779 SUBMITTED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Completed toy-gsm-cispo-s1701-v1: 149 updates, checkpoint inspected, all W&B scalars and HF snapshot verified Jobs: hpcfund/574250 COMPLETED; hpcfund/574249 COMPLETED
   Next: Supervise the remaining GSM8K seeds and the Countdown prompt-repair qualifier. Compare solve rates separately from shaped returns.
 
 ## Next / blocked
