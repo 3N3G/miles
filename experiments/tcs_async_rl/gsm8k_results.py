@@ -31,7 +31,7 @@ def paired_accuracy(before, after, *, seed=20261126, bootstrap_samples=10000):
         "mcnemar_two_sided_exact_p": probability, "bonferroni_two_comparisons_p": min(1, 2 * probability),
         "paired_problem_bootstrap_95_interval": [boot[int(.025 * len(boot))], boot[int(.975 * len(boot))]],
         "bootstrap_samples": bootstrap_samples, "bootstrap_seed": seed,
-        "uncertainty_unit": "Validation questions. One training seed. Not training-seed uncertainty.",
+        "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty.",
     }
 
 
