@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Countdown prompt qualifier failed before training at a stop-token boundary; all raw failure evidence archived Jobs: hpcfund/574779 FAILED; hpcfund/575082 SUBMITTED
-  Next: Validate the recorded alternate-EOS repair and qualify the3B model, preserving protected evaluation data.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-gsm-cispo-s1702-v1: 135 updates and every source trace verified Jobs: hpcfund/574730 COMPLETED; hpcfund/574779 FAILED
+  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
 
 ## Next / blocked
 
