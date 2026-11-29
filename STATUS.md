@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Cancelled unstarted dependent main576796 after qualifier576772 failed Jobs: hpcfund/576796 CANCELLED; hpcfund/576795 CANCELLED
-  Next: Diagnose the failed fused-head qualifier, preserve its evidence and stage a new repair.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-qwen35-4b-qualification-v3 as576902 within the eight-GPU window Jobs: hpcfund/576902 SUBMITTED; hpcfund/576796 CANCELLED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 

@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576902",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "576796",
       "cluster": "hpcfund",
       "status": "CANCELLED"
@@ -5830,15 +5835,22 @@
       "actor": "codex",
       "summary": "Cancelled unstarted dependent main576796 after qualifier576772 failed",
       "revision": 608
+    },
+    {
+      "id": "40e405e8-2298-4b6f-9291-04ff736d8c80",
+      "at": "2026-11-29T14:17:32.402582Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-cd-qwen35-4b-qualification-v3 as576902 within the eight-GPU window",
+      "revision": 609
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Cancelled unstarted dependent main576796 after qualifier576772 failed",
-  "nextAction": "Diagnose the failed fused-head qualifier, preserve its evidence and stage a new repair.",
+  "summary": "Submitted planned toy trialtoy-cd-qwen35-4b-qualification-v3 as576902 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 608,
-  "updatedAt": "2026-11-29T14:13:13.531206Z"
+  "revision": 609,
+  "updatedAt": "2026-11-29T14:17:32.402582Z"
 }
