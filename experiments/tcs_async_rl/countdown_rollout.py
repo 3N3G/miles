@@ -15,6 +15,15 @@ def turn_token_budget(metadata):
     return value
 
 
+def evaluation_turn_seed(metadata, turn):
+    value = metadata.get("evaluation_sampling_seed")
+    if value is None:
+        return None
+    if type(value) is not int or not 0 <= value <= 2**63 - MAX_CALLS or not 0 <= turn < MAX_CALLS:
+        raise ValueError("Invalid evaluation sampling seed or tool-turn index")
+    return value + turn
+
+
 def generation_limits(*, max_turn_tokens=MAX_TURN_TOKENS):
     value = turn_token_budget({"max_output_tokens_per_turn": max_turn_tokens})
     return {"max_tool_calls": MAX_CALLS, "max_output_tokens_per_turn": value,
@@ -132,6 +141,8 @@ async def generate(input):
             sample.status = Sample.Status.TRUNCATED
             break
         sampling = {**input.sampling_params, "max_new_tokens": min(max_turn_tokens, remaining)}
+        if input.evaluation and (seed := evaluation_turn_seed(metadata, turn)) is not None:
+            sampling["sampling_seed"] = seed
         payload, halted = compute_request_payload(
             args, sample.tokens, sampling, evaluation=input.evaluation,
             kv_cache_namespace=sample.kv_cache_namespace)

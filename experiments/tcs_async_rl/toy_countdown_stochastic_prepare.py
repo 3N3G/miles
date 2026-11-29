@@ -6,21 +6,24 @@ import json
 import os
 from pathlib import Path
 
+from experiments.tcs_async_rl.countdown_env import MAX_CALLS
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
 
 ROOT = Path(__file__).parent
 RUNS = Path('/home/ubuntu/.cache/miles/tcs-async-rl/runs')
+STOCHASTIC_SEED = 20261129
 
 
 def replicated_validation(rows, replicas=4):
     result = []
-    for row in rows:
+    for index, row in enumerate(rows):
         original = str(row['metadata']['source_row'])
         for replica in range(replicas):
             item = copy.deepcopy(row)
             item['metadata'].update(source_row=f'{original}__replica_{replica}',
-                                    evaluation_question_id=original, stochastic_replica=replica)
+                                    evaluation_question_id=original, stochastic_replica=replica,
+                                    evaluation_sampling_seed=STOCHASTIC_SEED+(index*replicas+replica)*MAX_CALLS)
             result.append(item)
     return result
 
@@ -47,11 +50,14 @@ def prepare(name, source_run, *, initial=False):
             'reason': 'Predeclared stochastic validation uses128 unique questions with four independent answers each.'}
         config['runtime_overrides'].update(load=submission['remote_run']+'/checkpoints',
                                             finetune=False, reset_rollout_state=True)
-    config.update(trial=name, seed=20261129, evaluation_only=True,
+        config['model']['fresh_initialization_per_arm'] = False
+    elif config['runtime_overrides'].get('load') or config.get('evaluation_source'):
+        raise ValueError('The initial baseline must start from the pinned Hugging Face policy')
+    config.update(trial=name, seed=STOCHASTIC_SEED, evaluation_only=True,
                   plan='PLAN_TOY_COUNTDOWN_STOCHASTIC_VALIDATION_20261129.md',
                   purpose='Secondary expected-return validation at the actual training sampler; zero new optimizer updates.')
     config['allocation']['jit_cache_namespace']='mi3501x-'+name
-    config['shared'].update(maximum_optimizer_updates=1, seeds=[20261129], rollout_seed=20261129,
+    config['shared'].update(maximum_optimizer_updates=1, seeds=[STOCHASTIC_SEED], rollout_seed=STOCHASTIC_SEED,
                             eval_temperature=1.0, eval_top_k=-1, eval_top_p=1.0, n_samples_per_eval_prompt=1)
     config['runtime_overrides']['save_interval']=1
     config['partitions'].update(development_rows=512, unique_development_questions=128,

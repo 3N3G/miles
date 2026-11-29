@@ -4,6 +4,7 @@ import unittest
 
 from experiments.tcs_async_rl.toy_countdown_analysis import timed_points
 from experiments.tcs_async_rl.toy_countdown_stochastic_prepare import replicated_validation
+from experiments.tcs_async_rl.countdown_rollout import evaluation_turn_seed
 
 
 class CountdownTimingTests(unittest.TestCase):
@@ -16,6 +17,10 @@ class CountdownTimingTests(unittest.TestCase):
         self.assertEqual(len({item['metadata']['source_row'] for item in result}), 4)
         self.assertTrue(all(item['messages'] == row['messages'] for item in result))
         self.assertTrue(all(item['metadata']['evaluation_question_id'] == 'question' for item in result))
+        seeds = [evaluation_turn_seed(item['metadata'], turn) for item in result for turn in range(40)]
+        self.assertEqual(len(seeds), len(set(seeds)))
+        self.assertIsNone(evaluation_turn_seed({}, 0))
+        with self.assertRaises(ValueError): evaluation_turn_seed({'evaluation_sampling_seed': True}, 0)
         result[0]['messages'][0]['content'] = 'changed'
         self.assertEqual(result[1]['messages'], before['messages'])
 
