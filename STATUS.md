@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): MI350 runtime qualifier completed4 finite updates; Countdown v3 qualifier574543 submitted with exact masked tool boundaries Jobs: hpcfund/574543 SUBMITTED; hpcfund/574437 CANCELLED
-  Next: Finalize qualifier archive and W&B readback, supervise matched GSM8K trials, and inspect Countdown tool/reward outcomes.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): MI300 Torch probe completed in7s: neither library mode supports basic kernels. Training remains on MI350. Jobs: hpcfund/574347 COMPLETED; hpcfund/574543 SUBMITTED
+  Next: Supervise the running GSM8K pair, import Countdown tokenization/throughput qualification, and preserve all terminal artifacts.
 
 ## Next / blocked
 
