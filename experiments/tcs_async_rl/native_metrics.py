@@ -40,6 +40,20 @@ PUBLIC_TRAINING_ARGUMENTS = frozenset("""
     use_kl_loss use_rollout_logprobs use_sampling_support_replay weight_decay
     """.split())
 
+CURATED_METRICS = {
+    "return/train": "rollout/episode_raw_reward",
+    "policy/entropy": "train/full_policy_entropy",
+    "policy/reference_kl": "train/kl_loss",
+    "policy/rollout_mismatch": "train/train_rollout_kl",
+    "policy/gradient_norm": "train/grad_norm",
+    "policy/max_weight_age": "rollout/fully_async/max_staleness",
+    "countdown/solve_rate": "rollout/countdown/solvable_solve_rate",
+    "countdown/correct_give_up_rate": "rollout/countdown/impossible_give_up_rate",
+    "countdown/false_give_up_rate": "rollout/countdown/false_give_up_rate",
+    "countdown/terminal_varied_groups": "rollout/countdown/terminal_varied_group_fraction",
+    "countdown/mean_calls": "rollout/countdown/mean_tool_calls",
+}
+
 
 def training_log_config(directory, resolved):
     """Publish actual launcher settings through a positive list, never credentials."""
@@ -286,20 +300,7 @@ def publish_audit(native, run, *, curated=False):
     for row in native:
         point = {"audit/" + key: value for key, value in row.items()}
         if curated:
-            aliases = {
-                "return/train": "rollout/episode_raw_reward",
-                "policy/entropy": "train/full_policy_entropy",
-                "policy/reference_kl": "train/kl_loss",
-                "policy/rollout_mismatch": "train/train_rollout_kl",
-                "policy/gradient_norm": "train/grad_norm",
-                "policy/max_weight_age": "rollout/fully_async/max_staleness",
-                "countdown/solve_rate": "rollout/countdown/solvable_solve_rate",
-                "countdown/correct_give_up_rate": "rollout/countdown/impossible_give_up_rate",
-                "countdown/false_give_up_rate": "rollout/countdown/false_give_up_rate",
-                "countdown/terminal_varied_groups": "rollout/countdown/terminal_varied_group_fraction",
-                "countdown/mean_calls": "rollout/countdown/mean_tool_calls",
-            }
-            point.update({target: row[source] for target, source in aliases.items() if source in row})
+            point.update({target: row[source] for target, source in CURATED_METRICS.items() if source in row})
         run.log(point)
 
 
