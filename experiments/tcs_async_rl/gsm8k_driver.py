@@ -11,6 +11,10 @@ class UninformativeControl(RuntimeError):
     pass
 
 
+class EvaluationOnlyComplete(RuntimeError):
+    pass
+
+
 async def train(args, *, disposer):
     # Keep distributed imports out of CPU checks. No optimizer code is replaced.
     import train_async as native
@@ -20,6 +24,8 @@ async def train(args, *, disposer):
         from experiments.tcs_async_rl.countdown_artifacts import export_evaluation as export
 
     root = Path(args.save_debug_rollout_data).parent.parent
+    config_path = root / "approved-config.json"
+    evaluation_only = config_path.exists() and json.loads(config_path.read_text()).get("evaluation_only", False)
     state = {"last_step": None, "last_eval_updates": None, "controller": None, "dispatcher": None}
     original_update, original_dispatcher = native.update_weights, native.EvalDispatcher
 
@@ -38,8 +44,13 @@ async def train(args, *, disposer):
         async def dispatch(self, rollout_id, hf_dir=None, force=False):
             await super().dispatch(rollout_id, hf_dir=hf_dir, force=force)
             updates = 0 if state["last_step"] is None else state["last_step"] + 1
+            if evaluation_only:
+                updates = 0  # This diagnostic performs no new optimizer update.
             result = export(args, rollout_id=rollout_id, optimizer_updates=updates)
             state["last_eval_updates"] = updates
+            if evaluation_only:
+                write_json(root / "evaluation-only.json", result)
+                raise EvaluationOnlyComplete("Requested initial evaluation is complete")
             if updates == 0 and result["accuracy"] >= 0.95:
                 write_json(root / "uninformative.json", {"reason": "Baseline accuracy at least 95%", **result})
                 raise UninformativeControl("Baseline is near ceiling")
@@ -52,6 +63,8 @@ async def train(args, *, disposer):
             await state["controller"].prepare_eval()
             await state["dispatcher"].dispatch(state["last_step"], force=True)
         result = {"optimizer_updates": updates, "completed": True, "uninformative": False}
+    except EvaluationOnlyComplete:
+        result = {"completed": True, "uninformative": False, "optimizer_updates": 0, "evaluation_only": True}
     except Exception as error:
         expected = isinstance(error, UninformativeControl) or "Approved control has no reward variation" in str(error)
         if not expected or not (root / "uninformative.json").exists():

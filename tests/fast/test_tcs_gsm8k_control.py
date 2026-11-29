@@ -347,6 +347,19 @@ class GsmControlTests(unittest.TestCase):
             self.assertEqual(calls[-2:], ['prepare_final', ('eval', 2)])
             self.assertEqual(json.loads((root/'control-complete.json').read_text())['optimizer_updates'], 3)
 
+    def test_evaluation_only_stops_before_optimizer_even_below_the_ceiling(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name)
+            (root/'approved-config.json').write_text(json.dumps({'evaluation_only':True}))
+            args,native,calls,export=self.driver_fixture(root,0.4)
+            with patch.dict('sys.modules',{'train_async':native}),patch.object(gsm8k_driver,'export_evaluation',export):
+                asyncio.run(gsm8k_driver.train(args,disposer=None))
+            self.assertEqual([x for x in calls if isinstance(x,tuple) and x[0]=='update'],[('update',None)])
+            result=json.loads((root/'control-complete.json').read_text())
+            self.assertEqual(result['optimizer_updates'],0)
+            self.assertTrue(result['evaluation_only'])
+            self.assertFalse(result['uninformative'])
+
     def test_ceiling_gate_prevents_any_optimizer_update_and_real_failures_stay_failures(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
