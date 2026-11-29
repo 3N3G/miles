@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Requested a clean checkpoint stop after higher-rate GRPO degraded by27.7 percentage points Jobs: hpcfund/574980 RUNNING; hpcfund/575082 FAILED
-  Next: Verify the saved endpoint and full publication. Watch CISPO and the Countdown/reproducibility qualifiers.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-cd-qualification-v5: 4 updates and every source trace verified Jobs: hpcfund/575080 COMPLETED; hpcfund/574980 RUNNING
+  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
 
 ## Next / blocked
 
