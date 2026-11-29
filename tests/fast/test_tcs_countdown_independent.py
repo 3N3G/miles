@@ -1,9 +1,22 @@
 import unittest
 
-from experiments.tcs_async_rl.countdown_independent_audit import exact_value
+from experiments.tcs_async_rl.countdown_independent_audit import exact_value, verify_rows
 
 
 class IndependentCountdownTests(unittest.TestCase):
+    def test_recorded_solve_must_be_the_actual_model_action(self):
+        expression = '54 * (5 + (59 - 23))'
+        row = {'reward': {'solved': True}, 'metadata': {
+            'source_row': 'fresh-task', 'thinking_enabled': True,
+            'countdown_task': {'numbers': [5, 23, 34, 53, 54, 59, 67, 74, 90, 94], 'target': '2214'},
+            'countdown_transcript': [{'name': 'check', 'arguments': {'expression': expression}}],
+            'messages': [{'role': 'assistant', 'content': '<think>plan</think><tool_call>'
+                          f'<function=check><parameter=expression>{expression}</parameter></function></tool_call>'}]}}
+        self.assertEqual(verify_rows([row], trace='batch')['solves'], 1)
+        row['metadata']['messages'][0]['content'] = row['metadata']['messages'][0]['content'].replace(expression, '54+5+59+23')
+        with self.assertRaises(ValueError):
+            verify_rows([row], trace='batch')
+
     def test_unicode_spelling_and_optional_equation_do_not_change_arithmetic(self):
         cards = [5, 23, 34, 53, 54, 59, 67, 74, 90, 94]
         self.assertEqual(exact_value('54 × (5 + (59 − 23)) = 2214', cards), 2214)
