@@ -1031,17 +1031,17 @@
   ],
   "jobs": [
     {
+      "id": "575890",
+      "cluster": "hpcfund",
+      "status": "PENDING"
+    },
+    {
       "id": "575932",
       "cluster": "hpcfund",
       "status": "PENDING"
     },
     {
       "id": "575914",
-      "cluster": "hpcfund",
-      "status": "PENDING"
-    },
-    {
-      "id": "575890",
       "cluster": "hpcfund",
       "status": "PENDING"
     },
@@ -5475,15 +5475,22 @@
       "actor": "codex",
       "summary": "Verified live archive recovery while both long GPU jobs continued unchanged",
       "revision": 568
+    },
+    {
+      "id": "eb5abcb4-8bfd-414b-bf5f-3c6ee6b18fd9",
+      "at": "2026-11-29T12:28:35.527873Z",
+      "actor": "codex",
+      "summary": "Released own queued training trial575890 after both diagnostic allocations started",
+      "revision": 569
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Verified live archive recovery while both long GPU jobs continued unchanged",
-  "nextAction": "Release held575890/575914/575932 once575975 and576071 have both started; supervise final long-run saves.",
+  "summary": "Released own queued training trial575890 after both diagnostic allocations started",
+  "nextAction": "Finalize both long controls and the small-target probe, then inspect actual failures before more Countdown training.",
   "owner": "Codex",
-  "revision": 568,
-  "updatedAt": "2026-11-29T12:22:39.691309Z"
+  "revision": 569,
+  "updatedAt": "2026-11-29T12:28:35.527873Z"
 }

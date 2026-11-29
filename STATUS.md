@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified live archive recovery while both long GPU jobs continued unchanged Jobs: hpcfund/575932 PENDING; hpcfund/575914 PENDING
-  Next: Release held575890/575914/575932 once575975 and576071 have both started; supervise final long-run saves.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Released own queued training trial575890 after both diagnostic allocations started Jobs: hpcfund/575890 PENDING; hpcfund/575932 PENDING
+  Next: Finalize both long controls and the small-target probe, then inspect actual failures before more Countdown training.
 
 ## Next / blocked
 
