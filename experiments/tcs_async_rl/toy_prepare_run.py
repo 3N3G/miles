@@ -8,7 +8,7 @@ import random
 import subprocess
 from pathlib import Path
 
-from experiments.tcs_async_rl.countdown_env import DEMONSTRATION_PATH, MAX_CALLS, PROMPT_PROTOCOL, REWARD_SETTINGS, format_input
+from experiments.tcs_async_rl.countdown_env import DEMONSTRATION_PATH, PROMPT_PROTOCOL, REWARD_SETTINGS, format_input
 from experiments.tcs_async_rl.countdown_rollout import generation_limits
 from experiments.tcs_async_rl.gsm8k_control import render_job
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
