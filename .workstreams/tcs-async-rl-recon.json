@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "575885",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "575481",
       "cluster": "hpcfund",
       "status": "FAILED"
@@ -5293,15 +5298,22 @@
       "actor": "codex",
       "summary": "Archived reload-test failure before inference; prepared restored-iteration repair",
       "revision": 547
+    },
+    {
+      "id": "9ba6027a-fe03-494c-8fae-0c51915d3dd4",
+      "at": "2026-11-29T11:38:38.430747Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-gsm-checkpoint-reload-v2 as575885 within the eight-GPU window",
+      "revision": 548
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived reload-test failure before inference; prepared restored-iteration repair",
-  "nextAction": "Run the unchanged-policy reload repair and verify actual published weights and tokens.",
+  "summary": "Submitted planned toy trialtoy-gsm-checkpoint-reload-v2 as575885 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 547,
-  "updatedAt": "2026-11-29T11:37:59.351049Z"
+  "revision": 548,
+  "updatedAt": "2026-11-29T11:38:38.430747Z"
 }

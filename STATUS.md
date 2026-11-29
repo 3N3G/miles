@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived reload-test failure before inference; prepared restored-iteration repair Jobs: hpcfund/575481 FAILED; hpcfund/575392 COMPLETED
-  Next: Run the unchanged-policy reload repair and verify actual published weights and tokens.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-checkpoint-reload-v2 as575885 within the eight-GPU window Jobs: hpcfund/575885 SUBMITTED; hpcfund/575481 FAILED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
