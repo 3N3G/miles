@@ -16,7 +16,9 @@ from experiments.tcs_async_rl.grade_group import Budget, grade_one
 from experiments.tcs_async_rl.hf_artifacts import verify_files
 from experiments.tcs_async_rl.reward_hook import question_key
 from experiments.tcs_async_rl.reward_service import MultiScorer
-from experiments.tcs_async_rl.rl_archive import archive_chunks, copy_trace_batch, invoke_upload, read_index
+from experiments.tcs_async_rl.rl_archive import (
+    archive_chunks, archive_snapshot, artifact_entries, copy_trace_batch, invoke_upload, read_index,
+)
 from experiments.tcs_async_rl.rl_artifacts import file_sha256, retain_latest_checkpoint, save_generated_sample
 from experiments.tcs_async_rl.rl_inputs import question_set_key, read_bundle
 from experiments.tcs_async_rl.rl_smoke import native_argv
@@ -579,6 +581,33 @@ class MultiQuestionTests(unittest.IsolatedAsyncioTestCase):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_frozen_snapshot_excludes_its_mutable_verifier_files_but_keeps_native_logs(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name)
+            for relative in ('native.log','config.json','artifact-verification-request.json',
+                             'artifact-verification.log','archive-publication.json','final-upload.log',
+                             'archive-readbacks/old.json','checkpoints/state.pt','ray/output.log','.cache/file'):
+                path=root/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('evidence')
+            entries=artifact_entries(root)
+            self.assertEqual(set(entries),{'native.log','config.json'})
+            invoke=Mock(return_value=subprocess.CompletedProcess([],0,
+                'https://huggingface.co/datasets/owner/data/commit/'+'a'*40,''))
+            verify=Mock()
+            result=archive_snapshot(root,invoke=invoke,verify=verify)
+            self.assertEqual(result['verified_files'],2)
+            self.assertEqual(verify.call_args.args[2],entries)
+            self.assertEqual((root/'native.log').read_text(),'evidence')
+
+    def test_failed_snapshot_verification_does_not_publish_a_success_receipt(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);(root/'native.log').write_text('evidence')
+            invoke=Mock(return_value=subprocess.CompletedProcess([],0,
+                'https://huggingface.co/datasets/owner/data/commit/'+'a'*40,''))
+            with self.assertRaises(ValueError):
+                archive_snapshot(root,invoke=invoke,verify=Mock(side_effect=ValueError('different')))
+            self.assertFalse((root/'archive-publication.json').exists())
+            self.assertTrue((root/'native.log').exists())
+
     def test_low_vm_space_blocks_submission_before_any_cluster_action(self):
         from experiments.tcs_async_rl.auto_rl import stage_and_submit
 

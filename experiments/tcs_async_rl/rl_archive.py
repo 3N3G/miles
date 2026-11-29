@@ -18,6 +18,9 @@ from experiments.tcs_async_rl.rl_artifacts import _atomic_bytes, file_sha256
 TRACE_BATCH_BYTES = 64 * 2**20
 VM_RESERVE_BYTES = 2**30
 VM_STARTUP_RESERVE_BYTES = 5 * 2**30
+VERIFICATION_REQUEST = "artifact-verification-request.json"
+VERIFICATION_LOG = "artifact-verification.log"
+PUBLICATION_RECEIPT = "archive-publication.json"
 
 
 def invoke_upload(argv, *, capture_output, text, timeout, env):
@@ -89,7 +92,7 @@ def upload_run(directory, *, log_name="upload.log", invoke=invoke_upload):
 
 
 def verify_uploaded(directory, receipt, entries):
-    manifest = directory / "artifact-verification-request.json"
+    manifest = directory / VERIFICATION_REQUEST
     _atomic_bytes(manifest, (json.dumps(entries, indent=2) + "\n").encode())
     result = subprocess.run(
         [
@@ -112,8 +115,37 @@ def verify_uploaded(directory, receipt, entries):
         text=True,
         timeout=180,
     )
-    (directory / "artifact-verification.log").write_text(result.stdout + result.stderr)
+    (directory / VERIFICATION_LOG).write_text(result.stdout + result.stderr)
     result.check_returncode()
+
+
+def artifact_entries(directory, *, log_name="final-upload.log"):
+    """Hash frozen evidence while excluding this verifier's mutable receipts."""
+    owned = {VERIFICATION_REQUEST, VERIFICATION_LOG, PUBLICATION_RECEIPT, log_name}
+    excluded_dirs = {"cache", ".cache", "ray", "__pycache__", "archive-readbacks"}
+    excluded_suffixes = {".pt", ".pth", ".bin", ".safetensors", ".tar", ".sqsh", ".lock", ".partial", ".tmp"}
+    entries = {}
+    for path in directory.rglob("*"):
+        relative = path.relative_to(directory)
+        if not path.is_file() or path.is_symlink() or str(relative) in owned:
+            continue
+        if any(part in excluded_dirs or "checkpoint" in part for part in relative.parts[:-1]):
+            continue
+        if path.suffix in excluded_suffixes:
+            continue
+        entries[str(relative)] = {"sha256": file_sha256(path), "bytes": path.stat().st_size}
+    return entries
+
+
+def archive_snapshot(directory, *, log_name="final-upload.log", invoke=invoke_upload, verify=verify_uploaded):
+    """Upload and verify one frozen snapshot without deleting any source file."""
+    entries = artifact_entries(directory, log_name=log_name)
+    receipt = upload_run(directory, log_name=log_name, invoke=invoke)
+    verify(directory, receipt, entries)
+    result = {"commit_url": receipt, "verified_files": len(entries),
+              "verified_bytes": sum(value["bytes"] for value in entries.values()), "verified": True}
+    _atomic_bytes(directory / PUBLICATION_RECEIPT, (json.dumps(result, indent=2) + "\n").encode())
+    return result
 
 
 def archive_chunks(directory, *, invoke=invoke_upload, verify=verify_uploaded):
