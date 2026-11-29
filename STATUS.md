@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-gsm-cispo-tokenmean-s1701-v1: 98 updates and every source trace verified Jobs: hpcfund/577205 COMPLETED; hpcfund/577091 COMPLETED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-gsm-grpo-tokenmean-s1701-v1: 106 updates and every source trace verified Jobs: hpcfund/577204 COMPLETED; hpcfund/577205 COMPLETED
   Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
 
 ## Next / blocked
