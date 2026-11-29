@@ -110,6 +110,12 @@ def training_log_config(directory, resolved):
         },
         "gradient_accumulation": "Dynamic token batches; actual count is audit/train/num_microbatches per update",
     }
+    early_save = directory / 'early-finalization-request.json'
+    if early_save.exists():
+        requested = json.loads(early_save.read_text())
+        result['run_limits']['early_checkpoint_request'] = {
+            key: requested[key] for key in ('checked_at_utc', 'reserve_seconds', 'remaining_seconds', 'reason')
+        }
     if resolved.get("benchmark") in ("gsm8k", "countdown"):
         result.update(
             benchmark=resolved["benchmark"], arm=resolved["arm"], model=approved["model"], data=approved["data"],
