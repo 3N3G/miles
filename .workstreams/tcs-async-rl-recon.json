@@ -1027,6 +1027,11 @@
   ],
   "jobs": [
     {
+      "id": "574779",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
       "id": "575082",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -1063,11 +1068,6 @@
     },
     {
       "id": "574980",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "574779",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -4976,15 +4976,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-cd-3b-qualification-v1 as575082 within the eight-GPU window",
       "revision": 513
+    },
+    {
+      "id": "f7b6a810-3db2-4e75-876f-ecaff26f5a42",
+      "at": "2026-11-29T10:14:33.017872Z",
+      "actor": "codex",
+      "summary": "Countdown prompt qualifier failed before training at a stop-token boundary; all raw failure evidence archived",
+      "revision": 514
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-cd-3b-qualification-v1 as575082 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "Countdown prompt qualifier failed before training at a stop-token boundary; all raw failure evidence archived",
+  "nextAction": "Validate the recorded alternate-EOS repair and qualify the3B model, preserving protected evaluation data.",
   "owner": "Codex",
-  "revision": 513,
-  "updatedAt": "2026-11-29T10:14:32.051155Z"
+  "revision": 514,
+  "updatedAt": "2026-11-29T10:14:33.017872Z"
 }

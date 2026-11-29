@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-3b-qualification-v1 as575082 within the eight-GPU window Jobs: hpcfund/575082 SUBMITTED; hpcfund/575080 SUBMITTED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Countdown prompt qualifier failed before training at a stop-token boundary; all raw failure evidence archived Jobs: hpcfund/574779 FAILED; hpcfund/575082 SUBMITTED
+  Next: Validate the recorded alternate-EOS repair and qualify the3B model, preserving protected evaluation data.
 
 ## Next / blocked
 
