@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified long-run time curves, six raw answer pairs and1393 per-update group summaries Jobs: hpcfund/575890 COMPLETED; hpcfund/576544 SUBMITTED
-  Next: Supervise the other long seeds and qualify the4B Countdown solve signal before main training.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-qwen35-4b-qualification-v1 as576600 within the eight-GPU window Jobs: hpcfund/576600 SUBMITTED; hpcfund/575890 COMPLETED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
