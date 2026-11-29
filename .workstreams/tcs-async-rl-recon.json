@@ -3,6 +3,10 @@
   "id": "tcs-async-rl-recon",
   "sources": [
     {
+      "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/251fc8b060b2c7ada56e54492773e1724f6ebebd/miles/gsm8k-time-comparison-v1",
+      "label": "Verified time-normalized curves and raw examples;9 artifacts, no new GPU jobs."
+    },
+    {
       "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/732c50d692072a76c62a2870b087ebab64e44aa3/miles/gsm8k-cispo-v2",
       "label": "Final asynchronous control: all613 artifacts hash-verified; no checkpoints uploaded."
     },
@@ -336,6 +340,14 @@
     }
   ],
   "evidence": [
+    {
+      "path": "experiments/tcs_async_rl/GSM8K_TIME_COMPARISON.md",
+      "label": "User-requested time comparison: measured checkpoints and gaps"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/gsm8k_time_comparison_v1.json",
+      "label": "Native timing joins, uncertainty, hashes and verified publication"
+    },
     {
       "path": "experiments/tcs_async_rl/RESULTS_GSM8K_CONTROL_20261128.md",
       "label": "Both completed controls: final accuracy and uncertainty"
@@ -4617,15 +4629,22 @@
       "actor": "codex",
       "summary": "Time view near13min: reference68.8%, async69.1%,38s measurement gap. No clear winner. Curves and archive verified.",
       "revision": 477
+    },
+    {
+      "id": "31289c41-2981-44a9-8111-3e3e5815e0c6",
+      "at": "2026-11-29T03:59:52.606590Z",
+      "actor": "codex",
+      "summary": "Completed requested elapsed-time comparison using native measurements and verified artifacts",
+      "revision": 478
     }
   ],
   "projectId": "understanding",
   "title": "Validate the RL pipeline with an exact-reward GSM8K control",
   "endpoint": "Run the approved exact-reward GSM8K reference and conditional CISPO stages within four total eight-GPU node-hours. Supervise through final evaluation, proof checks and verified HF/W&B publication.",
-  "state": "running",
-  "summary": "Time view near13min: reference68.8%, async69.1%,38s measurement gap. No clear winner. Curves and archive verified.",
-  "nextAction": "Finish the analysis record. Original results stay unchanged. A full51-minute asynchronous training comparison is not present in these data and would need a longer run.",
+  "state": "finished",
+  "summary": "Time view near13min: reference68.8%, async69.1%;38s measurement gap, one question difference. No clear winner. All artifacts verified.",
+  "nextAction": "No required analysis work or GPU jobs remain. Existing CISPO data end after12m49s. A full51-minute matched training comparison would need a longer run.",
   "owner": "Codex",
-  "revision": 477,
-  "updatedAt": "2026-11-29T03:59:51.270523Z"
+  "revision": 478,
+  "updatedAt": "2026-11-29T03:59:52.606590Z"
 }
