@@ -24,6 +24,24 @@ from experiments.tcs_async_rl.toy_finalize_inference import verify_zero_updates
 
 
 class GsmControlTests(unittest.TestCase):
+    def test_live_partial_trace_batch_flushes_when_the_next_atomic_file_cannot_fit(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name)/'run';folder=root/'rollout_data';folder.mkdir(parents=True)
+            trace=folder/'rollout-0.jsonl.gz'
+            with trace.open('wb') as stream:stream.truncate(64*2**20-1024)
+            order=[]
+            def archive(directory):
+                order.append('archive');trace.unlink();return 'immutable-verified-receipt'
+            def copy(*args,**kwargs):
+                order.append('copy');return 1
+            with patch.object(gsm8k_watch.shutil,'disk_usage',return_value=types.SimpleNamespace(free=4*2**30)), \
+                 patch.object(gsm8k_watch,'sync_outputs',side_effect=copy), \
+                 patch.object(gsm8k_watch,'archive_chunks',side_effect=archive), \
+                 patch.object(gsm8k_watch,'read_index',return_value={}):
+                self.assertEqual(gsm8k_watch.stage_outputs(root,{'remote_run':'/work/run'},bounded=True,terminal=False),1)
+            self.assertEqual(order,['copy','archive'])
+            self.assertFalse(trace.exists())
+
     def test_inference_finalizer_rejects_even_an_unpublished_optimizer_step(self):
         with tempfile.TemporaryDirectory() as name:
             root=Path(name)

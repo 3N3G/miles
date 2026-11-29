@@ -63,7 +63,9 @@ def stage_outputs(directory, submission, *, bounded, terminal):
             raise RuntimeError(f"VM reserve below{reserve} bytes. Foreground storage diagnosis required before syncing.")
         remaining = sync_outputs(submission["remote_run"], directory, bounded=bounded)
         if bounded:
-            archive_ready(directory, force=terminal)
+            # Atomic traces rarely fill the byte cap exactly. If another file
+            # does not fit, flush this partial batch so live staging can advance.
+            archive_ready(directory, force=terminal or bool(remaining))
     return remaining
 
 
