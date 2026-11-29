@@ -1,0 +1,25 @@
+{
+  "at_utc": "2026-11-29T08:50:15.549260+00:00",
+  "repo": "3N3G/internalization-runs",
+  "revision": "2c13f79698fb28c1170615b2fb542c21e40efba4",
+  "verified_files": 5726,
+  "bytes": 142189540,
+  "free_bytes_before": 2245189632,
+  "free_bytes_after": 2507083776,
+  "open_selected_files": 0,
+  "full_manifest_sha256": "457af1e930cf03cd73cb32c5c79eac2f0f4548109276c3684d50f200ec36a4af",
+  "gsm_trace_copies": [
+    {
+      "run": "gsm8k-reference-v4",
+      "revision": "a5629569af75f609a3a50e78c74c41e354a21223",
+      "files": 64,
+      "bytes": 48078745
+    },
+    {
+      "run": "gsm8k-cispo-v2",
+      "revision": "732c50d692072a76c62a2870b087ebab64e44aa3",
+      "files": 250,
+      "bytes": 64853716
+    }
+  ]
+}

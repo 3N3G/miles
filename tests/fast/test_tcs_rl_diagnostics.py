@@ -609,6 +609,18 @@ class DiagnosticTests(unittest.TestCase):
         run.define_metric.assert_any_call("audit/*", step_metric="audit/optimizer_step")
         run.log.assert_called_once_with({"audit/optimizer_step": 3, "audit/rollout/episode_raw_reward": 2.0})
 
+    def test_toy_plot_sections_derive_from_the_same_optimizer_row(self):
+        run = Mock()
+        native = {'optimizer_step':7, 'rollout/episode_raw_reward':.2,
+                  'train/full_policy_entropy':.5, 'rollout/countdown/solvable_solve_rate':.1}
+        publish_audit([native], run, curated=True)
+        point=run.log.call_args.args[0]
+        self.assertEqual(point['audit/optimizer_step'],7)
+        self.assertEqual(point['return/train'],point['audit/rollout/episode_raw_reward'])
+        self.assertEqual(point['countdown/solve_rate'],.1)
+        self.assertNotIn('policy/reference_kl',point)
+        run.define_metric.assert_any_call('return/*',step_metric='audit/optimizer_step')
+
     def test_wandb_readback_retries_indexing_without_republishing_or_changing_terminal_state(self):
         native = [{"optimizer_step": 0, "rollout/episode_raw_reward": 2.0}]
         digest = hashlib.sha256(json.dumps(native, sort_keys=True).encode()).hexdigest()

@@ -264,7 +264,7 @@ def compare_wandb(native, history, *, metric, step_key):
     }
 
 
-def publish_audit(native, run):
+def publish_audit(native, run, *, curated=False):
     """Append corrected, separately named metrics through one VM writer.
 
     The caller owns authentication and preserves the scheduler's terminal state.
@@ -272,8 +272,27 @@ def publish_audit(native, run):
     """
     run.define_metric("audit/optimizer_step")
     run.define_metric("audit/*", step_metric="audit/optimizer_step")
+    if curated:
+        for section in ("return", "policy", "countdown"):
+            run.define_metric(section + "/*", step_metric="audit/optimizer_step")
     for row in native:
-        run.log({"audit/" + key: value for key, value in row.items()})
+        point = {"audit/" + key: value for key, value in row.items()}
+        if curated:
+            aliases = {
+                "return/train": "rollout/episode_raw_reward",
+                "policy/entropy": "train/full_policy_entropy",
+                "policy/reference_kl": "train/kl_loss",
+                "policy/rollout_mismatch": "train/train_rollout_kl",
+                "policy/gradient_norm": "train/grad_norm",
+                "policy/max_weight_age": "rollout/fully_async/max_staleness",
+                "countdown/solve_rate": "rollout/countdown/solvable_solve_rate",
+                "countdown/correct_give_up_rate": "rollout/countdown/impossible_give_up_rate",
+                "countdown/false_give_up_rate": "rollout/countdown/false_give_up_rate",
+                "countdown/terminal_varied_groups": "rollout/countdown/terminal_varied_group_fraction",
+                "countdown/mean_calls": "rollout/countdown/mean_tool_calls",
+            }
+            point.update({target: row[source] for target, source in aliases.items() if source in row})
+        run.log(point)
 
 
 def _complete_rows(path):
@@ -487,7 +506,7 @@ def sync_live_audit(directory, output, scheduler_state):
                 raise RuntimeError("Live metric publication did not resume its existing run")
             try:
                 publish_run_setup(run, directory, training_log_config(directory, config))
-                publish_audit(pending, run)
+                publish_audit(pending, run, curated=config.get("benchmark") in ("gsm8k", "countdown"))
                 delivered_evaluations = None
                 if config.get("benchmark") in ("gsm8k", "countdown"):
                     from experiments.tcs_async_rl.gsm8k_wandb import publish_evaluations
