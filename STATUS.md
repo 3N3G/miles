@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-gsm-reducer-token-cispo-s1702-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim Jobs: hpcfund/577300 COMPLETED; hpcfund/577314 SUBMITTED
-  Next: Continue the authorized toy exploration and inspect actual solves.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): All training sources finalized. Ten of twelve reducer cold checks finalized. Last two run. Duration and native training-health audits are archived. Jobs: hpcfund/577300 COMPLETED; hpcfund/577314 SUBMITTED
+  Next: Finalize the last two saved-policy checks, inspect paired reducer results, then publish the overview and final compute ledger.
 
 ## Next / blocked
 

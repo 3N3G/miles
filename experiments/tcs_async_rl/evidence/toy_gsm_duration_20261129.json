@@ -1,0 +1,524 @@
+{
+  "seed_summary": {
+    "cispo": {
+      "seeds": 3,
+      "individual_changes": [
+        0.02734375,
+        -0.01171875,
+        -0.0078125
+      ],
+      "mean_change": 0.0026041666666666665,
+      "observed_seed_bootstrap_95_interval": [
+        -0.01171875,
+        0.02734375
+      ],
+      "limit": "Resamples only the observed training seeds. Few seeds and inference variation limit precision."
+    },
+    "reference": {
+      "seeds": 3,
+      "individual_changes": [
+        0.0078125,
+        0.05859375,
+        -0.02734375
+      ],
+      "mean_change": 0.013020833333333334,
+      "observed_seed_bootstrap_95_interval": [
+        -0.02734375,
+        0.05859375
+      ],
+      "limit": "Resamples only the observed training seeds. Few seeds and inference variation limit precision."
+    }
+  },
+  "significance_claims": false,
+  "direction": "Long minus short exact development accuracy",
+  "example_sampling": "Seed20261129, uniformly within each correction/regression stratum.",
+  "limits": [
+    "Secondary analysis selected after seeing some endpoints.",
+    "Two durations cannot establish a plateau. Three observed training seeds.",
+    "One common-runtime cold engine per learned policy. Reused development data.",
+    "Allocation includes initialization, evaluation and saving. No queued time.",
+    "Long runs have more update-direction observation points."
+  ],
+  "trials": [
+    {
+      "arm": "cispo",
+      "seed": 1701,
+      "paired": {
+        "questions": 256,
+        "before_accuracy": 0.703125,
+        "after_accuracy": 0.73046875,
+        "change": 0.02734375,
+        "wrong_to_right": 27,
+        "right_to_wrong": 20,
+        "paired_problem_bootstrap_95_interval": [
+          -0.02734375,
+          0.08203125
+        ],
+        "bootstrap_samples": 10000,
+        "bootstrap_seed": 20261129,
+        "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+      },
+      "short": {
+        "run": "toy-gsm-cispo-s1701-v1",
+        "cold_run": "toy-gsm-reducer-response-cispo-s1701-v1",
+        "correct": 180,
+        "updates": 149,
+        "allocated_seconds": 1663,
+        "scheduler": {
+          "state": "COMPLETED",
+          "exit_code": "0:0",
+          "elapsed": "00:27:43",
+          "start_cluster_time": "2026-11-29T03:23:15",
+          "end_cluster_time": "2026-11-29T03:50:58"
+        },
+        "hf": {
+          "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/c86546c1a56c9a18a2322d523e056510cb7cdae5",
+          "verified_files": 36,
+          "verified_bytes": 14333681,
+          "verified": true
+        }
+      },
+      "long": {
+        "run": "toy-gsm-cispo-long-s1701-v1",
+        "cold_run": "toy-gsm-reference2-cispo-s1701-v1",
+        "correct": 187,
+        "updates": 674,
+        "allocated_seconds": 6946,
+        "scheduler": {
+          "state": "COMPLETED",
+          "exit_code": "0:0",
+          "elapsed": "01:55:46",
+          "start_cluster_time": "2026-11-29T04:31:44",
+          "end_cluster_time": "2026-11-29T06:27:30"
+        },
+        "hf": {
+          "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/1ee0f2e7beb3e3d122ce54af4d6829a1b93374b1",
+          "verified_files": 36,
+          "verified_bytes": 24060802,
+          "verified": true
+        }
+      }
+    },
+    {
+      "arm": "cispo",
+      "seed": 1702,
+      "paired": {
+        "questions": 256,
+        "before_accuracy": 0.7265625,
+        "after_accuracy": 0.71484375,
+        "change": -0.01171875,
+        "wrong_to_right": 23,
+        "right_to_wrong": 26,
+        "paired_problem_bootstrap_95_interval": [
+          -0.06640625,
+          0.04296875
+        ],
+        "bootstrap_samples": 10000,
+        "bootstrap_seed": 20261129,
+        "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+      },
+      "short": {
+        "run": "toy-gsm-cispo-s1702-v1",
+        "cold_run": "toy-gsm-reducer-response-cispo-s1702-v1",
+        "correct": 186,
+        "updates": 135,
+        "allocated_seconds": 1661,
+        "scheduler": {
+          "state": "COMPLETED",
+          "exit_code": "0:0",
+          "elapsed": "00:27:41",
+          "start_cluster_time": "2026-11-29T03:46:42",
+          "end_cluster_time": "2026-11-29T04:14:23"
+        },
+        "hf": {
+          "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/68f166571847c53bdb7acdea71c9d8feb915bab9",
+          "verified_files": 36,
+          "verified_bytes": 14394090,
+          "verified": true
+        }
+      },
+      "long": {
+        "run": "toy-gsm-cispo-long-s1702-v1",
+        "cold_run": "toy-gsm-reference2-cispo-s1702-v1",
+        "correct": 183,
+        "updates": 556,
+        "allocated_seconds": 6950,
+        "scheduler": {
+          "state": "COMPLETED",
+          "exit_code": "0:0",
+          "elapsed": "01:55:50",
+          "start_cluster_time": "2026-11-29T06:58:53",
+          "end_cluster_time": "2026-11-29T08:54:43"
+        },
+        "hf": {
+          "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/cae8a90f40374c50a6a55e4cc3be239cd049fb1c",
+          "verified_files": 36,
+          "verified_bytes": 21856850,
+          "verified": true
+        }
+      }
+    },
+    {
+      "arm": "cispo",
+      "seed": 1703,
+      "paired": {
+        "questions": 256,
+        "before_accuracy": 0.73828125,
+        "after_accuracy": 0.73046875,
+        "change": -0.0078125,
+        "wrong_to_right": 25,
+        "right_to_wrong": 27,
+        "paired_problem_bootstrap_95_interval": [
+          -0.0625,
+          0.046875
+        ],
+        "bootstrap_samples": 10000,
+        "bootstrap_seed": 20261129,
+        "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+      },
+      "short": {
+        "run": "toy-gsm-cispo-s1703-v1",
+        "cold_run": "toy-gsm-reducer-response-cispo-s1703-v1",
+        "correct": 189,
+        "updates": 147,
+        "allocated_seconds": 1658,
+        "scheduler": {
+          "state": "COMPLETED",
+          "exit_code": "0:0",
+          "elapsed": "00:27:38",
+          "start_cluster_time": "2026-11-29T03:51:15",
+          "end_cluster_time": "2026-11-29T04:18:53"
+        },
+        "hf": {
+          "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/0ff7093df8c78bac86128649fe111e72aee78ad4",
+          "verified_files": 36,
+          "verified_bytes": 14395391,
+          "verified": true
+        }
+      },
+      "long": {
+        "run": "toy-gsm-cispo-long-s1703-v1",
+        "cold_run": "toy-gsm-reference2-cispo-s1703-v1",
+        "correct": 187,
+        "updates": 657,
+        "allocated_seconds": 6943,
+        "scheduler": {
+          "state": "COMPLETED",
+          "exit_code": "0:0",
+          "elapsed": "01:55:43",
+          "start_cluster_time": "2026-11-29T07:06:26",
+          "end_cluster_time": "2026-11-29T09:02:09"
+        },
+        "hf": {
+          "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/2a4cc1efd3ce9e90a2f00462e8802ca89ce7c553",
+          "verified_files": 36,
+          "verified_bytes": 23782540,
+          "verified": true
+        }
+      }
+    },
+    {
+      "arm": "reference",
+      "seed": 1701,
+      "paired": {
+        "questions": 256,
+        "before_accuracy": 0.71875,
+        "after_accuracy": 0.7265625,
+        "change": 0.0078125,
+        "wrong_to_right": 32,
+        "right_to_wrong": 30,
+        "paired_problem_bootstrap_95_interval": [
+          -0.05078125,
+          0.06640625
+        ],
+        "bootstrap_samples": 10000,
+        "bootstrap_seed": 20261129,
+        "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+      },
+      "short": {
+        "run": "toy-gsm-grpo-s1701-v1",
+        "cold_run": "toy-gsm-reducer-response-grpo-s1701-v1",
+        "correct": 184,
+        "updates": 149,
+        "allocated_seconds": 1668,
+        "scheduler": {
+          "state": "COMPLETED",
+          "exit_code": "0:0",
+          "elapsed": "00:27:48",
+          "start_cluster_time": "2026-11-29T03:20:54",
+          "end_cluster_time": "2026-11-29T03:48:42"
+        },
+        "hf": {
+          "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/59ee48a10e5036ee5bdbbdb07f7d5340da0c1dfd",
+          "verified_files": 36,
+          "verified_bytes": 14723394,
+          "verified": true
+        }
+      },
+      "long": {
+        "run": "toy-gsm-grpo-long-s1701-v1",
+        "cold_run": "toy-gsm-reference2-grpo-s1701-v1",
+        "correct": 186,
+        "updates": 719,
+        "allocated_seconds": 6941,
+        "scheduler": {
+          "state": "COMPLETED",
+          "exit_code": "0:0",
+          "elapsed": "01:55:41",
+          "start_cluster_time": "2026-11-29T04:31:13",
+          "end_cluster_time": "2026-11-29T06:26:54"
+        },
+        "hf": {
+          "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/06d689b2bed34387973bc9d34778c55ef2ab0b05",
+          "verified_files": 36,
+          "verified_bytes": 25199355,
+          "verified": true
+        }
+      }
+    },
+    {
+      "arm": "reference",
+      "seed": 1702,
+      "paired": {
+        "questions": 256,
+        "before_accuracy": 0.69921875,
+        "after_accuracy": 0.7578125,
+        "change": 0.05859375,
+        "wrong_to_right": 28,
+        "right_to_wrong": 13,
+        "paired_problem_bootstrap_95_interval": [
+          0.01171875,
+          0.10546875
+        ],
+        "bootstrap_samples": 10000,
+        "bootstrap_seed": 20261129,
+        "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+      },
+      "short": {
+        "run": "toy-gsm-grpo-s1702-v1",
+        "cold_run": "toy-gsm-reducer-response-grpo-s1702-v1",
+        "correct": 179,
+        "updates": 112,
+        "allocated_seconds": 1666,
+        "scheduler": {
+          "state": "COMPLETED",
+          "exit_code": "0:0",
+          "elapsed": "00:27:46",
+          "start_cluster_time": "2026-11-29T03:36:23",
+          "end_cluster_time": "2026-11-29T04:04:09"
+        },
+        "hf": {
+          "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/c59e796d774776b614c4efccfab123513ae440e0",
+          "verified_files": 36,
+          "verified_bytes": 13923226,
+          "verified": true
+        }
+      },
+      "long": {
+        "run": "toy-gsm-grpo-long-s1702-v1",
+        "cold_run": "toy-gsm-reference2-grpo-s1702-v1",
+        "correct": 194,
+        "updates": 712,
+        "allocated_seconds": 6940,
+        "scheduler": {
+          "state": "COMPLETED",
+          "exit_code": "0:0",
+          "elapsed": "01:55:40",
+          "start_cluster_time": "2026-11-29T06:58:39",
+          "end_cluster_time": "2026-11-29T08:54:19"
+        },
+        "hf": {
+          "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/e2cb4bbb041951d66b814960059a501cc9c36790",
+          "verified_files": 36,
+          "verified_bytes": 24686785,
+          "verified": true
+        }
+      }
+    },
+    {
+      "arm": "reference",
+      "seed": 1703,
+      "paired": {
+        "questions": 256,
+        "before_accuracy": 0.72265625,
+        "after_accuracy": 0.6953125,
+        "change": -0.02734375,
+        "wrong_to_right": 23,
+        "right_to_wrong": 30,
+        "paired_problem_bootstrap_95_interval": [
+          -0.08203125,
+          0.02734375
+        ],
+        "bootstrap_samples": 10000,
+        "bootstrap_seed": 20261129,
+        "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+      },
+      "short": {
+        "run": "toy-gsm-grpo-s1703-v1",
+        "cold_run": "toy-gsm-reducer-response-grpo-s1703-v1",
+        "correct": 185,
+        "updates": 149,
+        "allocated_seconds": 1662,
+        "scheduler": {
+          "state": "COMPLETED",
+          "exit_code": "0:0",
+          "elapsed": "00:27:42",
+          "start_cluster_time": "2026-11-29T03:49:00",
+          "end_cluster_time": "2026-11-29T04:16:42"
+        },
+        "hf": {
+          "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/af64d6e8e7e3e2e3c397944f3c9dd57efe52095d",
+          "verified_files": 36,
+          "verified_bytes": 14532044,
+          "verified": true
+        }
+      },
+      "long": {
+        "run": "toy-gsm-grpo-long-s1703-v1",
+        "cold_run": "toy-gsm-reference2-grpo-s1703-v1",
+        "correct": 178,
+        "updates": 527,
+        "allocated_seconds": 6944,
+        "scheduler": {
+          "state": "COMPLETED",
+          "exit_code": "0:0",
+          "elapsed": "01:55:44",
+          "start_cluster_time": "2026-11-29T06:59:01",
+          "end_cluster_time": "2026-11-29T08:54:45"
+        },
+        "hf": {
+          "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/55944e519adca74fa9c2e4d5ad936e1345257abf",
+          "verified_files": 36,
+          "verified_bytes": 21571140,
+          "verified": true
+        }
+      }
+    }
+  ],
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/46cea3481f241b9085d985f485067c50618b99bb",
+    "verified_files": 6,
+    "verified_bytes": 468325,
+    "verified": true
+  },
+  "raw_review": {
+    "reviewer": "Codex",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "pairs_read": 12,
+    "responses_read": 24,
+    "unique_questions": 10,
+    "sampling": "Fixed seed20261129, uniform correction/regression per source pair.",
+    "final_numeric_grades_match_benchmark_labels": true,
+    "limits": "This checks the selected final answers. It does not certify all reasoning or all256 questions. Juggling uses the benchmark convention of five increments after the initial three objects.",
+    "examples": [
+      {
+        "source": "cispo",
+        "seed": 1701,
+        "kind": "correction",
+        "question_id": "1457",
+        "label": "44",
+        "short_reward": 0,
+        "long_reward": 1
+      },
+      {
+        "source": "cispo",
+        "seed": 1701,
+        "kind": "regression",
+        "question_id": "469",
+        "label": "6400",
+        "short_reward": 1,
+        "long_reward": 0
+      },
+      {
+        "source": "cispo",
+        "seed": 1702,
+        "kind": "correction",
+        "question_id": "1086",
+        "label": "42",
+        "short_reward": 0,
+        "long_reward": 1
+      },
+      {
+        "source": "cispo",
+        "seed": 1702,
+        "kind": "regression",
+        "question_id": "3787",
+        "label": "46",
+        "short_reward": 1,
+        "long_reward": 0
+      },
+      {
+        "source": "cispo",
+        "seed": 1703,
+        "kind": "correction",
+        "question_id": "1773",
+        "label": "4",
+        "short_reward": 0,
+        "long_reward": 1
+      },
+      {
+        "source": "cispo",
+        "seed": 1703,
+        "kind": "regression",
+        "question_id": "3362",
+        "label": "600",
+        "short_reward": 1,
+        "long_reward": 0
+      },
+      {
+        "source": "reference",
+        "seed": 1701,
+        "kind": "correction",
+        "question_id": "1457",
+        "label": "44",
+        "short_reward": 0,
+        "long_reward": 1
+      },
+      {
+        "source": "reference",
+        "seed": 1701,
+        "kind": "regression",
+        "question_id": "4360",
+        "label": "21",
+        "short_reward": 1,
+        "long_reward": 0
+      },
+      {
+        "source": "reference",
+        "seed": 1702,
+        "kind": "correction",
+        "question_id": "118",
+        "label": "13",
+        "short_reward": 0,
+        "long_reward": 1
+      },
+      {
+        "source": "reference",
+        "seed": 1702,
+        "kind": "regression",
+        "question_id": "4430",
+        "label": "16",
+        "short_reward": 1,
+        "long_reward": 0
+      },
+      {
+        "source": "reference",
+        "seed": 1703,
+        "kind": "correction",
+        "question_id": "1417",
+        "label": "4",
+        "short_reward": 0,
+        "long_reward": 1
+      },
+      {
+        "source": "reference",
+        "seed": 1703,
+        "kind": "regression",
+        "question_id": "3787",
+        "label": "46",
+        "short_reward": 1,
+        "long_reward": 0
+      }
+    ]
+  }
+}

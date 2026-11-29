@@ -7043,15 +7043,22 @@
       "actor": "codex",
       "summary": "Archived toy-gsm-reducer-token-cispo-s1702-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
       "revision": 742
+    },
+    {
+      "id": "17beff5b-18a3-49f7-894d-f8bc2ea6ed50",
+      "at": "2026-11-29T19:09:25.520822Z",
+      "actor": "codex",
+      "summary": "All toy training finalized; last two GSM cold measurements running and duration audit archived",
+      "revision": 743
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived toy-gsm-reducer-token-cispo-s1702-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
-  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
+  "summary": "All training sources finalized. Ten of twelve reducer cold checks finalized. Last two run. Duration and native training-health audits are archived.",
+  "nextAction": "Finalize the last two saved-policy checks, inspect paired reducer results, then publish the overview and final compute ledger.",
   "owner": "Codex",
-  "revision": 742,
-  "updatedAt": "2026-11-29T19:06:05.498091Z"
+  "revision": 743,
+  "updatedAt": "2026-11-29T19:09:25.520822Z"
 }

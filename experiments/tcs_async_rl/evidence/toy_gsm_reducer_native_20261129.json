@@ -1,0 +1,36 @@
+{
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/65ab21bdef2d7dfe4c59326543cbbcbf43ff3389",
+    "verified_files": 31,
+    "verified_bytes": 10627002,
+    "verified": true
+  },
+  "health_summary_sha256": "1074b9a91ad7c233e5260459550040042551379c6910d97fff26f9d5e9319da5",
+  "source_policies": 12,
+  "accepted_answers": 390656,
+  "first20_raw_accuracy_range": [
+    0.4708984375,
+    0.4990234375
+  ],
+  "last20_raw_accuracy_range": [
+    0.618359375,
+    0.6662109375
+  ],
+  "every_source_last20_raw_accuracy_above_first20": true,
+  "last20_varied_group_fraction_range": [
+    0.5609375,
+    0.6234375
+  ],
+  "maximum_last20_cap_fraction": 0.0017578125,
+  "actual_microbatch_range": [
+    9,
+    13
+  ],
+  "maximum_sample_weight_age_updates": 2,
+  "limits": [
+    "Native greedy AITER curves do not use the qualified cold reference.",
+    "Diagnostic means use response weighting or token weighting as labelled.",
+    "Allocation includes initialization, evaluation and saving. No queued time.",
+    "Three observed training seeds. No smoothing or confidence bands."
+  ]
+}
