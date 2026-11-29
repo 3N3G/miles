@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Released own queued training trial575914 after both diagnostic allocations started Jobs: hpcfund/575914 PENDING; hpcfund/575890 PENDING
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Released own queued training trial575932 after both diagnostic allocations started Jobs: hpcfund/575932 PENDING; hpcfund/575914 PENDING
   Next: Finalize both long controls and the small-target probe, then inspect actual failures before more Countdown training.
 
 ## Next / blocked
