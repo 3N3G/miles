@@ -44,7 +44,7 @@ def seed_summary(rows):
         boot = sorted(statistics.mean(rng.choices(values, k=len(values))) for _ in range(10000))
         result[arm] = {"seeds": len(values), "individual_changes": values,
                        "mean_change": statistics.mean(values),
-                       "observed_seed_bootstrap_95_interval": [boot[250], boot[9750]],
+                       "observed_seed_bootstrap_95_interval": [boot[250], boot[9750]] if len(values) > 1 else None,
                        "limit": "Resamples only the observed training seeds. Few seeds and inference variation limit precision."}
     return result
 
@@ -80,7 +80,7 @@ def plots(rows, output):
         ax.set(xlabel="Allocated GPU time (minutes, one GPU)" if key is None else "Completed optimizer updates",
                ylabel=ylabel)
         if key is None:
-            ax.set_ylim(55, 80)
+            ax.set_ylim(0, 100)
         else:
             ax.set_ylim(bottom=0)
         ax.grid(alpha=.2)
