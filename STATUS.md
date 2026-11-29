@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-4b-solvable-cispo-s1701-v2 as576796 within the eight-GPU window Jobs: hpcfund/576796 SUBMITTED; hpcfund/576795 SUBMITTED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified94720 overfit answers: both losses learn, one question stayed0/1480 with zero direct reward signal Jobs: hpcfund/576796 SUBMITTED; hpcfund/576795 SUBMITTED
+  Next: Watch the running budget probe, submit paired precision qualification when a reservation frees, and validate the memory repair before main training.
 
 ## Next / blocked
 
