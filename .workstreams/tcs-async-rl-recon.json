@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576975",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
       "id": "576974",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1134,11 +1139,6 @@
       "id": "577077",
       "cluster": "hpcfund",
       "status": "COMPLETED"
-    },
-    {
-      "id": "576975",
-      "cluster": "hpcfund",
-      "status": "RUNNING"
     },
     {
       "id": "577091",
@@ -6435,15 +6435,22 @@
       "actor": "codex",
       "summary": "Fully finalized toy-cd-4b-mixed-giveup-grpo-s1701-v3: 18 updates and every source trace verified",
       "revision": 673
+    },
+    {
+      "id": "d0890b47-b0a6-4f1f-9198-58ce7abf7eab",
+      "at": "2026-11-29T17:38:38.602748Z",
+      "actor": "codex",
+      "summary": "Fully finalized toy-cd-4b-mixed-giveup-cispo-s1701-v3: 19 updates and every source trace verified",
+      "revision": 674
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Fully finalized toy-cd-4b-mixed-giveup-grpo-s1701-v3: 18 updates and every source trace verified",
+  "summary": "Fully finalized toy-cd-4b-mixed-giveup-cispo-s1701-v3: 19 updates and every source trace verified",
   "nextAction": "Continue the authorized toy comparisons within the original deadline and GPU cap.",
   "owner": "Codex",
-  "revision": 673,
-  "updatedAt": "2026-11-29T17:37:51.683197Z"
+  "revision": 674,
+  "updatedAt": "2026-11-29T17:38:38.602748Z"
 }
