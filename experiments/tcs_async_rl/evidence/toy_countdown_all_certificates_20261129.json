@@ -1,0 +1,24 @@
+{
+  "publication": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/1d378cdee031aa0f05e0175932c24dd4bdb016c0",
+    "verified_files": 2,
+    "verified_bytes": 976010,
+    "verified": true
+  },
+  "passed": true,
+  "unique_tasks": 3858,
+  "certified_impossible": 988,
+  "input_sha256": {
+    "train-mixed.jsonl": "d6f6104ac013ff1ade3967a61a4dc83517f756f6ca370c0a7d042de93a328737",
+    "development-mixed.jsonl": "b0309e7844a8498ed4420f226dce20cba41ece1fa871635f96c80ce1edb63608",
+    "protected-eval/tasks_cd5.jsonl": "81e343531ce6a2a1c689b11ab7084eb20286ab94ea9667fe72374e5e10d68b3c",
+    "protected-eval/tasks_cd_main.jsonl": "eb304c54103922c79236c7af6a7c47fd37a1a156ac94101e3cf1c314bf96ee23",
+    "protected-eval/tasks_cd_main_v2.jsonl": "48eac246b356781fb74f1c8cc0a29664c526b8c42fa6529bd787c8ff03413fe6",
+    "protected-eval/tasks_cd_main_v3.jsonl": "2a10b0505709d2b1f643fa3c91b21f9105af9cd2d50ce551436dbf39ea01df60",
+    "protected-eval/tasks_cd_smoke.jsonl": "996c219f8158d9ec1f0a695bc073299976193e202ffabafee305d7278a800c03"
+  },
+  "seconds": 36.63578107114881,
+  "new_model_inference": false,
+  "uses_original_exhaustive_enumerator": true,
+  "limit": "Recomputation of the original exact algorithm, not an independent algorithmic proof."
+}
