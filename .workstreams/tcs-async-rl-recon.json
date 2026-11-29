@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "575890",
+      "cluster": "hpcfund",
+      "status": "PENDING"
+    },
+    {
       "id": "575869",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1072,11 +1077,6 @@
     },
     {
       "id": "575914",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "575890",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -5447,15 +5447,22 @@
       "actor": "codex",
       "summary": "Fully finalized toy-gsm-grpo-kl1e2-s1701-v1: 90 updates and every source trace verified",
       "revision": 564
+    },
+    {
+      "id": "ed6cda8d-ffb5-4d48-ab76-775a404b8a62",
+      "at": "2026-11-29T12:19:24.174423Z",
+      "actor": "codex",
+      "summary": "Temporarily held own queued trial575890 so short toy diagnostics start first",
+      "revision": 565
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Fully finalized toy-gsm-grpo-kl1e2-s1701-v1: 90 updates and every source trace verified",
-  "nextAction": "Continue the authorized toy comparisons within the original deadline and GPU cap.",
+  "summary": "Temporarily held own queued trial575890 so short toy diagnostics start first",
+  "nextAction": "Release575890,575914,575932 once575975 and576071 have both started. Keep watching both long controls.",
   "owner": "Codex",
-  "revision": 564,
-  "updatedAt": "2026-11-29T12:17:53.272870Z"
+  "revision": 565,
+  "updatedAt": "2026-11-29T12:19:24.174423Z"
 }

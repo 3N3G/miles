@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-gsm-grpo-kl1e2-s1701-v1: 90 updates and every source trace verified Jobs: hpcfund/575869 COMPLETED; hpcfund/575811 COMPLETED
-  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Temporarily held own queued trial575890 so short toy diagnostics start first Jobs: hpcfund/575890 PENDING; hpcfund/575869 COMPLETED
+  Next: Release575890,575914,575932 once575975 and576071 have both started. Keep watching both long controls.
 
 ## Next / blocked
 
