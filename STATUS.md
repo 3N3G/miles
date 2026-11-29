@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-4b-solvable-cispo-s1701-v3 as576925 within the eight-GPU window Jobs: hpcfund/576925 SUBMITTED; hpcfund/576924 SUBMITTED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified zero-update archive for toy-cd-qwen35-4b-qualification-v2 Jobs: hpcfund/576772 FAILED; hpcfund/576925 SUBMITTED
+  Next: Monitor native-head qualifier576902 and separate paired-FP32 qualifier576923; main576924/576925 require successful native qualification.
 
 ## Next / blocked
 
