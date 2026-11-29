@@ -8,6 +8,7 @@ import json
 import random
 import shlex
 import subprocess
+import tempfile
 from pathlib import Path
 
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
@@ -57,17 +58,16 @@ print(json.dumps({str(p.relative_to(root)):p.stat().st_size
 
 def read_trace(directory, name):
     entry = read_index(directory)[name]
-    target = directory / "archive-readbacks" / name
-    target.parent.mkdir(parents=True, exist_ok=True)
     submission = json.loads((directory / "submission.json").read_text())
-    subprocess.run(["rsync", "-a", f"amd:{submission['remote_run']}/{name}", str(target)],
-                   check=True, timeout=60)
-    if target.stat().st_size != entry["bytes"] or file_sha256(target) != entry["sha256"]:
-        raise ValueError("Source trace differs from its immutable verified archive")
-    with gzip.open(target, "rt") as stream:
-        rows = [json.loads(line) for line in stream]
-    target.unlink()  # The immutable verified copy and AMD original remain.
-    return rows
+    # Concurrent audits must not share or unlink one another's readback.
+    with tempfile.TemporaryDirectory(prefix="miles-trace-read-") as temporary:
+        target = Path(temporary) / "trace.jsonl.gz"
+        subprocess.run(["rsync", "-a", f"amd:{submission['remote_run']}/{name}", str(target)],
+                       check=True, timeout=60)
+        if target.stat().st_size != entry["bytes"] or file_sha256(target) != entry["sha256"]:
+            raise ValueError("Source trace differs from its immutable verified archive")
+        with gzip.open(target, "rt") as stream:
+            return [json.loads(line) for line in stream]
 
 
 def checksum_events(directory):
