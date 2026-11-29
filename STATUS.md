@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Requested clean checkpoint stop for higher-rate CISPO after65.6% to32.4% development degradation Jobs: hpcfund/574981 RUNNING; hpcfund/574980 COMPLETED
-  Next: Verify both saved adverse-quality endpoints. Continue the original-rate long trials and Countdown qualifications.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-grpo-b512-s1701-v1 as575292 within the eight-GPU window Jobs: hpcfund/575292 SUBMITTED; hpcfund/574981 RUNNING
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
