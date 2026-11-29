@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): MI300 qualification failed before any rollout; dependent trials cancelled and Torch-only diagnosis prepared Jobs: hpcfund/574325 FAILED; hpcfund/574344 SUBMITTED
-  Next: Test basic kernels under both ROCm library modes. Continue MI350 qualification if neither mode works.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Three-minute MI300 Torch library probe574347 submitted after zero-update training qualification failure Jobs: hpcfund/574347 SUBMITTED; hpcfund/574325 FAILED
+  Next: Inspect both library modes and keep training off MI300 unless basic forward/backward kernels pass.
 
 ## Next / blocked
 
