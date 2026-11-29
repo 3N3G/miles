@@ -26,7 +26,7 @@ PUBLIC_TRAINING_ARGUMENTS = frozenset("""
     attention_backend attention_dropout attention_softmax_in_fp32 balance_data bf16 calculate_per_token_loss ckpt_format clip_grad colocate context_parallel_size
     custom_generate_function_path custom_rollout_log_function_path dynamic_sampling_filter_path
     enable_mtp_training entropy_coef eps_clip eps_clip_high fully_async global_batch_size group_rm grpo_std_normalization
-    hidden_dropout kl_coef kl_loss_coef kl_loss_type linear_attention_backend log_probs_backend
+    hidden_dropout kl_coef kl_loss_coef kl_loss_type linear_attention_backend lm_head_logits_dtype log_probs_backend
     log_probs_chunk_size lr lr_decay_style max_position_embeddings max_tokens_per_gpu
     max_weight_staleness mtp_detach_heads mtp_loss_scaling_factor mtp_num_layers n_samples_per_prompt normalize_advantages
     num_gpus_per_node num_rollout num_steps_per_rollout no_save_optim no_save_rng no_load_optim no_load_rng finetune observe_training_entropy observe_update_direction_steps
@@ -37,8 +37,9 @@ PUBLIC_TRAINING_ARGUMENTS = frozenset("""
     rm_type reward_key eval_reward_key
     reset_rollout_state rewards_normalization rollout_seed save_interval seed seq_length sequence_parallel
     sglang_attention_backend sglang_context_length sglang_decode_attention_backend sglang_dtype
-    sglang_enable_deterministic_inference sglang_enable_fp32_lm_head sglang_enable_prefill_only_deterministic_inference
+    sglang_disable_radix_cache sglang_enable_deterministic_inference sglang_enable_fp32_lm_head sglang_enable_prefill_only_deterministic_inference
     sglang_enable_prefill_weight_versions sglang_kv_cache_dtype sglang_max_running_requests
+    sglang_language_only sglang_linear_attn_backend sglang_linear_attn_prefill_backend sglang_linear_attn_decode_backend
     sglang_prefill_attention_backend sglang_sampling_backend
     sglang_mem_fraction_static single_checkpoint skip_actor_forward_only tensor_model_parallel_size
     stop_after_save_trigger train_backend use_checkpoint_opt_param_scheduler use_distributed_optimizer use_dynamic_batch_size
@@ -73,7 +74,7 @@ def training_log_config(directory, resolved):
     submission = json.loads(submission_path.read_text()) if submission_path.exists() else {}
     engine_fields = {"attention_backend", "prefill_attention_backend", "decode_attention_backend",
                      "enable_deterministic_inference", "enable_fp32_lm_head", "dtype", "kv_cache_dtype",
-                     "sampling_backend", "tp_size", "dp_size", "context_length", "random_seed"}
+                     "sampling_backend", "tp_size", "dp_size", "context_length", "random_seed", "disable_radix_cache"}
     engine = next((row["server_info"] for row in _complete_rows(directory / "events/inference_controller.jsonl")
                    if row["type"] == "engine_env_report"), {})
     result = {
