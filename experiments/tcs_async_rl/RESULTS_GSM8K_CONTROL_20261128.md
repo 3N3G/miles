@@ -2,6 +2,8 @@
 
 Both configurations completed 250 optimizer updates. Their final accuracy gains remain uncertain. These runs do not establish reliable improvement.
 
+The later [elapsed-time comparison](GSM8K_TIME_COMPARISON.md) places the measured validation points on a common GPU-time axis. The original endpoints below remain unchanged.
+
 We trained fresh Qwen2.5-0.5B-Instruct weights on 7,217 GSM8K questions, with 256 fixed validation questions and one training seed per configuration. Rewards checked boxed numeric answers. Responses were capped at 1,024 tokens. No paid judge was used. The official test split remained unread.
 
 | Configuration | Initial correct | Final correct | Change, percentage points | 95% interval |
