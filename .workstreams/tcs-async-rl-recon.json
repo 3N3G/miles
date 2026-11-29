@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "577195",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
       "id": "577247",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -1082,11 +1087,6 @@
     },
     {
       "id": "577196",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "577195",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -6719,15 +6719,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-gsm-cispo-tokenmean-s1703-v1 as577247 within the eight-GPU window",
       "revision": 705
+    },
+    {
+      "id": "25a5eb64-0a79-4449-bfba-124c40843d6b",
+      "at": "2026-11-29T18:22:20.839147Z",
+      "actor": "codex",
+      "summary": "Archived toy-cd-4b-det-fp32-probe-s1701-v4: zero new updates. Every source inference trace archived",
+      "revision": 706
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-gsm-cispo-tokenmean-s1703-v1 as577247 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "Archived toy-cd-4b-det-fp32-probe-s1701-v4: zero new updates. Every source inference trace archived",
+  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
   "owner": "Codex",
-  "revision": 705,
-  "updatedAt": "2026-11-29T18:20:59.998320Z"
+  "revision": 706,
+  "updatedAt": "2026-11-29T18:22:20.839147Z"
 }
