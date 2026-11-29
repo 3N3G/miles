@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "575392",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
       "id": "575869",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -1077,11 +1082,6 @@
     },
     {
       "id": "575481",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "575392",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -5279,15 +5279,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-gsm-grpo-kl1e2-s1701-v1 as575869 within the eight-GPU window",
       "revision": 545
+    },
+    {
+      "id": "e49128ed-88ab-429f-ad3c-7b5877a85186",
+      "at": "2026-11-29T11:36:55.642563Z",
+      "actor": "codex",
+      "summary": "Fully finalized toy-gsm-cispo-det-s1701-v1: 126 updates and every source trace verified",
+      "revision": 546
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-gsm-grpo-kl1e2-s1701-v1 as575869 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "Fully finalized toy-gsm-cispo-det-s1701-v1: 126 updates and every source trace verified",
+  "nextAction": "Continue the authorized toy comparisons within the original deadline and GPU cap.",
   "owner": "Codex",
-  "revision": 545,
-  "updatedAt": "2026-11-29T11:32:42.153275Z"
+  "revision": 546,
+  "updatedAt": "2026-11-29T11:36:55.642563Z"
 }
