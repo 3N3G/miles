@@ -16,7 +16,10 @@ def verify(prerequisite, *, work_dir, model, reward):
     config = json.loads((source / 'approved-config.json').read_text())
     complete = json.loads((source / 'control-complete.json').read_text())
     updates = prerequisite['optimizer_updates']
-    if (submission['source_commit'] != prerequisite['source_commit'] or config['model'] != model
+    # Initialization provenance differs for a restored policy, not its model identity.
+    source_model = {key: value for key, value in config['model'].items() if key != 'fresh_initialization_per_arm'}
+    target_model = {key: value for key, value in model.items() if key != 'fresh_initialization_per_arm'}
+    if (submission['source_commit'] != prerequisite['source_commit'] or source_model != target_model
             or config['reward'] != reward):
         raise ValueError('Prerequisite source, model or reward differs')
     if (not complete['completed'] or complete['uninformative'] or complete.get('evaluation_only')

@@ -37,7 +37,10 @@ def exact_value(expression, numbers):
             raise ValueError('Nonpositive intermediate value')
         return value
 
-    value = visit(ast.parse(expression, mode='eval').body)
+    # Accept the environment's spelling variants without using its evaluator or substitution table.
+    spelling = expression.translate(str.maketrans({'×': '*', '·': '*', '⋅': '*', '÷': '/',
+                                                  '−': '-', '–': '-', '—': '-'}))
+    value = visit(ast.parse(spelling.partition('=')[0].strip(), mode='eval').body)
     if len(leaves) != 4 or collections.Counter(leaves) - collections.Counter(numbers):
         raise ValueError('Expression does not select four available cards')
     return value

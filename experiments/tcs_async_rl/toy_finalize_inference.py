@@ -162,7 +162,10 @@ def finalize(directory):
         if repair.exists():
             result["wandb"]["inherited_history_annotation"] = json.loads(repair.read_text())
     if config["benchmark"] == "countdown":
+        from experiments.tcs_async_rl.countdown_independent_audit import audit
+
         result["replay"] = audit_countdown(directory)
+        result["independent_arithmetic"] = audit(directory, summary['responses'])
     write_json(directory / "toy-inference-finalization.json", result)
     publication = archive_snapshot(directory)
     write_json(directory / "final-publication.json", publication)

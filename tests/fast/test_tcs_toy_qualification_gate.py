@@ -39,6 +39,14 @@ class QualificationGateTests(unittest.TestCase):
     def test_complete_published_check_passes(self):
         self.assertTrue(self.check_gate()['passed'])
 
+    def test_restoration_provenance_does_not_change_pinned_model_identity(self):
+        self.write('approved-config.json', {'model': {**self.model, 'fresh_initialization_per_arm': True},
+                                           'reward': self.reward})
+        self.model = {**self.model, 'fresh_initialization_per_arm': False}
+        self.assertTrue(self.check_gate()['passed'])
+        self.model['revision'] = 'different-weights'
+        with self.assertRaisesRegex(ValueError, 'source, model or reward'): self.check_gate()
+
     def test_early_timer_stop_does_not_qualify_four_updates(self):
         self.write('control-complete.json', {'completed': True, 'uninformative': False, 'optimizer_updates': 2})
         with self.assertRaisesRegex(ValueError, 'required optimizer'): self.check_gate()
