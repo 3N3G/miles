@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): All six main Countdown trainings completed. Repeatability v2 failed91/96 tokens with2 verdict changes. V3 disables the AITER path that bypasses deterministic Torch operators. Jobs: hpcfund/577103 COMPLETED; hpcfund/577102 COMPLETED
-  Next: Submit v3 pair and common GSM reference2 checks, finalize all source policies, then qualify before secondary inference.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-4b-det-fp32-probe-s1701-v3 as577158 within the eight-GPU window Jobs: hpcfund/577158 SUBMITTED; hpcfund/577103 COMPLETED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 

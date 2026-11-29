@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "577158",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "577103",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -6342,15 +6347,22 @@
       "actor": "codex",
       "summary": "V2 repeatability failed. Prepare AITER-disabled reference repair with unchanged gates.",
       "revision": 664
+    },
+    {
+      "id": "908621c9-5f18-4097-826b-528930069884",
+      "at": "2026-11-29T17:34:20.697540Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-cd-4b-det-fp32-probe-s1701-v3 as577158 within the eight-GPU window",
+      "revision": 665
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "All six main Countdown trainings completed. Repeatability v2 failed91/96 tokens with2 verdict changes. V3 disables the AITER path that bypasses deterministic Torch operators.",
-  "nextAction": "Submit v3 pair and common GSM reference2 checks, finalize all source policies, then qualify before secondary inference.",
+  "summary": "Submitted planned toy trialtoy-cd-4b-det-fp32-probe-s1701-v3 as577158 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 664,
-  "updatedAt": "2026-11-29T17:34:02.271776Z"
+  "revision": 665,
+  "updatedAt": "2026-11-29T17:34:20.697540Z"
 }
