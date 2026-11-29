@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-qwen35-4b-probe-v1 as576445 within the eight-GPU window Jobs: hpcfund/576445 SUBMITTED; hpcfund/576359 SUBMITTED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-gsm-fp32head-reload-v1: zero new updates. Reload weights match=True; exact responses=254/256 Jobs: hpcfund/576334 COMPLETED; hpcfund/576445 SUBMITTED
+  Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
 
