@@ -1,0 +1,52 @@
+{
+  "run": "toy-gsm-reducer-token-cispo-s1701-v1",
+  "job_id": "577280",
+  "scheduler": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:05:13",
+    "start_cluster_time": "2026-11-29T12:48:31",
+    "end_cluster_time": "2026-11-29T12:53:44"
+  },
+  "optimizer_updates": 0,
+  "evaluation_only": true,
+  "coverage": {
+    "all_source_traces_covered": true,
+    "remote_trace_files": 1,
+    "remote_trace_bytes": 762826
+  },
+  "evaluation": {
+    "optimizer_updates": 0,
+    "rollout_id": 97,
+    "answers": 256,
+    "correct": 187,
+    "accuracy": 0.73046875,
+    "valid_box_fraction": 1,
+    "capped_fraction": 0,
+    "mean_response_tokens": 251.1015625,
+    "responses": "evaluations/baseline.jsonl.gz",
+    "sha256": "0ce1e95ad60133a4d81f0c97699983f6a417dc36750a4d547c30f549673cfef7"
+  },
+  "wandb": {
+    "training_rows_expected": 0,
+    "reason": "No optimizer update occurred"
+  },
+  "reload": {
+    "source": {
+      "run": "toy-gsm-cispo-tokenmean-s1701-v1",
+      "checkpoint_iteration": 97,
+      "expected_new_optimizer_updates": 0,
+      "comparison": "weights_only",
+      "reason": "Predeclared common triton-reference confirmation of the original AITER-trained policy."
+    },
+    "published_weight_checksums_equal": true,
+    "exact_replay_attempted": false,
+    "reason": "Predeclared common triton-reference confirmation of the original AITER-trained policy."
+  },
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/4df09a493825b9c483f3d114c76ac9dadae7c096",
+    "verified_files": 36,
+    "verified_bytes": 13309267,
+    "verified": true
+  }
+}
