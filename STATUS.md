@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): GSM reference matches256/256 tokens. Common gains5.08pp GRPO/4.95pp CISPO, no winner. Countdown v3 failed90/96 tokens; v4 overlap-disabled pair running. All6 main Countdown sources finalized. Jobs: hpcfund/577183 COMPLETED; hpcfund/577181 COMPLETED
-  Next: Finish common GSM report and supervise std controls. Qualify4B v4 before any sampled/protected Countdown inference.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-grpo-tokenmean-s1701-v1 as577204 within the eight-GPU window Jobs: hpcfund/577204 SUBMITTED; hpcfund/577183 COMPLETED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
