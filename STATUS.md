@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): MI300 qualification574325 submitted; fresh Countdown data archived with all15 files verified Jobs: hpcfund/574325 SUBMITTED; hpcfund/574269 SUBMITTED
-  Next: Inspect MI300 startup and one-GPU weight publication, then launch matched training on qualified resources.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): MI300 qualification running; matched GRPO follow-up574343 depends on its successful completion Jobs: hpcfund/574343 SUBMITTED; hpcfund/574325 SUBMITTED
+  Next: Queue matched MI300 CISPO and Countdown qualification, then inspect baseline and gradients.
 
 ## Next / blocked
 
