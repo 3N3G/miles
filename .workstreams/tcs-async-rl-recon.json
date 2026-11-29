@@ -1027,6 +1027,11 @@
   ],
   "jobs": [
     {
+      "id": "574344",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "574343",
       "cluster": "hpcfund",
       "status": "CANCELLED"
@@ -1040,11 +1045,6 @@
       "id": "574325",
       "cluster": "hpcfund",
       "status": "FAILED"
-    },
-    {
-      "id": "574344",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
     },
     {
       "id": "574269",
@@ -4753,15 +4753,22 @@
       "actor": "codex",
       "summary": "Confirmed zero-allocation cancellation of own trial574343: Parent MI300 runtime failed before inference",
       "revision": 489
+    },
+    {
+      "id": "03a25f5c-8798-4db8-80f5-d7c0b286d2d0",
+      "at": "2026-11-29T09:00:06.938929Z",
+      "actor": "codex",
+      "summary": "Confirmed zero-allocation cancellation of own trial574344: Parent MI300 runtime failed before inference",
+      "revision": 490
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Confirmed zero-allocation cancellation of own trial574343: Parent MI300 runtime failed before inference",
+  "summary": "Confirmed zero-allocation cancellation of own trial574344: Parent MI300 runtime failed before inference",
   "nextAction": "Inspect the three-minute Torch probe, then run the fresh reward-v2 Countdown qualification on qualified hardware.",
   "owner": "Codex",
-  "revision": 489,
-  "updatedAt": "2026-11-29T09:00:05.516585Z"
+  "revision": 490,
+  "updatedAt": "2026-11-29T09:00:06.938929Z"
 }

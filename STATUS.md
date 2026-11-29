@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Confirmed zero-allocation cancellation of own trial574343: Parent MI300 runtime failed before inference Jobs: hpcfund/574343 CANCELLED; hpcfund/574347 SUBMITTED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Confirmed zero-allocation cancellation of own trial574344: Parent MI300 runtime failed before inference Jobs: hpcfund/574344 CANCELLED; hpcfund/574343 CANCELLED
   Next: Inspect the three-minute Torch probe, then run the fresh reward-v2 Countdown qualification on qualified hardware.
 
 ## Next / blocked
