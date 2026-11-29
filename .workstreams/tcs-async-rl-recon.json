@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576796",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "576795",
       "cluster": "hpcfund",
       "status": "CANCELLED"
@@ -1064,11 +1069,6 @@
       "id": "576902",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
-    },
-    {
-      "id": "576796",
-      "cluster": "hpcfund",
-      "status": "CANCELLED"
     },
     {
       "id": "576749",
@@ -5899,15 +5899,22 @@
       "actor": "codex",
       "summary": "Verified zero-update archive for toy-cd-4b-solvable-grpo-s1701-v2",
       "revision": 615
+    },
+    {
+      "id": "5854863f-10f5-4595-9748-444b4a71339d",
+      "at": "2026-11-29T14:23:48.693950Z",
+      "actor": "codex",
+      "summary": "Verified zero-update archive for toy-cd-4b-solvable-cispo-s1701-v2",
+      "revision": 616
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Verified zero-update archive for toy-cd-4b-solvable-grpo-s1701-v2",
+  "summary": "Verified zero-update archive for toy-cd-4b-solvable-cispo-s1701-v2",
   "nextAction": "Monitor native-head qualifier576902 and separate paired-FP32 qualifier576923; main576924/576925 require successful native qualification.",
   "owner": "Codex",
-  "revision": 615,
-  "updatedAt": "2026-11-29T14:23:14.074978Z"
+  "revision": 616,
+  "updatedAt": "2026-11-29T14:23:48.693950Z"
 }
