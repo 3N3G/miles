@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-gsm-cispo-det-s1701-v1: 126 updates and every source trace verified Jobs: hpcfund/575392 COMPLETED; hpcfund/575869 SUBMITTED
-  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived reload-test failure before inference; prepared restored-iteration repair Jobs: hpcfund/575481 FAILED; hpcfund/575392 COMPLETED
+  Next: Run the unchanged-policy reload repair and verify actual published weights and tokens.
 
 ## Next / blocked
 
