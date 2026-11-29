@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-4b-checkpoint-reload-v2 as577285 within the eight-GPU window Jobs: hpcfund/577285 SUBMITTED; hpcfund/577280 SUBMITTED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-gsm-reducer-response-grpo-s1701-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim Jobs: hpcfund/577271 COMPLETED; hpcfund/577285 SUBMITTED
+  Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
 
