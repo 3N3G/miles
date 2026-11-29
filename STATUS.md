@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-gsm-reference2-initial-s1701-v1: zero new updates. Every source inference trace archived Jobs: hpcfund/577160 COMPLETED; hpcfund/577173 SUBMITTED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-gsm-reference2-initial-s1702-v1: zero new updates. Every source inference trace archived Jobs: hpcfund/577161 COMPLETED; hpcfund/577160 COMPLETED
   Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
