@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Rescheduled unstarted standardization control576976 behind repeatability checks Jobs: hpcfund/576976 CANCELLED; hpcfund/576544 COMPLETED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Rescheduled unstarted standardization control576988 behind repeatability checks Jobs: hpcfund/576988 CANCELLED; hpcfund/576976 CANCELLED
   Next: Queue two short deterministic-FP32 inference probes. Keep six main trainings running, then submit byte-identical v4 standardization controls.
 
 ## Next / blocked

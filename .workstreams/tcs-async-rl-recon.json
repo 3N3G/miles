@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576988",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "576976",
       "cluster": "hpcfund",
       "status": "CANCELLED"
@@ -1039,11 +1044,6 @@
       "id": "576544",
       "cluster": "hpcfund",
       "status": "COMPLETED"
-    },
-    {
-      "id": "576988",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
     },
     {
       "id": "576543",
@@ -6034,15 +6034,22 @@
       "actor": "codex",
       "summary": "Rescheduled unstarted standardization control576976 behind repeatability checks",
       "revision": 630
+    },
+    {
+      "id": "922a3f54-242b-4b94-b3a8-89caed51cae6",
+      "at": "2026-11-29T15:39:28.845568Z",
+      "actor": "codex",
+      "summary": "Rescheduled unstarted standardization control576988 behind repeatability checks",
+      "revision": 631
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Rescheduled unstarted standardization control576976 behind repeatability checks",
+  "summary": "Rescheduled unstarted standardization control576988 behind repeatability checks",
   "nextAction": "Queue two short deterministic-FP32 inference probes. Keep six main trainings running, then submit byte-identical v4 standardization controls.",
   "owner": "Codex",
-  "revision": 630,
-  "updatedAt": "2026-11-29T15:39:25.088835Z"
+  "revision": 631,
+  "updatedAt": "2026-11-29T15:39:28.845568Z"
 }
