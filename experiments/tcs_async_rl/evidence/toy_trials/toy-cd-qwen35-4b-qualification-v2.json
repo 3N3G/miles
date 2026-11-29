@@ -1,0 +1,16 @@
+{
+  "run": "toy-cd-qwen35-4b-qualification-v2",
+  "job_id": "576772",
+  "status": "FAILED",
+  "optimizer_updates": 0,
+  "checkpoint_created": false,
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "reason": "Output-head setup inspected Qwen3VL outer wrapper. Its GPTModel child implements output_processor.",
+  "replacement": "toy-cd-qwen35-4b-qualification-v3",
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/7a22db27c02cd993a0f976a79fa4f7e7638acc30",
+    "verified_files": 29,
+    "verified_bytes": 7854472,
+    "verified": true
+  }
+}
