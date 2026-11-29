@@ -1027,6 +1027,11 @@
   ],
   "jobs": [
     {
+      "id": "574980",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "574543",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -4900,15 +4905,22 @@
       "actor": "codex",
       "summary": "Completed toy-cd-qualification-v3: 4 updates, checkpoint inspected, all W&B scalars and HF snapshot verified",
       "revision": 505
+    },
+    {
+      "id": "7227bdda-27a8-4bac-b358-e62695b2c5e2",
+      "at": "2026-11-29T10:04:34.253653Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-gsm-grpo-lr1e5-s1701-v1 as574980 within the eight-GPU window",
+      "revision": 506
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Completed toy-cd-qualification-v3: 4 updates, checkpoint inspected, all W&B scalars and HF snapshot verified",
-  "nextAction": "Supervise the remaining GSM8K seeds and the Countdown prompt-repair qualifier. Compare solve rates separately from shaped returns.",
+  "summary": "Submitted planned toy trialtoy-gsm-grpo-lr1e5-s1701-v1 as574980 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 505,
-  "updatedAt": "2026-11-29T10:03:12.697378Z"
+  "revision": 506,
+  "updatedAt": "2026-11-29T10:04:34.253653Z"
 }

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Completed toy-cd-qualification-v3: 4 updates, checkpoint inspected, all W&B scalars and HF snapshot verified Jobs: hpcfund/574543 COMPLETED; hpcfund/574250 COMPLETED
-  Next: Supervise the remaining GSM8K seeds and the Countdown prompt-repair qualifier. Compare solve rates separately from shaped returns.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-grpo-lr1e5-s1701-v1 as574980 within the eight-GPU window Jobs: hpcfund/574980 SUBMITTED; hpcfund/574543 COMPLETED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
