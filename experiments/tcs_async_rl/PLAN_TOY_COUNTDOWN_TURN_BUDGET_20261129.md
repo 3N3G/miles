@@ -1,0 +1,9 @@
+# Repair planning truncation before assessing Countdown learning signal
+
+The positive-planning inference probe solved0/384 fresh development questions. Of384 trajectories,383 hit a token cap. Mean response length was1559 tokens, below the4096-token trajectory budget. Random raw examples show a256-token planning turn ending before its check call. Another invents unavailable cards, and another blames reliable checker feedback. The planning prompt is not qualified for training.
+
+Run the same384 questions, model, positive prompt, seed, temperature1, full sampling support and reward in version3. Change only the per-turn output cap from256 to1024. Keep the4096-token trajectory budget,8192-token context and40-call maximum. The actual adapter constant owns this cap. New configurations derive their logged generation limits from it, and GPU preflight rejects mismatches. Old frozen checkouts and used configurations retain256.
+
+This inference repair requests at most30 minutes on one MI350 within the existing deadline and eight-reservation cap. It performs zero optimizer updates. Compare solves, per-band counts, caps, valid expressions, within-trajectory repeats, invalid calls and token use against the preserved version2. Replay every reward exactly. Read all successful expressions and the fixed random failures. Raising the cap tests truncation. It does not repair unsupported arithmetic or establish that the model can solve these puzzles.
+
+The original tool-only stochastic probe solved1/384, on a medium-band problem. Its exact first check was(43+44)*86-92=7390. Its mean trajectory made37.67 calls, including27.80 invalid calls. The positive-planning probe made8.64 calls, including7.59 invalid calls. These are inference measurements, not RL improvements. All supplied Countdown evaluation files remain untouched by inference.

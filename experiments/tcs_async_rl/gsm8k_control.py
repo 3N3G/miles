@@ -216,10 +216,12 @@ def run_gpu(cli, config):
     (cli.run_dir / "formatted-prompt.txt").write_text(prompt)
     if config.get("benchmark") == "countdown":
         from experiments.tcs_async_rl.countdown_env import REWARD_SETTINGS
-        from experiments.tcs_async_rl.countdown_rollout import validate_tool_tokenization
+        from experiments.tcs_async_rl.countdown_rollout import generation_limits, validate_tool_tokenization
 
         if config["reward"] != REWARD_SETTINGS:
             raise ValueError("Countdown configuration and environment reward differ")
+        if config.get("generation_limits") != generation_limits():
+            raise ValueError("Countdown declared generation limits differ from the actual adapter")
         write_json(cli.run_dir / "tool-tokenization-preflight.json", validate_tool_tokenization(tokenizer, example))
     sys.argv = [sys.argv[0], *shlex.split(load_model_args(model_type)), *native_argv(args)]
     parsed = parse_args()

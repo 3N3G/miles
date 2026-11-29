@@ -5,7 +5,12 @@ from copy import deepcopy
 
 from experiments.tcs_async_rl.countdown_env import MAX_CALLS, REWARD_SETTINGS, CountdownEpisode, parse_call
 
-MAX_TURN_TOKENS = 256
+MAX_TURN_TOKENS = 1024
+
+
+def generation_limits():
+    return {"max_tool_calls": MAX_CALLS, "max_output_tokens_per_turn": MAX_TURN_TOKENS,
+            "trajectory_budget_counts_tool_observations": True}
 
 
 def assistant_separator(tokenizer):
