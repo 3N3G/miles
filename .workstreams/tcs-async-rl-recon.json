@@ -5712,15 +5712,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-gsm-grpo-triton-long-s1701-v1 as576607 within the eight-GPU window",
       "revision": 594
+    },
+    {
+      "id": "873c5883-3c0c-42e7-b579-bb15cb96f0d4",
+      "at": "2026-11-29T13:18:29.817260Z",
+      "actor": "codex",
+      "summary": "Independently verified all39 Countdown4B solves and preserved all supplied evaluation files",
+      "revision": 595
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-gsm-grpo-triton-long-s1701-v1 as576607 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "Independently verified all39 Countdown4B solves and preserved all supplied evaluation files",
+  "nextAction": "Watch four-update4B training, finish overfit/CISPO, then stage matched Countdown main conditions after the budget screen.",
   "owner": "Codex",
-  "revision": 594,
-  "updatedAt": "2026-11-29T13:11:37.346405Z"
+  "revision": 595,
+  "updatedAt": "2026-11-29T13:18:29.817260Z"
 }
