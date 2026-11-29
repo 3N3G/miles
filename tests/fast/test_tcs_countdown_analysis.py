@@ -1,0 +1,38 @@
+import copy
+import datetime
+import unittest
+
+from experiments.tcs_async_rl.toy_countdown_analysis import timed_points
+
+
+class CountdownTimingTests(unittest.TestCase):
+    def setUp(self):
+        self.start = datetime.datetime(2026, 11, 29, tzinfo=datetime.UTC)
+        self.end = self.start + datetime.timedelta(hours=1)
+        self.summaries, self.events = [], []
+        for version in (0, 1):
+            self.summaries.append({'optimizer_updates': version, 'answers': 3, 'correct': 1, 'accuracy': .5,
+                'scores': {'right': 1, 'wrong': 0}, 'outcomes': {
+                    'right': {'solvable': 1, 'solved': 1}, 'wrong': {'solvable': 1, 'solved': 0},
+                    'impossible': {'solvable': 0, 'solved': 0}}, 'metrics': {'mean_shaped_return': .1}})
+            self.events.append({'timestamp': (self.start + datetime.timedelta(minutes=version+1)).isoformat(),
+                'metrics': {'eval/countdown': .1, 'eval/countdown/num_training_samples': 3,
+                    'eval/countdown/weight_version/min': version, 'eval/countdown/weight_version/max': version,
+                    'eval/countdown/weight_version/mean': version,
+                    'eval/countdown/weight_version/mixed_version_ratio': 0, 'eval/step': 0}})
+
+    def test_accuracy_denominator_excludes_impossible_but_runtime_includes_it(self):
+        points = timed_points(self.summaries, self.events, self.start, self.end)
+        self.assertEqual(points[0]['accuracy'], .5)
+        self.assertEqual(points[-1]['elapsed_seconds'], 120)
+        wrong = copy.deepcopy(self.summaries)
+        wrong[0]['accuracy'] = 1/3
+        with self.assertRaises(ValueError): timed_points(wrong, self.events, self.start, self.end)
+
+    def test_mixed_weights_and_shaped_return_mismatch_are_rejected(self):
+        mixed = copy.deepcopy(self.events)
+        mixed[1]['metrics']['eval/countdown/weight_version/max'] = 2
+        with self.assertRaises(ValueError): timed_points(self.summaries, mixed, self.start, self.end)
+        wrong = copy.deepcopy(self.events)
+        wrong[1]['metrics']['eval/countdown'] = .2
+        with self.assertRaises(ValueError): timed_points(self.summaries, wrong, self.start, self.end)
