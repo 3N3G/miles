@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived zero-answer Qwen3.5 synthetic-prefix failure; prepared token-stable reasoning repair Jobs: hpcfund/576445 FAILED; hpcfund/576334 COMPLETED
-  Next: Validate the actual native append path and rerun the unchanged 4B probe.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-qwen35-4b-probe-v2 as576540 within the eight-GPU window Jobs: hpcfund/576540 SUBMITTED; hpcfund/576445 FAILED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 

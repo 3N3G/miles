@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576540",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "576445",
       "cluster": "hpcfund",
       "status": "FAILED"
@@ -5581,15 +5586,22 @@
       "actor": "codex",
       "summary": "Archived zero-answer Qwen3.5 synthetic-prefix failure; prepared token-stable reasoning repair",
       "revision": 581
+    },
+    {
+      "id": "d17b1025-ef13-46d4-869e-641944ff043c",
+      "at": "2026-11-29T12:58:14.413805Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-cd-qwen35-4b-probe-v2 as576540 within the eight-GPU window",
+      "revision": 582
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived zero-answer Qwen3.5 synthetic-prefix failure; prepared token-stable reasoning repair",
-  "nextAction": "Validate the actual native append path and rerun the unchanged 4B probe.",
+  "summary": "Submitted planned toy trialtoy-cd-qwen35-4b-probe-v2 as576540 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 581,
-  "updatedAt": "2026-11-29T12:57:12.506218Z"
+  "revision": 582,
+  "updatedAt": "2026-11-29T12:58:14.413805Z"
 }
