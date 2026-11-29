@@ -1,0 +1,40 @@
+{
+  "run": "toy-gsm-common-initial-greedy-v1",
+  "job_id": "577098",
+  "scheduler": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:04:48",
+    "start_cluster_time": "2026-11-29T10:46:11",
+    "end_cluster_time": "2026-11-29T10:50:59"
+  },
+  "optimizer_updates": 0,
+  "evaluation_only": true,
+  "coverage": {
+    "all_source_traces_covered": true,
+    "remote_trace_files": 1,
+    "remote_trace_bytes": 937550
+  },
+  "evaluation": {
+    "optimizer_updates": 0,
+    "rollout_id": 0,
+    "answers": 256,
+    "correct": 174,
+    "accuracy": 0.6796875,
+    "valid_box_fraction": 0.9765625,
+    "capped_fraction": 0.0078125,
+    "mean_response_tokens": 284.8515625,
+    "responses": "evaluations/baseline.jsonl.gz",
+    "sha256": "b686e81dceeba7a23ca3a72a76cb66e8ebed42164ea5a69e03b4328f82e209f5"
+  },
+  "wandb": {
+    "training_rows_expected": 0,
+    "reason": "No optimizer update occurred"
+  },
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/65a4eeb497231f9b74fb4c2df507fc7ed4b8918e",
+    "verified_files": 35,
+    "verified_bytes": 9841481,
+    "verified": true
+  }
+}
