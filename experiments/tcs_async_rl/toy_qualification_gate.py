@@ -5,6 +5,7 @@ import math
 import re
 
 from experiments.tcs_async_rl.native_metrics import read_native_metrics
+from experiments.tcs_async_rl.toy_inference_profiles import model_identity
 
 
 def verify(prerequisite, *, work_dir, model, reward):
@@ -17,8 +18,8 @@ def verify(prerequisite, *, work_dir, model, reward):
     complete = json.loads((source / 'control-complete.json').read_text())
     updates = prerequisite['optimizer_updates']
     # Initialization provenance differs for a restored policy, not its model identity.
-    source_model = {key: value for key, value in config['model'].items() if key != 'fresh_initialization_per_arm'}
-    target_model = {key: value for key, value in model.items() if key != 'fresh_initialization_per_arm'}
+    source_model = model_identity(config['model'])
+    target_model = model_identity(model)
     if (submission['source_commit'] != prerequisite['source_commit'] or source_model != target_model
             or config['reward'] != reward):
         raise ValueError('Prerequisite source, model or reward differs')

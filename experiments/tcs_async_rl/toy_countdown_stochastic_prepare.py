@@ -9,6 +9,9 @@ from pathlib import Path
 from experiments.tcs_async_rl.countdown_env import MAX_CALLS
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
+from experiments.tcs_async_rl.toy_inference_profiles import (
+    COUNTDOWN_COMMON_PROFILE, DEFAULT_QUALIFICATION, apply_profile, require_qualification,
+)
 
 ROOT = Path(__file__).parent
 RUNS = Path('/home/ubuntu/.cache/miles/tcs-async-rl/runs')
@@ -28,10 +31,13 @@ def replicated_validation(rows, replicas=4):
     return result
 
 
-def prepare(name, source_run, *, initial=False):
+def prepare(name, source_run, *, initial=False, profile='native', qualification=DEFAULT_QUALIFICATION):
     source = RUNS / source_run
     config = json.loads((source / 'approved-config.json').read_text())
     assert config['benchmark'] == 'countdown'
+    if profile not in ('native', 'det-fp32'):
+        raise ValueError('Unknown stochastic inference profile')
+    proof = require_qualification(RUNS, config['model'], qualification) if profile == 'det-fp32' else None
     allow = config['condition'] == 'mixed-giveup'
     common = RUNS / f"toy-cd-4b-{'mixed-giveup' if allow else 'mixed'}-grpo-s1701-v3"
     with (common / 'validation.jsonl').open() as stream:
@@ -66,7 +72,10 @@ def prepare(name, source_run, *, initial=False):
                                 independent_answers_per_question=4)
     config['stochastic_validation']={'source_policy': 'initial_hf' if initial else source_run,
                                      'input_source': common.name, 'replicas': 4,
+                                     'profile': profile, 'qualification': proof,
                                      'bootstrap_unit': '128 original question IDs,96 for solvable accuracy'}
+    if profile == 'det-fp32':
+        apply_profile(config, COUNTDOWN_COMMON_PROFILE)
     directory.mkdir()
     os.link(source/'train.jsonl', directory/'train.jsonl')
     # GPU preflight formats the first training row, even in an evaluation-only job.
@@ -87,5 +96,7 @@ if __name__=='__main__':
     parser.add_argument('--name',required=True)
     parser.add_argument('--source-run',required=True)
     parser.add_argument('--initial',action='store_true')
+    parser.add_argument('--profile',choices=('native','det-fp32'),default='det-fp32')
+    parser.add_argument('--qualification',default=DEFAULT_QUALIFICATION)
     args=parser.parse_args()
-    prepare(args.name,args.source_run,initial=args.initial)
+    prepare(args.name,args.source_run,initial=args.initial,profile=args.profile,qualification=args.qualification)

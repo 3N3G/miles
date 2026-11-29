@@ -69,13 +69,16 @@ def summarize(directory):
     if len(allow) != 1:
         raise ValueError('Tool availability changed within one screen')
     fp32 = bool(validated.get('sglang_enable_fp32_lm_head', False))
+    profile = protocol.get('profile', 'native')
+    backend = validated.get('sglang_attention_backend')
+    deterministic = bool(validated.get('sglang_enable_deterministic_inference', False))
     training_seconds = 0
     if protocol['source_policy'] != 'initial_hf':
         source = directory.parent/protocol['source_policy']
         frozen = json.loads((source/'toy-finalization.json').read_text())
         training_seconds = allocation_clock(frozen['scheduler'], 'America/Chicago')[2]
     return {'run': directory.name, 'source_policy': protocol['source_policy'],
-            'baseline_key': f"giveup={next(iter(allow))};fp32={fp32}",
+            'baseline_key': f"profile={profile};giveup={next(iter(allow))};fp32={fp32};backend={backend};det={deterministic}",
             'source_training_seconds': training_seconds, 'questions': questions,
             'answers': len(inputs), 'unique_questions': len(questions), 'replicas': protocol['replicas'],
             'screen_allocated_seconds': allocation_clock(final['scheduler'], 'America/Chicago')[2],

@@ -1,0 +1,58 @@
+"""Declared inference profiles and the evidence required before using the4B repair."""
+
+import json
+from pathlib import Path
+
+from experiments.tcs_async_rl.rl_artifacts import file_sha256
+
+COUNTDOWN_COMMON_PROFILE = {
+    'sglang_attention_backend': 'triton', 'sglang_enable_deterministic_inference': True,
+    'sglang_enable_fp32_lm_head': True, 'sglang_disable_radix_cache': True,
+}
+GSM_COMMON_PROFILE = {
+    'sglang_attention_backend': 'triton', 'sglang_enable_deterministic_inference': True,
+    'sglang_enable_fp32_lm_head': False, 'sglang_disable_radix_cache': False,
+}
+DEFAULT_QUALIFICATION = 'toy-cd-deterministic-qualification-v1'
+REPEATABILITY_QUESTIONS = 96
+MINIMUM_EXACT_TOKEN_FRACTION = .95
+
+
+def qualification_passes(proof):
+    return (proof['questions'] == REPEATABILITY_QUESTIONS
+            and proof['published_weights_equal'] is True and not proof['score_disagreement_ids']
+            and proof['exact_token_sequences']/REPEATABILITY_QUESTIONS >= MINIMUM_EXACT_TOKEN_FRACTION
+            and len(proof['solved']) == 2 and 0 < proof['solved'][0] <= REPEATABILITY_QUESTIONS
+            and proof['solved'][0] == proof['solved'][1])
+
+
+def model_identity(model):
+    return {key: value for key, value in model.items() if key != 'fresh_initialization_per_arm'}
+
+
+def apply_profile(config, profile):
+    for key, value in profile.items():
+        config['runtime_overrides'].pop(key, None)
+        config['shared'][key] = value
+
+
+def require_qualification(runs, model, name=DEFAULT_QUALIFICATION):
+    if Path(name).name != name:
+        raise ValueError('Qualification must name one recorded run directory')
+    path = runs/name/'qualification.json'
+    proof = json.loads(path.read_text())
+    if (proof.get('passed') is not True or not qualification_passes(proof) or proof['model'] != model_identity(model)
+            or proof['profile'] != COUNTDOWN_COMMON_PROFILE):
+        raise ValueError('The declared4B measurement repair has not qualified for this model')
+    return {'run': name, 'sha256': file_sha256(path)}
+
+
+def verify_stochastic_ready(config, runs):
+    validation = config.get('stochastic_validation')
+    if validation is None:
+        return
+    if validation.get('profile') != 'det-fp32':
+        raise ValueError('Legacy unqualified Countdown stochastic inputs were superseded. Stage the qualified common profile.')
+    proof = require_qualification(runs, config['model'], validation['qualification']['run'])
+    if proof != validation['qualification']:
+        raise ValueError('Prepared stochastic inputs reference a different qualification proof')

@@ -44,6 +44,9 @@ def submit(name, *, arm, seconds, dependency):
         raise ValueError('Use a declared toy trial name')
     authorization = json.loads((ROOT/'experiments/tcs_async_rl/toy_exploration_20261129.authorization.json').read_text())
     config=json.loads((RUNS/name/'approved-config.json').read_text())
+    from experiments.tcs_async_rl.toy_inference_profiles import verify_stochastic_ready
+
+    verify_stochastic_ready(config, RUNS)
     remaining = (datetime.datetime.fromisoformat(authorization['deadline_utc'])
                  - datetime.datetime.now(datetime.UTC)).total_seconds()
     if (seconds > remaining or reserved_gpus(authorization['agent_session_uuid'])
