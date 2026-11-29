@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import random
 from pathlib import Path
 
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
@@ -38,9 +39,17 @@ def compare(short, long, runs):
                               'correct': item['point']['correct'], 'updates': source['optimizer_updates'],
                               'allocated_seconds': seconds,
                               'scheduler': source['scheduler'], 'hf': item['hf']}
-        rows.append({'arm': arm, 'seed': seed, 'paired': paired, **details})
+        examples, rng = {}, random.Random(20261129)
+        for label, old, new in [('correction', 0, 1), ('regression', 1, 0)]:
+            eligible = sorted(qid for qid in before['rows']
+                              if before['rows'][qid]['reward'] == old and after['rows'][qid]['reward'] == new)
+            if eligible:
+                qid = rng.choice(eligible)
+                examples[label] = {'question_id': qid, 'short': before['rows'][qid], 'long': after['rows'][qid]}
+        rows.append({'arm': arm, 'seed': seed, 'paired': paired, 'raw_examples': examples, **details})
     return {'trials': rows, 'seed_summary': seed_summary(rows), 'significance_claims': False,
             'direction': 'Long minus short exact development accuracy',
+            'example_sampling': 'Seed20261129, uniformly within each correction/regression stratum.',
             'limits': ['Secondary analysis selected after seeing some endpoints.',
                        'Two durations cannot establish a plateau. Three observed training seeds.',
                        'One common-runtime cold engine per learned policy. Reused development data.',
