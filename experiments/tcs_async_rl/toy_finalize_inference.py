@@ -4,6 +4,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import random
 import shlex
 import subprocess
 from pathlib import Path
@@ -22,10 +23,11 @@ def verify_zero_updates(directory):
             or complete["optimizer_updates"] != 0 or complete["uninformative"]):
         raise ValueError("Require an explicitly completed zero-update evaluation")
     for path in (directory / "events").glob("*.jsonl"):
-        for line in path.open():
-            row = json.loads(line)
-            if row.get("type") == "metric" and "train/pg_loss" in row.get("metrics", {}):
-                raise ValueError("Inference-only job contains a native optimizer metric")
+        with path.open() as stream:
+            for line in stream:
+                row = json.loads(line)
+                if row.get("type") == "metric" and "train/pg_loss" in row.get("metrics", {}):
+                    raise ValueError("Inference-only job contains a native optimizer metric")
     if read_native_metrics(directory, allow_pending=True, require_publication=True):
         raise ValueError("Inference-only job contains published optimizer updates")
 
@@ -58,8 +60,34 @@ def read_trace(directory, name):
 
 
 def checksum_events(directory):
-    rows = [json.loads(line) for line in (directory / "events/main.jsonl").open()]
+    with (directory / "events/main.jsonl").open() as stream:
+        rows = [json.loads(line) for line in stream]
     return [row for row in rows if row["type"] == "inference_engine_weight_checksum"]
+
+
+def audit_countdown(directory):
+    from experiments.tcs_async_rl.countdown_artifacts import summarize_rows
+    from experiments.tcs_async_rl.countdown_env import CountdownEpisode
+
+    rows = read_trace(directory, "evaluations/baseline.jsonl.gz")
+    for row in rows:
+        meta = row["metadata"]
+        episode = CountdownEpisode(meta["countdown_task"], allow_give_up=meta["allow_give_up"])
+        for turn in meta["countdown_transcript"]:
+            if episode.step(turn["name"], turn["arguments"]) != turn["feedback"]:
+                raise ValueError("Portable inference feedback fails independent exact replay")
+        if episode.finish(capped=row["status"] == "truncated") != row["reward"]:
+            raise ValueError("Portable inference reward fails independent exact replay")
+    selected = random.Random(20261129).sample(range(len(rows)), min(3, len(rows)))
+    examples = sorted(set(selected) | {i for i, row in enumerate(rows) if row["reward"]["solved"]})
+    write_json(directory / "audited-raw-examples.json", {
+        "random_seed": 20261129, "random_indices": selected, "all_successes_also_included": True,
+        "examples": [{"index": i, "task": rows[i]["metadata"]["countdown_task"],
+                      "transcript": rows[i]["metadata"]["countdown_transcript"],
+                      "assistant_and_tool_messages": rows[i]["metadata"]["messages"],
+                      "reward": rows[i]["reward"], "status": rows[i]["status"]} for i in examples]})
+    return {"exact_replayed_trajectories": len(rows), "recomputed": summarize_rows(rows),
+            "raw_examples": "audited-raw-examples.json"}
 
 
 def compare_reload(directory, source):
@@ -106,6 +134,8 @@ def finalize(directory):
               "wandb": {"training_rows_expected": 0, "reason": "No optimizer update occurred"}}
     if config.get("evaluation_source"):
         result["reload"] = compare_reload(directory, config["evaluation_source"])
+    if config["benchmark"] == "countdown":
+        result["replay"] = audit_countdown(directory)
     write_json(directory / "toy-inference-finalization.json", result)
     publication = archive_snapshot(directory)
     write_json(directory / "final-publication.json", publication)
