@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "577114",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
       "id": "577110",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1117,11 +1122,6 @@
     },
     {
       "id": "577115",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "577114",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -6470,15 +6470,22 @@
       "actor": "codex",
       "summary": "Archived toy-gsm-common-cispo-s1702-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
       "revision": 678
+    },
+    {
+      "id": "ccd42553-1ad0-4821-bb60-a71f4ad24894",
+      "at": "2026-11-29T17:41:23.995191Z",
+      "actor": "codex",
+      "summary": "Archived toy-gsm-common-grpo-s1703-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
+      "revision": 679
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived toy-gsm-common-cispo-s1702-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
+  "summary": "Archived toy-gsm-common-grpo-s1703-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
   "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
   "owner": "Codex",
-  "revision": 678,
-  "updatedAt": "2026-11-29T17:40:55.813744Z"
+  "revision": 679,
+  "updatedAt": "2026-11-29T17:41:23.995191Z"
 }
