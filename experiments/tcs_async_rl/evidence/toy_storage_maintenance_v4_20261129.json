@@ -1,0 +1,10 @@
+{
+  "publication": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/e3b1734dd7f6e14d04a07c04a0de5fc7eb317f5f",
+    "verified_files": 1,
+    "verified_bytes": 2314,
+    "verified": true
+  },
+  "evicted_bytes": 173367489,
+  "logs": 4
+}

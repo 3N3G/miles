@@ -1,0 +1,26 @@
+{
+  "toy-cd-4b-solvable-std-grpo-s1701-v3": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/bd3002d13f724148d4727317da781b093b8d16ce",
+    "verified_files": 15,
+    "verified_bytes": 6654087,
+    "verified": true
+  },
+  "toy-cd-4b-solvable-std-cispo-s1701-v3": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/d8ca19183607bf5a5312d71730f626d0fd8a10bf",
+    "verified_files": 15,
+    "verified_bytes": 6656966,
+    "verified": true
+  },
+  "toy-cd-initial-repeatability-audit-v1": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/d4ffa98df692dd4e2b3038bc411a043693ad7733",
+    "verified_files": 2,
+    "verified_bytes": 4233848,
+    "verified": true
+  },
+  "toy-gsm-long-three-seed-analysis-v1": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/eed6ce4a3910bc32d132346591e1fc091d094804",
+    "verified_files": 13,
+    "verified_bytes": 18774977,
+    "verified": true
+  }
+}
