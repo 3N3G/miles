@@ -678,6 +678,8 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(calls,['verified'])
             self.assertFalse(path.exists())
             self.assertIn('evaluations/baseline.jsonl.gz',read_index(root))
+            from experiments.tcs_async_rl.rl_archive import exclusion_file
+            self.assertIn('/evaluations/baseline.jsonl.gz',exclusion_file(root).read_text())
 
     def test_one_oversized_trace_is_staged_alone_and_keeps_the_vm_reserve(self):
         for free, fits in [(2 * 2**30, True), (2**30 + 100 * 2**20, False)]:

@@ -16,6 +16,7 @@ from pathlib import Path
 from experiments.tcs_async_rl.rl_artifacts import _atomic_bytes, file_sha256
 
 TRACE_BATCH_BYTES = 64 * 2**20
+TRACE_DIRECTORIES = ("rollout_data", "evaluations")
 VM_RESERVE_BYTES = 2**30
 VM_STARTUP_RESERVE_BYTES = 5 * 2**30
 VERIFICATION_REQUEST = "artifact-verification-request.json"
@@ -56,7 +57,7 @@ def read_index(directory):
 def trace_paths(directory):
     return [
         p
-        for folder in ("rollout_data", "evaluations")
+        for folder in TRACE_DIRECTORIES
         for p in (directory / folder).rglob("*.gz")
         if p.is_file() and not p.is_symlink() and p.name.endswith((".jsonl.gz", ".generated.json.gz"))
     ]
@@ -171,7 +172,7 @@ def exclusion_file(directory):
     paths = []
     for name in index:
         relative = Path(name)
-        if relative.parts[0] != "rollout_data" or ".." in relative.parts or relative.is_absolute():
+        if relative.parts[0] not in TRACE_DIRECTORIES or ".." in relative.parts or relative.is_absolute():
             raise ValueError("Archive index contains an invalid relative path")
         paths.append("/" + name)
     output = directory / "archived-traces.exclude"
@@ -185,7 +186,7 @@ def copy_trace_batch(remote_directory, directory):
         "import json; from pathlib import Path; "
         f"root=Path({str(remote_directory)!r}); "
         "print(json.dumps([(str(p.relative_to(root)),p.stat().st_size) "
-        "for folder in ('rollout_data','evaluations') "
+        f"for folder in {TRACE_DIRECTORIES!r} "
         "for p in (root/folder).rglob('*.gz') if p.is_file() and not p.is_symlink()]))"
     )
     result = subprocess.run(
@@ -199,7 +200,7 @@ def copy_trace_batch(remote_directory, directory):
     selected, total = [], 0
     for name, size in sorted(pending, key=lambda x: (not x[0].endswith(".jsonl.gz"), x[0])):
         path = Path(name)
-        if path.is_absolute() or ".." in path.parts or path.parts[0] not in ("rollout_data", "evaluations"):
+        if path.is_absolute() or ".." in path.parts or path.parts[0] not in TRACE_DIRECTORIES:
             raise ValueError("Remote trace escaped its run directory")
         # Larger optimizer batches can produce an atomic file over 64 MiB.
         # Stage it alone, with the same free-space reserve, then archive it.
