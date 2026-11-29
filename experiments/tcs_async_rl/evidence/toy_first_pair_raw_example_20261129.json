@@ -1,0 +1,50 @@
+{
+  "toy-gsm-grpo-s1701-v1": {
+    "selection": "uniform random development question, seed20261129",
+    "question_id": "1339",
+    "rows": {
+      "baseline": {
+        "prompt": "<|im_start|>system\nYou are a helpful assistant. Please put the answer within \\boxed{}.<|im_end|>\n<|im_start|>user\nA plumber bought 10 meters of copper and 5 more meters of plastic pipe. If each meter cost $4, how much did the plumber spent on the copper and plastic pipe?<|im_end|>\n<|im_start|>assistant\n",
+        "response": "To determine the total cost of the copper and plastic pipe that the plumber bought, we need to follow these steps:\n\n1. Calculate the total length of the copper pipe.\n2. Calculate the total length of the plastic pipe.\n3. Determine the total length of both types of pipe.\n4. Calculate the total cost based on the total length and the cost per meter.\n\nFirst, we know that the plumber bought 10 meters of copper pipe. The length of the plastic pipe is 5 meters more than the length of the copper pipe. Therefore, the length of the plastic pipe is:\n\\[ 10 + 5 = 15 \\text{ meters} \\]\n\nNext, we add the lengths of the copper and plastic pipes to find the total length:\n\\[ 10 + 15 = 25 \\text{ meters} \\]\n\nEach meter of pipe costs $4. Therefore, the total cost is:\n\\[ 25 \\times 4 = 100 \\text{ dollars} \\]\n\nSo, the plumber spent \\(\\boxed{100}\\) dollars on the copper and plastic pipe.<|im_end|>",
+        "reward": 1,
+        "metadata": {
+          "source_row": 1339,
+          "control_split": "validation"
+        }
+      },
+      "updates-000149": {
+        "prompt": "<|im_start|>system\nYou are a helpful assistant. Please put the answer within \\boxed{}.<|im_end|>\n<|im_start|>user\nA plumber bought 10 meters of copper and 5 more meters of plastic pipe. If each meter cost $4, how much did the plumber spent on the copper and plastic pipe?<|im_end|>\n<|im_start|>assistant\n",
+        "response": "To determine the total cost spent by the plumber, we need to follow these steps:\n\n1. Calculate the amount of plastic pipe bought.\n2. Find the total length of both types of pipe.\n3. Calculate the total cost based on the price per meter.\n\nFirst, the plumber bought 10 meters of copper pipe. He also bought 5 more meters of plastic pipe, so the total length of plastic pipe is:\n\\[ 10 + 5 = 15 \\text{ meters} \\]\n\nNext, we calculate the total length of both types of pipe:\n\\[ 10 + 15 = 25 \\text{ meters} \\]\n\nEach meter of pipe costs $4, so the total cost is:\n\\[ 25 \\times 4 = 100 \\text{ dollars} \\]\n\nTherefore, the plumber spent \\(\\boxed{100}\\) dollars on the copper and plastic pipe.<|im_end|>",
+        "reward": 1,
+        "metadata": {
+          "source_row": 1339,
+          "control_split": "validation"
+        }
+      }
+    }
+  },
+  "toy-gsm-cispo-s1701-v1": {
+    "selection": "uniform random development question, seed20261129",
+    "question_id": "1339",
+    "rows": {
+      "baseline": {
+        "prompt": "<|im_start|>system\nYou are a helpful assistant. Please put the answer within \\boxed{}.<|im_end|>\n<|im_start|>user\nA plumber bought 10 meters of copper and 5 more meters of plastic pipe. If each meter cost $4, how much did the plumber spent on the copper and plastic pipe?<|im_end|>\n<|im_start|>assistant\n",
+        "response": "To determine the total cost of the copper and plastic pipe that the plumber bought, we need to follow these steps:\n\n1. Calculate the total length of the copper pipe.\n2. Calculate the total length of the plastic pipe.\n3. Determine the cost of the copper pipe.\n4. Determine the cost of the plastic pipe.\n5. Add the costs of the copper and plastic pipes to find the total cost.\n\nFirst, we know that the plumber bought 10 meters of copper pipe. The cost of each meter of copper pipe is $4. Therefore, the cost of the copper pipe is:\n\\[ 10 \\text{ meters} \\times 4 \\text{ dollars/meter} = 40 \\text{ dollars} \\]\n\nNext, we know that the plumber bought 5 more meters of plastic pipe than the copper pipe. Since the plumber bought 10 meters of copper pipe, the number of meters of plastic pipe is:\n\\[ 10 \\text{ meters} + 5 \\text{ meters} = 15 \\text{ meters} \\]\nThe cost of each meter of plastic pipe is $4. Therefore, the cost of the plastic pipe is:\n\\[ 15 \\text{ meters} \\times 4 \\text{ dollars/meter} = 60 \\text{ dollars} \\]\n\nNow, we add the cost of the copper pipe and the cost of the plastic pipe to find the total cost:\n\\[ 40 \\text{ dollars} + 60 \\text{ dollars} = 100 \\text{ dollars} \\]\n\nThus, the total amount the plumber spent on the copper and plastic pipe is:\n\\[ \\boxed{100} \\]<|im_end|>",
+        "reward": 1,
+        "metadata": {
+          "source_row": 1339,
+          "control_split": "validation"
+        }
+      },
+      "updates-000149": {
+        "prompt": "<|im_start|>system\nYou are a helpful assistant. Please put the answer within \\boxed{}.<|im_end|>\n<|im_start|>user\nA plumber bought 10 meters of copper and 5 more meters of plastic pipe. If each meter cost $4, how much did the plumber spent on the copper and plastic pipe?<|im_end|>\n<|im_start|>assistant\n",
+        "response": "To determine the total cost spent by the plumber, we need to follow these steps:\n\n1. Calculate the total length of copper pipe bought.\n2. Calculate the total length of plastic pipe bought.\n3. Find the total length of both types of pipes.\n4. Calculate the total cost based on the total length and the cost per meter.\n\nFirst, the length of the copper pipe is given as 10 meters. The length of the plastic pipe is 5 meters more than the copper pipe, so the length of the plastic pipe is:\n\\[ 10 + 5 = 15 \\text{ meters} \\]\n\nNext, we find the total length of both types of pipes by adding the lengths of the copper and plastic pipes:\n\\[ 10 + 15 = 25 \\text{ meters} \\]\n\nEach meter of pipe costs $4, so the total cost is the total length multiplied by the cost per meter:\n\\[ 25 \\times 4 = 100 \\]\n\nTherefore, the total amount spent by the plumber is:\n\\[ \\boxed{100} \\]<|im_end|>",
+        "reward": 1,
+        "metadata": {
+          "source_row": 1339,
+          "control_split": "validation"
+        }
+      }
+    }
+  }
+}

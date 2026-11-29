@@ -19,9 +19,21 @@ from experiments.tcs_async_rl.rl_smoke import native_argv
 from experiments.tcs_async_rl.gsm8k_wandb import acknowledge_evaluations, publish_evaluations
 from experiments.tcs_async_rl.native_metrics import read_native_metrics
 from experiments.tcs_async_rl.gsm8k_results import analyze, paired_accuracy
+from experiments.tcs_async_rl.toy_finalize import check_source
 
 
 class GsmControlTests(unittest.TestCase):
+    def test_toy_finalization_requires_checkpoint_boundary_and_all_source_traces(self):
+        source={'latest_iteration':3,'checkpoint_files':{'weights.distcp':100},
+                'traces':{'evaluations/baseline.jsonl.gz':42,'rollout_data/rollout-0.jsonl.gz':60}}
+        index={key:{'bytes':value} for key,value in source['traces'].items()}
+        self.assertTrue(check_source(source,index,4)['all_source_traces_covered'])
+        with self.assertRaisesRegex(ValueError,'boundary'):
+            check_source(source,index,5)
+        index.pop('evaluations/baseline.jsonl.gz')
+        with self.assertRaisesRegex(ValueError,'immutable'):
+            check_source(source,index,4)
+
     def test_toy_comparison_changes_only_loss_and_clip_settings(self):
         config = json.loads(CONFIG.with_name("toy_gsm8k_qualification_20261129.json").read_text())
         resolved = [resolved_args(config, arm=arm, work_dir=Path('/work'),
