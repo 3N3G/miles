@@ -51,6 +51,11 @@ class CountdownTests(unittest.TestCase):
         self.assertAlmostEqual(sum(values)/4,-.6895)
         self.assertLess(sum(values)/4,-.25-40*.002)
 
+    def test_zero_call_token_cap_is_worse_than_forty_valid_failed_checks(self):
+        episode=CountdownEpisode(self.task,allow_give_up=False)
+        self.assertAlmostEqual(episode.finish(capped=True)['reward'],-.35)
+        self.assertLess(episode.finish(capped=True)['reward'],-.25-40*.002)
+
     def test_tools_and_labels_do_not_leak_hidden_solvability(self):
         for allow in (False,True):
             first = format_input(self.task, allow_give_up=allow, split='train')

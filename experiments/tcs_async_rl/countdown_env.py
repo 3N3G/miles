@@ -8,9 +8,9 @@ from experiments.tcs_async_rl.countdown_math import evaluate
 MAX_CALLS = 40
 TURN_COST = 0.002
 INVALID_COST = 0.01
-REWARD_SETTINGS = {"protocol": "countdown_v2_false_abstention", "success": 1.0,
+REWARD_SETTINGS = {"protocol": "countdown_v3_cap_cost", "success": 1.0,
                    "impossible_give_up": 0.25, "false_give_up": -1.0, "budget": -0.25,
-                   "call_cost": TURN_COST, "invalid_cost": INVALID_COST}
+                   "call_cost": TURN_COST, "invalid_cost": INVALID_COST, "cap_cost": 0.1}
 
 
 def tool_specs(allow_give_up):
@@ -27,13 +27,14 @@ def tool_specs(allow_give_up):
 
 def format_input(task, *, allow_give_up, split):
     instruction = (
-        "Make the target using exactly 4 of the 10 numbers. Use each number at most once. "
+        "Make the target using exactly 4 of the 10 numbers. A solution may or may not exist. "
+        "Use each number at most once. "
         "Use +, -, *, / and parentheses. Every intermediate result must be a positive whole number. "
         "Call check with your expression to test it. You have at most 40 tool calls. "
         "After an incorrect check, try another expression. Stop after a correct check. "
     )
     if allow_give_up:
-        instruction += "Some problems are impossible. You may call give_up to end without a solution. "
+        instruction += "You may call give_up to end without a solution. "
     return {
         "messages": [{"role": "system", "content": "You solve arithmetic puzzles using the available tools."},
                      {"role": "user", "content": instruction + f"\nNumbers: {task['numbers']}\nTarget: {task['target']}"}],
@@ -93,7 +94,7 @@ class CountdownEpisode:
         self.transcript.append({"name": name, "arguments": arguments, "feedback": feedback})
         return feedback
 
-    def finish(self):
+    def finish(self, *, capped=False):
         solvable = self.task["subsets"] > 0
         if self.outcome is None:
             self.outcome = "budget"
@@ -102,8 +103,9 @@ class CountdownEpisode:
         terminal = REWARD_SETTINGS["success"] if self.outcome == "success" else (
             REWARD_SETTINGS["impossible_give_up"] if self.outcome == "give_up" and not solvable
             else REWARD_SETTINGS["false_give_up"] if self.outcome == "give_up" else REWARD_SETTINGS["budget"])
-        return {"reward": terminal - TURN_COST * self.calls - INVALID_COST * self.invalid,
+        return {"reward": terminal - TURN_COST * self.calls - INVALID_COST * self.invalid
+                          - REWARD_SETTINGS["cap_cost"] * capped,
                 "terminal_reward": terminal, "solved": int(self.outcome == "success"),
                 "solvable": int(solvable), "gave_up": int(self.outcome == "give_up"),
                 "budget_exhausted": int(self.outcome == "budget"),
-                "calls": self.calls, "invalid": self.invalid}
+                "calls": self.calls, "invalid": self.invalid, "capped": int(capped)}

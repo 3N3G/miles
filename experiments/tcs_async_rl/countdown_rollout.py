@@ -94,7 +94,7 @@ async def generate(input):
             break
         update_sample_with_tool_responses(sample, [message], tokenizer=input.state.tokenizer)
         trace.append(message)
-    sample.reward = episode.finish()
+    sample.reward = episode.finish(capped=sample.status == Sample.Status.TRUNCATED)
     sample.metadata = {**metadata, "countdown_transcript": episode.transcript, "messages": trace,
                        "countdown_outcome": episode.outcome}
     if len(sample.loss_mask) != sample.response_length or len(sample.rollout_log_probs) != sample.response_length:

@@ -1,0 +1,20 @@
+{
+  "at_utc": "2026-11-29T09:04:29.849404+00:00",
+  "change": {
+    "cap_cost": {
+      "before": 0,
+      "after": 0.1
+    }
+  },
+  "evidence": {
+    "zero_call_token_cap_v2": -0.25,
+    "forty_valid_failed_checks": -0.33,
+    "zero_call_token_cap_v3": -0.35
+  },
+  "reason": "A cap without any attempted tool call should not earn more than forty valid checks. Keep the explicit per-call cost and add a cap penalty greater than40*0.002.",
+  "primary_metric_unchanged": "Solvable-task solve rate",
+  "countdown_training_updates_so_far": 0,
+  "preserved_v2_qualification": "574437 uses its frozen v2 source for software qualification only. Main scientific comparisons will use fresh weights and version3.",
+  "prompt_control": "Use the same statement about potential impossibility in every condition; vary only give_up availability and its instruction.",
+  "authority": "User delegated the Countdown reward setup and authorized prompt validation."
+}

@@ -24,7 +24,7 @@ def numeric_rows(samples):
         for turn in meta["countdown_transcript"]:
             if episode.step(turn["name"], turn["arguments"]) != turn["feedback"]:
                 raise ValueError("Recorded feedback differs from exact environment replay")
-        if episode.finish() != row["reward"] or episode.outcome != meta["countdown_outcome"]:
+        if episode.finish(capped=row["status"] == "truncated") != row["reward"] or episode.outcome != meta["countdown_outcome"]:
             raise ValueError("Recorded reward differs from exact transcript replay")
         if len(row["loss_mask"]) != row["response_length"] or len(row["rollout_log_probs"]) != row["response_length"]:
             raise ValueError("Countdown token, log-probability and loss-mask lengths differ")
