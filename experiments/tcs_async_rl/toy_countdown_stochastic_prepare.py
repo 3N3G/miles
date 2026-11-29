@@ -31,7 +31,8 @@ def replicated_validation(rows, replicas=4):
     return result
 
 
-def prepare(name, source_run, *, initial=False, profile='native', qualification=DEFAULT_QUALIFICATION):
+def prepare(name, source_run, *, initial=False, profile='native', qualification=DEFAULT_QUALIFICATION,
+            protected_selection=None):
     source = RUNS / source_run
     config = json.loads((source / 'approved-config.json').read_text())
     assert config['benchmark'] == 'countdown'
@@ -40,9 +41,15 @@ def prepare(name, source_run, *, initial=False, profile='native', qualification=
     proof = require_qualification(RUNS, config['model'], qualification) if profile == 'det-fp32' else None
     allow = config['condition'] == 'mixed-giveup'
     common = RUNS / f"toy-cd-4b-{'mixed-giveup' if allow else 'mixed'}-grpo-s1701-v3"
-    with (common / 'validation.jsonl').open() as stream:
-        rows = [json.loads(line) for line in stream]
-    assert len(rows) == 128 and len({row['metadata']['source_row'] for row in rows}) == 128
+    protected = None
+    if protected_selection is None:
+        with (common / 'validation.jsonl').open() as stream:
+            rows = [json.loads(line) for line in stream]
+        assert len(rows) == 128 and len({row['metadata']['source_row'] for row in rows}) == 128
+    else:
+        from experiments.tcs_async_rl.toy_countdown_protected import protected_validation
+
+        rows, protected = protected_validation(RUNS, source_run, selection=protected_selection)
     directory, config_path = RUNS / name, ROOT / f'{name}.json'
     if directory.exists() or config_path.exists():
         raise ValueError('Stochastic screens are immutable. Choose a fresh name.')
@@ -67,13 +74,19 @@ def prepare(name, source_run, *, initial=False, profile='native', qualification=
     config['shared'].update(maximum_optimizer_updates=1, seeds=[STOCHASTIC_SEED], rollout_seed=STOCHASTIC_SEED,
                             eval_temperature=1.0, eval_top_k=-1, eval_top_p=1.0, n_samples_per_eval_prompt=1)
     config['runtime_overrides']['save_interval']=1
-    config['partitions'].update(development_rows=512, unique_development_questions=128,
-                                unique_solvable_questions=96, unique_impossible_questions=32,
+    solvable = sum(row['metadata']['countdown_task']['subsets'] > 0 for row in rows)
+    config['partitions'].update(development_rows=4*len(rows), unique_development_questions=len(rows),
+                                unique_solvable_questions=solvable, unique_impossible_questions=len(rows)-solvable,
                                 independent_answers_per_question=4)
     config['stochastic_validation']={'source_policy': 'initial_hf' if initial else source_run,
-                                     'input_source': common.name, 'replicas': 4,
+                                     'input_source': common.name if protected is None else 'original_protected_union', 'replicas': 4,
                                      'profile': profile, 'qualification': proof,
-                                     'bootstrap_unit': '128 original question IDs,96 for solvable accuracy'}
+                                     'evaluation_set': 'development' if protected is None else 'protected',
+                                     'bootstrap_unit': 'Original question IDs, restricted to solvable questions for solve rate'}
+    if protected is not None:
+        config['stochastic_validation']['protected_provenance'] = protected
+        config['partitions'].pop('development_rows_per_band', None)
+        config['partitions'].update(evaluation_split='protected', impossible_development_rows=4*(len(rows)-solvable))
     if profile == 'det-fp32':
         apply_profile(config, COUNTDOWN_COMMON_PROFILE)
     directory.mkdir()
@@ -85,7 +98,7 @@ def prepare(name, source_run, *, initial=False, profile='native', qualification=
     (directory/'approved-config.json').write_bytes(config_path.read_bytes())
     write_json(directory/'input-provenance.json',{
         'source_policy':config['stochastic_validation']['source_policy'],
-        'common_validation_sha256':file_sha256(common/'validation.jsonl'),
+        'common_validation_sha256':file_sha256(common/'validation.jsonl') if protected is None else None,
         'replicated_validation_sha256':file_sha256(directory/'validation.jsonl'),
         'replica_ids_not_added_to_model_messages':True, 'zero_new_optimizer_updates':True})
     print(name,flush=True)
@@ -98,5 +111,7 @@ if __name__=='__main__':
     parser.add_argument('--initial',action='store_true')
     parser.add_argument('--profile',choices=('native','det-fp32'),default='det-fp32')
     parser.add_argument('--qualification',default=DEFAULT_QUALIFICATION)
+    parser.add_argument('--protected-selection',type=Path)
     args=parser.parse_args()
-    prepare(args.name,args.source_run,initial=args.initial,profile=args.profile,qualification=args.qualification)
+    prepare(args.name,args.source_run,initial=args.initial,profile=args.profile,qualification=args.qualification,
+            protected_selection=args.protected_selection)

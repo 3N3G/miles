@@ -29,7 +29,8 @@ class CountdownTimingTests(unittest.TestCase):
             (source/'train.jsonl').write_text('training-source\n')
             (source/'expected-prompt.txt').write_text('training-prompt')
             (common/'expected-prompt.txt').write_text('different-validation-source-prompt')
-            (common/'validation.jsonl').write_text(''.join(json.dumps({'metadata': {'source_row': str(i)}})+'\n'
+            (common/'validation.jsonl').write_text(''.join(json.dumps({'metadata': {'source_row': str(i),
+                                                         'countdown_task': {'subsets': int(i < 96)}}})+'\n'
                                                          for i in range(128)))
             with patch.object(staging, 'ROOT', configs), patch.object(staging, 'RUNS', root/'runs'):
                 staging.prepare('toy-stochastic-test', 'source', initial=True)

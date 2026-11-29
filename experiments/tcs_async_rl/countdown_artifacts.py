@@ -66,7 +66,7 @@ def summarize_rows(rows):
         searches.append({"unique_checks": len(set(checks)), "unique_valid_expressions": len(set(valid)),
                          "exact_repeated_check_fraction": (len(checks)-len(set(checks)))/len(checks) if checks else 0.0})
     metrics.update({"mean_"+key: statistics.mean(search[key] for search in searches) for key in searches[0]})
-    for band in ("b0_easy", "b1_4-7", "b2_2-3", "b3_1"):
+    for band in sorted({row['metadata']['countdown_task']['band'] for row in rows if row['reward']['solvable']}):
         band_rows = [row for row in rows if row["metadata"]["countdown_task"]["band"] == band]
         if band_rows:
             metrics[f"solve_rate_{band}"] = statistics.mean(row["reward"]["solved"] for row in band_rows)

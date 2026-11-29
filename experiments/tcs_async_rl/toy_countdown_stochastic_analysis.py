@@ -63,7 +63,9 @@ def summarize(directory):
             'give_up': statistics.mean(outcome['gave_up'] for _, outcome in values),
             'return': statistics.mean(outcome['reward'] for _, outcome in values),
             'cap': statistics.mean(outcome['capped'] for _, outcome in values)}
-    if len(questions) != 128 or sum(row['solvable'] for row in questions.values()) != 96:
+    counts = config['partitions']
+    if (len(questions) != counts['unique_development_questions']
+            or sum(row['solvable'] for row in questions.values()) != counts['unique_solvable_questions']):
         raise ValueError('Unique validation question counts changed')
     allow = {row['metadata']['allow_give_up'] for row in inputs}
     if len(allow) != 1:
@@ -77,8 +79,9 @@ def summarize(directory):
         source = directory.parent/protocol['source_policy']
         frozen = json.loads((source/'toy-finalization.json').read_text())
         training_seconds = allocation_clock(frozen['scheduler'], 'America/Chicago')[2]
-    return {'run': directory.name, 'source_policy': protocol['source_policy'],
-            'baseline_key': f"profile={profile};giveup={next(iter(allow))};fp32={fp32};backend={backend};det={deterministic}",
+    cohort = protocol.get('evaluation_set', 'development')
+    return {'run': directory.name, 'source_policy': protocol['source_policy'], 'evaluation_set': cohort,
+            'baseline_key': f"set={cohort};profile={profile};giveup={next(iter(allow))};fp32={fp32};backend={backend};det={deterministic}",
             'source_training_seconds': training_seconds, 'questions': questions,
             'answers': len(inputs), 'unique_questions': len(questions), 'replicas': protocol['replicas'],
             'screen_allocated_seconds': allocation_clock(final['scheduler'], 'America/Chicago')[2],
