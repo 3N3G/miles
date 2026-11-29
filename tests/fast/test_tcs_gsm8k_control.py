@@ -20,9 +20,23 @@ from experiments.tcs_async_rl.gsm8k_wandb import acknowledge_evaluations, publis
 from experiments.tcs_async_rl.native_metrics import read_native_metrics
 from experiments.tcs_async_rl.gsm8k_results import analyze, paired_accuracy
 from experiments.tcs_async_rl.toy_finalize import check_source
+from experiments.tcs_async_rl.toy_finalize_inference import verify_zero_updates
 
 
 class GsmControlTests(unittest.TestCase):
+    def test_inference_finalizer_rejects_even_an_unpublished_optimizer_step(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name)
+            (root/'events').mkdir()
+            (root/'control-complete.json').write_text(json.dumps(
+                {'completed':True,'evaluation_only':True,'optimizer_updates':0,'uninformative':False}))
+            with patch('experiments.tcs_async_rl.toy_finalize_inference.read_native_metrics',return_value=[]):
+                verify_zero_updates(root)
+                (root/'events/actor.jsonl').write_text(json.dumps(
+                    {'type':'metric','rollout_id':0,'metrics':{'train/pg_loss':.1}})+'\n')
+                with self.assertRaisesRegex(ValueError,'optimizer metric'):
+                    verify_zero_updates(root)
+
     def test_toy_finalization_requires_checkpoint_boundary_and_all_source_traces(self):
         source={'latest_iteration':3,'checkpoint_files':{'weights.distcp':100},
                 'traces':{'evaluations/baseline.jsonl.gz':42,'rollout_data/rollout-0.jsonl.gz':60}}

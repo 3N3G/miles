@@ -1,0 +1,129 @@
+"""Verify zero-update toy probes, including actual checkpoint reload comparisons."""
+
+import argparse
+import gzip
+import hashlib
+import json
+import shlex
+import subprocess
+from pathlib import Path
+
+from experiments.tcs_async_rl.gsm8k_artifacts import write_json
+from experiments.tcs_async_rl.native_metrics import read_native_metrics
+from experiments.tcs_async_rl.rl_archive import archive_snapshot, read_index
+from experiments.tcs_async_rl.rl_artifacts import file_sha256
+from experiments.tcs_async_rl.rl_job_state import record
+from experiments.tcs_async_rl.watch_group import remote_state
+
+
+def verify_zero_updates(directory):
+    complete = json.loads((directory / "control-complete.json").read_text())
+    if (not complete.get("completed") or not complete.get("evaluation_only")
+            or complete["optimizer_updates"] != 0 or complete["uninformative"]):
+        raise ValueError("Require an explicitly completed zero-update evaluation")
+    for path in (directory / "events").glob("*.jsonl"):
+        for line in path.open():
+            row = json.loads(line)
+            if row.get("type") == "metric" and "train/pg_loss" in row.get("metrics", {}):
+                raise ValueError("Inference-only job contains a native optimizer metric")
+    if read_native_metrics(directory, allow_pending=True, require_publication=True):
+        raise ValueError("Inference-only job contains published optimizer updates")
+
+
+def source_trace_inventory(remote_run):
+    code = """import json
+from pathlib import Path
+root=Path(REMOTE_RUN)
+print(json.dumps({str(p.relative_to(root)):p.stat().st_size
+    for folder in ('rollout_data','evaluations') for p in (root/folder).rglob('*.gz')
+    if p.is_file() and not p.is_symlink()}))
+""".replace("REMOTE_RUN", repr(remote_run))
+    return json.loads(subprocess.check_output(
+        ["ssh", "amd", "python3 -c " + shlex.quote(code)], text=True, timeout=60))
+
+
+def read_trace(directory, name):
+    entry = read_index(directory)[name]
+    target = directory / "archive-readbacks" / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    submission = json.loads((directory / "submission.json").read_text())
+    subprocess.run(["rsync", "-a", f"amd:{submission['remote_run']}/{name}", str(target)],
+                   check=True, timeout=60)
+    if target.stat().st_size != entry["bytes"] or file_sha256(target) != entry["sha256"]:
+        raise ValueError("Source trace differs from its immutable verified archive")
+    with gzip.open(target, "rt") as stream:
+        rows = [json.loads(line) for line in stream]
+    target.unlink()  # The immutable verified copy and AMD original remain.
+    return rows
+
+
+def checksum_events(directory):
+    rows = [json.loads(line) for line in (directory / "events/main.jsonl").open()]
+    return [row for row in rows if row["type"] == "inference_engine_weight_checksum"]
+
+
+def compare_reload(directory, source):
+    original = directory.parent / source["run"]
+    old = next(row for row in checksum_events(original) if row["rollout_id"] == source["checkpoint_iteration"])
+    new = checksum_events(directory)[0]
+    if old["engine_checksums"] != new["engine_checksums"]:
+        raise ValueError("Reloaded weights differ from the source's published policy")
+    old_summary = json.loads((original / f"evaluations/updates-{source['checkpoint_iteration']+1:06d}.json").read_text())
+    old_rows = read_trace(original, old_summary["responses"])
+    new_rows = read_trace(directory, "evaluations/baseline.jsonl.gz")
+    by_key = lambda rows: {str(row["metadata"]["source_row"]): row for row in rows}
+    a, b = by_key(old_rows), by_key(new_rows)
+    if len(a) != len(old_rows) or len(b) != len(new_rows) or a.keys() != b.keys():
+        raise ValueError("Reload comparison has changed or duplicate question IDs")
+    changed = [key for key in a if (a[key]["tokens"] != b[key]["tokens"]
+               or a[key]["reward"] != b[key]["reward"] or a[key]["response"] != b[key]["response"])]
+    if changed:
+        raise ValueError(f"Reload differs on {len(changed)}/{len(a)} greedy responses")
+    return {"source": source, "exact_matching_questions": len(a), "all_tokens_and_rewards_equal": True,
+            "published_weight_checksums_equal": True,
+            "published_weight_digest": hashlib.sha256(json.dumps(old["engine_checksums"], sort_keys=True).encode()).hexdigest()}
+
+
+def finalize(directory):
+    config = json.loads((directory / "approved-config.json").read_text())
+    if not config.get("evaluation_only"):
+        raise ValueError("Configuration does not declare an inference-only probe")
+    verify_zero_updates(directory)
+    submission = json.loads((directory / "submission.json").read_text())
+    scheduler = remote_state(submission["job_id"])
+    monitor = json.loads((directory / "monitor-complete.json").read_text())
+    if scheduler["state"] != "COMPLETED" or scheduler["exit_code"] != "0:0" or monitor["remaining_trace_files"]:
+        raise ValueError("Require successful terminal scheduler state and a fully drained observer")
+    traces, archived = source_trace_inventory(submission["remote_run"]), read_index(directory)
+    if not traces or any(name not in archived or archived[name]["bytes"] != size for name, size in traces.items()):
+        raise ValueError("Source inference traces lack complete immutable coverage")
+    summary = json.loads((directory / "evaluations/baseline.json").read_text())
+    result = {"run": directory.name, "job_id": submission["job_id"], "scheduler": scheduler,
+              "optimizer_updates": 0, "evaluation_only": True,
+              "coverage": {"all_source_traces_covered": True, "remote_trace_files": len(traces),
+                           "remote_trace_bytes": sum(traces.values())},
+              "evaluation": {key: value for key, value in summary.items() if key not in ("scores", "outcomes")},
+              "wandb": {"training_rows_expected": 0, "reason": "No optimizer update occurred"}}
+    if config.get("evaluation_source"):
+        result["reload"] = compare_reload(directory, config["evaluation_source"])
+    write_json(directory / "toy-inference-finalization.json", result)
+    publication = archive_snapshot(directory)
+    write_json(directory / "final-publication.json", publication)
+    repo = Path(__file__).resolve().parents[2]
+    evidence = Path("experiments/tcs_async_rl/evidence/toy_trials") / f"{directory.name}.json"
+    write_json(repo / evidence, {**result, "hf": publication})
+    subprocess.run(["git", "add", str(evidence)], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "--only", "-m", f"Verify zero-update inference for {directory.name}",
+                    "--", str(evidence)], cwd=repo, check=True)
+    record(repo, {"job_id": submission["job_id"], "status": "COMPLETED", "run": directory.name,
+                  "optimizer_updates": 0, "hf": publication, "evidence": str(evidence)},
+           summary=f"Verified {directory.name}: zero updates and every source inference trace archived",
+           next_action="Continue the authorized toy exploration and inspect actual solves.")
+    print(json.dumps({"run": directory.name, "evaluation": result["evaluation"], "reload": result.get("reload"),
+                      "hf": publication}), flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--directory", type=Path, required=True)
+    finalize(parser.parse_args().directory)
