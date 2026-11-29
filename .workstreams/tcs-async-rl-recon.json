@@ -5388,15 +5388,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-gsm-cispo-overfit64-s1701-v1 as575932 within the eight-GPU window",
       "revision": 557
+    },
+    {
+      "id": "234d68f7-9d09-40e9-b461-be3c22a60043",
+      "at": "2026-11-29T11:59:28.424380Z",
+      "actor": "codex",
+      "summary": "Prepared1024 fresh small-target Countdown training tasks and128 development tasks, all protected pairs excluded",
+      "revision": 558
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-gsm-cispo-overfit64-s1701-v1 as575932 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "Prepared1024 fresh small-target Countdown training tasks and128 development tasks, all protected pairs excluded",
+  "nextAction": "Screen actual solve signal before training this easier distribution.",
   "owner": "Codex",
-  "revision": 557,
-  "updatedAt": "2026-11-29T11:55:18.358423Z"
+  "revision": 558,
+  "updatedAt": "2026-11-29T11:59:28.424380Z"
 }
