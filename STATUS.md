@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Claimed12-hour toy-RL exploration. Reading Countdown generator/verifier and GPU availability. Existing eval sets remain excluded from training. Jobs: hpcfund/563768 COMPLETED; hpcfund/562347 FAILED
-  Next: Write the delegated experiment plan and reward protocol, generate fresh overlap-free data, qualify one-GPU runtime and launch matched loss/batch comparisons.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fresh Countdown generation started; one-GPU matched-loss qualification submitted as574147 Jobs: hpcfund/574147 SUBMITTED; hpcfund/563768 COMPLETED
+  Next: Supervise qualification and implement exact multi-turn Countdown rewards and diagnostics.
 
 ## Next / blocked
 
