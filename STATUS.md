@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): MI300 Torch probe completed in7s: neither library mode supports basic kernels. Training remains on MI350. Jobs: hpcfund/574347 COMPLETED; hpcfund/574543 SUBMITTED
-  Next: Supervise the running GSM8K pair, import Countdown tokenization/throughput qualification, and preserve all terminal artifacts.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Runtime qualification fully finalized:4 updates, checkpoint metadata,375 W&B scalars and48 HF artifacts verified Jobs: hpcfund/574147 COMPLETED; hpcfund/574347 COMPLETED
+  Next: Supervise both matched GSM8K runs and the running Countdown qualifier. Keep success rates separate from shaped rewards.
 
 ## Next / blocked
 
