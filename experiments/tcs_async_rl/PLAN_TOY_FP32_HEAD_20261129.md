@@ -1,0 +1,11 @@
+# Test projection precision and model-only policy reload
+
+The learned-policy reload restored every inference-engine parameter checksum exactly. All256 correctness judgments matched. Nine response token sequences differed, so the original strict token-reproducibility diagnostic failed. Parameter preservation and bitwise generation reproducibility are separate claims. The inherited-history reporting error is repaired and explicitly annotated in W&B without resending rows.
+
+Test SGLang's enable_fp32_lm_head on the same pinned0.5B model, qualified deterministic Triton attention and existing development questions. The installed logits_processor.py uses torch.mm with FP32 output for BF16 inputs when this flag is enabled. It changes projection arithmetic, not stored model parameters. This does not enable a FP32 training head. Do not claim it fixes the observed variation before measuring.
+
+First run a fresh four-update GRPO software qualification with the existing7217 training questions,32x8 batch,1e-6 rate, reward, caps and seed1701. Enable only that inference precision flag as a numerical change. Also save a model-only distributed checkpoint using no_save_optim=True. Checkpoint retention is a storage change. Measure actual bytes and do not interpret four updates as learning evidence.
+
+Then load its actual iteration3 checkpoint in a fresh zero-update inference allocation. Keep the same FP32 projection flag, deterministic backend, seed and256 questions. Use finetune=False, no_load_optim/no_load_rng=True and reset_rollout_state=True. Require exact parameter-checksum agreement and compare every complete token sequence and numerical verdict with the source's final evaluation. Preserve any mismatch as a failed strict diagnostic. Exclude inherited event rows by their source boundary and pre-submission timestamps.
+
+Each allocation requests at most20 minutes on one MI350. Submit the reload only after the source finishes. Keep the original twelve-hour deadline and eight-reservation cap. No held-out test or protected Countdown inference occurs. Preserve old precision settings and results. Verify actual scheduler state, raw outputs, checkpoints, W&B and private HF artifacts. Exact optimizer continuation is not tested because model-only checkpoints omit optimizer moments.
