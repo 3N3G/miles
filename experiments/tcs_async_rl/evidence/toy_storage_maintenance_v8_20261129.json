@@ -1,0 +1,11 @@
+{
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/5065b51fd18af46463d7b8f5eccac54303d8c688",
+    "verified_files": 1,
+    "verified_bytes": 4273,
+    "verified": true
+  },
+  "evicted_bytes": 100660308,
+  "files": 12,
+  "scope": "Only duplicate inherited main events from finalized learned-policy cold checks of the original long GSM runs. All original training and initial-reference checksum events remain local."
+}

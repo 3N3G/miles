@@ -1,0 +1,20 @@
+{
+  "training_analysis": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/e0609b4dbc2ef4e6f279e3d8ee67502c6434bfb6",
+    "verified_files": 56,
+    "verified_bytes": 4295381,
+    "verified": true
+  },
+  "numerical_failure_audit": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/b2f4d53614f1f42feb61330498009c2417d54adf",
+    "verified_files": 2,
+    "verified_bytes": 1272425,
+    "verified": true
+  },
+  "completed_training_sources": 8,
+  "optimizer_updates": 171,
+  "accepted_training_answers": 10944,
+  "all_sources_fully_finalized": true,
+  "protected_model_inference": false,
+  "learning_comparison_qualified": false
+}
