@@ -1,0 +1,279 @@
+{
+  "run": "toy-cd-4b-det-fp32-probe-s1702-v2",
+  "job_id": "577103",
+  "scheduler": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:13:53",
+    "start_cluster_time": "2026-11-29T10:52:53",
+    "end_cluster_time": "2026-11-29T11:06:46"
+  },
+  "optimizer_updates": 0,
+  "evaluation_only": true,
+  "coverage": {
+    "all_source_traces_covered": true,
+    "remote_trace_files": 1,
+    "remote_trace_bytes": 7546006
+  },
+  "evaluation": {
+    "optimizer_updates": 0,
+    "rollout_id": 0,
+    "answers": 96,
+    "correct": 36,
+    "accuracy": 0.375,
+    "capped_fraction": 0.625,
+    "mean_response_tokens": 10752.583333333334,
+    "metrics": {
+      "solvable_questions": 96,
+      "impossible_questions": 0,
+      "solvable_solve_rate": 0.375,
+      "impossible_give_up_rate": 0.0,
+      "false_give_up_rate": 0,
+      "mixed_terminal_accuracy": 0.375,
+      "mean_shaped_return": -0.09741666666666667,
+      "mean_tool_calls": 0.7395833333333334,
+      "mean_invalid_calls": 0.21875,
+      "budget_exhausted_fraction": 0.625,
+      "mean_assistant_tokens": 10739.604166666666,
+      "mean_unique_checks": 0.7395833333333334,
+      "mean_unique_valid_expressions": 0.5208333333333334,
+      "mean_exact_repeated_check_fraction": 0.0,
+      "solve_rate_b0_easy": 0.5833333333333334,
+      "solve_rate_b1_4-7": 0.4583333333333333,
+      "solve_rate_b2_2-3": 0.3333333333333333,
+      "solve_rate_b3_1": 0.125
+    },
+    "responses": "evaluations/baseline.jsonl.gz",
+    "sha256": "3f81ce57c5d28de4e8e1fee1d31464e813b70c37cdec327bbf3b1a5f11a17502"
+  },
+  "wandb": {
+    "training_rows_expected": 0,
+    "reason": "No optimizer update occurred"
+  },
+  "replay": {
+    "exact_replayed_trajectories": 96,
+    "recomputed": {
+      "answers": 96,
+      "correct": 36,
+      "accuracy": 0.375,
+      "capped_fraction": 0.625,
+      "mean_response_tokens": 10752.583333333334,
+      "metrics": {
+        "solvable_questions": 96,
+        "impossible_questions": 0,
+        "solvable_solve_rate": 0.375,
+        "impossible_give_up_rate": 0.0,
+        "false_give_up_rate": 0,
+        "mixed_terminal_accuracy": 0.375,
+        "mean_shaped_return": -0.09741666666666667,
+        "mean_tool_calls": 0.7395833333333334,
+        "mean_invalid_calls": 0.21875,
+        "budget_exhausted_fraction": 0.625,
+        "mean_assistant_tokens": 10739.604166666666,
+        "mean_unique_checks": 0.7395833333333334,
+        "mean_unique_valid_expressions": 0.5208333333333334,
+        "mean_exact_repeated_check_fraction": 0.0,
+        "solve_rate_b0_easy": 0.5833333333333334,
+        "solve_rate_b1_4-7": 0.4583333333333333,
+        "solve_rate_b2_2-3": 0.3333333333333333,
+        "solve_rate_b3_1": 0.125
+      }
+    },
+    "raw_examples": "audited-raw-examples.json"
+  },
+  "independent_arithmetic": {
+    "trace": "evaluations/baseline.jsonl.gz",
+    "answers": 96,
+    "solves": 36,
+    "independent_arithmetic_and_model_action_passed": true,
+    "uses_original_evaluator": false,
+    "verified_solves": [
+      {
+        "id": "cd_fresh_101_5929",
+        "expression": "81 * (40 + 35 + 24)",
+        "value": 8019
+      },
+      {
+        "id": "cd_fresh_101_4710",
+        "expression": "38 * (64 - (45 - 37))",
+        "value": 2128
+      },
+      {
+        "id": "cd_fresh_101_3467",
+        "expression": "62 * (17 + 19) + 16",
+        "value": 2248
+      },
+      {
+        "id": "cd_fresh_101_2233",
+        "expression": "34 * (37 - (86 - 81))",
+        "value": 1088
+      },
+      {
+        "id": "cd_fresh_101_5269",
+        "expression": "72 * 14 + 71 + 64",
+        "value": 1143
+      },
+      {
+        "id": "cd_fresh_101_1135",
+        "expression": "19 * 20 * (56 / 8)",
+        "value": 2660
+      },
+      {
+        "id": "cd_fresh_101_29",
+        "expression": "(64 + 21) * (54 - 37)",
+        "value": 1445
+      },
+      {
+        "id": "cd_fresh_101_3010",
+        "expression": "(36 + 32) * 35 + 52",
+        "value": 2432
+      },
+      {
+        "id": "cd_fresh_101_8956",
+        "expression": "28 * 71 - 4 / 2",
+        "value": 1986
+      },
+      {
+        "id": "cd_fresh_101_8298",
+        "expression": "69 * (66 + 54 + 3)",
+        "value": 8487
+      },
+      {
+        "id": "cd_fresh_101_871",
+        "expression": "(88 - (41 - 29)) * 80",
+        "value": 6080
+      },
+      {
+        "id": "cd_fresh_101_8904",
+        "expression": "87 * 15 - 34 - 42",
+        "value": 1229
+      },
+      {
+        "id": "cd_fresh_101_1834",
+        "expression": "84 * 44 - (22 + 78)",
+        "value": 3596
+      },
+      {
+        "id": "cd_fresh_101_3924",
+        "expression": "92 * 13 - (68 + 20)",
+        "value": 1108
+      },
+      {
+        "id": "cd_fresh_101_4909",
+        "expression": "79 * 43 - (74 - 54)",
+        "value": 3377
+      },
+      {
+        "id": "cd_fresh_101_8104",
+        "expression": "78 * 59 - 7 * 11",
+        "value": 4525
+      },
+      {
+        "id": "cd_fresh_101_1320",
+        "expression": "91 * (35 + 29) - 51",
+        "value": 5773
+      },
+      {
+        "id": "cd_fresh_101_2699",
+        "expression": "85 * 38 + 60 + 24",
+        "value": 3314
+      },
+      {
+        "id": "cd_fresh_101_3663",
+        "expression": "56 * 86 + 60 - 45",
+        "value": 4831
+      },
+      {
+        "id": "cd_fresh_101_7703",
+        "expression": "36 * 13 * (57 - 40)",
+        "value": 7956
+      },
+      {
+        "id": "cd_fresh_101_5550",
+        "expression": "44 * (34 + 23) - 22",
+        "value": 2486
+      },
+      {
+        "id": "cd_fresh_101_8137",
+        "expression": "88 * 69 + 43 + 18",
+        "value": 6133
+      },
+      {
+        "id": "cd_fresh_101_2309",
+        "expression": "86 * (68 + 44) + 38",
+        "value": 9670
+      },
+      {
+        "id": "cd_fresh_101_2369",
+        "expression": "23 * (49 + 27 - 15)",
+        "value": 1403
+      },
+      {
+        "id": "cd_fresh_101_4514",
+        "expression": "87 * 18 - 27 - 36",
+        "value": 1503
+      },
+      {
+        "id": "cd_fresh_101_7093",
+        "expression": "55 * 28 - (22 + 18)",
+        "value": 1500
+      },
+      {
+        "id": "cd_fresh_101_6388",
+        "expression": "(72 - 37) * (52 - 20)",
+        "value": 1120
+      },
+      {
+        "id": "cd_fresh_101_8553",
+        "expression": "(96 - 65) * (85 - 29)",
+        "value": 1736
+      },
+      {
+        "id": "cd_fresh_101_2312",
+        "expression": "78 * 19 + 45 - 12",
+        "value": 1515
+      },
+      {
+        "id": "cd_fresh_101_4543",
+        "expression": "93 * (78 + 22) - 60",
+        "value": 9240
+      },
+      {
+        "id": "cd_fresh_101_4253",
+        "expression": "78 * 67 + 50 - 34",
+        "value": 5242
+      },
+      {
+        "id": "cd_fresh_101_218",
+        "expression": "(98 + 93) * 12 - 38",
+        "value": 2254
+      },
+      {
+        "id": "cd_fresh_101_1055",
+        "expression": "54 * (53 + 47 + 11)",
+        "value": 5994
+      },
+      {
+        "id": "cd_fresh_101_4250",
+        "expression": "72 * 74 - (84 - 65)",
+        "value": 5309
+      },
+      {
+        "id": "cd_fresh_101_3492",
+        "expression": "85 * (64 - 14) + 48",
+        "value": 4298
+      },
+      {
+        "id": "cd_fresh_101_6316",
+        "expression": "82 * (65 + 5) + 18",
+        "value": 5758
+      }
+    ]
+  },
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/a5ebbb7635d446bbd4b3fcd428d3f2bd6d3ed1ab",
+    "verified_files": 40,
+    "verified_bytes": 10409657,
+    "verified": true
+  }
+}
