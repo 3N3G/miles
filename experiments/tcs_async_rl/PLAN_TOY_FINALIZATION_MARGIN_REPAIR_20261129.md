@@ -1,0 +1,9 @@
+# Reserve enough time for final evaluation
+
+At16:23 UTC, live Countdown logs show warm greedy evaluations taking5–8 minutes. Solvable GRPO's recent evaluations took341,364,305 and350 seconds. Mixed/give-up CISPO took464 and485 seconds. The submitted two-hour main jobs reserve only300 seconds for saving and final evaluation. A request can also wait for an in-flight evaluation and another optimizer batch. Five minutes cannot cover this measured work.
+
+Preserve all submitted configurations and allocations. Expand the operational finalization reserve to1200 seconds for the six current4B main jobs. Use the existing `checkpoint-request` sentinel, which synchronously saves and publishes weights at the next completed optimizer boundary. The driver then runs any missing final evaluation. Do not kill or interrupt a batch. Verify the exact current-session Slurm comment before each request. Record actual request time, scheduler state and final optimizer count. Request once the allocation has at most20 minutes left. Solvable GRPO is already near this threshold, so act immediately.
+
+This repair shortens the training portion of an allocation to protect its required output. It does not change data, prompts, rewards, learning settings, token budgets or held-out use. Report actual allocated time and optimizer updates. Do not label these runs full120-minute training runs. A measured allocation includes initialization, generation, training, periodic evaluations, saving and final evaluation.
+
+Prepare fresh v5 standardization controls from the unsubmitted v4 inputs, changing only the same1200-second reserve and run identity. Preserve v4. All other longer4B training controls must use an adequate reserve before submission. Prioritize the reliable common measurement pipeline and final protected comparison over optional two-hour head controls. No allocation extension or compute-window extension.
