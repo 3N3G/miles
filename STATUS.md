@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Requested safe checkpoint for576965 with measured evaluation time reserved Jobs: hpcfund/576965 RUNNING; hpcfund/576957 RUNNING
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Requested safe checkpoint for576974 with measured evaluation time reserved Jobs: hpcfund/576974 RUNNING; hpcfund/576965 RUNNING
   Next: Watch final checkpoint publication, final evaluation and terminal archive.
 
 ## Next / blocked
