@@ -29,6 +29,7 @@ def summarize(directory):
     paired.pop("bonferroni_two_comparisons_p")
     native = read_native_metrics(directory, allow_pending=True, require_publication=True)
     return {"trial": directory.name, "arm": resolved["arm"], "seed": config["seed"],
+            "evaluation_overlaps_training": config["partitions"].get("evaluation_overlaps_training", False),
             "allocated_seconds": seconds, "optimizer_updates": frozen["optimizer_updates"],
             "learning_rate": config["shared"]["lr"], "paired": paired,
             "curve": [{k: v for k, v in point.items() if k != "scores"} for point in points],
@@ -57,9 +58,13 @@ def plots(rows, output):
 
     colors = {"reference": "#0072B2", "cispo": "#D55E00"}
     labels = {"reference": "GRPO", "cispo": "CISPO"}
+    overlap = {row.get("evaluation_overlaps_training", False) for row in rows}
+    if len(overlap) != 1:
+        raise ValueError("Plot training-subset accuracy separately from development accuracy")
+    accuracy_label = "Training-subset exact accuracy (%)" if overlap == {True} else "Development exact accuracy (%)"
     plt.rcParams.update({"font.size": 12, "axes.spines.top": False, "axes.spines.right": False})
     for name, key, ylabel in [
-        ("accuracy-time", None, "Development exact accuracy (%)"),
+        ("accuracy-time", None, accuracy_label),
         ("entropy-updates", "train/full_policy_entropy", "Policy entropy (nats/token)"),
         ("reference-kl-updates", "train/kl_loss", "Reference KL estimate (nats/token)"),
     ]:
