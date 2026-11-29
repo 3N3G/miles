@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-cispo-long-s1703-v1 as576544 within the eight-GPU window Jobs: hpcfund/576544 SUBMITTED; hpcfund/576543 SUBMITTED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Reclaimed251449690 VM bytes from25 verified completed log copies; AMD and HF originals retained Jobs: hpcfund/576544 SUBMITTED; hpcfund/576543 SUBMITTED
+  Next: Continue bounded monitoring of the replicated toy runs.
 
 ## Next / blocked
 
