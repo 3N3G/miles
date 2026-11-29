@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "574981",
+      "cluster": "hpcfund",
+      "status": "RUNNING"
+    },
+    {
       "id": "574980",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1109,11 +1114,6 @@
       "id": "574250",
       "cluster": "hpcfund",
       "status": "COMPLETED"
-    },
-    {
-      "id": "574981",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
     },
     {
       "id": "574147",
@@ -5103,15 +5103,22 @@
       "actor": "codex",
       "summary": "Fully finalized toy-gsm-grpo-lr1e5-s1701-v1: 59 updates and every source trace verified",
       "revision": 527
+    },
+    {
+      "id": "b89eae40-74e8-4361-bdb1-67507c6ec406",
+      "at": "2026-11-29T10:34:57.203535Z",
+      "actor": "codex",
+      "summary": "Requested clean checkpoint stop for higher-rate CISPO after65.6% to32.4% development degradation",
+      "revision": 528
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Fully finalized toy-gsm-grpo-lr1e5-s1701-v1: 59 updates and every source trace verified",
-  "nextAction": "Continue the authorized toy comparisons within the original deadline and GPU cap.",
+  "summary": "Requested clean checkpoint stop for higher-rate CISPO after65.6% to32.4% development degradation",
+  "nextAction": "Verify both saved adverse-quality endpoints. Continue the original-rate long trials and Countdown qualifications.",
   "owner": "Codex",
-  "revision": 527,
-  "updatedAt": "2026-11-29T10:33:27.696431Z"
+  "revision": 528,
+  "updatedAt": "2026-11-29T10:34:57.203535Z"
 }
