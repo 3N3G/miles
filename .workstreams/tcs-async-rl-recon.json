@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576975",
+      "cluster": "hpcfund",
+      "status": "RUNNING"
+    },
+    {
       "id": "577091",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -1109,11 +1114,6 @@
       "id": "576541",
       "cluster": "hpcfund",
       "status": "COMPLETED"
-    },
-    {
-      "id": "576975",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
     },
     {
       "id": "576923",
@@ -6178,15 +6178,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-cd-4b-solvable-std-cispo-s1701-v5 as577091 within the eight-GPU window",
       "revision": 647
+    },
+    {
+      "id": "dcb7a970-024d-4b94-b10c-05de90e96fd7",
+      "at": "2026-11-29T16:42:31.134041Z",
+      "actor": "codex",
+      "summary": "Requested safe checkpoint for576975 with measured evaluation time reserved",
+      "revision": 648
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-cd-4b-solvable-std-cispo-s1701-v5 as577091 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "Requested safe checkpoint for576975 with measured evaluation time reserved",
+  "nextAction": "Watch final checkpoint publication, final evaluation and terminal archive.",
   "owner": "Codex",
-  "revision": 647,
-  "updatedAt": "2026-11-29T16:40:03.715801Z"
+  "revision": 648,
+  "updatedAt": "2026-11-29T16:42:31.134041Z"
 }
