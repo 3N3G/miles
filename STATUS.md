@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Validated Countdown cap penalty on1152 saved trajectories; historical rewards replay exactly Jobs: hpcfund/575975 SUBMITTED; hpcfund/575932 SUBMITTED
-  Next: Inspect the small-target probe, then freeze matched version4 training settings before submission.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-fp32head-qualification-v1 as576071 within the eight-GPU window Jobs: hpcfund/576071 SUBMITTED; hpcfund/575975 SUBMITTED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 

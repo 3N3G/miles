@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576071",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "575975",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -5414,15 +5419,22 @@
       "actor": "codex",
       "summary": "Validated Countdown cap penalty on1152 saved trajectories; historical rewards replay exactly",
       "revision": 560
+    },
+    {
+      "id": "003ee760-aa15-46ad-b91a-bd4c367fa96c",
+      "at": "2026-11-29T12:12:13.659507Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-gsm-fp32head-qualification-v1 as576071 within the eight-GPU window",
+      "revision": 561
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Validated Countdown cap penalty on1152 saved trajectories; historical rewards replay exactly",
-  "nextAction": "Inspect the small-target probe, then freeze matched version4 training settings before submission.",
+  "summary": "Submitted planned toy trialtoy-gsm-fp32head-qualification-v1 as576071 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 560,
-  "updatedAt": "2026-11-29T12:07:42.225131Z"
+  "revision": 561,
+  "updatedAt": "2026-11-29T12:12:13.659507Z"
 }
