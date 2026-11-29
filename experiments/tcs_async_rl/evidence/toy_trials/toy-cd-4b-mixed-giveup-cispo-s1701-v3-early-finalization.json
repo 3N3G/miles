@@ -1,0 +1,10 @@
+{
+  "job_id": "576975",
+  "run": "toy-cd-4b-mixed-giveup-cispo-s1701-v3",
+  "checked_at_utc": "2026-11-29T16:42:30.950957+00:00",
+  "state": "RUNNING",
+  "requested": true,
+  "remaining_seconds": 1197.049043,
+  "reserve_seconds": 1200,
+  "reason": "Measured5-8minute final evaluation exceeds original5minute reserve."
+}
