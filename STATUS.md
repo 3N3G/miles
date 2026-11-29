@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Three-minute MI300 Torch library probe574347 submitted after zero-update training qualification failure Jobs: hpcfund/574347 SUBMITTED; hpcfund/574325 FAILED
-  Next: Inspect both library modes and keep training off MI300 unless basic forward/backward kernels pass.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Confirmed zero-allocation cancellation of own trial574343: Parent MI300 runtime failed before inference Jobs: hpcfund/574343 CANCELLED; hpcfund/574347 SUBMITTED
+  Next: Inspect the three-minute Torch probe, then run the fresh reward-v2 Countdown qualification on qualified hardware.
 
 ## Next / blocked
 
