@@ -1,0 +1,773 @@
+{
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/ca9d94f31d88e90d008afb0f7051562a81c9c432",
+    "verified_files": 9,
+    "verified_bytes": 1303931,
+    "verified": true
+  },
+  "baseline_correct": 173,
+  "contrasts": [
+    {
+      "name": "Token minus response averaging, GRPO",
+      "seed_summary": {
+        "seeds": 3,
+        "individual_changes": [
+          -0.015625,
+          0.03515625,
+          -0.00390625
+        ],
+        "mean_change": 0.005208333333333333,
+        "observed_seed_bootstrap_95_interval": [
+          -0.015625,
+          0.03515625
+        ],
+        "limit": "Resamples only the observed training seeds. Few seeds and inference variation limit precision."
+      },
+      "question_summary": {
+        "questions": 256,
+        "before_mean": 0.7135416666666666,
+        "after_mean": 0.71875,
+        "change": 0.005208333333333331,
+        "paired_question_bootstrap_95_interval": [
+          -0.024739583333333336,
+          0.03515625
+        ],
+        "bootstrap_seed": 20261129,
+        "resamples": 10000,
+        "uncertainty_unit": "Original questions, averaged across three observed training seeds. No unseen-seed uncertainty."
+      },
+      "seed_sign_permutation_p": 1.0,
+      "holm_four_contrasts_p": 1
+    },
+    {
+      "name": "Token minus response averaging, CISPO",
+      "seed_summary": {
+        "seeds": 3,
+        "individual_changes": [
+          0.02734375,
+          0.01171875,
+          -0.03125
+        ],
+        "mean_change": 0.0026041666666666665,
+        "observed_seed_bootstrap_95_interval": [
+          -0.03125,
+          0.02734375
+        ],
+        "limit": "Resamples only the observed training seeds. Few seeds and inference variation limit precision."
+      },
+      "question_summary": {
+        "questions": 256,
+        "before_mean": 0.72265625,
+        "after_mean": 0.7252604166666666,
+        "change": 0.002604166666666666,
+        "paired_question_bootstrap_95_interval": [
+          -0.028645833333333336,
+          0.03385416666666667
+        ],
+        "bootstrap_seed": 20261129,
+        "resamples": 10000,
+        "uncertainty_unit": "Original questions, averaged across three observed training seeds. No unseen-seed uncertainty."
+      },
+      "seed_sign_permutation_p": 1.0,
+      "holm_four_contrasts_p": 1
+    },
+    {
+      "name": "CISPO minus GRPO, response averaging",
+      "seed_summary": {
+        "seeds": 3,
+        "individual_changes": [
+          -0.015625,
+          0.02734375,
+          0.015625
+        ],
+        "mean_change": 0.009114583333333334,
+        "observed_seed_bootstrap_95_interval": [
+          -0.015625,
+          0.02734375
+        ],
+        "limit": "Resamples only the observed training seeds. Few seeds and inference variation limit precision."
+      },
+      "question_summary": {
+        "questions": 256,
+        "before_mean": 0.7135416666666666,
+        "after_mean": 0.72265625,
+        "change": 0.009114583333333332,
+        "paired_question_bootstrap_95_interval": [
+          -0.023437500000000003,
+          0.04296875
+        ],
+        "bootstrap_seed": 20261129,
+        "resamples": 10000,
+        "uncertainty_unit": "Original questions, averaged across three observed training seeds. No unseen-seed uncertainty."
+      },
+      "seed_sign_permutation_p": 0.75,
+      "holm_four_contrasts_p": 1
+    },
+    {
+      "name": "CISPO minus GRPO, token averaging",
+      "seed_summary": {
+        "seeds": 3,
+        "individual_changes": [
+          0.02734375,
+          0.00390625,
+          -0.01171875
+        ],
+        "mean_change": 0.006510416666666667,
+        "observed_seed_bootstrap_95_interval": [
+          -0.01171875,
+          0.02734375
+        ],
+        "limit": "Resamples only the observed training seeds. Few seeds and inference variation limit precision."
+      },
+      "question_summary": {
+        "questions": 256,
+        "before_mean": 0.71875,
+        "after_mean": 0.7252604166666666,
+        "change": 0.006510416666666668,
+        "paired_question_bootstrap_95_interval": [
+          -0.020833333333333332,
+          0.03385416666666667
+        ],
+        "bootstrap_seed": 20261129,
+        "resamples": 10000,
+        "uncertainty_unit": "Original questions, averaged across three observed training seeds. No unseen-seed uncertainty."
+      },
+      "seed_sign_permutation_p": 0.75,
+      "holm_four_contrasts_p": 1
+    }
+  ],
+  "raw_review": {
+    "reviewer": "Codex",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "sampling": "Fixed seed20261129, uniform within correction/regression strata for all12 policies.",
+    "pairs_read": 24,
+    "response_records_read": 48,
+    "unique_questions": 13,
+    "sampled_final_grades_match_benchmark_labels": true,
+    "limits": "Final numerical grading does not certify all reasoning. A rewarded washing answer says the allowed limit was already exceeded, while correctly calculating remaining capacity and boxing4. The banana item uses the benchmark interpretation of one-quarter fewer.",
+    "examples": [
+      {
+        "reducer": "response",
+        "source": "toy-gsm-grpo-s1701-v1",
+        "kind": "correction",
+        "question_id": "1267",
+        "label": "1563",
+        "before_reward": 0,
+        "after_reward": 1
+      },
+      {
+        "reducer": "response",
+        "source": "toy-gsm-grpo-s1701-v1",
+        "kind": "regression",
+        "question_id": "5018",
+        "label": "1",
+        "before_reward": 1,
+        "after_reward": 0
+      },
+      {
+        "reducer": "response",
+        "source": "toy-gsm-grpo-s1702-v1",
+        "kind": "correction",
+        "question_id": "1157",
+        "label": "4",
+        "before_reward": 0,
+        "after_reward": 1
+      },
+      {
+        "reducer": "response",
+        "source": "toy-gsm-grpo-s1702-v1",
+        "kind": "regression",
+        "question_id": "5767",
+        "label": "49",
+        "before_reward": 1,
+        "after_reward": 0
+      },
+      {
+        "reducer": "response",
+        "source": "toy-gsm-grpo-s1703-v1",
+        "kind": "correction",
+        "question_id": "1157",
+        "label": "4",
+        "before_reward": 0,
+        "after_reward": 1
+      },
+      {
+        "reducer": "response",
+        "source": "toy-gsm-grpo-s1703-v1",
+        "kind": "regression",
+        "question_id": "6879",
+        "label": "15",
+        "before_reward": 1,
+        "after_reward": 0
+      },
+      {
+        "reducer": "response",
+        "source": "toy-gsm-cispo-s1701-v1",
+        "kind": "correction",
+        "question_id": "1157",
+        "label": "4",
+        "before_reward": 0,
+        "after_reward": 1
+      },
+      {
+        "reducer": "response",
+        "source": "toy-gsm-cispo-s1701-v1",
+        "kind": "regression",
+        "question_id": "4821",
+        "label": "482",
+        "before_reward": 1,
+        "after_reward": 0
+      },
+      {
+        "reducer": "response",
+        "source": "toy-gsm-cispo-s1702-v1",
+        "kind": "correction",
+        "question_id": "1291",
+        "label": "4",
+        "before_reward": 0,
+        "after_reward": 1
+      },
+      {
+        "reducer": "response",
+        "source": "toy-gsm-cispo-s1702-v1",
+        "kind": "regression",
+        "question_id": "6049",
+        "label": "540",
+        "before_reward": 1,
+        "after_reward": 0
+      },
+      {
+        "reducer": "response",
+        "source": "toy-gsm-cispo-s1703-v1",
+        "kind": "correction",
+        "question_id": "1267",
+        "label": "1563",
+        "before_reward": 0,
+        "after_reward": 1
+      },
+      {
+        "reducer": "response",
+        "source": "toy-gsm-cispo-s1703-v1",
+        "kind": "regression",
+        "question_id": "6273",
+        "label": "57",
+        "before_reward": 1,
+        "after_reward": 0
+      },
+      {
+        "reducer": "token",
+        "source": "toy-gsm-grpo-tokenmean-s1701-v1",
+        "kind": "correction",
+        "question_id": "1157",
+        "label": "4",
+        "before_reward": 0,
+        "after_reward": 1
+      },
+      {
+        "reducer": "token",
+        "source": "toy-gsm-grpo-tokenmean-s1701-v1",
+        "kind": "regression",
+        "question_id": "5798",
+        "label": "42",
+        "before_reward": 1,
+        "after_reward": 0
+      },
+      {
+        "reducer": "token",
+        "source": "toy-gsm-grpo-tokenmean-s1702-v1",
+        "kind": "correction",
+        "question_id": "1291",
+        "label": "4",
+        "before_reward": 0,
+        "after_reward": 1
+      },
+      {
+        "reducer": "token",
+        "source": "toy-gsm-grpo-tokenmean-s1702-v1",
+        "kind": "regression",
+        "question_id": "5767",
+        "label": "49",
+        "before_reward": 1,
+        "after_reward": 0
+      },
+      {
+        "reducer": "token",
+        "source": "toy-gsm-grpo-tokenmean-s1703-v1",
+        "kind": "correction",
+        "question_id": "1267",
+        "label": "1563",
+        "before_reward": 0,
+        "after_reward": 1
+      },
+      {
+        "reducer": "token",
+        "source": "toy-gsm-grpo-tokenmean-s1703-v1",
+        "kind": "regression",
+        "question_id": "6879",
+        "label": "15",
+        "before_reward": 1,
+        "after_reward": 0
+      },
+      {
+        "reducer": "token",
+        "source": "toy-gsm-cispo-tokenmean-s1701-v1",
+        "kind": "correction",
+        "question_id": "1267",
+        "label": "1563",
+        "before_reward": 0,
+        "after_reward": 1
+      },
+      {
+        "reducer": "token",
+        "source": "toy-gsm-cispo-tokenmean-s1701-v1",
+        "kind": "regression",
+        "question_id": "6532",
+        "label": "60",
+        "before_reward": 1,
+        "after_reward": 0
+      },
+      {
+        "reducer": "token",
+        "source": "toy-gsm-cispo-tokenmean-s1702-v1",
+        "kind": "correction",
+        "question_id": "1157",
+        "label": "4",
+        "before_reward": 0,
+        "after_reward": 1
+      },
+      {
+        "reducer": "token",
+        "source": "toy-gsm-cispo-tokenmean-s1702-v1",
+        "kind": "regression",
+        "question_id": "4289",
+        "label": "3",
+        "before_reward": 1,
+        "after_reward": 0
+      },
+      {
+        "reducer": "token",
+        "source": "toy-gsm-cispo-tokenmean-s1703-v1",
+        "kind": "correction",
+        "question_id": "1157",
+        "label": "4",
+        "before_reward": 0,
+        "after_reward": 1
+      },
+      {
+        "reducer": "token",
+        "source": "toy-gsm-cispo-tokenmean-s1703-v1",
+        "kind": "regression",
+        "question_id": "6774",
+        "label": "1350",
+        "before_reward": 1,
+        "after_reward": 0
+      }
+    ]
+  },
+  "policies": {
+    "response": {
+      "seed_summary": {
+        "cispo": {
+          "seeds": 3,
+          "individual_changes": [
+            0.02734375,
+            0.05078125,
+            0.0625
+          ],
+          "mean_change": 0.046875,
+          "observed_seed_bootstrap_95_interval": [
+            0.02734375,
+            0.0625
+          ],
+          "limit": "Resamples only the observed training seeds. Few seeds and inference variation limit precision."
+        },
+        "reference": {
+          "seeds": 3,
+          "individual_changes": [
+            0.04296875,
+            0.0234375,
+            0.046875
+          ],
+          "mean_change": 0.037760416666666664,
+          "observed_seed_bootstrap_95_interval": [
+            0.0234375,
+            0.046875
+          ],
+          "limit": "Resamples only the observed training seeds. Few seeds and inference variation limit precision."
+        }
+      },
+      "trials": [
+        {
+          "run": "toy-gsm-reducer-response-grpo-s1701-v1",
+          "source_policy": "toy-gsm-grpo-s1701-v1",
+          "seed": 1701,
+          "arm": "reference",
+          "paired": {
+            "questions": 256,
+            "before_accuracy": 0.67578125,
+            "after_accuracy": 0.71875,
+            "change": 0.04296875,
+            "wrong_to_right": 33,
+            "right_to_wrong": 22,
+            "mcnemar_two_sided_exact_p": 0.17700136477035816,
+            "paired_problem_bootstrap_95_interval": [
+              -0.01171875,
+              0.1015625
+            ],
+            "bootstrap_samples": 10000,
+            "bootstrap_seed": 20261129,
+            "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+          },
+          "hf": {
+            "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/59ee48a10e5036ee5bdbbdb07f7d5340da0c1dfd",
+            "verified_files": 36,
+            "verified_bytes": 14723394,
+            "verified": true
+          }
+        },
+        {
+          "run": "toy-gsm-reducer-response-grpo-s1702-v1",
+          "source_policy": "toy-gsm-grpo-s1702-v1",
+          "seed": 1702,
+          "arm": "reference",
+          "paired": {
+            "questions": 256,
+            "before_accuracy": 0.67578125,
+            "after_accuracy": 0.69921875,
+            "change": 0.0234375,
+            "wrong_to_right": 25,
+            "right_to_wrong": 19,
+            "mcnemar_two_sided_exact_p": 0.4513808323961257,
+            "paired_problem_bootstrap_95_interval": [
+              -0.02734375,
+              0.07421875
+            ],
+            "bootstrap_samples": 10000,
+            "bootstrap_seed": 20261129,
+            "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+          },
+          "hf": {
+            "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/c59e796d774776b614c4efccfab123513ae440e0",
+            "verified_files": 36,
+            "verified_bytes": 13923226,
+            "verified": true
+          }
+        },
+        {
+          "run": "toy-gsm-reducer-response-grpo-s1703-v1",
+          "source_policy": "toy-gsm-grpo-s1703-v1",
+          "seed": 1703,
+          "arm": "reference",
+          "paired": {
+            "questions": 256,
+            "before_accuracy": 0.67578125,
+            "after_accuracy": 0.72265625,
+            "change": 0.046875,
+            "wrong_to_right": 29,
+            "right_to_wrong": 17,
+            "mcnemar_two_sided_exact_p": 0.10380535550410741,
+            "paired_problem_bootstrap_95_interval": [
+              -0.00390625,
+              0.09765625
+            ],
+            "bootstrap_samples": 10000,
+            "bootstrap_seed": 20261129,
+            "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+          },
+          "hf": {
+            "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/af64d6e8e7e3e2e3c397944f3c9dd57efe52095d",
+            "verified_files": 36,
+            "verified_bytes": 14532044,
+            "verified": true
+          }
+        },
+        {
+          "run": "toy-gsm-reducer-response-cispo-s1701-v1",
+          "source_policy": "toy-gsm-cispo-s1701-v1",
+          "seed": 1701,
+          "arm": "cispo",
+          "paired": {
+            "questions": 256,
+            "before_accuracy": 0.67578125,
+            "after_accuracy": 0.703125,
+            "change": 0.02734375,
+            "wrong_to_right": 30,
+            "right_to_wrong": 23,
+            "mcnemar_two_sided_exact_p": 0.4101027163746913,
+            "paired_problem_bootstrap_95_interval": [
+              -0.02734375,
+              0.08203125
+            ],
+            "bootstrap_samples": 10000,
+            "bootstrap_seed": 20261129,
+            "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+          },
+          "hf": {
+            "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/c86546c1a56c9a18a2322d523e056510cb7cdae5",
+            "verified_files": 36,
+            "verified_bytes": 14333681,
+            "verified": true
+          }
+        },
+        {
+          "run": "toy-gsm-reducer-response-cispo-s1702-v1",
+          "source_policy": "toy-gsm-cispo-s1702-v1",
+          "seed": 1702,
+          "arm": "cispo",
+          "paired": {
+            "questions": 256,
+            "before_accuracy": 0.67578125,
+            "after_accuracy": 0.7265625,
+            "change": 0.05078125,
+            "wrong_to_right": 33,
+            "right_to_wrong": 20,
+            "mcnemar_two_sided_exact_p": 0.09837064844049181,
+            "paired_problem_bootstrap_95_interval": [
+              -0.00390625,
+              0.10546875
+            ],
+            "bootstrap_samples": 10000,
+            "bootstrap_seed": 20261129,
+            "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+          },
+          "hf": {
+            "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/68f166571847c53bdb7acdea71c9d8feb915bab9",
+            "verified_files": 36,
+            "verified_bytes": 14394090,
+            "verified": true
+          }
+        },
+        {
+          "run": "toy-gsm-reducer-response-cispo-s1703-v1",
+          "source_policy": "toy-gsm-cispo-s1703-v1",
+          "seed": 1703,
+          "arm": "cispo",
+          "paired": {
+            "questions": 256,
+            "before_accuracy": 0.67578125,
+            "after_accuracy": 0.73828125,
+            "change": 0.0625,
+            "wrong_to_right": 37,
+            "right_to_wrong": 21,
+            "mcnemar_two_sided_exact_p": 0.04794032407166697,
+            "paired_problem_bootstrap_95_interval": [
+              0.0078125,
+              0.12109375
+            ],
+            "bootstrap_samples": 10000,
+            "bootstrap_seed": 20261129,
+            "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+          },
+          "hf": {
+            "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/0ff7093df8c78bac86128649fe111e72aee78ad4",
+            "verified_files": 36,
+            "verified_bytes": 14395391,
+            "verified": true
+          }
+        }
+      ]
+    },
+    "token": {
+      "seed_summary": {
+        "cispo": {
+          "seeds": 3,
+          "individual_changes": [
+            0.0546875,
+            0.0625,
+            0.03125
+          ],
+          "mean_change": 0.049479166666666664,
+          "observed_seed_bootstrap_95_interval": [
+            0.03125,
+            0.0625
+          ],
+          "limit": "Resamples only the observed training seeds. Few seeds and inference variation limit precision."
+        },
+        "reference": {
+          "seeds": 3,
+          "individual_changes": [
+            0.02734375,
+            0.05859375,
+            0.04296875
+          ],
+          "mean_change": 0.04296875,
+          "observed_seed_bootstrap_95_interval": [
+            0.02734375,
+            0.05859375
+          ],
+          "limit": "Resamples only the observed training seeds. Few seeds and inference variation limit precision."
+        }
+      },
+      "trials": [
+        {
+          "run": "toy-gsm-reducer-token-grpo-s1701-v1",
+          "source_policy": "toy-gsm-grpo-tokenmean-s1701-v1",
+          "seed": 1701,
+          "arm": "reference",
+          "paired": {
+            "questions": 256,
+            "before_accuracy": 0.67578125,
+            "after_accuracy": 0.703125,
+            "change": 0.02734375,
+            "wrong_to_right": 28,
+            "right_to_wrong": 21,
+            "mcnemar_two_sided_exact_p": 0.3916029105474905,
+            "paired_problem_bootstrap_95_interval": [
+              -0.0234375,
+              0.08203125
+            ],
+            "bootstrap_samples": 10000,
+            "bootstrap_seed": 20261129,
+            "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+          },
+          "hf": {
+            "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/1042015361481c729514fa30596abc66681b9e95",
+            "verified_files": 36,
+            "verified_bytes": 13441893,
+            "verified": true
+          }
+        },
+        {
+          "run": "toy-gsm-reducer-token-grpo-s1702-v1",
+          "source_policy": "toy-gsm-grpo-tokenmean-s1702-v1",
+          "seed": 1702,
+          "arm": "reference",
+          "paired": {
+            "questions": 256,
+            "before_accuracy": 0.67578125,
+            "after_accuracy": 0.734375,
+            "change": 0.05859375,
+            "wrong_to_right": 36,
+            "right_to_wrong": 21,
+            "mcnemar_two_sided_exact_p": 0.0627366803558285,
+            "paired_problem_bootstrap_95_interval": [
+              0,
+              0.1171875
+            ],
+            "bootstrap_samples": 10000,
+            "bootstrap_seed": 20261129,
+            "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+          },
+          "hf": {
+            "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/825e0be2dfc1b5179d154e03bee8dc40cbff1509",
+            "verified_files": 36,
+            "verified_bytes": 14268544,
+            "verified": true
+          }
+        },
+        {
+          "run": "toy-gsm-reducer-token-grpo-s1703-v1",
+          "source_policy": "toy-gsm-grpo-tokenmean-s1703-v1",
+          "seed": 1703,
+          "arm": "reference",
+          "paired": {
+            "questions": 256,
+            "before_accuracy": 0.67578125,
+            "after_accuracy": 0.71875,
+            "change": 0.04296875,
+            "wrong_to_right": 29,
+            "right_to_wrong": 18,
+            "mcnemar_two_sided_exact_p": 0.14386508844054902,
+            "paired_problem_bootstrap_95_interval": [
+              -0.0078125,
+              0.09375
+            ],
+            "bootstrap_samples": 10000,
+            "bootstrap_seed": 20261129,
+            "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+          },
+          "hf": {
+            "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/52af2c04514b91e8464f7d95c7792756ae8548c1",
+            "verified_files": 36,
+            "verified_bytes": 13729524,
+            "verified": true
+          }
+        },
+        {
+          "run": "toy-gsm-reducer-token-cispo-s1701-v1",
+          "source_policy": "toy-gsm-cispo-tokenmean-s1701-v1",
+          "seed": 1701,
+          "arm": "cispo",
+          "paired": {
+            "questions": 256,
+            "before_accuracy": 0.67578125,
+            "after_accuracy": 0.73046875,
+            "change": 0.0546875,
+            "wrong_to_right": 33,
+            "right_to_wrong": 19,
+            "mcnemar_two_sided_exact_p": 0.07039422106706228,
+            "paired_problem_bootstrap_95_interval": [
+              0,
+              0.109375
+            ],
+            "bootstrap_samples": 10000,
+            "bootstrap_seed": 20261129,
+            "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+          },
+          "hf": {
+            "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/4df09a493825b9c483f3d114c76ac9dadae7c096",
+            "verified_files": 36,
+            "verified_bytes": 13309267,
+            "verified": true
+          }
+        },
+        {
+          "run": "toy-gsm-reducer-token-cispo-s1702-v1",
+          "source_policy": "toy-gsm-cispo-tokenmean-s1702-v1",
+          "seed": 1702,
+          "arm": "cispo",
+          "paired": {
+            "questions": 256,
+            "before_accuracy": 0.67578125,
+            "after_accuracy": 0.73828125,
+            "change": 0.0625,
+            "wrong_to_right": 30,
+            "right_to_wrong": 14,
+            "mcnemar_two_sided_exact_p": 0.022628841205914796,
+            "paired_problem_bootstrap_95_interval": [
+              0.01171875,
+              0.11328125
+            ],
+            "bootstrap_samples": 10000,
+            "bootstrap_seed": 20261129,
+            "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+          },
+          "hf": {
+            "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/9666345edb4eda9a035b9b8c7ce117e4c5af1a4d",
+            "verified_files": 36,
+            "verified_bytes": 14167364,
+            "verified": true
+          }
+        },
+        {
+          "run": "toy-gsm-reducer-token-cispo-s1703-v1",
+          "source_policy": "toy-gsm-cispo-tokenmean-s1703-v1",
+          "seed": 1703,
+          "arm": "cispo",
+          "paired": {
+            "questions": 256,
+            "before_accuracy": 0.67578125,
+            "after_accuracy": 0.70703125,
+            "change": 0.03125,
+            "wrong_to_right": 29,
+            "right_to_wrong": 21,
+            "mcnemar_two_sided_exact_p": 0.3222363203575469,
+            "paired_problem_bootstrap_95_interval": [
+              -0.0234375,
+              0.0859375
+            ],
+            "bootstrap_samples": 10000,
+            "bootstrap_seed": 20261129,
+            "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+          },
+          "hf": {
+            "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/3748858070beb31919b617d78a8496955f28ff27",
+            "verified_files": 36,
+            "verified_bytes": 13648106,
+            "verified": true
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "run": "toy-cd-qualification-v1",
+    "job_id": "574269",
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/0c6507dfb4a437c68c522e4000a02d24871e5487",
+      "verified_files": 16,
+      "verified_bytes": 4485524,
+      "verified": true
+    },
+    "outcome": {
+      "scheduler_utc": {
+        "job_id": "574269",
+        "run": "toy-cd-qualification-v1",
+        "physical_gpus": 1,
+        "state": "CANCELLED by 3414",
+        "exit_code": "0:0",
+        "start_utc": "None",
+        "end_utc": "2026-11-29T08:57:52",
+        "elapsed_seconds": 0,
+        "allocated_tres": ""
+      },
+      "new_optimizer_updates": 0,
+      "model_inference_performed": false,
+      "source_trace_inventory": {},
+      "reason": "Archive a canceled-before-start reservation. No GPU allocation or evaluation occurred."
+    }
+  },
+  {
+    "run": "toy-gsm-mi300-grpo-s1701-v1",
+    "job_id": "574343",
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/1aabd3d844c79a8dc5838d794f4e67321c367001",
+      "verified_files": 11,
+      "verified_bytes": 7760677,
+      "verified": true
+    },
+    "outcome": {
+      "scheduler_utc": {
+        "job_id": "574343",
+        "run": "toy-gsm-mi300-grpo-s1701-v1",
+        "physical_gpus": 1,
+        "state": "CANCELLED by 3414",
+        "exit_code": "0:0",
+        "start_utc": "None",
+        "end_utc": "2026-11-29T08:54:46",
+        "elapsed_seconds": 0,
+        "allocated_tres": ""
+      },
+      "new_optimizer_updates": 0,
+      "model_inference_performed": false,
+      "source_trace_inventory": {},
+      "reason": "Archive a canceled-before-start reservation. No GPU allocation or evaluation occurred."
+    }
+  },
+  {
+    "run": "toy-gsm-mi300-cispo-s1701-v1",
+    "job_id": "574344",
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/ebe57fed11708eb32cac1112331badf1365b4dfa",
+      "verified_files": 11,
+      "verified_bytes": 7760676,
+      "verified": true
+    },
+    "outcome": {
+      "scheduler_utc": {
+        "job_id": "574344",
+        "run": "toy-gsm-mi300-cispo-s1701-v1",
+        "physical_gpus": 1,
+        "state": "CANCELLED by 3414",
+        "exit_code": "0:0",
+        "start_utc": "None",
+        "end_utc": "2026-11-29T08:54:46",
+        "elapsed_seconds": 0,
+        "allocated_tres": ""
+      },
+      "new_optimizer_updates": 0,
+      "model_inference_performed": false,
+      "source_trace_inventory": {},
+      "reason": "Archive a canceled-before-start reservation. No GPU allocation or evaluation occurred."
+    }
+  },
+  {
+    "run": "toy-cd-qualification-v2",
+    "job_id": "574437",
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/111413c23e1ec7898ce459c66261e5565c1b43c6",
+      "verified_files": 16,
+      "verified_bytes": 4654306,
+      "verified": true
+    },
+    "outcome": {
+      "scheduler_utc": {
+        "job_id": "574437",
+        "run": "toy-cd-qualification-v2",
+        "physical_gpus": 1,
+        "state": "CANCELLED by 3414",
+        "exit_code": "0:0",
+        "start_utc": "None",
+        "end_utc": "2026-11-29T09:10:09",
+        "elapsed_seconds": 0,
+        "allocated_tres": ""
+      },
+      "new_optimizer_updates": 0,
+      "model_inference_performed": false,
+      "source_trace_inventory": {},
+      "reason": "Archive a canceled-before-start reservation. No GPU allocation or evaluation occurred."
+    }
+  }
+]
