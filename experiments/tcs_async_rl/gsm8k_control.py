@@ -174,7 +174,8 @@ def run_host(cli, config):
                               cache_namespace=config["allocation"]["partition"],
                               compiler_cache_namespace=cache_namespace,
                               disable_aiter_greedy_sample=config.get('inference_runtime', {}).get(
-                                  'disable_aiter_greedy_sample', False))
+                                  'disable_aiter_greedy_sample', False),
+                              disable_aiter=config.get('inference_runtime', {}).get('disable_aiter', False))
     # Preserve the original control's margin; short toy trials declare their own.
     def request_save():
         if not (cli.run_dir / "training-finished.json").exists():
@@ -203,7 +204,8 @@ def run_host(cli, config):
 
 def run_gpu(cli, config):
     os.environ.setdefault("CUDA_DEVICE_MAX_CONNECTIONS", "1")
-    runtime = {'disable_aiter_greedy_sample': os.environ.get('SGLANG_DISABLE_AITER_GREEDY_SAMPLE') == '1'}
+    runtime = {'disable_aiter_greedy_sample': os.environ.get('SGLANG_DISABLE_AITER_GREEDY_SAMPLE') == '1',
+               'disable_aiter': os.environ.get('SGLANG_USE_AITER') == '0'}
     if config.get('inference_runtime') and runtime != config['inference_runtime']:
         raise ValueError('Requested inference runtime differs from the actual container environment')
     write_json(cli.run_dir/'inference-runtime.json', runtime)

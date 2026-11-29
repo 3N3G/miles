@@ -111,6 +111,7 @@ class TestAMDPreflight(unittest.TestCase):
         self.assertNotIn('SGLANG_DISABLE_AITER_GREEDY_SAMPLE=1', container_prefix(**args))
         self.assertIn('SGLANG_DISABLE_AITER_GREEDY_SAMPLE=1', container_prefix(
             **args, disable_aiter_greedy_sample=True))
+        self.assertIn('SGLANG_USE_AITER=0', container_prefix(**args, disable_aiter=True))
 
     def test_clean_container_receives_only_explicit_job_and_device_metadata(self):
         fake = {

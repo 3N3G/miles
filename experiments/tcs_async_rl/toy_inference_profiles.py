@@ -1,5 +1,6 @@
 """Declared inference profiles and the evidence required before using the4B repair."""
 
+import datetime
 import json
 from pathlib import Path
 
@@ -10,12 +11,14 @@ COUNTDOWN_COMMON_PROFILE = {
     'sglang_enable_fp32_lm_head': True, 'sglang_disable_radix_cache': True,
     'sglang_disable_cuda_graph': True,
 }
-COUNTDOWN_COMMON_RUNTIME = {'disable_aiter_greedy_sample': True}
+COUNTDOWN_COMMON_RUNTIME = {'disable_aiter_greedy_sample': True, 'disable_aiter': True}
 GSM_COMMON_PROFILE = {
     'sglang_attention_backend': 'triton', 'sglang_enable_deterministic_inference': True,
     'sglang_enable_fp32_lm_head': False, 'sglang_disable_radix_cache': False,
 }
-DEFAULT_QUALIFICATION = 'toy-cd-deterministic-qualification-v2'
+GSM_REFERENCE_PROFILE = {**GSM_COMMON_PROFILE, 'sglang_disable_cuda_graph': True}
+GSM_REFERENCE_RUNTIME = dict(COUNTDOWN_COMMON_RUNTIME)
+DEFAULT_QUALIFICATION = 'toy-cd-deterministic-qualification-v3'
 REPEATABILITY_QUESTIONS = 96
 MINIMUM_EXACT_TOKEN_FRACTION = .95
 
@@ -33,11 +36,34 @@ def model_identity(model):
 
 
 def apply_profile(config, profile):
+    for key in set(COUNTDOWN_COMMON_PROFILE) | set(GSM_COMMON_PROFILE) | set(GSM_REFERENCE_PROFILE):
+        config['shared'].pop(key, None)
+        config['runtime_overrides'].pop(key, None)
+    config.pop('inference_runtime', None)
     for key, value in profile.items():
         config['runtime_overrides'].pop(key, None)
         config['shared'][key] = value
     if profile == COUNTDOWN_COMMON_PROFILE:
         config['inference_runtime'] = dict(COUNTDOWN_COMMON_RUNTIME)
+    elif profile == GSM_REFERENCE_PROFILE:
+        config['inference_runtime'] = dict(GSM_REFERENCE_RUNTIME)
+
+
+def validate_observed_profile(directory, profile, runtime=None):
+    parsed = json.loads((directory/'validated-native-arguments.json').read_text())['validated']
+    if any(parsed.get(key) != value for key, value in profile.items()):
+        raise ValueError('Native arguments differ from the declared measurement profile')
+    if runtime is not None and json.loads((directory/'inference-runtime.json').read_text()) != runtime:
+        raise ValueError('Container environment differs from the declared measurement runtime')
+    submission = json.loads((directory/'submission.json').read_text())
+    submitted = datetime.datetime.fromisoformat(submission['submitted_at_utc'])
+    events = [json.loads(line) for line in (directory/'events/inference_controller.jsonl').open()]
+    engines = [row['server_info'] for row in events if row['type'] == 'engine_env_report'
+               and datetime.datetime.fromisoformat(row['timestamp']) >= submitted]
+    if not engines or any(engine.get(key.removeprefix('sglang_')) != value
+                          for engine in engines for key, value in profile.items()):
+        raise ValueError('Actual inference engine differs from the declared measurement profile')
+    return parsed
 
 
 def require_qualification(runs, model, name=DEFAULT_QUALIFICATION):

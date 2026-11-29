@@ -10,6 +10,9 @@ from pathlib import Path
 
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.gsm8k_time_comparison import allocation_clock
+from experiments.tcs_async_rl.toy_inference_profiles import (
+    COUNTDOWN_COMMON_PROFILE, COUNTDOWN_COMMON_RUNTIME, validate_observed_profile,
+)
 
 
 def paired_change(before, after, *, seed=20261129, resamples=10000):
@@ -36,7 +39,7 @@ def summarize(directory):
         raise ValueError('Require complete zero-update inference, reward replay and independent arithmetic')
     if protocol['source_policy'] != 'initial_hf' and not final['reload']['published_weight_checksums_equal']:
         raise ValueError('The inference policy differs from the saved source policy')
-    validated = json.loads((directory/'validated-native-arguments.json').read_text())['validated']
+    validated = validate_observed_profile(directory, COUNTDOWN_COMMON_PROFILE, COUNTDOWN_COMMON_RUNTIME)
     if (validated['eval_temperature'] != 1 or validated['eval_top_k'] != -1
             or validated['eval_top_p'] != 1 or validated['eval_max_response_len'] != 16384):
         raise ValueError('Stochastic sampler differs from the declared protocol')

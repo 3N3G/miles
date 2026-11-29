@@ -9,17 +9,22 @@ from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.gsm8k_results import paired_accuracy
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
 from experiments.tcs_async_rl.toy_gsm_analysis import seed_summary
-from experiments.tcs_async_rl.toy_inference_profiles import GSM_COMMON_PROFILE, model_identity
+from experiments.tcs_async_rl.toy_inference_profiles import (
+    GSM_COMMON_PROFILE, GSM_REFERENCE_PROFILE, GSM_REFERENCE_RUNTIME, model_identity, validate_observed_profile,
+)
 from experiments.tcs_async_rl.toy_finalize_inference import read_trace
 
 
 def load(directory):
     config = json.loads((directory/'approved-config.json').read_text())
     result = json.loads((directory/'toy-inference-finalization.json').read_text())
-    native = json.loads((directory/'validated-native-arguments.json').read_text())['validated']
-    if (config['common_gsm_confirmation']['profile'] != 'triton'
-            or not result['coverage']['all_source_traces_covered'] or result['optimizer_updates'] != 0
-            or any(native.get(key) != value for key, value in GSM_COMMON_PROFILE.items())):
+    label = config['common_gsm_confirmation']['profile']
+    if label not in ('triton', 'triton-reference'):
+        raise ValueError('Unknown common GSM measurement profile')
+    profile = GSM_REFERENCE_PROFILE if label == 'triton-reference' else GSM_COMMON_PROFILE
+    runtime = GSM_REFERENCE_RUNTIME if label == 'triton-reference' else None
+    validate_observed_profile(directory, profile, runtime)
+    if not result['coverage']['all_source_traces_covered'] or result['optimizer_updates'] != 0:
         raise ValueError('Require finalized zero-update common-profile inference')
     source = config['common_gsm_confirmation']['source_policy']
     if source != 'initial_hf' and not result['reload']['published_weight_checksums_equal']:
@@ -33,7 +38,7 @@ def load(directory):
         raise ValueError('Raw answers and frozen scores disagree')
     return {'run': directory.name, 'source_policy': source, 'seed': config['seed'],
             'model': model_identity(config['model']), 'validation_sha256': file_sha256(directory/'validation.jsonl'),
-            'point': point, 'rows': by_id, 'profile': GSM_COMMON_PROFILE,
+            'point': point, 'rows': by_id, 'profile': profile, 'runtime': runtime,
             'hf': json.loads((directory/'final-publication.json').read_text())}
 
 
@@ -43,6 +48,7 @@ def compare(baseline, policies):
     results, examples = [], []
     for policy in policies:
         if (policy['source_policy'] == 'initial_hf' or policy['model'] != baseline['model']
+                or policy['profile'] != baseline['profile'] or policy['runtime'] != baseline['runtime']
                 or policy['validation_sha256'] != baseline['validation_sha256']
                 or policy['point']['scores'].keys() != baseline['point']['scores'].keys()):
             raise ValueError('Cold comparisons require the same model and validation inputs')

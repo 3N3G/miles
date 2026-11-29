@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-4b-det-fp32-probe-s1702-v2: zero new updates. Every source inference trace archived Jobs: hpcfund/577103 COMPLETED; hpcfund/577102 COMPLETED
-  Next: Continue the authorized toy exploration and inspect actual solves.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): All six main Countdown trainings completed. Repeatability v2 failed91/96 tokens with2 verdict changes. V3 disables the AITER path that bypasses deterministic Torch operators. Jobs: hpcfund/577103 COMPLETED; hpcfund/577102 COMPLETED
+  Next: Submit v3 pair and common GSM reference2 checks, finalize all source policies, then qualify before secondary inference.
 
 ## Next / blocked
 

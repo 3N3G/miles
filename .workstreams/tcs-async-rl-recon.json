@@ -6335,15 +6335,22 @@
       "actor": "codex",
       "summary": "Archived toy-cd-4b-det-fp32-probe-s1702-v2: zero new updates. Every source inference trace archived",
       "revision": 663
+    },
+    {
+      "id": "cbac373b-9f9f-4373-93c0-d35ad34ee4a1",
+      "at": "2026-11-29T17:34:02.271776Z",
+      "actor": "codex",
+      "summary": "V2 repeatability failed. Prepare AITER-disabled reference repair with unchanged gates.",
+      "revision": 664
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived toy-cd-4b-det-fp32-probe-s1702-v2: zero new updates. Every source inference trace archived",
-  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
+  "summary": "All six main Countdown trainings completed. Repeatability v2 failed91/96 tokens with2 verdict changes. V3 disables the AITER path that bypasses deterministic Torch operators.",
+  "nextAction": "Submit v3 pair and common GSM reference2 checks, finalize all source policies, then qualify before secondary inference.",
   "owner": "Codex",
-  "revision": 663,
-  "updatedAt": "2026-11-29T17:17:20.348738Z"
+  "revision": 664,
+  "updatedAt": "2026-11-29T17:34:02.271776Z"
 }

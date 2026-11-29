@@ -9,7 +9,7 @@ from experiments.tcs_async_rl.rl_artifacts import file_sha256
 from experiments.tcs_async_rl.toy_finalize_inference import checksum_events, read_trace
 from experiments.tcs_async_rl.toy_inference_profiles import (
     COUNTDOWN_COMMON_PROFILE, COUNTDOWN_COMMON_RUNTIME, MINIMUM_EXACT_TOKEN_FRACTION, REPEATABILITY_QUESTIONS,
-    model_identity, qualification_passes,
+    model_identity, qualification_passes, validate_observed_profile,
 )
 
 
@@ -20,17 +20,9 @@ def qualify(directories, output):
     for directory in directories:
         config = json.loads((directory/'approved-config.json').read_text())
         result = json.loads((directory/'toy-inference-finalization.json').read_text())
-        parsed = json.loads((directory/'validated-native-arguments.json').read_text())['validated']
-        runtime = json.loads((directory/'inference-runtime.json').read_text())
-        engines = [json.loads(line)['server_info'] for line in
-                   (directory/'events/inference_controller.jsonl').open()
-                   if '"engine_env_report"' in line]
+        parsed = validate_observed_profile(directory, COUNTDOWN_COMMON_PROFILE, COUNTDOWN_COMMON_RUNTIME)
         if (result['optimizer_updates'] or not result['coverage']['all_source_traces_covered']
                 or not result['independent_arithmetic']['independent_arithmetic_and_model_action_passed']
-                or any(parsed.get(key) != value for key, value in COUNTDOWN_COMMON_PROFILE.items())
-                or runtime != COUNTDOWN_COMMON_RUNTIME
-                or not engines or any(engine.get(key.removeprefix('sglang_')) != value
-                    for engine in engines for key, value in COUNTDOWN_COMMON_PROFILE.items())
                 or parsed['eval_top_k'] != 1 or parsed['eval_temperature'] != 1):
             raise ValueError('Incomplete or changed inference repair configuration')
         models.append(model_identity(config['model']))

@@ -9,6 +9,7 @@ class CommonGsmComparisonTest(unittest.TestCase):
         rows = {'a': {'prompt': 'question a', 'label': '2', 'reward': 0},
                 'b': {'prompt': 'question b', 'label': '3', 'reward': 1}}
         self.baseline = {'source_policy': 'initial_hf', 'model': {'revision': 'pinned'},
+                         'profile': {'backend': 'test'}, 'runtime': None,
                          'validation_sha256': 'inputs', 'rows': rows,
                          'point': {'scores': {'a': 0, 'b': 1}, 'correct': 1}}
         self.policy = copy.deepcopy(self.baseline)
