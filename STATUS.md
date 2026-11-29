@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Released own queued training trial575932 after both diagnostic allocations started Jobs: hpcfund/575932 PENDING; hpcfund/575914 PENDING
-  Next: Finalize both long controls and the small-target probe, then inspect actual failures before more Countdown training.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-fp32head-reload-v1 as576334 within the eight-GPU window Jobs: hpcfund/576334 SUBMITTED; hpcfund/575932 PENDING
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 

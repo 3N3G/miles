@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576334",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "575932",
       "cluster": "hpcfund",
       "status": "PENDING"
@@ -5496,15 +5501,22 @@
       "actor": "codex",
       "summary": "Released own queued training trial575932 after both diagnostic allocations started",
       "revision": 571
+    },
+    {
+      "id": "237567a5-f866-42d8-a20c-5a555cdd9a53",
+      "at": "2026-11-29T12:35:06.745299Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-gsm-fp32head-reload-v1 as576334 within the eight-GPU window",
+      "revision": 572
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Released own queued training trial575932 after both diagnostic allocations started",
-  "nextAction": "Finalize both long controls and the small-target probe, then inspect actual failures before more Countdown training.",
+  "summary": "Submitted planned toy trialtoy-gsm-fp32head-reload-v1 as576334 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 571,
-  "updatedAt": "2026-11-29T12:28:38.228630Z"
+  "revision": 572,
+  "updatedAt": "2026-11-29T12:35:06.745299Z"
 }
