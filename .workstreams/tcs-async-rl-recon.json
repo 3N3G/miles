@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "575082",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
       "id": "575193",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -1074,11 +1079,6 @@
       "id": "574779",
       "cluster": "hpcfund",
       "status": "FAILED"
-    },
-    {
-      "id": "575082",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
     },
     {
       "id": "575080",
@@ -5075,15 +5075,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-cd-3b-qualification-v2 as575193 within the eight-GPU window",
       "revision": 523
+    },
+    {
+      "id": "46db7525-53e2-466f-9190-ee1d6b6ac609",
+      "at": "2026-11-29T10:28:09.051747Z",
+      "actor": "codex",
+      "summary": "Archived zero-update3B preflight failure; corrected-dimension qualifier575193 is queued",
+      "revision": 524
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-cd-3b-qualification-v2 as575193 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "Archived zero-update3B preflight failure; corrected-dimension qualifier575193 is queued",
+  "nextAction": "Watch all eight bounded follow-ups and inspect the first completed Countdown trajectories. No protected evaluation access.",
   "owner": "Codex",
-  "revision": 523,
-  "updatedAt": "2026-11-29T10:27:33.628318Z"
+  "revision": 524,
+  "updatedAt": "2026-11-29T10:28:09.051747Z"
 }

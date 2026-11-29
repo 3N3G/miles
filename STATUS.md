@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-3b-qualification-v2 as575193 within the eight-GPU window Jobs: hpcfund/575193 SUBMITTED; hpcfund/575181 SUBMITTED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived zero-update3B preflight failure; corrected-dimension qualifier575193 is queued Jobs: hpcfund/575082 FAILED; hpcfund/575193 SUBMITTED
+  Next: Watch all eight bounded follow-ups and inspect the first completed Countdown trajectories. No protected evaluation access.
 
 ## Next / blocked
 
