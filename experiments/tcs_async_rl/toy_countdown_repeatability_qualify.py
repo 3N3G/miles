@@ -8,7 +8,7 @@ from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
 from experiments.tcs_async_rl.toy_finalize_inference import checksum_events, read_trace
 from experiments.tcs_async_rl.toy_inference_profiles import (
-    COUNTDOWN_COMMON_PROFILE, MINIMUM_EXACT_TOKEN_FRACTION, REPEATABILITY_QUESTIONS,
+    COUNTDOWN_COMMON_PROFILE, COUNTDOWN_COMMON_RUNTIME, MINIMUM_EXACT_TOKEN_FRACTION, REPEATABILITY_QUESTIONS,
     model_identity, qualification_passes,
 )
 
@@ -21,9 +21,16 @@ def qualify(directories, output):
         config = json.loads((directory/'approved-config.json').read_text())
         result = json.loads((directory/'toy-inference-finalization.json').read_text())
         parsed = json.loads((directory/'validated-native-arguments.json').read_text())['validated']
+        runtime = json.loads((directory/'inference-runtime.json').read_text())
+        engines = [json.loads(line)['server_info'] for line in
+                   (directory/'events/inference_controller.jsonl').open()
+                   if '"engine_env_report"' in line]
         if (result['optimizer_updates'] or not result['coverage']['all_source_traces_covered']
                 or not result['independent_arithmetic']['independent_arithmetic_and_model_action_passed']
                 or any(parsed.get(key) != value for key, value in COUNTDOWN_COMMON_PROFILE.items())
+                or runtime != COUNTDOWN_COMMON_RUNTIME
+                or not engines or any(engine.get(key.removeprefix('sglang_')) != value
+                    for engine in engines for key, value in COUNTDOWN_COMMON_PROFILE.items())
                 or parsed['eval_top_k'] != 1 or parsed['eval_temperature'] != 1):
             raise ValueError('Incomplete or changed inference repair configuration')
         models.append(model_identity(config['model']))
@@ -45,7 +52,8 @@ def qualify(directories, output):
     changed = [key for key in left if left[key]['reward']['solved'] != right[key]['reward']['solved']]
     exact = sum(left[key]['tokens'] == right[key]['tokens'] for key in left)
     solved = [sum(row['reward']['solved'] for row in phase.values()) for phase in phases]
-    result = {'model': models[0], 'profile': COUNTDOWN_COMMON_PROFILE, 'questions': len(left),
+    result = {'model': models[0], 'profile': COUNTDOWN_COMMON_PROFILE, 'runtime': COUNTDOWN_COMMON_RUNTIME,
+              'questions': len(left), 'actual_engine_flags_verified': True,
               'published_weights_equal': weights[0] == weights[1], 'score_disagreement_ids': changed,
               'exact_token_sequences': exact, 'solved': solved,
               'exact_reward_equal': all(left[key]['reward'] == right[key]['reward'] for key in left),

@@ -1,0 +1,58 @@
+{
+  "publication": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/5d754e8f0bb56cc3736faf56e7a668271b7be8b0",
+    "verified_files": 2,
+    "verified_bytes": 1779,
+    "verified": true
+  },
+  "qualification": {
+    "model": {
+      "repo_id": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "megatron_model_type": "qwen3.5-4B"
+    },
+    "profile": {
+      "sglang_attention_backend": "triton",
+      "sglang_enable_deterministic_inference": true,
+      "sglang_enable_fp32_lm_head": true,
+      "sglang_disable_radix_cache": true
+    },
+    "questions": 96,
+    "published_weights_equal": true,
+    "score_disagreement_ids": [
+      "cd_fresh_101_5012"
+    ],
+    "exact_token_sequences": 90,
+    "solved": [
+      38,
+      37
+    ],
+    "exact_reward_equal": false,
+    "criterion": {
+      "minimum_exact_token_fraction": 0.95,
+      "maximum_score_disagreements": 0,
+      "require_nonzero_solves": true
+    },
+    "source_evidence": [
+      {
+        "run": "toy-cd-4b-det-fp32-probe-s1701-v1",
+        "hf": {
+          "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/8b95c4ac83cddea88a856b985a30870c21e62d95",
+          "verified_files": 39,
+          "verified_bytes": 10089768,
+          "verified": true
+        }
+      },
+      {
+        "run": "toy-cd-4b-det-fp32-probe-s1702-v1",
+        "hf": {
+          "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/fa9abd9f94e7f8da622271368f3a442af6aa5918",
+          "verified_files": 39,
+          "verified_bytes": 10101657,
+          "verified": true
+        }
+      }
+    ],
+    "passed": false
+  }
+}

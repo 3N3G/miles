@@ -8,12 +8,14 @@ from experiments.tcs_async_rl.rl_artifacts import file_sha256
 COUNTDOWN_COMMON_PROFILE = {
     'sglang_attention_backend': 'triton', 'sglang_enable_deterministic_inference': True,
     'sglang_enable_fp32_lm_head': True, 'sglang_disable_radix_cache': True,
+    'sglang_disable_cuda_graph': True,
 }
+COUNTDOWN_COMMON_RUNTIME = {'disable_aiter_greedy_sample': True}
 GSM_COMMON_PROFILE = {
     'sglang_attention_backend': 'triton', 'sglang_enable_deterministic_inference': True,
     'sglang_enable_fp32_lm_head': False, 'sglang_disable_radix_cache': False,
 }
-DEFAULT_QUALIFICATION = 'toy-cd-deterministic-qualification-v1'
+DEFAULT_QUALIFICATION = 'toy-cd-deterministic-qualification-v2'
 REPEATABILITY_QUESTIONS = 96
 MINIMUM_EXACT_TOKEN_FRACTION = .95
 
@@ -34,6 +36,8 @@ def apply_profile(config, profile):
     for key, value in profile.items():
         config['runtime_overrides'].pop(key, None)
         config['shared'][key] = value
+    if profile == COUNTDOWN_COMMON_PROFILE:
+        config['inference_runtime'] = dict(COUNTDOWN_COMMON_RUNTIME)
 
 
 def require_qualification(runs, model, name=DEFAULT_QUALIFICATION):
@@ -42,7 +46,7 @@ def require_qualification(runs, model, name=DEFAULT_QUALIFICATION):
     path = runs/name/'qualification.json'
     proof = json.loads(path.read_text())
     if (proof.get('passed') is not True or not qualification_passes(proof) or proof['model'] != model_identity(model)
-            or proof['profile'] != COUNTDOWN_COMMON_PROFILE):
+            or proof['profile'] != COUNTDOWN_COMMON_PROFILE or proof.get('runtime') != COUNTDOWN_COMMON_RUNTIME):
         raise ValueError('The declared4B measurement repair has not qualified for this model')
     return {'run': name, 'sha256': file_sha256(path)}
 
@@ -56,3 +60,7 @@ def verify_stochastic_ready(config, runs):
     proof = require_qualification(runs, config['model'], validation['qualification']['run'])
     if proof != validation['qualification']:
         raise ValueError('Prepared stochastic inputs reference a different qualification proof')
+    if (any(config['shared'].get(key) != value or key in config['runtime_overrides']
+            for key, value in COUNTDOWN_COMMON_PROFILE.items())
+            or config.get('inference_runtime') != COUNTDOWN_COMMON_RUNTIME):
+        raise ValueError('Prepared inference settings differ from the qualified common profile')

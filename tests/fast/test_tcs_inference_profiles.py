@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from experiments.tcs_async_rl.toy_inference_profiles import (
-    COUNTDOWN_COMMON_PROFILE, DEFAULT_QUALIFICATION, apply_profile, require_qualification,
+    COUNTDOWN_COMMON_PROFILE, COUNTDOWN_COMMON_RUNTIME, DEFAULT_QUALIFICATION, apply_profile, require_qualification,
     verify_stochastic_ready,
 )
 
@@ -24,12 +24,18 @@ class InferenceProfileTests(unittest.TestCase):
             path.parent.mkdir()
             model = {'repo_id': 'pinned', 'revision': 'one', 'fresh_initialization_per_arm': False}
             proof = {'passed': True, 'model': {'repo_id': 'pinned', 'revision': 'one'},
-                     'profile': COUNTDOWN_COMMON_PROFILE, 'questions': 96, 'published_weights_equal': True,
+                     'profile': COUNTDOWN_COMMON_PROFILE, 'runtime': COUNTDOWN_COMMON_RUNTIME,
+                     'questions': 96, 'published_weights_equal': True,
                      'score_disagreement_ids': [], 'exact_token_sequences': 96, 'solved': [40, 40]}
             path.write_text(json.dumps(proof))
             receipt = require_qualification(runs, model)
-            config = {'model': model, 'stochastic_validation': {'profile': 'det-fp32', 'qualification': receipt}}
+            config = {'model': model, 'shared': {}, 'runtime_overrides': {},
+                      'stochastic_validation': {'profile': 'det-fp32', 'qualification': receipt}}
+            apply_profile(config, COUNTDOWN_COMMON_PROFILE)
             verify_stochastic_ready(config, runs)
+            config['shared']['sglang_disable_cuda_graph'] = False
+            with self.assertRaises(ValueError): verify_stochastic_ready(config, runs)
+            apply_profile(config, COUNTDOWN_COMMON_PROFILE)
             with self.assertRaises(ValueError): require_qualification(runs, {**model, 'revision': 'other'})
             with self.assertRaises(ValueError):
                 verify_stochastic_ready({'stochastic_validation': {'profile': 'native'}}, runs)

@@ -106,6 +106,12 @@ class TestAMDPreflight(unittest.TestCase):
         self.assertIn("MIOPEN_USER_DB_PATH=/work/tcs/cache/miopen_db/sandbox", argv)
         self.assertIn("MIOPEN_CUSTOM_CACHE_DIR=/work/tcs/cache/miopen_kernels/sandbox", argv)
 
+    def test_argmax_repair_is_explicit_and_survives_clean_container_environment(self):
+        args = dict(image=Path('/work/sandbox'), repo=ROOT, work_dir=Path('/work/tcs'))
+        self.assertNotIn('SGLANG_DISABLE_AITER_GREEDY_SAMPLE=1', container_prefix(**args))
+        self.assertIn('SGLANG_DISABLE_AITER_GREEDY_SAMPLE=1', container_prefix(
+            **args, disable_aiter_greedy_sample=True))
+
     def test_clean_container_receives_only_explicit_job_and_device_metadata(self):
         fake = {
             "SLURM_JOB_ID": "123",

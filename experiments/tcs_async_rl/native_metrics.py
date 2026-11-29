@@ -37,7 +37,7 @@ PUBLIC_TRAINING_ARGUMENTS = frozenset("""
     rm_type reward_key eval_reward_key
     reset_rollout_state rewards_normalization rollout_seed save_interval seed seq_length sequence_parallel
     sglang_attention_backend sglang_context_length sglang_decode_attention_backend sglang_dtype
-    sglang_disable_radix_cache sglang_enable_deterministic_inference sglang_enable_fp32_lm_head sglang_enable_prefill_only_deterministic_inference
+    sglang_disable_cuda_graph sglang_disable_radix_cache sglang_enable_deterministic_inference sglang_enable_fp32_lm_head sglang_enable_prefill_only_deterministic_inference
     sglang_enable_prefill_weight_versions sglang_kv_cache_dtype sglang_max_running_requests
     sglang_language_only sglang_linear_attn_backend sglang_linear_attn_prefill_backend sglang_linear_attn_decode_backend
     sglang_prefill_attention_backend sglang_sampling_backend
@@ -74,7 +74,7 @@ def training_log_config(directory, resolved):
     submission = json.loads(submission_path.read_text()) if submission_path.exists() else {}
     engine_fields = {"attention_backend", "prefill_attention_backend", "decode_attention_backend",
                      "enable_deterministic_inference", "enable_fp32_lm_head", "dtype", "kv_cache_dtype",
-                     "sampling_backend", "tp_size", "dp_size", "context_length", "random_seed", "disable_radix_cache"}
+                     "sampling_backend", "tp_size", "dp_size", "context_length", "random_seed", "disable_radix_cache", "disable_cuda_graph"}
     engine = next((row["server_info"] for row in _complete_rows(directory / "events/inference_controller.jsonl")
                    if row["type"] == "engine_env_report"), {})
     result = {
@@ -117,6 +117,9 @@ def training_log_config(directory, resolved):
         result['run_limits']['early_checkpoint_request'] = {
             key: requested[key] for key in ('checked_at_utc', 'reserve_seconds', 'remaining_seconds', 'reason')
         }
+    inference_runtime = directory / 'inference-runtime.json'
+    if inference_runtime.exists():
+        result['inference_runtime'] = json.loads(inference_runtime.read_text())
     if resolved.get("benchmark") in ("gsm8k", "countdown"):
         result.update(
             benchmark=resolved["benchmark"], arm=resolved["arm"], model=approved["model"], data=approved["data"],

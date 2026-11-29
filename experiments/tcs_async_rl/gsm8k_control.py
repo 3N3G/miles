@@ -172,7 +172,9 @@ def run_host(cli, config):
     prefix = container_prefix(image=image, repo=ROOT, work_dir=cli.work_dir,
                               isolate_processes=True, runtime_dir=runtime,
                               cache_namespace=config["allocation"]["partition"],
-                              compiler_cache_namespace=cache_namespace)
+                              compiler_cache_namespace=cache_namespace,
+                              disable_aiter_greedy_sample=config.get('inference_runtime', {}).get(
+                                  'disable_aiter_greedy_sample', False))
     # Preserve the original control's margin; short toy trials declare their own.
     def request_save():
         if not (cli.run_dir / "training-finished.json").exists():
@@ -201,6 +203,10 @@ def run_host(cli, config):
 
 def run_gpu(cli, config):
     os.environ.setdefault("CUDA_DEVICE_MAX_CONNECTIONS", "1")
+    runtime = {'disable_aiter_greedy_sample': os.environ.get('SGLANG_DISABLE_AITER_GREEDY_SAMPLE') == '1'}
+    if config.get('inference_runtime') and runtime != config['inference_runtime']:
+        raise ValueError('Requested inference runtime differs from the actual container environment')
+    write_json(cli.run_dir/'inference-runtime.json', runtime)
     bridge_cache = configure_bridge_cache(cli.work_dir)
     import torch
     from megatron.bridge import AutoBridge

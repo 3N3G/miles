@@ -92,7 +92,7 @@ def render_job(*, repo, work_dir, run_dir, expected_commit, config_path=CONFIG):
 
 def container_prefix(
     *, image, repo, work_dir, isolate_processes=False, runtime_dir=None, cache_namespace=None,
-    compiler_cache_namespace=None, rocm_library_mode="host"
+    compiler_cache_namespace=None, rocm_library_mode="host", disable_aiter_greedy_sample=False
 ):
     if rocm_library_mode not in ("host", "container"):
         raise ValueError("Unknown ROCm library mode")
@@ -118,6 +118,8 @@ def container_prefix(
         "PYTHONUNBUFFERED": "1",
         "TOKENIZERS_PARALLELISM": "false",
     }
+    if disable_aiter_greedy_sample:
+        environment['SGLANG_DISABLE_AITER_GREEDY_SAMPLE'] = '1'
     for key in (
         "SLURM_JOB_ID",
         "SLURM_JOB_PARTITION",
