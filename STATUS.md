@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Prepared1024 fresh small-target Countdown training tasks and128 development tasks, all protected pairs excluded Jobs: hpcfund/575932 SUBMITTED; hpcfund/575886 COMPLETED
-  Next: Screen actual solve signal before training this easier distribution.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-3b-small-target-probe-v1 as575975 within the eight-GPU window Jobs: hpcfund/575975 SUBMITTED; hpcfund/575932 SUBMITTED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
