@@ -58,10 +58,11 @@ def prepare(turn_tokens):
             directory.mkdir()
             config = copy.deepcopy(template)
             config.update(trial=name, condition=condition, purpose='Two-hour fresh Countdown condition screen',
-                          plan='PLAN_TOY_COUNTDOWN_QWEN35_TRAINING_20261129.md', evaluation_only=False)
+                          plan='PLAN_TOY_COUNTDOWN_COST_SCALING_20261129.md', evaluation_only=False)
             config['allocation']['jit_cache_namespace'] = 'mi3501x-' + name
             config['shared'].update(maximum_optimizer_updates=400, eval_interval=5)
             config['runtime_overrides']['save_interval'] = 5
+            config['runtime_overrides']['disable_grpo_std_normalization'] = True
             config['finalization_margin_seconds'] = 300
             config['generation_limits'] = generation_limits(max_turn_tokens=turn_tokens)
             config['data']['condition'] = condition
@@ -84,6 +85,29 @@ def prepare(turn_tokens):
                 'source_directory': str(source), 'selection': selection,
                 'files': {n: file_sha256(directory / n) for n in ('train.jsonl', 'validation.jsonl', 'expected-prompt.txt')}})
             print(name, flush=True)
+            if condition == 'solvable':
+                prepare_standardized_control(directory, config)
+
+
+def prepare_standardized_control(source, main_config):
+    config = copy.deepcopy(main_config)
+    name = source.name.replace('-solvable-', '-solvable-std-')
+    directory, config_path = RUNS / name, ROOT / f'{name}.json'
+    if directory.exists() or config_path.exists():
+        raise ValueError('Control already exists')
+    directory.mkdir()
+    config['trial'] = name
+    config['purpose'] = 'Matched default-standardization control for the solvable main condition'
+    config['allocation']['jit_cache_namespace'] = 'mi3501x-' + name
+    config['runtime_overrides'].pop('disable_grpo_std_normalization')
+    for filename in ('train.jsonl', 'validation.jsonl', 'expected-prompt.txt', 'development-selection.json'):
+        (directory / filename).write_bytes((source / filename).read_bytes())
+    write_json(config_path, config)
+    (directory / 'approved-config.json').write_bytes(config_path.read_bytes())
+    write_json(directory / 'input-provenance.json', {
+        'matched_main_condition': source.name,
+        'files': {n: file_sha256(directory / n) for n in ('train.jsonl', 'validation.jsonl', 'expected-prompt.txt')}})
+    print(name, flush=True)
 
 
 if __name__ == '__main__':
