@@ -22,7 +22,8 @@ def publish_evaluations(run, directory):
         run.log({
             "control/eval_optimizer_updates": point["optimizer_updates"],
             **{f"control/eval/{key}": point[key] for key in
-               ("accuracy", "valid_box_fraction", "capped_fraction", "mean_response_tokens")},
+               ("accuracy", "valid_box_fraction", "capped_fraction", "mean_response_tokens") if key in point},
+            **{f"control/eval/{key}": value for key, value in point.get("metrics", {}).items()},
         })
         delivered.append(path.name)
     return delivered
@@ -46,7 +47,7 @@ def publish_setup(run, directory, config):
     run.save(str(path), base_path=str(directory), policy="now")
     prompt = directory / "formatted-prompt.txt"
     run.save(str(prompt), base_path=str(directory), policy="now")
-    print("GSM8K setup. Numeric reward only. No API judge.\n" + json.dumps(config, indent=2), flush=True)
+    print(f"{config['benchmark']} setup. Exact reward. No API judge.\n" + json.dumps(config, indent=2), flush=True)
     write_json(receipt, identity)
 
 

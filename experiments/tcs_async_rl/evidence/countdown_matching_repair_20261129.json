@@ -1,0 +1,8 @@
+{
+  "at_utc": "2026-11-29T08:41:20.278314+00:00",
+  "stage": "matching",
+  "reason": "Insufficient matched impossible stratum (4,1,False,3):22 available,26 requested",
+  "generator_completed_draws": 50000,
+  "candidates_sha256": "9c17e4725b8e78cca18e34cfdc062baaf96392c0da58ef1e2931099444301d22",
+  "repair": "Preserve all initial candidates and append independent seed108 draws in a new preparation directory. Do not relax matching."
+}

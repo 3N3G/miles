@@ -203,10 +203,15 @@ def run_gpu(cli, config):
                             config["model"]["revision"], "--local-dir", args["hf_checkpoint"]]))
     tokenizer = AutoTokenizer.from_pretrained(args["hf_checkpoint"], local_files_only=True)
     example = json.loads(next((cli.run_dir / "train.jsonl").open()))
-    prompt = tokenizer.apply_chat_template(example["messages"], tokenize=False, add_generation_prompt=True)
+    prompt = tokenizer.apply_chat_template(example["messages"], tokenize=False, add_generation_prompt=True,
+                                           tools=example.get("tools"))
     if prompt != (cli.run_dir / "expected-prompt.txt").read_text():
         raise ValueError("Allocation tokenizer differs from the prepared pinned example")
     (cli.run_dir / "formatted-prompt.txt").write_text(prompt)
+    if config.get("benchmark") == "countdown":
+        from experiments.tcs_async_rl.countdown_rollout import validate_tool_tokenization
+
+        write_json(cli.run_dir / "tool-tokenization-preflight.json", validate_tool_tokenization(tokenizer, example))
     sys.argv = [sys.argv[0], *shlex.split(load_model_args(MODEL_TYPE)), *native_argv(args)]
     parsed = parse_args()
     validate_derived_arguments(config, cli.arm, parsed)

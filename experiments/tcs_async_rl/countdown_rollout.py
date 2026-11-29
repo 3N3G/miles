@@ -1,0 +1,102 @@
+"""Multi-turn Countdown generation using native token/log-probability bookkeeping."""
+
+import json
+from copy import deepcopy
+
+from experiments.tcs_async_rl.countdown_env import MAX_CALLS, CountdownEpisode, parse_call
+
+
+def validate_tool_tokenization(tokenizer, example):
+    """Compare the real native append helper with a complete chat-template pass."""
+    from miles.rollout.generate_utils.tool_call_utils import update_sample_with_tool_responses
+    from miles.utils.types import Sample
+
+    messages, tools = example["messages"], example["tools"]
+    call = {"role": "assistant", "content": "", "tool_calls": [
+        {"id": "control", "type": "function", "function": {"name": "check", "arguments": {"expression": "2+3+4+5"}}}]}
+    reply = {"role": "tool", "name": "check", "tool_call_id": "control", "content": "Wrong target. Try again."}
+    encode = lambda value, generation: tokenizer.apply_chat_template(
+        value, tools=tools, tokenize=True, add_generation_prompt=generation, return_dict=False)
+    prompt, assistant = encode(messages, True), encode(messages + [call], False)
+    if assistant[:len(prompt)] != prompt:
+        raise ValueError("Countdown assistant prefix differs from its initial prompt")
+    n = len(assistant) - len(prompt)
+    sample = Sample(tokens=assistant, response=tokenizer.decode(assistant[len(prompt):]), response_length=n,
+                    rollout_log_probs=[-1.0] * n, loss_mask=[1] * n)
+    update_sample_with_tool_responses(sample, [reply], tokenizer=tokenizer)
+    if sample.tokens != encode(messages + [call, reply], True):
+        raise ValueError("Native tool append differs from canonical complete conversation tokenization")
+    if sample.loss_mask[:n] != [1] * n or any(sample.loss_mask[n:]):
+        raise ValueError("Tool observations have nonzero training loss")
+    if len(sample.rollout_log_probs) != sample.response_length or len(sample.loss_mask) != sample.response_length:
+        raise ValueError("Tool response token bookkeeping differs")
+    return {"passed": True, "assistant_tokens": n, "observation_tokens": sample.response_length - n,
+            "canonical_full_conversation_equal": True, "observation_loss_mask_zero": True}
+
+
+async def generate(input):
+    # Distributed/runtime imports stay inside the GPU allocation.
+    from miles.rollout.base_types import GenerateFnOutput
+    from miles.rollout.generate_utils.generate_endpoint_utils import (
+        compute_prompt_ids_from_sample, compute_request_payload, compute_routing_headers,
+        update_sample_from_response,
+    )
+    from miles.rollout.generate_utils.tool_call_utils import tokenize_tool_responses, update_sample_with_tool_responses
+    from miles.utils.http_utils import post
+    from miles.utils.types import Sample
+
+    args = input.args
+    sample = deepcopy(input.sample)
+    assert not args.partial_rollout, "Countdown retries whole episodes"
+    if sample.response_length:
+        raise ValueError("Countdown requires a fresh sample, not a partial trajectory")
+    metadata = sample.metadata
+    episode = CountdownEpisode(metadata["countdown_task"], allow_give_up=metadata["allow_give_up"])
+    sample.tokens = compute_prompt_ids_from_sample(input.state, sample, tools=metadata["tools"])
+    url = f"http://{args.sglang_router_ip}:{args.sglang_router_port}/generate"
+    trace = []
+    response_budget = input.sampling_params.get("max_new_tokens", args.rollout_max_response_len)
+    for turn in range(MAX_CALLS):
+        remaining = response_budget - sample.response_length
+        if remaining <= 0:
+            sample.status = Sample.Status.TRUNCATED
+            break
+        sampling = {**input.sampling_params, "max_new_tokens": min(256, remaining)}
+        payload, halted = compute_request_payload(
+            args, sample.tokens, sampling, evaluation=input.evaluation,
+            kv_cache_namespace=sample.kv_cache_namespace)
+        if payload is None:
+            sample.status = halted
+            break
+        output = await post(url, payload, headers=compute_routing_headers(args, sample))
+        await update_sample_from_response(args, sample, payload=payload, output=output, update_loss_mask=True)
+        trace.append({"role": "assistant", "content": output["text"]})
+        if sample.status == Sample.Status.ABORTED:
+            return GenerateFnOutput(samples=sample)
+        if output["meta_info"]["finish_reason"]["type"] == "length":
+            sample.status = Sample.Status.TRUNCATED
+            break
+        try:
+            name, arguments = parse_call(output["text"])
+        except (ValueError, TypeError, json.JSONDecodeError):
+            name, arguments = "invalid_call", {}
+        feedback = episode.step(name, arguments)
+        if episode.outcome is not None:
+            sample.status = Sample.Status.COMPLETED
+            break
+        message = {"role": "tool", "name": name, "tool_call_id": f"turn{turn}", "content": feedback}
+        observation = tokenize_tool_responses([message], tokenizer=input.state.tokenizer)
+        if (sample.response_length + len(observation) > response_budget
+                or len(sample.tokens) + len(observation) > args.rollout_max_context_len):
+            sample.status = Sample.Status.TRUNCATED
+            break
+        update_sample_with_tool_responses(sample, [message], tokenizer=input.state.tokenizer)
+        trace.append(message)
+    sample.reward = episode.finish()
+    sample.metadata = {**metadata, "countdown_transcript": episode.transcript, "messages": trace,
+                       "countdown_outcome": episode.outcome}
+    if len(sample.loss_mask) != sample.response_length or len(sample.rollout_log_probs) != sample.response_length:
+        raise ValueError("Tool observations and assistant tokens have misaligned training data")
+    if not any(sample.loss_mask):
+        raise ValueError("Countdown produced no trainable assistant tokens")
+    return GenerateFnOutput(samples=sample)

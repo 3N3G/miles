@@ -275,7 +275,8 @@ class GsmControlTests(unittest.TestCase):
             for step in range(3):
                 await native.update_weights(args, None, None, controller, rollout_id=step)
         native.train = train
-        args = types.SimpleNamespace(save_debug_rollout_data=str(root/'rollout_data/rollout-{rollout_id}.pt'))
+        args = types.SimpleNamespace(save_debug_rollout_data=str(root/'rollout_data/rollout-{rollout_id}.pt'),
+                                     custom_rollout_log_function_path='experiments.tcs_async_rl.gsm8k_artifacts.log_training')
         def export(*args, **kwargs):
             return {'accuracy': baseline if kwargs['optimizer_updates'] == 0 else 0.6}
         return args, native, calls, export

@@ -78,10 +78,10 @@ def training_log_config(directory, resolved):
         },
         "gradient_accumulation": "Dynamic token batches; actual count is audit/train/num_microbatches per update",
     }
-    if resolved.get("benchmark") == "gsm8k":
+    if resolved.get("benchmark") in ("gsm8k", "countdown"):
         result.update(
-            benchmark="gsm8k", arm=resolved["arm"], model=approved["model"], data=approved["data"],
-            reward_definition="Native math checker: boxed numeric answer equivalence, reward0 or1. No API judge.",
+            benchmark=resolved["benchmark"], arm=resolved["arm"], model=approved["model"], data=approved["data"],
+            reward_definition=approved.get("reward_definition", "Native math checker: boxed numeric answer equivalence, reward0 or1. No API judge."),
             benchmark_settings={key: approved[key] for key in ("shared", "arms", "partitions")},
         )
     return result
@@ -128,7 +128,7 @@ def read_native_metrics(directory, *, allow_pending=False, require_publication=F
             if event["type"] != "metric":
                 continue
             metrics = event["metrics"]
-            if approved.get("benchmark") == "gsm8k":
+            if approved.get("benchmark") in ("gsm8k", "countdown"):
                 metrics = {key: value for key, value in metrics.items() if not key.startswith("eval/")}
             if not metrics:
                 continue
@@ -198,6 +198,17 @@ def read_native_metrics(directory, *, allow_pending=False, require_publication=F
             observed = ready
         for step in observed:
             rows[step].update(extra.get(step, {}))
+    if approved.get("benchmark") == "countdown":
+        for step in observed:
+            summary_path = directory / "training-summaries" / f"{step:06d}.json"
+            if not summary_path.exists():
+                if allow_pending:
+                    return [rows[prior] for prior in observed if prior < step]
+                raise ValueError("Countdown optimizer point lacks its replayed outcome summary")
+            summary = json.loads(summary_path.read_text())
+            rows[step].update({f"rollout/countdown/{key}": value for key, value in summary["metrics"].items()})
+            rows[step]["rollout/countdown/varied_group_fraction"] = summary["varied_groups"] / summary["groups"]
+            rows[step]["rollout/countdown/terminal_varied_group_fraction"] = summary["terminal_varied_groups"] / summary["groups"]
     return [rows[step] for step in observed]
 
 
@@ -346,7 +357,7 @@ def live_status_summary(directory, native, scheduler_state):
         "monitor/shared_judge_pending_calls": sum(not call["settled"] for call in calls.values()),
         **reserve,
     }
-    if approved.exists() and json.loads(approved.read_text()).get("benchmark") == "gsm8k":
+    if approved.exists() and json.loads(approved.read_text()).get("benchmark") in ("gsm8k", "countdown"):
         from experiments.tcs_async_rl.gsm8k_wandb import status_summary
 
         result.update(status_summary(directory))
@@ -478,7 +489,7 @@ def sync_live_audit(directory, output, scheduler_state):
                 publish_run_setup(run, directory, training_log_config(directory, config))
                 publish_audit(pending, run)
                 delivered_evaluations = None
-                if config.get("benchmark") == "gsm8k":
+                if config.get("benchmark") in ("gsm8k", "countdown"):
                     from experiments.tcs_async_rl.gsm8k_wandb import publish_evaluations
 
                     delivered_evaluations = publish_evaluations(run, directory)

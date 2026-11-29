@@ -50,7 +50,7 @@ def write_jsonl(path, rows):
     path.write_text("".join(json.dumps(row) + "\n" for row in rows))
 
 
-def prepare(eval_dir, output):
+def prepare(eval_dir, output, *, candidate_source=None):
     output.mkdir(parents=True, exist_ok=False)
     protected, provenance = set(), {}
     for path in sorted(eval_dir.glob("tasks_cd*.jsonl")):
@@ -70,7 +70,15 @@ def prepare(eval_dir, output):
         ("development", (9000, 1000), (101, 105), 96, 128),
     ):
         pool = []
-        for seed, n, limits in zip(seeds, draws, ((1000, 9999), (10000, 99999)), strict=True):
+        original = candidate_source / f"{split}-candidates.jsonl" if candidate_source else None
+        if original is not None and original.exists():
+            pool = [json.loads(line) for line in original.read_text().splitlines()]
+            for row in pool:
+                if task_key(row) in seen:
+                    raise ValueError("Resumed candidate pool overlaps protected or prior-split rows")
+                seen.add(task_key(row))
+        initial = [] if pool else list(zip(seeds, draws, ((1000, 9999), (10000, 99999)), strict=True))
+        for seed, n, limits in initial:
             for index, (numbers, target, subsets) in enumerate(candidates(seed, n, *limits)):
                 row = {"id": f"cd_fresh_{seed}_{index}", "kind": "countdown", "target": str(target),
                        "n": 4, "numbers": numbers, "band": band_of(subsets), "subsets": subsets}
@@ -82,21 +90,37 @@ def prepare(eval_dir, output):
                 if index % 5000 == 0:
                     print(json.dumps({"split": split, "seed": seed, "draw": index,
                                       "seconds": round(time.monotonic() - started, 1)}), flush=True)
+        extensions = []
+        for attempt in range(5):
+            try:
+                solvable, extra = choose(pool, per_band=per_band, impossible=impossible, seed=seeds[0])
+                break
+            except ValueError:
+                if attempt == 4:
+                    raise
+                seed = (108 if split == "train" else 109) + 4 * attempt
+                print(json.dumps({"matching_extension": split, "seed": seed, "draws": 10000}), flush=True)
+                extensions.append({"seed": seed, "draws": 10000})
+                for index, (numbers, target, subsets) in enumerate(candidates(seed, 10000)):
+                    row = {"id": f"cd_fresh_{seed}_{index}", "kind": "countdown", "target": str(target),
+                           "n": 4, "numbers": numbers, "band": band_of(subsets), "subsets": subsets}
+                    if task_key(row) not in seen:
+                        seen.add(task_key(row))
+                        pool.append(row)
         write_jsonl(output / f"{split}-candidates.jsonl", pool)
-        solvable, extra = choose(pool, per_band=per_band, impossible=impossible, seed=seeds[0])
         write_jsonl(output / f"{split}-solvable.jsonl", solvable)
         mixed = [*solvable, *extra]
         random.Random(seeds[0]).shuffle(mixed)
         write_jsonl(output / f"{split}-mixed.jsonl", mixed)
         counts[split] = {"candidate_bands": dict(collections.Counter(row["band"] for row in pool)),
                          "solvable": len(solvable), "impossible": len(extra), "seeds": seeds,
-                         "draws": draws}
+                         "draws": draws, "matching_extensions": extensions}
         print(json.dumps({"split_complete": split, **counts[split]}), flush=True)
     write_json(output / "preparation.json", {
         "source_commit": "8beebde6150f607d2dd4bfd4a97db6435bc6cf61",
         "verifier_sha256": hashlib.sha256(Path(__file__).with_name("countdown_math.py").read_bytes()).hexdigest(),
         "protected_eval": provenance, "protected_unique_pairs": len(protected), "splits": counts,
-        "elapsed_seconds": time.monotonic() - started,
+        "elapsed_seconds": time.monotonic() - started, "candidate_source": str(candidate_source) if candidate_source else None,
         "files": {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in output.glob("*.jsonl")},
     })
 
@@ -105,5 +129,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--eval-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--candidate-source", type=Path)
     cli = parser.parse_args()
-    prepare(cli.eval_dir, cli.output)
+    prepare(cli.eval_dir, cli.output, candidate_source=cli.candidate_source)
