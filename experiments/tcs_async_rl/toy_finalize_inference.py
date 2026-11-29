@@ -108,8 +108,7 @@ def compare_reload(directory, source):
     original = directory.parent / source["run"]
     old = next(row for row in checksum_events(original) if row["rollout_id"] == source["checkpoint_iteration"])
     new = checksum_events(directory)[0]
-    if old["engine_checksums"] != new["engine_checksums"]:
-        raise ValueError("Reloaded weights differ from the source's published policy")
+    equal_weights = old["engine_checksums"] == new["engine_checksums"]
     old_summary = json.loads((original / f"evaluations/updates-{source['checkpoint_iteration']+1:06d}.json").read_text())
     old_rows = read_trace(original, old_summary["responses"])
     new_rows = read_trace(directory, "evaluations/baseline.jsonl.gz")
@@ -119,10 +118,12 @@ def compare_reload(directory, source):
         raise ValueError("Reload comparison has changed or duplicate question IDs")
     changed = [key for key in a if (a[key]["tokens"] != b[key]["tokens"]
                or a[key]["reward"] != b[key]["reward"] or a[key]["response"] != b[key]["response"])]
-    if changed:
-        raise ValueError(f"Reload differs on {len(changed)}/{len(a)} greedy responses")
-    return {"source": source, "exact_matching_questions": len(a), "all_tokens_and_rewards_equal": True,
-            "published_weight_checksums_equal": True,
+    changed_rewards = [key for key in a if a[key]["reward"] != b[key]["reward"]]
+    return {"source": source, "questions": len(a), "exact_matching_questions": len(a)-len(changed),
+            "all_tokens_and_rewards_equal": not changed, "changed_response_ids": changed,
+            "changed_reward_ids": changed_rewards, "all_rewards_equal": not changed_rewards,
+            "strict_diagnostic_passed": equal_weights and not changed,
+            "published_weight_checksums_equal": equal_weights,
             "published_weight_digest": hashlib.sha256(json.dumps(old["engine_checksums"], sort_keys=True).encode()).hexdigest()}
 
 
@@ -148,6 +149,9 @@ def finalize(directory):
               "wandb": {"training_rows_expected": 0, "reason": "No optimizer update occurred"}}
     if config.get("evaluation_source"):
         result["reload"] = compare_reload(directory, config["evaluation_source"])
+        repair = directory / "inherited-history-annotation.json"
+        if repair.exists():
+            result["wandb"]["inherited_history_annotation"] = json.loads(repair.read_text())
     if config["benchmark"] == "countdown":
         result["replay"] = audit_countdown(directory)
     write_json(directory / "toy-inference-finalization.json", result)
@@ -159,9 +163,12 @@ def finalize(directory):
     subprocess.run(["git", "add", str(evidence)], cwd=repo, check=True)
     subprocess.run(["git", "commit", "--only", "-m", f"Verify zero-update inference for {directory.name}",
                     "--", str(evidence)], cwd=repo, check=True)
+    outcome = (f"Reload weights match={result['reload']['published_weight_checksums_equal']}; "
+               f"exact responses={result['reload']['exact_matching_questions']}/{result['reload']['questions']}"
+               if "reload" in result else "Every source inference trace archived")
     record(repo, {"job_id": submission["job_id"], "status": "COMPLETED", "run": directory.name,
                   "optimizer_updates": 0, "hf": publication, "evidence": str(evidence)},
-           summary=f"Verified {directory.name}: zero updates and every source inference trace archived",
+           summary=f"Archived {directory.name}: zero new updates. {outcome}",
            next_action="Continue the authorized toy exploration and inspect actual solves.")
     print(json.dumps({"run": directory.name, "evaluation": result["evaluation"], "reload": result.get("reload"),
                       "hf": publication}), flush=True)
