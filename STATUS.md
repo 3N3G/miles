@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Temporarily held own queued trial575932 so short toy diagnostics start first Jobs: hpcfund/575932 PENDING; hpcfund/575914 PENDING
-  Next: Release575890,575914,575932 once575975 and576071 have both started. Keep watching both long controls.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified live archive recovery while both long GPU jobs continued unchanged Jobs: hpcfund/575932 PENDING; hpcfund/575914 PENDING
+  Next: Release held575890/575914/575932 once575975 and576071 have both started; supervise final long-run saves.
 
 ## Next / blocked
 

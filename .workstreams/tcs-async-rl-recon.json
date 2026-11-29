@@ -5468,15 +5468,22 @@
       "actor": "codex",
       "summary": "Temporarily held own queued trial575932 so short toy diagnostics start first",
       "revision": 567
+    },
+    {
+      "id": "c842c0eb-eca6-46fb-b77c-e51930d7e326",
+      "at": "2026-11-29T12:22:39.691309Z",
+      "actor": "codex",
+      "summary": "Verified live archive recovery while both long GPU jobs continued unchanged",
+      "revision": 568
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Temporarily held own queued trial575932 so short toy diagnostics start first",
-  "nextAction": "Release575890,575914,575932 once575975 and576071 have both started. Keep watching both long controls.",
+  "summary": "Verified live archive recovery while both long GPU jobs continued unchanged",
+  "nextAction": "Release held575890/575914/575932 once575975 and576071 have both started; supervise final long-run saves.",
   "owner": "Codex",
-  "revision": 567,
-  "updatedAt": "2026-11-29T12:19:26.890162Z"
+  "revision": 568,
+  "updatedAt": "2026-11-29T12:22:39.691309Z"
 }
