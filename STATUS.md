@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Both4B head paths published a finite update;48/64 turn screen verified; awaiting four-update gates Jobs: hpcfund/576796 CANCELLED; hpcfund/576795 CANCELLED
-  Next: Supervise the critical second4B backward after Adam allocation, then require all four published updates/checkpoints. Main576924/576925 remain gated. Finalize four GSM replications 
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-4b-mixed-grpo-s1701-v3 as576957 within the eight-GPU window Jobs: hpcfund/576957 SUBMITTED; hpcfund/576796 CANCELLED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 

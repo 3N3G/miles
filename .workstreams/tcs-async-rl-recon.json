@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576957",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "576796",
       "cluster": "hpcfund",
       "status": "CANCELLED"
@@ -5913,15 +5918,22 @@
       "actor": "codex",
       "summary": "Both4B head paths published a finite update;48/64 turn screen verified; awaiting four-update gates",
       "revision": 617
+    },
+    {
+      "id": "ddc5b036-121b-453d-bad4-42815ba5ccaa",
+      "at": "2026-11-29T14:43:53.817966Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-cd-4b-mixed-grpo-s1701-v3 as576957 within the eight-GPU window",
+      "revision": 618
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Both4B head paths published a finite update;48/64 turn screen verified; awaiting four-update gates",
-  "nextAction": "Supervise the critical second4B backward after Adam allocation, then require all four published updates/checkpoints. Main576924/576925 remain gated. Finalize four GSM replications after their two-hour endpoints.",
+  "summary": "Submitted planned toy trialtoy-cd-4b-mixed-grpo-s1701-v3 as576957 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 617,
-  "updatedAt": "2026-11-29T14:34:25.520717Z"
+  "revision": 618,
+  "updatedAt": "2026-11-29T14:43:53.817966Z"
 }
