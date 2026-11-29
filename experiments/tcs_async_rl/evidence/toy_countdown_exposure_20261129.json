@@ -1,0 +1,9 @@
+{
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/52af87e3d3e827a78e5758efe6705854e08203bd",
+    "verified_files": 1,
+    "verified_bytes": 107627,
+    "verified": true
+  },
+  "audit": "All127 accepted optimizer batches,8128 answers,1016 unique question draws across six runs. Each run uses every question once, with8 answers."
+}
