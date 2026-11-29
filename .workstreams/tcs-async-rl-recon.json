@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576359",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "575932",
       "cluster": "hpcfund",
       "status": "FAILED"
@@ -5543,15 +5548,22 @@
       "actor": "codex",
       "summary": "Archived zero-update CISPO overfit failure and prepared fresh compiler-cache repair",
       "revision": 577
+    },
+    {
+      "id": "942f3bbd-89ef-4561-9b94-542b611c8ada",
+      "at": "2026-11-29T12:44:23.329294Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-gsm-cispo-overfit64-s1701-v2 as576359 within the eight-GPU window",
+      "revision": 578
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived zero-update CISPO overfit failure and prepared fresh compiler-cache repair",
-  "nextAction": "Submit the unchanged-science retry and verify its compiled optimizer updates through completion.",
+  "summary": "Submitted planned toy trialtoy-gsm-cispo-overfit64-s1701-v2 as576359 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 577,
-  "updatedAt": "2026-11-29T12:44:12.843315Z"
+  "revision": 578,
+  "updatedAt": "2026-11-29T12:44:23.329294Z"
 }

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived zero-update CISPO overfit failure and prepared fresh compiler-cache repair Jobs: hpcfund/575932 FAILED; hpcfund/576071 COMPLETED
-  Next: Submit the unchanged-science retry and verify its compiled optimizer updates through completion.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-cispo-overfit64-s1701-v2 as576359 within the eight-GPU window Jobs: hpcfund/576359 SUBMITTED; hpcfund/575932 FAILED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
