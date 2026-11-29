@@ -15,6 +15,23 @@ from experiments.tcs_async_rl.toy_inference_profiles import (
 from experiments.tcs_async_rl.toy_finalize_inference import read_trace
 
 
+def paired_seed_contrast(rows):
+    by_arm = {arm: {row['seed']: row['paired']['change'] for row in rows if row['arm'] == arm}
+              for arm in ('reference', 'cispo')}
+    if not all(by_arm.values()):
+        return None
+    if by_arm['reference'].keys() != by_arm['cispo'].keys():
+        raise ValueError('Loss comparison requires matched training seeds')
+    seeds = sorted(by_arm['reference'])
+    differences = [by_arm['cispo'][seed]-by_arm['reference'][seed] for seed in seeds]
+    rng = random.Random(20261129)
+    boot = sorted(sum(rng.choices(differences, k=len(seeds)))/len(seeds) for _ in range(10000))
+    return {'direction': 'CISPO minus GRPO accuracy gain', 'training_seeds': seeds,
+            'individual_differences': differences, 'mean_difference': sum(differences)/len(seeds),
+            'observed_paired_seed_bootstrap_95_interval': [boot[250], boot[9750]] if len(seeds) > 1 else None,
+            'limit': 'Resamples only the observed paired training seeds. Three seeds give limited precision.'}
+
+
 def load(directory):
     config = json.loads((directory/'approved-config.json').read_text())
     result = json.loads((directory/'toy-inference-finalization.json').read_text())
@@ -71,6 +88,7 @@ def compare(baseline, policies):
         examples.append({'source_policy': source, 'examples': sampled})
     return {'baseline': {key: value for key, value in baseline.items() if key not in ('point', 'rows')},
             'baseline_correct': baseline['point']['correct'], 'trials': results, 'seed_summary': seed_summary(results),
+            'loss_contrast': paired_seed_contrast(results),
             'new_optimizer_updates': 0, 'significance_claims': False,
             'limit': 'Common backend evaluates learned weights, not exact replay of AITER behavior. Reused development set.',
             'example_sampling': 'Fixed seed20261129, uniform within each correction/regression stratum.',
@@ -96,7 +114,8 @@ def plot(result, output):
     ax.axhline(0, color='black', linewidth=.8)
     seeds = sorted({row['seed'] for row in result['trials']})
     ax.set(xticks=[seed-1700 for seed in seeds], xticklabels=seeds, xlabel='Training seed',
-           ylabel='Cold policy gain (percentage points, paired-question95% interval)')
+           ylabel='Accuracy gain (percentage points)',
+           title='Saved policies versus the common initial policy\n95% paired-question bootstrap intervals')
     ax.grid(axis='y', alpha=.2)
     ax.legend()
     for suffix in ('png', 'pdf'):

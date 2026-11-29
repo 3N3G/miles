@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from experiments.tcs_async_rl.toy_common_gsm_analysis import compare
+from experiments.tcs_async_rl.toy_common_gsm_analysis import compare, paired_seed_contrast
 
 
 class CommonGsmComparisonTest(unittest.TestCase):
@@ -37,6 +37,17 @@ class CommonGsmComparisonTest(unittest.TestCase):
     def test_rejects_policy_used_as_initial_baseline(self):
         with self.assertRaises(ValueError):
             compare(self.policy, [self.policy])
+
+    def test_loss_contrast_pairs_the_same_training_seed(self):
+        rows = [{'seed': seed, 'arm': arm, 'paired': {'change': change}}
+                for seed, arm, change in ((1, 'cispo', .1), (2, 'reference', .2),
+                                          (1, 'reference', .1), (2, 'cispo', .1))]
+        result = paired_seed_contrast(rows)
+        self.assertEqual(result['individual_differences'], [0, -.1])
+        self.assertEqual(result['mean_difference'], -.05)
+        self.assertEqual(result['observed_paired_seed_bootstrap_95_interval'], [-.1, 0])
+        with self.assertRaises(ValueError):
+            paired_seed_contrast(rows[:-1])
 
 
 if __name__ == '__main__':
