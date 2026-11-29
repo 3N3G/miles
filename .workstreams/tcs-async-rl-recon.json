@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "577098",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "577012",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -6199,15 +6204,22 @@
       "actor": "codex",
       "summary": "Archived toy-cd-4b-det-fp32-probe-s1701-v1: zero new updates. Every source inference trace archived",
       "revision": 650
+    },
+    {
+      "id": "bc82e3e6-d76f-4d04-ae20-1ae5df5ef4bd",
+      "at": "2026-11-29T16:46:10.911345Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-gsm-common-initial-greedy-v1 as577098 within the eight-GPU window",
+      "revision": 651
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived toy-cd-4b-det-fp32-probe-s1701-v1: zero new updates. Every source inference trace archived",
-  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
+  "summary": "Submitted planned toy trialtoy-gsm-common-initial-greedy-v1 as577098 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 650,
-  "updatedAt": "2026-11-29T16:45:24.752939Z"
+  "revision": 651,
+  "updatedAt": "2026-11-29T16:46:10.911345Z"
 }
