@@ -1,0 +1,11 @@
+# Check scheduler overlap after the third numerical qualification failed
+
+V3 produced90/96 exact token sequences. All96 solve verdicts matched, with33 solves in each engine. It failed the unchanged95% full-token threshold. Full shaped rewards also differed because some divergent answers made different numbers of checks. Both sources and the failed qualification are archived. No common sampled or protected Countdown measurement has run.
+
+The six first divergences occurred129–781 assistant tokens after identical initial prompts. The sampler source marks top-k1 as greedy and uses Torch argmax with our AITER flags. No random tool-call IDs occur in the adapter. FP32 recurrent state is already the runtime default. The pinned gated-layernorm code already contains the batch-invariant row-block guard from upstream PR27869. These checks rule out those proposed simple explanations. They do not locate the remaining numerical source.
+
+For one final bounded reference diagnostic, disable SGLang scheduler overlap. Keep every v3 model, input, sampler, token budget, native flag and environment flag. This tests overlap-dependent execution as a candidate mechanism. It is not a claimed root cause or a known fix. Each of two fresh v4 engines may use40 minutes on one MI350 within the existing eight-reservation cap and20:22:26 UTC deadline. Seeds remain1701/1702. Require identical published weights, nonzero solves, zero changed solve verdicts and at least95% complete token sequences. Do not relax the gate after observing results.
+
+The source owner is toy_inference_profiles.py. New proof lives under toy-cd-deterministic-qualification-v4. If it passes, keep the predeclared N2 sampled common-development protocol. Actual native engine reports must confirm scheduler overlap disabled. All training policies remain unchanged. GSM reference2 already passed256/256 exact tokens and keeps its existing profile.
+
+If v4 fails or time runs short, leave the supplied protected sets unused. Report that the Countdown learned policies lack a qualified numerical comparison. Preserve native curves, independent arithmetic audits and accepted-question exposure. Do not substitute unqualified measurements for the protected comparison.

@@ -10,6 +10,7 @@ COUNTDOWN_COMMON_PROFILE = {
     'sglang_attention_backend': 'triton', 'sglang_enable_deterministic_inference': True,
     'sglang_enable_fp32_lm_head': True, 'sglang_disable_radix_cache': True,
     'sglang_disable_cuda_graph': True,
+    'sglang_disable_overlap_schedule': True,
 }
 COUNTDOWN_COMMON_RUNTIME = {'disable_aiter_greedy_sample': True, 'disable_aiter': True}
 GSM_COMMON_PROFILE = {
@@ -18,7 +19,7 @@ GSM_COMMON_PROFILE = {
 }
 GSM_REFERENCE_PROFILE = {**GSM_COMMON_PROFILE, 'sglang_disable_cuda_graph': True}
 GSM_REFERENCE_RUNTIME = dict(COUNTDOWN_COMMON_RUNTIME)
-DEFAULT_QUALIFICATION = 'toy-cd-deterministic-qualification-v3'
+DEFAULT_QUALIFICATION = 'toy-cd-deterministic-qualification-v4'
 REPEATABILITY_QUESTIONS = 96
 MINIMUM_EXACT_TOKEN_FRACTION = .95
 

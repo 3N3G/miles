@@ -5,5 +5,5 @@
     "verified_bytes": 107627,
     "verified": true
   },
-  "audit": "All127 accepted optimizer batches,8128 answers,1016 unique question draws across six runs. Each run uses every question once, with8 answers."
+  "audit": "All127 accepted optimizer batches,8128 answers and1016 prompt draws across six runs. No question repeats within a run. Each run uses144\u2013200 of2400\u20133200 available questions, with8 answers each."
 }
