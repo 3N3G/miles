@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): MI350 one-GPU qualification574147 is running; exact reward controls and45 CPU tests pass Jobs: hpcfund/574147 RUNNING; hpcfund/574437 SUBMITTED
-  Next: Inspect baseline, finite gradients, weight publication and final save. Main Countdown comparisons use reward-v3 and matched prompts.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Replace the still-pending Countdown qualifier before inference; exact token boundary repair passes46 CPU checks Jobs: hpcfund/574437 CANCELLED; hpcfund/574147 RUNNING
+  Next: Finish MI350 qualifier and submit the small Countdown v3 qualifier with canonical masked tool boundaries.
 
 ## Next / blocked
 
