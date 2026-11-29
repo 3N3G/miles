@@ -1,0 +1,138 @@
+{
+  "model": {
+    "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "fresh_initialization_per_arm": true
+  },
+  "data": {
+    "repo_id": "zhuzilin/gsm8k",
+    "revision": "0cbd9f31d91ac21a7613dcbc7fef992adac459ae",
+    "file": "train.parquet",
+    "source_sha256": "b96ce2c49d3fb021b771eb15b2ea4a6de6debe8c8840d89a9fc12827ac3b6d86",
+    "rows": 7473
+  },
+  "partitions": {
+    "seed": 20261126,
+    "train_rows": 7217,
+    "validation_rows": 256,
+    "official_test_reads": 0
+  },
+  "logging": {
+    "wandb_entity": "geney",
+    "wandb_project": "tcs-async-rl",
+    "one_serialized_vm_writer": true,
+    "native_optimizer_axis": true,
+    "archive_repo": "3N3G/internalization-runs",
+    "upload_checkpoints": false,
+    "retain_raw_answers_and_numeric_verdicts": true
+  },
+  "status": "approved_toy_exploration_20261129",
+  "benchmark": "gsm8k",
+  "authorization_file": "toy_exploration_20261129.authorization.json",
+  "plan": "PLAN_TOY_EXPLORATION_20261129.md",
+  "finalization_margin_seconds": 300,
+  "allocation": {
+    "cluster": "hpcfund",
+    "host": "amd",
+    "partition": "mi3501x",
+    "nodes": 1,
+    "physical_gpus": 1,
+    "actor_gpus": 1,
+    "rollout_gpus": 1,
+    "rollout_gpus_per_engine": 1,
+    "actor_tensor_parallel_size": 1,
+    "actor_data_parallel_size": 2,
+    "paid_judge_usd": 0,
+    "note": "Actor and rollout share one physical GPU through colocate/retract; at most8 physical GPUs simultaneously.",
+    "account": "aviralkumar",
+    "qos": "alloc_aviralkumar_09082026_09302027",
+    "container_recipe": "qualification.proposed.json"
+  },
+  "shared": {
+    "entrypoint": "train_async.py",
+    "rm_type": "math",
+    "input_key": "messages",
+    "label_key": "label",
+    "apply_chat_template": true,
+    "maximum_optimizer_updates": 2000,
+    "rollout_max_response_len": 1024,
+    "rollout_temperature": 1.0,
+    "eval_interval": 20,
+    "n_samples_per_eval_prompt": 1,
+    "eval_max_response_len": 1024,
+    "eval_top_k": 1,
+    "lr": 1e-06,
+    "lr_decay_style": "constant",
+    "weight_decay": 0.1,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.98,
+    "entropy_coef": 0.0,
+    "kl_loss_coef": 0.0,
+    "seeds": [
+      1701
+    ],
+    "max_tokens_per_gpu": 9216,
+    "rollout_shuffle": true,
+    "rollout_seed": 1701
+  },
+  "arms": [
+    {
+      "id": "reference",
+      "fully_async": true,
+      "policy_loss_type": "ppo",
+      "rollout_batch_size": 32,
+      "n_samples_per_prompt": 8,
+      "global_batch_size": 256,
+      "eps_clip": 0.2,
+      "eps_clip_high": 0.28,
+      "use_rollout_logprobs": true,
+      "skip_actor_forward_only": true,
+      "rollout_top_p": 1.0,
+      "rollout_top_k": -1,
+      "use_sampling_support_replay": false,
+      "pause_generation_mode": "retract",
+      "async_max_concurrent_samples": 256,
+      "max_weight_staleness": 2,
+      "async_data_buffer_capacity_factor": 1,
+      "async_unused_samples_handler": "retry"
+    },
+    {
+      "id": "cispo",
+      "fully_async": true,
+      "policy_loss_type": "cispo",
+      "rollout_batch_size": 32,
+      "n_samples_per_prompt": 8,
+      "global_batch_size": 256,
+      "eps_clip": 10.0,
+      "eps_clip_high": 4.0,
+      "use_rollout_logprobs": true,
+      "skip_actor_forward_only": true,
+      "rollout_top_p": 1.0,
+      "rollout_top_k": -1,
+      "use_sampling_support_replay": false,
+      "pause_generation_mode": "retract",
+      "async_max_concurrent_samples": 256,
+      "max_weight_staleness": 2,
+      "async_data_buffer_capacity_factor": 1,
+      "async_unused_samples_handler": "retry"
+    }
+  ],
+  "runtime_overrides": {
+    "colocate": true,
+    "offload_train": true,
+    "offload_rollout": true,
+    "sglang_mem_fraction_static": 0.65,
+    "wandb_group": "toy-exploration-20261129",
+    "save_interval": 20,
+    "observe_update_direction_steps": [
+      0,
+      1,
+      10,
+      100,
+      500,
+      1000
+    ]
+  },
+  "trial": "toy-gsm-grpo-long-s1701-v1",
+  "seed": 1701
+}
