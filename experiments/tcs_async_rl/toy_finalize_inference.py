@@ -86,7 +86,8 @@ def audit_countdown(directory):
     rows = read_trace(directory, "evaluations/baseline.jsonl.gz")
     for row in rows:
         meta = row["metadata"]
-        episode = CountdownEpisode(meta["countdown_task"], allow_give_up=meta["allow_give_up"])
+        episode = CountdownEpisode(meta["countdown_task"], allow_give_up=meta["allow_give_up"],
+                                   reward_protocol=meta["reward_protocol"])
         for turn in meta["countdown_transcript"]:
             if episode.step(turn["name"], turn["arguments"]) != turn["feedback"]:
                 raise ValueError("Portable inference feedback fails independent exact replay")

@@ -7,11 +7,18 @@ from pathlib import Path
 from experiments.tcs_async_rl.countdown_math import evaluate
 
 MAX_CALLS = 40
-TURN_COST = 0.002
-INVALID_COST = 0.01
-REWARD_SETTINGS = {"protocol": "countdown_v3_cap_cost", "success": 1.0,
-                   "impossible_give_up": 0.25, "false_give_up": -1.0, "budget": -0.25,
-                   "call_cost": TURN_COST, "invalid_cost": INVALID_COST, "cap_cost": 0.1}
+_REWARD_COMMON = {"success": 1.0, "impossible_give_up": 0.25, "false_give_up": -1.0,
+                  "budget": -0.25, "call_cost": 0.002, "invalid_cost": 0.01}
+_CAP_COST_BY_PROTOCOL = {"countdown_v3_cap_cost": 0.1, "countdown_v4_cap_cost": 0.5}
+
+
+def reward_settings(protocol):
+    if protocol not in _CAP_COST_BY_PROTOCOL:
+        raise ValueError(f"Unknown Countdown reward protocol: {protocol}")
+    return {"protocol": protocol, **_REWARD_COMMON, "cap_cost": _CAP_COST_BY_PROTOCOL[protocol]}
+
+
+REWARD_SETTINGS = reward_settings("countdown_v4_cap_cost")
 PROMPT_PROTOCOL = "countdown_positive_reasoning_v1"
 DEMONSTRATION_PATH = Path(__file__).with_name("countdown_positive_demos_20261129.json")
 DEMONSTRATIONS = json.loads(DEMONSTRATION_PATH.read_text())["demonstrations"]
@@ -85,9 +92,10 @@ def parse_call(text):
 
 
 class CountdownEpisode:
-    def __init__(self, task, *, allow_give_up):
+    def __init__(self, task, *, allow_give_up, reward_protocol=None):
         self.task = task
         self.allow_give_up = allow_give_up
+        self.reward_settings = reward_settings(reward_protocol or REWARD_SETTINGS["protocol"])
         self.calls = 0
         self.invalid = 0
         self.outcome = None
@@ -127,11 +135,12 @@ class CountdownEpisode:
             self.outcome = "budget"
         if self.outcome == "success" and not solvable:
             raise ValueError("Verifier accepted a certified-impossible task")
-        terminal = REWARD_SETTINGS["success"] if self.outcome == "success" else (
-            REWARD_SETTINGS["impossible_give_up"] if self.outcome == "give_up" and not solvable
-            else REWARD_SETTINGS["false_give_up"] if self.outcome == "give_up" else REWARD_SETTINGS["budget"])
-        return {"reward": terminal - TURN_COST * self.calls - INVALID_COST * self.invalid
-                          - REWARD_SETTINGS["cap_cost"] * capped,
+        settings = self.reward_settings
+        terminal = settings["success"] if self.outcome == "success" else (
+            settings["impossible_give_up"] if self.outcome == "give_up" and not solvable
+            else settings["false_give_up"] if self.outcome == "give_up" else settings["budget"])
+        return {"reward": terminal - settings["call_cost"] * self.calls - settings["invalid_cost"] * self.invalid
+                          - settings["cap_cost"] * capped,
                 "terminal_reward": terminal, "solved": int(self.outcome == "success"),
                 "solvable": int(solvable), "gave_up": int(self.outcome == "give_up"),
                 "budget_exhausted": int(self.outcome == "budget"),

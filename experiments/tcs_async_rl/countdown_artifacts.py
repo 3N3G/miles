@@ -5,7 +5,7 @@ import json
 import statistics
 from pathlib import Path
 
-from experiments.tcs_async_rl.countdown_env import REWARD_SETTINGS, CountdownEpisode
+from experiments.tcs_async_rl.countdown_env import CountdownEpisode
 from experiments.tcs_async_rl.countdown_math import evaluate
 from experiments.tcs_async_rl.gsm8k_artifacts import duplicate_fraction, write_json, write_rows
 from experiments.tcs_async_rl.rl_artifacts import file_sha256, portable_sample
@@ -19,9 +19,8 @@ def numeric_rows(samples):
         if row["status"] not in ("completed", "truncated"):
             raise ValueError("An inference failure is not a Countdown reward")
         meta = row["metadata"]
-        if meta["reward_protocol"] != REWARD_SETTINGS["protocol"]:
-            raise ValueError("Archived Countdown transcript has another reward protocol")
-        episode = CountdownEpisode(meta["countdown_task"], allow_give_up=meta["allow_give_up"])
+        episode = CountdownEpisode(meta["countdown_task"], allow_give_up=meta["allow_give_up"],
+                                   reward_protocol=meta["reward_protocol"])
         for turn in meta["countdown_transcript"]:
             if episode.step(turn["name"], turn["arguments"]) != turn["feedback"]:
                 raise ValueError("Recorded feedback differs from exact environment replay")

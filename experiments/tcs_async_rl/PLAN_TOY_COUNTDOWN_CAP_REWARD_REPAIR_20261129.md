@@ -1,0 +1,9 @@
+# Make every capped failure worse than exhausting the tool budget
+
+The inference probes expose a shaping problem before main Countdown training. Under reward version3, a zero-call capped answer scores-0.35. Forty invalid attempts score-0.73. The planning prompt raises mean shaped return while reducing successful solves and valid search. These are fixed inference outputs. No policy was trained to exploit this comparison.
+
+Version4 changes only cap_cost from0.1 to0.5. The best possible capped failure now scores-0.75, below the worst possible40-call exhausted budget,-0.73. The remaining rewards and costs stay unchanged. A one-call exact solution still scores0.998. Correct impossible give-up and false give-up retain their original values. Save the complete pre-change environment bytes in countdown_env.before_reward_v4_20261129.txt.
+
+Support both version3 and version4 explicitly when replaying archived transcripts. Every sample's recorded protocol selects its historical reward. New training inputs declare version4, and GPU preflight requires equality with the active environment. Previously submitted version3 probes retain their frozen source and inputs. Never alter their used configurations or reinterpret their observed rewards as version4 rewards.
+
+Before submitting version4 training, replay the already archived tool-only, positive-planning and larger-turn trajectories under both versions. Label the new values as counterfactual rewards on fixed transcripts. Verify the saved version3 rewards exactly, the cap-dominance inequality, successful-expression rewards and unchanged terminal solve outcomes. Inspect the new small-target probe's actual solves before training. The user delegated Countdown reward design within this twelve-hour exploration. No extra GPU budget, paid judge or protected evaluation access is needed for this repair.

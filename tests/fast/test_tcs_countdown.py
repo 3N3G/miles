@@ -62,8 +62,17 @@ class CountdownTests(unittest.TestCase):
 
     def test_zero_call_token_cap_is_worse_than_forty_valid_failed_checks(self):
         episode=CountdownEpisode(self.task,allow_give_up=False)
-        self.assertAlmostEqual(episode.finish(capped=True)['reward'],-.35)
+        self.assertAlmostEqual(episode.finish(capped=True)['reward'],-.75)
         self.assertLess(episode.finish(capped=True)['reward'],-.25-40*.002)
+
+    def test_cap_penalty_dominates_even_forty_invalid_attempts_and_old_rewards_replay(self):
+        failed=CountdownEpisode(self.task,allow_give_up=False)
+        for _ in range(40):failed.step('invalid_call',{})
+        capped=CountdownEpisode(self.task,allow_give_up=False)
+        self.assertAlmostEqual(failed.finish()['reward'],-.73)
+        self.assertLess(capped.finish(capped=True)['reward'],failed.finish()['reward'])
+        old=CountdownEpisode(self.task,allow_give_up=False,reward_protocol='countdown_v3_cap_cost')
+        self.assertAlmostEqual(old.finish(capped=True)['reward'],-.35)
 
     def test_duplicate_metric_uses_prompt_groups_and_excludes_tool_observations(self):
         rows=[{'group_index':group,'tokens':[99,*tokens],'response_length':len(tokens),'loss_mask':[1,0]}
