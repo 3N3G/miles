@@ -147,6 +147,44 @@ def plots(rows, output):
         plt.close(fig)
 
 
+def plot_training_health(rows, output):
+    import matplotlib
+
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+
+    metrics = [
+        ('train/full_policy_entropy', 'Full policy entropy (nats/token)', 1),
+        ('train/kl_loss', 'Reference KL estimate (nats/token)', 1),
+        ('train/train_rollout_kl', 'Actor/rollout mismatch estimate (nats/token)', 1),
+        ('rollout/countdown/solvable_solve_rate', 'Accepted training solvable success (%)', 100),
+    ]
+    for condition in sorted({row['condition'] for row in rows}):
+        for metric, ylabel, scale in metrics:
+            fig, ax = plt.subplots(figsize=(8, 4.8), layout='constrained')
+            for row in rows:
+                if row['condition'] != condition:
+                    continue
+                points = [point for point in row['native'] if metric in point]
+                cispo = row['arm'] == 'cispo'
+                name = 'CISPO' if cispo else 'GRPO'
+                normalization = ', group std division' if row['standardized'] else ', no std division'
+                ax.plot([point['optimizer_step']+1 for point in points],
+                        [scale*point[metric] for point in points],
+                        color='#D55E00' if cispo else '#0072B2',
+                        linestyle='--' if row['standardized'] else '-', marker='.',
+                        label=name+normalization)
+            ax.set(xlabel='Completed optimizer updates', ylabel=ylabel,
+                   title=f'{condition}: one training seed per policy')
+            ax.set_ylim(bottom=0, top=100 if scale == 100 else None)
+            ax.grid(alpha=.2)
+            ax.legend()
+            filename = metric.replace('/', '-')
+            for suffix in ('png', 'pdf'):
+                fig.savefig(output/f'{condition}-{filename}.{suffix}', dpi=180)
+            plt.close(fig)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--directory', type=Path, action='append', required=True)
@@ -157,4 +195,5 @@ if __name__ == '__main__':
     write_json(args.output / 'analysis.json', {'trials': rows, 'significance_claims': False,
                'uncertainty': 'Paired development-question intervals. Single training seed per condition.'})
     plots(rows, args.output)
+    plot_training_health(rows, args.output)
     print(json.dumps([{key: row[key] for key in ('trial', 'optimizer_updates', 'paired')} for row in rows]))
