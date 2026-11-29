@@ -1,0 +1,16 @@
+{
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "held_jobs": {
+    "575890": "toy-gsm-cispo-kl1e2-s1701-v1",
+    "575914": "toy-gsm-grpo-overfit64-s1701-v1",
+    "575932": "toy-gsm-cispo-overfit64-s1701-v1"
+  },
+  "release_when_both_jobs_have_started": [
+    "575975",
+    "576071"
+  ],
+  "held_at_utc": "2026-11-29T12:19:24.018596+00:00",
+  "status": "held",
+  "reason": "Run short Countdown solve-signal and FP32 projection diagnostics before longer queued training.",
+  "training_configurations_changed": false
+}
