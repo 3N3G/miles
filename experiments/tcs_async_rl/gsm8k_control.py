@@ -197,6 +197,7 @@ def run_gpu(cli, config):
     if os.readlink("/proc/self/ns/pid") == namespace:
         raise RuntimeError("Ray cleanup requires our private PID namespace")
     run_id = f"{config.get('benchmark', 'gsm8k')}-{cli.arm}-" + U.create_run_id()
+    model_type = config["model"].get("megatron_model_type", MODEL_TYPE)
     args = resolved_args(config, arm=cli.arm, work_dir=cli.work_dir, run_dir=cli.run_dir, run_id=run_id)
     backend = U.ExecuteTrainConfig(output_dir=str(cli.run_dir), run_id=run_id).create_backend()
     backend.exec_command_cpu(shlex.join(["hf", "download", config["model"]["repo_id"], "--revision",
@@ -220,7 +221,7 @@ def run_gpu(cli, config):
         if config["reward"] != REWARD_SETTINGS:
             raise ValueError("Countdown configuration and environment reward differ")
         write_json(cli.run_dir / "tool-tokenization-preflight.json", validate_tool_tokenization(tokenizer, example))
-    sys.argv = [sys.argv[0], *shlex.split(load_model_args(MODEL_TYPE)), *native_argv(args)]
+    sys.argv = [sys.argv[0], *shlex.split(load_model_args(model_type)), *native_argv(args)]
     parsed = parse_args()
     validate_derived_arguments(config, cli.arm, parsed)
     write_json(cli.run_dir / "validated-native-arguments.json",
@@ -242,7 +243,7 @@ def run_gpu(cli, config):
         os.environ["CUDA_VISIBLE_DEVICES"] = os.environ["HIP_VISIBLE_DEVICES"]
     forwarded = forwarded_runtime_environment(os.environ)
     backend.execute_train(train_args=shlex.join(native_argv(args)), num_gpus_per_node=physical_gpus,
-                          megatron_model_type=config["model"].get("megatron_model_type", MODEL_TYPE),
+                          megatron_model_type=model_type,
                           train_script=config.get("train_script", "experiments/tcs_async_rl/gsm8k_driver.py"),
                           extra_env_vars=forwarded, job_lifetime="launcher")
     write_json(cli.run_dir / "training-finished.json", {"launcher_completed": True, "run_id": run_id})
