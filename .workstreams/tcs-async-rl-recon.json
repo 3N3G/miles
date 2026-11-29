@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576607",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "576600",
       "cluster": "hpcfund",
       "status": "FAILED"
@@ -1047,11 +1052,6 @@
     },
     {
       "id": "576749",
-      "cluster": "hpcfund",
-      "status": "CANCELLED"
-    },
-    {
-      "id": "576607",
       "cluster": "hpcfund",
       "status": "CANCELLED"
     },
@@ -5771,15 +5771,22 @@
       "actor": "codex",
       "summary": "Archived one-update Countdown4B failure: unchunked entropy exhausted288GiB; repair576772 is queued",
       "revision": 601
+    },
+    {
+      "id": "52a324a1-a8ec-472f-92c6-d960e97cc8d4",
+      "at": "2026-11-29T13:33:08.194619Z",
+      "actor": "codex",
+      "summary": "Archived unstarted cancelled toy reservation576607 with zero GPU work",
+      "revision": 602
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived one-update Countdown4B failure: unchunked entropy exhausted288GiB; repair576772 is queued",
-  "nextAction": "Verify fused-head repair before any dependent main training starts.",
+  "summary": "Archived unstarted cancelled toy reservation576607 with zero GPU work",
+  "nextAction": "Prioritize qualified Countdown main conditions within the remaining window.",
   "owner": "Codex",
-  "revision": 601,
-  "updatedAt": "2026-11-29T13:32:58.665585Z"
+  "revision": 602,
+  "updatedAt": "2026-11-29T13:33:08.194619Z"
 }

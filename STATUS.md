@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived one-update Countdown4B failure: unchunked entropy exhausted288GiB; repair576772 is queued Jobs: hpcfund/576600 FAILED; hpcfund/576359 COMPLETED
-  Next: Verify fused-head repair before any dependent main training starts.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived unstarted cancelled toy reservation576607 with zero GPU work Jobs: hpcfund/576607 CANCELLED; hpcfund/576600 FAILED
+  Next: Prioritize qualified Countdown main conditions within the remaining window.
 
 ## Next / blocked
 
