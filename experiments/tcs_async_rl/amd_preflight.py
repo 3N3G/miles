@@ -91,18 +91,20 @@ def render_job(*, repo, work_dir, run_dir, expected_commit, config_path=CONFIG):
 
 
 def container_prefix(
-    *, image, repo, work_dir, isolate_processes=False, runtime_dir=None, cache_namespace=None, rocm_library_mode="host"
+    *, image, repo, work_dir, isolate_processes=False, runtime_dir=None, cache_namespace=None,
+    compiler_cache_namespace=None, rocm_library_mode="host"
 ):
     if rocm_library_mode not in ("host", "container"):
         raise ValueError("Unknown ROCm library mode")
     cache = work_dir / "cache"
     gpu_cache = Path(image.name) / cache_namespace if cache_namespace else Path(image.name)
+    compiler_cache = Path(image.name) / compiler_cache_namespace if compiler_cache_namespace else gpu_cache
     environment = {
         "PYTHONPATH": f"{repo}:/root/Megatron-LM:/sgl-workspace/sglang/python",
         "MILES_HARDWARE_PLATFORM": "rocm",
         "HF_HOME": str(cache / "huggingface"),
         "XDG_CACHE_HOME": str(cache),
-        "TRITON_CACHE_DIR": str(cache / "triton" / gpu_cache),
+        "TRITON_CACHE_DIR": str(cache / "triton" / compiler_cache),
         "AITER_JIT_DIR": str(cache / "aiter" / gpu_cache),
         "AITER_ROOT_DIR": str(cache / "aiter_cpp" / gpu_cache),
         "SGLANG_CACHE_DIR": str(cache / "sglang" / gpu_cache),
@@ -112,7 +114,7 @@ def container_prefix(
         "MIOPEN_USER_DB_PATH": str(cache / "miopen_db" / gpu_cache),
         "MIOPEN_CUSTOM_CACHE_DIR": str(cache / "miopen_kernels" / gpu_cache),
         "TORCH_EXTENSIONS_DIR": str(cache / "torch_extensions" / gpu_cache),
-        "TORCHINDUCTOR_CACHE_DIR": str(cache / "torch_inductor" / gpu_cache),
+        "TORCHINDUCTOR_CACHE_DIR": str(cache / "torch_inductor" / compiler_cache),
         "PYTHONUNBUFFERED": "1",
         "TOKENIZERS_PARALLELISM": "false",
     }

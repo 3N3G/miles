@@ -11,6 +11,7 @@ from unittest.mock import Mock, patch
 
 from experiments.tcs_async_rl import gsm8k_driver
 from experiments.tcs_async_rl import gsm8k_watch
+from experiments.tcs_async_rl.amd_preflight import container_prefix
 from experiments.tcs_async_rl.gsm8k_control import (
     CONFIG, configure_bridge_cache, configured_cache_namespace, forwarded_runtime_environment, render_job, resolved_args,
     validate_derived_arguments,
@@ -29,8 +30,14 @@ class GsmControlTests(unittest.TestCase):
         self.assertEqual(configured_cache_namespace(config),'mi3501x')
         config['allocation']['jit_cache_namespace']='mi3501x-toy-repair'
         self.assertEqual(configured_cache_namespace(config),'mi3501x-toy-repair')
-        config['allocation']['jit_cache_namespace']='../../another-job'
-        with self.assertRaisesRegex(ValueError,'safe path'):configured_cache_namespace(config)
+        for value in ['../../another-job','..','.','']:
+            config['allocation']['jit_cache_namespace']=value
+            with self.assertRaisesRegex(ValueError,'safe path'):configured_cache_namespace(config)
+        argv=container_prefix(image=Path('image.sandbox'),repo=Path('/repo'),work_dir=Path('/work'),
+                              cache_namespace='mi3501x',compiler_cache_namespace='isolated')
+        self.assertIn('TRITON_CACHE_DIR=/work/cache/triton/image.sandbox/isolated',argv)
+        self.assertIn('TORCHINDUCTOR_CACHE_DIR=/work/cache/torch_inductor/image.sandbox/isolated',argv)
+        self.assertIn('AITER_ROOT_DIR=/work/cache/aiter_cpp/image.sandbox/mi3501x',argv)
 
     def test_live_partial_trace_batch_flushes_when_the_next_atomic_file_cannot_fit(self):
         with tempfile.TemporaryDirectory() as name:

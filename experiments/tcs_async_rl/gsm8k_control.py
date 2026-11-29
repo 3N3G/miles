@@ -38,7 +38,8 @@ def configure_bridge_cache(work_dir):
 def configured_cache_namespace(config):
     allocation = config["allocation"]
     namespace = allocation.get("jit_cache_namespace", allocation["partition"])
-    if not isinstance(namespace, str) or re.fullmatch(r"[a-zA-Z0-9_.-]+", namespace) is None:
+    if (not isinstance(namespace, str) or namespace in (".", "..")
+            or re.fullmatch(r"[a-zA-Z0-9_.-]+", namespace) is None):
         raise ValueError("GPU cache namespace must be one safe path component")
     return namespace
 
@@ -164,7 +165,8 @@ def run_host(cli, config):
     runtime.mkdir(exist_ok=True)
     prefix = container_prefix(image=image, repo=ROOT, work_dir=cli.work_dir,
                               isolate_processes=True, runtime_dir=runtime,
-                              cache_namespace=cache_namespace)
+                              cache_namespace=config["allocation"]["partition"],
+                              compiler_cache_namespace=cache_namespace)
     # Preserve the original control's margin; short toy trials declare their own.
     def request_save():
         if not (cli.run_dir / "training-finished.json").exists():
