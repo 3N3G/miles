@@ -13,7 +13,7 @@ ROOT = Path(__file__).parent
 RUNS = Path('/home/ubuntu/.cache/miles/tcs-async-rl/runs')
 
 
-def prepare(name, source_run, *, initial=False, profile='triton'):
+def prepare(name, source_run, *, initial=False, profile='triton', plan=None):
     source = RUNS/source_run
     config = json.loads((source/'approved-config.json').read_text())
     if config['benchmark'] != 'gsm8k' or config['model']['repo_id'] != 'Qwen/Qwen2.5-0.5B-Instruct':
@@ -36,8 +36,11 @@ def prepare(name, source_run, *, initial=False, profile='triton'):
         config['model']['fresh_initialization_per_arm'] = False
     elif config['runtime_overrides'].get('load') or config.get('evaluation_source'):
         raise ValueError('Fresh reference must load the pinned Hugging Face policy')
-    plan = ('PLAN_TOY_AITER_REFERENCE_REPAIR_20261129.md' if profile == 'triton-reference'
-            else 'PLAN_TOY_COUNTDOWN_REPEATABILITY_REPAIR_20261129.md')
+    if plan is None:
+        plan = ('PLAN_TOY_AITER_REFERENCE_REPAIR_20261129.md' if profile == 'triton-reference'
+                else 'PLAN_TOY_COUNTDOWN_REPEATABILITY_REPAIR_20261129.md')
+    if Path(plan).name != plan or not (ROOT/plan).is_file():
+        raise ValueError('The confirmation must reference one recorded repository plan')
     config.update(trial=name, evaluation_only=True, plan=plan,
                   purpose='Cold zero-update GSM confirmation; preserve original evaluations.')
     config['allocation']['jit_cache_namespace']='mi3501x-'+name
@@ -68,5 +71,6 @@ if __name__ == '__main__':
     parser.add_argument('--source-run',required=True)
     parser.add_argument('--initial',action='store_true')
     parser.add_argument('--profile',choices=('source','triton','triton-reference'),default='triton')
+    parser.add_argument('--plan')
     args=parser.parse_args()
-    prepare(args.name,args.source_run,initial=args.initial,profile=args.profile)
+    prepare(args.name,args.source_run,initial=args.initial,profile=args.profile,plan=args.plan)

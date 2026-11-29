@@ -29,7 +29,7 @@
   "status": "approved_toy_exploration_20261129",
   "benchmark": "gsm8k",
   "authorization_file": "toy_exploration_20261129.authorization.json",
-  "plan": "PLAN_TOY_AITER_REFERENCE_REPAIR_20261129.md",
+  "plan": "PLAN_TOY_GSM_TOKEN_MEAN_REPLICATION_20261129.md",
   "finalization_margin_seconds": 180,
   "allocation": {
     "cluster": "hpcfund",
