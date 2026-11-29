@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified zero-update archive for toy-cd-qwen35-4b-qualification-v2 Jobs: hpcfund/576772 FAILED; hpcfund/576925 SUBMITTED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified zero-update archive for toy-cd-4b-solvable-grpo-s1701-v2 Jobs: hpcfund/576795 CANCELLED; hpcfund/576772 FAILED
   Next: Monitor native-head qualifier576902 and separate paired-FP32 qualifier576923; main576924/576925 require successful native qualification.
 
 ## Next / blocked
