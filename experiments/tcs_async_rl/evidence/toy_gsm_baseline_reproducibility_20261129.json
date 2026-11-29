@@ -1,0 +1,118 @@
+{
+  "trials": {
+    "toy-gsm-grpo-s1701-v1": {
+      "baseline_correct": 166,
+      "initial_weight_checksum_sha256": "39dc742e03d2bf7e3203ea64144b354d04ef0089f6d8a033a67749c2e86b45c4",
+      "eval_top_k": 1,
+      "deterministic_engine_mode_enabled": false
+    },
+    "toy-gsm-cispo-s1701-v1": {
+      "baseline_correct": 166,
+      "initial_weight_checksum_sha256": "39dc742e03d2bf7e3203ea64144b354d04ef0089f6d8a033a67749c2e86b45c4",
+      "eval_top_k": 1,
+      "deterministic_engine_mode_enabled": false
+    },
+    "toy-gsm-grpo-s1702-v1": {
+      "baseline_correct": 164,
+      "initial_weight_checksum_sha256": "39dc742e03d2bf7e3203ea64144b354d04ef0089f6d8a033a67749c2e86b45c4",
+      "eval_top_k": 1,
+      "deterministic_engine_mode_enabled": false
+    },
+    "toy-gsm-cispo-s1702-v1": {
+      "baseline_correct": 168,
+      "initial_weight_checksum_sha256": "39dc742e03d2bf7e3203ea64144b354d04ef0089f6d8a033a67749c2e86b45c4",
+      "eval_top_k": 1,
+      "deterministic_engine_mode_enabled": false
+    },
+    "toy-gsm-grpo-s1703-v1": {
+      "baseline_correct": 175,
+      "initial_weight_checksum_sha256": "39dc742e03d2bf7e3203ea64144b354d04ef0089f6d8a033a67749c2e86b45c4",
+      "eval_top_k": 1,
+      "deterministic_engine_mode_enabled": false
+    },
+    "toy-gsm-cispo-s1703-v1": {
+      "baseline_correct": 173,
+      "initial_weight_checksum_sha256": "39dc742e03d2bf7e3203ea64144b354d04ef0089f6d8a033a67749c2e86b45c4",
+      "eval_top_k": 1,
+      "deterministic_engine_mode_enabled": false
+    }
+  },
+  "pairwise": [
+    {
+      "a": "toy-gsm-grpo-s1701-v1",
+      "b": "toy-gsm-cispo-s1701-v1",
+      "different_correctness": 22
+    },
+    {
+      "a": "toy-gsm-grpo-s1701-v1",
+      "b": "toy-gsm-grpo-s1702-v1",
+      "different_correctness": 18
+    },
+    {
+      "a": "toy-gsm-grpo-s1701-v1",
+      "b": "toy-gsm-cispo-s1702-v1",
+      "different_correctness": 12
+    },
+    {
+      "a": "toy-gsm-grpo-s1701-v1",
+      "b": "toy-gsm-grpo-s1703-v1",
+      "different_correctness": 17
+    },
+    {
+      "a": "toy-gsm-grpo-s1701-v1",
+      "b": "toy-gsm-cispo-s1703-v1",
+      "different_correctness": 21
+    },
+    {
+      "a": "toy-gsm-cispo-s1701-v1",
+      "b": "toy-gsm-grpo-s1702-v1",
+      "different_correctness": 16
+    },
+    {
+      "a": "toy-gsm-cispo-s1701-v1",
+      "b": "toy-gsm-cispo-s1702-v1",
+      "different_correctness": 20
+    },
+    {
+      "a": "toy-gsm-cispo-s1701-v1",
+      "b": "toy-gsm-grpo-s1703-v1",
+      "different_correctness": 21
+    },
+    {
+      "a": "toy-gsm-cispo-s1701-v1",
+      "b": "toy-gsm-cispo-s1703-v1",
+      "different_correctness": 25
+    },
+    {
+      "a": "toy-gsm-grpo-s1702-v1",
+      "b": "toy-gsm-cispo-s1702-v1",
+      "different_correctness": 22
+    },
+    {
+      "a": "toy-gsm-grpo-s1702-v1",
+      "b": "toy-gsm-grpo-s1703-v1",
+      "different_correctness": 25
+    },
+    {
+      "a": "toy-gsm-grpo-s1702-v1",
+      "b": "toy-gsm-cispo-s1703-v1",
+      "different_correctness": 19
+    },
+    {
+      "a": "toy-gsm-cispo-s1702-v1",
+      "b": "toy-gsm-grpo-s1703-v1",
+      "different_correctness": 17
+    },
+    {
+      "a": "toy-gsm-cispo-s1702-v1",
+      "b": "toy-gsm-cispo-s1703-v1",
+      "different_correctness": 25
+    },
+    {
+      "a": "toy-gsm-grpo-s1703-v1",
+      "b": "toy-gsm-cispo-s1703-v1",
+      "different_correctness": 20
+    }
+  ],
+  "interpretation_limit": "Identical engine weight digests and greedy settings do not give identical baseline correctness. Source of inference variation is not yet isolated. Each training result is paired with its own baseline. Small between-loss differences are unresolved."
+}
