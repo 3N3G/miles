@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified toy-cd-3b-checkonly-probe-v1: zero updates and every source inference trace archived Jobs: hpcfund/575582 COMPLETED; hpcfund/575885 SUBMITTED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified toy-cd-3b-checkonly-probe-v2: zero updates and every source inference trace archived Jobs: hpcfund/575793 COMPLETED; hpcfund/575582 COMPLETED
   Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
