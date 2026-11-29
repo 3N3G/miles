@@ -142,6 +142,12 @@ def render_job(*, repo, work_dir, run_dir, config, config_path, arm, expected_co
 
 
 def run_host(cli, config):
+    if config.get('qualification_prerequisite'):
+        from experiments.tcs_async_rl.toy_qualification_gate import verify
+
+        result = verify(config['qualification_prerequisite'], work_dir=cli.work_dir,
+                        model=config['model'], reward=config['reward'])
+        write_json(cli.run_dir / 'qualification-prerequisite.json', result)
     if not os.environ.get("SLURM_JOB_ID") or os.environ.get("SLURM_JOB_PARTITION") != config["allocation"]["partition"]:
         raise RuntimeError("Requires this control's approved AMD allocation")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()

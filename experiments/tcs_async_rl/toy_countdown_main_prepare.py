@@ -32,10 +32,11 @@ def development_selection(source, probe):
     return selected, rng.sample(impossible, 32)
 
 
-def prepare(turn_tokens):
+def prepare(turn_tokens, qualification, version):
     source = RUNS / 'toy-countdown-data-v2'
     probe = RUNS / 'toy-cd-qwen35-4b-probe-v2'
-    template = json.loads((ROOT / 'toy-cd-qwen35-4b-qualification-v1.json').read_text())
+    template = json.loads((ROOT / f'{qualification}.json').read_text())
+    qualified_source = json.loads((RUNS / qualification / 'submission.json').read_text())
     tokenizer = json.loads(Path('/home/ubuntu/.cache/miles/tcs-v3-recon/qwen35-4b-tokenizer/tokenizer_config.json').read_text())
     solvable, impossible = development_selection(source, probe)
     assert len(solvable) == 96 and len(impossible) == 32
@@ -51,7 +52,7 @@ def prepare(turn_tokens):
         assert not ({row['id'] for row in train} & {row['id'] for row in development})
         assert not ({task_key(row) for row in train} & {task_key(row) for row in development})
         for loss in ('grpo', 'cispo'):
-            name = f'toy-cd-4b-{condition}-{loss}-s1701-v1'
+            name = f'toy-cd-4b-{condition}-{loss}-s1701-v{version}'
             directory, config_path = RUNS / name, ROOT / f'{name}.json'
             if directory.exists() or config_path.exists():
                 raise ValueError('Preserve existing inputs and choose a new name')
@@ -60,6 +61,9 @@ def prepare(turn_tokens):
             config.update(trial=name, condition=condition, purpose='Two-hour fresh Countdown condition screen',
                           plan='PLAN_TOY_COUNTDOWN_COST_SCALING_20261129.md', evaluation_only=False)
             config['allocation']['jit_cache_namespace'] = 'mi3501x-' + name
+            config['qualification_prerequisite'] = {
+                'run': qualified_source['trial'], 'source_commit': qualified_source['source_commit'],
+                'optimizer_updates': 4}
             config['shared'].update(maximum_optimizer_updates=400, eval_interval=5)
             config['runtime_overrides']['save_interval'] = 5
             config['runtime_overrides']['disable_grpo_std_normalization'] = True
@@ -113,4 +117,7 @@ def prepare_standardized_control(source, main_config):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--turn-tokens', type=int, choices=(8192, 16384), required=True)
-    prepare(parser.parse_args().turn_tokens)
+    parser.add_argument('--qualification', default='toy-cd-qwen35-4b-qualification-v2')
+    parser.add_argument('--version', type=int, default=2)
+    args = parser.parse_args()
+    prepare(args.turn_tokens, args.qualification, args.version)
