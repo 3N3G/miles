@@ -1,0 +1,68 @@
+{
+  "new_inference_calls": 0,
+  "optimizer_updates": 0,
+  "counterfactual_only": true,
+  "source_commit": "479ba491b1cb06d18d45024be256c83f900997fa",
+  "active_reward": {
+    "protocol": "countdown_v4_cap_cost",
+    "success": 1.0,
+    "impossible_give_up": 0.25,
+    "false_give_up": -1.0,
+    "budget": -0.25,
+    "call_cost": 0.002,
+    "invalid_cost": 0.01,
+    "cap_cost": 0.5
+  },
+  "controls": {
+    "worst_exhausted_budget": -0.73,
+    "best_capped_failure": -0.75,
+    "exact_one_call_solve": 0.998
+  },
+  "fixed_transcript_replays": [
+    {
+      "source_run": "toy-cd-3b-checkonly-probe-v1",
+      "answers": 384,
+      "solves": 1,
+      "caps": 107,
+      "old_mean_reward": -0.6279375,
+      "new_counterfactual_mean_reward": -0.7393958333333334,
+      "source_trace": {
+        "sha256": "d737e92cc4f908870781fef37a64638ec91fb1b4d9ec2bbda7883567d4384669",
+        "bytes": 8942135,
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/1edeecc9ed970241b31a60e30cab151e503f6438"
+      }
+    },
+    {
+      "source_run": "toy-cd-3b-checkonly-probe-v2",
+      "answers": 384,
+      "solves": 0,
+      "caps": 383,
+      "old_mean_reward": -0.442953125,
+      "new_counterfactual_mean_reward": -0.8419114583333334,
+      "source_trace": {
+        "sha256": "8277277b3ea96e2b15b8efae0e1cf2ffcd4aede689a3f215edfdb9072c9cd2d6",
+        "bytes": 6653847,
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/9bfb3e61cff63bd793a501c1d2c8051737603223"
+      }
+    },
+    {
+      "source_run": "toy-cd-3b-checkonly-probe-v3",
+      "answers": 384,
+      "solves": 0,
+      "caps": 382,
+      "old_mean_reward": -0.5238125,
+      "new_counterfactual_mean_reward": -0.9217291666666667,
+      "source_trace": {
+        "sha256": "c94e0068387c9b4f116ae2e074630a15967505f2e49d367109f61a2b0f3e0bde",
+        "bytes": 15032984,
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/264ccaadd4c851b910c9e6f581ccf775320df5c9"
+      }
+    }
+  ],
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/781a3dd64c826a25dab4087d730ecd9a409220ac",
+    "verified_files": 4,
+    "verified_bytes": 176213,
+    "verified": true
+  }
+}
