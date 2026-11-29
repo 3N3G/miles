@@ -1,10 +1,14 @@
+import ast
 import json
+import types
 import unittest
+from pathlib import Path
 
 from experiments.tcs_async_rl.countdown_env import CountdownEpisode, format_input, parse_call
 from experiments.tcs_async_rl.countdown_math import evaluate, reach, solving_subsets
 from experiments.tcs_async_rl.countdown_prepare import task_key
 from experiments.tcs_async_rl.gsm8k_artifacts import duplicate_fraction
+from experiments.tcs_async_rl.countdown_rollout import missing_separator
 
 
 class CountdownTests(unittest.TestCase):
@@ -61,6 +65,28 @@ class CountdownTests(unittest.TestCase):
         rows=[{'group_index':group,'tokens':[99,*tokens],'response_length':len(tokens),'loss_mask':[1,0]}
               for group,tokens in [(0,[5,20]),(0,[5,21]),(1,[5,20]),(1,[6,20])]]
         self.assertEqual(duplicate_fraction(rows),.25)
+
+    def test_chat_boundary_is_added_once_and_native_bookkeeping_masks_it(self):
+        self.assertEqual(missing_separator([7,2],eos_token_id=2,separator=[8]),[8])
+        self.assertEqual(missing_separator([7,2,8],eos_token_id=2,separator=[8]),[])
+        with self.assertRaises(ValueError):missing_separator([7],eos_token_id=2,separator=[8])
+        source=Path(__file__).resolve().parents[2]/'miles/rollout/generate_utils/tool_call_utils.py'
+        function=next(n for n in ast.parse(source.read_text()).body
+                      if isinstance(n,ast.FunctionDef) and n.name=='update_sample_with_tool_responses')
+        observed=[]
+        namespace={'Sample':types.SimpleNamespace,'Any':object,
+                   'tokenize_tool_responses':lambda messages,tokenizer:[9],
+                   'append_forced_sampling_tokens':lambda sample,tokens:observed.append(('forced',tokens)),
+                   'pad_rollout_topk_logprobs':lambda sample,count:observed.append(('padding',count))}
+        exec(compile(ast.Module(body=[function],type_ignores=[]),str(source),'exec'),namespace)
+        sample=types.SimpleNamespace(tokens=[7,2],response='a',response_length=1,
+                                     rollout_log_probs=[-.2],loss_mask=[1],rollout_sampling_mask=object())
+        namespace['update_sample_with_tool_responses'](
+            sample,[{}],tokenizer=types.SimpleNamespace(decode=lambda tokens:'tool'),prefix_token_ids=[8])
+        self.assertEqual(sample.tokens,[7,2,8,9])
+        self.assertEqual(sample.loss_mask,[1,0,0])
+        self.assertEqual(sample.rollout_log_probs,[-.2,0,0])
+        self.assertEqual(observed,[('forced',[8,9]),('padding',2)])
 
     def test_tools_and_labels_do_not_leak_hidden_solvability(self):
         for allow in (False,True):

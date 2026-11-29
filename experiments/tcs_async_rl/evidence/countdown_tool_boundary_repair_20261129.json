@@ -1,0 +1,17 @@
+{
+  "at_utc": "2026-11-29T09:15:22.634415+00:00",
+  "source_stop_evidence": {
+    "hf_commit": "732c50d692072a76c62a2870b087ebab64e44aa3",
+    "path": "miles/gsm8k-cispo-v2/rollout_data/rollout-0.jsonl.gz",
+    "first_response_last_token": 151645,
+    "first_response_ends_with": "<|im_end|>",
+    "trailing_newline": false
+  },
+  "canonical_assistant_suffix": "<|im_end|>\n",
+  "previous_helper_join_equals_full_chat_template": false,
+  "forced_newline_join_equals_full_chat_template": true,
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "repair": "Add an optional forced prefix to the native observation append helper. The pinned Countdown adapter inserts its missing canonical separator once, with loss mask0 and rollout log probability0.",
+  "allocation_preflight": "Simulate the real EOS stop, append through the production helper, and require exact token-ID equality with a complete conversation template.",
+  "cpu_tests": "46 focused checks pass, including native helper prefix/mask/sampling bookkeeping."
+}

@@ -6,6 +6,24 @@ from copy import deepcopy
 from experiments.tcs_async_rl.countdown_env import MAX_CALLS, REWARD_SETTINGS, CountdownEpisode, parse_call
 
 
+def assistant_separator(tokenizer):
+    messages = [{"role": "user", "content": "dummy"}, {"role": "assistant", "content": "dummy"}]
+    tokens = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=False, return_dict=False)
+    last_end = max(index for index, token in enumerate(tokens) if token == tokenizer.eos_token_id)
+    separator = tokens[last_end + 1:]
+    if tokenizer.decode(separator) != "\n":
+        raise ValueError("This Countdown adapter requires the pinned Qwen assistant boundary")
+    return separator
+
+
+def missing_separator(tokens, *, eos_token_id, separator):
+    if tokens[-1] == eos_token_id:
+        return separator
+    if tokens[-len(separator)-1:] == [eos_token_id, *separator]:
+        return []
+    raise ValueError("Assistant stop differs from its canonical chat boundary")
+
+
 def validate_tool_tokenization(tokenizer, example):
     """Compare the real native append helper with a complete chat-template pass."""
     from miles.rollout.generate_utils.tool_call_utils import update_sample_with_tool_responses
@@ -20,10 +38,16 @@ def validate_tool_tokenization(tokenizer, example):
     prompt, assistant = encode(messages, True), encode(messages + [call], False)
     if assistant[:len(prompt)] != prompt:
         raise ValueError("Countdown assistant prefix differs from its initial prompt")
-    n = len(assistant) - len(prompt)
-    sample = Sample(tokens=assistant, response=tokenizer.decode(assistant[len(prompt):]), response_length=n,
+    separator = assistant_separator(tokenizer)
+    if assistant[-len(separator)-1:] != [tokenizer.eos_token_id, *separator]:
+        raise ValueError("Canonical assistant turn has an unexpected suffix")
+    # SGLang's real stop ends at EOS, before the template's trailing newline.
+    emitted = assistant[:-len(separator)]
+    n = len(emitted) - len(prompt)
+    sample = Sample(tokens=emitted, response=tokenizer.decode(emitted[len(prompt):]), response_length=n,
                     rollout_log_probs=[-1.0] * n, loss_mask=[1] * n)
-    update_sample_with_tool_responses(sample, [reply], tokenizer=tokenizer)
+    prefix = missing_separator(sample.tokens, eos_token_id=tokenizer.eos_token_id, separator=separator)
+    update_sample_with_tool_responses(sample, [reply], tokenizer=tokenizer, prefix_token_ids=prefix)
     if sample.tokens != encode(messages + [call, reply], True):
         raise ValueError("Native tool append differs from canonical complete conversation tokenization")
     if sample.loss_mask[:n] != [1] * n or any(sample.loss_mask[n:]):
@@ -31,7 +55,8 @@ def validate_tool_tokenization(tokenizer, example):
     if len(sample.rollout_log_probs) != sample.response_length or len(sample.loss_mask) != sample.response_length:
         raise ValueError("Tool response token bookkeeping differs")
     return {"passed": True, "assistant_tokens": n, "observation_tokens": sample.response_length - n,
-            "canonical_full_conversation_equal": True, "observation_loss_mask_zero": True}
+            "canonical_full_conversation_equal": True, "observation_loss_mask_zero": True,
+            "real_eos_stop_simulated": True, "forced_separator_tokens": prefix}
 
 
 async def generate(input):
@@ -46,6 +71,7 @@ async def generate(input):
     from miles.utils.types import Sample
 
     args = input.args
+    tokenizer = input.state.tokenizer
     sample = deepcopy(input.sample)
     assert not args.partial_rollout, "Countdown retries whole episodes"
     if sample.response_length:
@@ -57,6 +83,7 @@ async def generate(input):
     sample.tokens = compute_prompt_ids_from_sample(input.state, sample, tools=metadata["tools"])
     url = f"http://{args.sglang_router_ip}:{args.sglang_router_port}/generate"
     trace = []
+    separator = assistant_separator(tokenizer)
     response_budget = input.sampling_params.get("max_new_tokens", args.rollout_max_response_len)
     for turn in range(MAX_CALLS):
         remaining = response_budget - sample.response_length
@@ -87,12 +114,14 @@ async def generate(input):
             sample.status = Sample.Status.COMPLETED
             break
         message = {"role": "tool", "name": name, "tool_call_id": f"turn{turn}", "content": feedback}
+        prefix = missing_separator(sample.tokens, eos_token_id=tokenizer.eos_token_id, separator=separator)
         observation = tokenize_tool_responses([message], tokenizer=input.state.tokenizer)
-        if (sample.response_length + len(observation) > response_budget
-                or len(sample.tokens) + len(observation) > args.rollout_max_context_len):
+        appended = len(prefix) + len(observation)
+        if (sample.response_length + appended > response_budget
+                or len(sample.tokens) + appended > args.rollout_max_context_len):
             sample.status = Sample.Status.TRUNCATED
             break
-        update_sample_with_tool_responses(sample, [message], tokenizer=input.state.tokenizer)
+        update_sample_with_tool_responses(sample, [message], tokenizer=input.state.tokenizer, prefix_token_ids=prefix)
         trace.append(message)
     sample.reward = episode.finish(capped=sample.status == Sample.Status.TRUNCATED)
     sample.metadata = {**metadata, "countdown_transcript": episode.transcript, "messages": trace,

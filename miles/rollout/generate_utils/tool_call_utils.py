@@ -57,8 +57,15 @@ async def _execute_tool_call(
     return {"role": "tool", "tool_call_id": tool_call_id, "content": result, "name": name}
 
 
-def update_sample_with_tool_responses(sample: Sample, tool_messages: list[dict[str, Any]], tokenizer):
-    next_obs_tokens_ids: list[int] = tokenize_tool_responses(tool_messages, tokenizer=tokenizer)
+def update_sample_with_tool_responses(
+    sample: Sample,
+    tool_messages: list[dict[str, Any]],
+    tokenizer,
+    *,
+    prefix_token_ids: list[int] | None = None,
+):
+    """Append masked observations, including any forced chat-boundary tokens."""
+    next_obs_tokens_ids = list(prefix_token_ids or []) + tokenize_tool_responses(tool_messages, tokenizer=tokenizer)
     if sample.rollout_sampling_mask is not None:
         append_forced_sampling_tokens(sample, next_obs_tokens_ids)
     pad_rollout_topk_logprobs(sample, len(next_obs_tokens_ids))
