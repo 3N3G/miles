@@ -1,0 +1,190 @@
+{
+  "manifest": {
+    "at_utc": "2026-11-29T12:59:21.212627+00:00",
+    "reason": "Bound VM monitoring storage. Only immutable verified completed-run log copies. AMD originals and HF copies retained.",
+    "files": [
+      {
+        "run": "toy-gsm-cispo-s1703-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 11277515,
+        "sha256": "84bb8c21dfb7fe26ecda42210fa9be82c8d203cb6a52c40f8b06369c3bf98c8d",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/5edef4f9122fa555dbff066ffcd8a64759c60b38"
+      },
+      {
+        "run": "toy-cd-3b-checkonly-probe-v1",
+        "path": "countdown-training.log",
+        "bytes": 3724835,
+        "sha256": "ec044a3145b7f843258663e0d8f0650c4612b7b0cf086f4057ef70b5ee3f8057",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/bc4db4e635ab37999481d82ded0b6f006a11ae95"
+      },
+      {
+        "run": "toy-gsm-grpo-s1703-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 11422682,
+        "sha256": "892b854ed712a735f050ae192d551c193cdcefb15d22a41ca7dad10873edc1bd",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/c1db4fa51df0d7b705a69226695edd44cf4c2ae3"
+      },
+      {
+        "run": "toy-cd-qualification-v3",
+        "path": "countdown-training.log",
+        "bytes": 2470510,
+        "sha256": "3ddcb703eda3518e3a131f8f435a9f3eeaa5d4cafc732714398f1a39aea6f9c5",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/1cf0558b8fc000c169e9e9257d73b030d03128f0"
+      },
+      {
+        "run": "toy-cd-3b-checkonly-probe-v3",
+        "path": "countdown-training.log",
+        "bytes": 2160734,
+        "sha256": "2974efa4b00bff5985245f7a1fc763542402b125aae73bf663db0c92f561cc43",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/41a653f950a0de9b90786b10517d25f97d461846"
+      },
+      {
+        "run": "toy-gsm-cispo-s1701-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 11333555,
+        "sha256": "76f54843eb3745eab813375b0153198cd339224e27a29bae0ee8d53850334010",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/aa1acb147fd6f83f37627a480eba59f20b48f8cd"
+      },
+      {
+        "run": "toy-gsm-cispo-lr1e5-s1701-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 4406803,
+        "sha256": "86c83a4e1d245889eb3f2d5bc2e276abdc8bace85cc034a287f36452015cebd5",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/2cbbcdfdf40dbdc31a9e1a715cf76190dc38dd97"
+      },
+      {
+        "run": "toy-gsm-grpo-s1701-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 11337218,
+        "sha256": "f9d305bedb00cce4ca2a0389e9acd8ab4693c37aa2fdb362e17f70c5a1bc388e",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/423582de437d321d3d8f603fbb439b8ded01275c"
+      },
+      {
+        "run": "toy-gsm-grpo-b512-s1701-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 7996926,
+        "sha256": "f8760be6138b583275d16c36ccf4f93fb150263a9031d6b251b9250082e7c44e",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/b91dd68c84c5791a8cfac0b63a5bc824b4373a7e"
+      },
+      {
+        "run": "toy-cd-3b-qualification-v2",
+        "path": "countdown-training.log",
+        "bytes": 1751169,
+        "sha256": "5e03720c8b041cbd8f6d1f206e99002c75cfbc1debffd3b22bda16f78cfe0463",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/49134e1675adf4a05ec60a516453b7c539551fbb"
+      },
+      {
+        "run": "toy-cd-3b-checkonly-probe-v2",
+        "path": "countdown-training.log",
+        "bytes": 1574284,
+        "sha256": "c7bb1be7ec95e5c829050f5cac5b4c769bd928a135adb5f31761cb0c03c704f2",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/a559508f5cb452d80105bbe92b410c2d2b46a6c4"
+      },
+      {
+        "run": "toy-gsm-grpo-det-s1701-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 7711818,
+        "sha256": "1aed05eaf79443893d78b495f17c2850acb793b230a94b052a32390dadfd11e4",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/cdaa5367d1fb4617eccb58faff81f137e199b94d"
+      },
+      {
+        "run": "toy-cd-qualification-v5",
+        "path": "countdown-training.log",
+        "bytes": 3192971,
+        "sha256": "b384756cc07dbfc103fa8f83977afdfb69b5e4610af0036e27f5acf2d246061a",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/bdc73e388c60125af1453fdd7e0830a0e2db7993"
+      },
+      {
+        "run": "toy-gsm-grpo-s1702-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 8854396,
+        "sha256": "d7b7db8a8fb23a1ae10efa1d3550c5b60d55b63915a354a951dac471363de525",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/d33c2afe71065a1ff86eb6e661f1cac33854ceef"
+      },
+      {
+        "run": "toy-gsm-fp32head-qualification-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 1061615,
+        "sha256": "7b72df76891f5bafd952544b46dc2767489e4aeb8daaee7a077c4076d6b20103",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/8a230c180efe7b921be4434b8df9b45427133ac5"
+      },
+      {
+        "run": "toy-gsm-cispo-s1702-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 10434892,
+        "sha256": "59612d4753560b46862723c838e3ad5d4ba1e9511787522f6a5c8928955a716e",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/7a8216b75b4b73385f08af232831deb66a736b0f"
+      },
+      {
+        "run": "toy-gsm-grpo-long-s1701-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 50935558,
+        "sha256": "e4fabb1f37e325ce5ff0c3be6cf89cd98745a6557649eeb8b44037494c421607",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/00e782176b6bddca6b5634a9895a8dc416dfa074"
+      },
+      {
+        "run": "toy-gsm-cispo-b512-s1701-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 10020585,
+        "sha256": "806823c9c740e18cc5e94ee415cb47e668c001fc54d3a56e20a8fdf2f596a64e",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/e7a717f5671f588549c9ff1215618403365e77c4"
+      },
+      {
+        "run": "toy-gsm-cispo-det-s1701-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 10140069,
+        "sha256": "927133f10b519d87a0630ea09a8903ad34e6db1ee98e56aab5ec3e5029da3950",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/177794be07298aae75004b2c0f581c9545870ab3"
+      },
+      {
+        "run": "toy-gsm-grpo-kl1e2-s1701-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 7423197,
+        "sha256": "ed57c7c87db422810ca3187a4150e6bcda63911fb639d1c252331f07f5fbc018",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/794685c26af276fc4fde6ce9ab9726323e108937"
+      },
+      {
+        "run": "toy-cd-3b-small-target-probe-v1",
+        "path": "countdown-training.log",
+        "bytes": 1891270,
+        "sha256": "ef3661d37aa2ab04ce057a7b06f5a720c1ac22a4097d7d3bc7f24fa63e265e9a",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/49cabed1e0ff610961ea80053e3e94a91239da0d"
+      },
+      {
+        "run": "toy-gsm-cispo-long-s1701-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 47304011,
+        "sha256": "88d1a2c0f4a062cf3ac85aea8f3ef280bffb646a184e53b609061df82eacf4ca",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/84b0239bb4f8c49286be62c50878634d9b80543c"
+      },
+      {
+        "run": "toy-gsm-cispo-ent1e3-s1701-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 7876522,
+        "sha256": "36ba8f53b682ea682713e0a59232b00542355d00493c7bed77315b9cc2651ada",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/c07cd361f11d0d1009b272d64fad4152301f15aa"
+      },
+      {
+        "run": "toy-gsm-grpo-ent1e3-s1701-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 9929877,
+        "sha256": "e24a32fc5b817452f0fd1cdfce5a41c4edf8aec9e6fd0845b293cf07f2b8b227",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/7499ea11f9f47b244330bea2ae5e1545d29fdf7f"
+      },
+      {
+        "run": "toy-gsm-grpo-lr1e5-s1701-v1",
+        "path": "gsm8k-training.log",
+        "bytes": 5216678,
+        "sha256": "5298b17beb18e9bb66c261a18de5b1ae7a046d58e543762305b0d0382b83c670",
+        "hf_commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/d501d3e8332f4cac001ea4a3b873f81fd26f4e49"
+      }
+    ],
+    "reclaimed_bytes": 251449690
+  },
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/f83beb9763356303fa159bd403133f8475c0d0a1",
+    "verified_files": 1,
+    "verified_bytes": 8539,
+    "verified": true
+  }
+}
