@@ -525,6 +525,7 @@ def sync_live_audit(directory, output, scheduler_state):
                 resume="allow",
                 dir=str(client_directory),
                 config=log_config,
+                allow_val_change=True,
                 settings=wandb.Settings(mode="online", x_update_finish_state=close_run),
             )
             if (previous or submitted) and not run.resumed:
