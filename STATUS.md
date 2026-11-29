@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified94720 overfit answers: both losses learn, one question stayed0/1480 with zero direct reward signal Jobs: hpcfund/576796 SUBMITTED; hpcfund/576795 SUBMITTED
-  Next: Watch the running budget probe, submit paired precision qualification when a reservation frees, and validate the memory repair before main training.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Cancelled unstarted dependent main576795 after qualifier576772 failed Jobs: hpcfund/576795 CANCELLED; hpcfund/576796 SUBMITTED
+  Next: Diagnose the failed fused-head qualifier, preserve its evidence and stage a new repair.
 
 ## Next / blocked
 

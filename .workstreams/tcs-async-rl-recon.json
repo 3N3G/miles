@@ -1031,12 +1031,12 @@
   ],
   "jobs": [
     {
-      "id": "576796",
+      "id": "576795",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "CANCELLED"
     },
     {
-      "id": "576795",
+      "id": "576796",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -5816,15 +5816,22 @@
       "actor": "codex",
       "summary": "Verified94720 overfit answers: both losses learn, one question stayed0/1480 with zero direct reward signal",
       "revision": 606
+    },
+    {
+      "id": "98b54811-4c04-4eb6-aca7-228f09c3517d",
+      "at": "2026-11-29T14:13:10.790308Z",
+      "actor": "codex",
+      "summary": "Cancelled unstarted dependent main576795 after qualifier576772 failed",
+      "revision": 607
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Verified94720 overfit answers: both losses learn, one question stayed0/1480 with zero direct reward signal",
-  "nextAction": "Watch the running budget probe, submit paired precision qualification when a reservation frees, and validate the memory repair before main training.",
+  "summary": "Cancelled unstarted dependent main576795 after qualifier576772 failed",
+  "nextAction": "Diagnose the failed fused-head qualifier, preserve its evidence and stage a new repair.",
   "owner": "Codex",
-  "revision": 606,
-  "updatedAt": "2026-11-29T14:08:45.169874Z"
+  "revision": 607,
+  "updatedAt": "2026-11-29T14:13:10.790308Z"
 }
