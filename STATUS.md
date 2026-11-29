@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-gsm-checkpoint-reload-v2: zero new updates. Reload weights match=True; exact responses=247/256 Jobs: hpcfund/575885 COMPLETED; hpcfund/575914 SUBMITTED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-3b-checkonly-probe-v3: zero new updates. Every source inference trace archived Jobs: hpcfund/575886 COMPLETED; hpcfund/575885 COMPLETED
   Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked

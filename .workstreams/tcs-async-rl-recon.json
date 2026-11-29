@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "575886",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
       "id": "575885",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1042,11 +1047,6 @@
     },
     {
       "id": "575890",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "575886",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -5369,15 +5369,22 @@
       "actor": "codex",
       "summary": "Archived toy-gsm-checkpoint-reload-v2: zero new updates. Reload weights match=True; exact responses=247/256",
       "revision": 555
+    },
+    {
+      "id": "0c1ba0f2-5dea-4275-aa1b-f57a9a9731a2",
+      "at": "2026-11-29T11:54:33.003833Z",
+      "actor": "codex",
+      "summary": "Archived toy-cd-3b-checkonly-probe-v3: zero new updates. Every source inference trace archived",
+      "revision": 556
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived toy-gsm-checkpoint-reload-v2: zero new updates. Reload weights match=True; exact responses=247/256",
+  "summary": "Archived toy-cd-3b-checkonly-probe-v3: zero new updates. Every source inference trace archived",
   "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
   "owner": "Codex",
-  "revision": 555,
-  "updatedAt": "2026-11-29T11:52:48.874876Z"
+  "revision": 556,
+  "updatedAt": "2026-11-29T11:54:33.003833Z"
 }
