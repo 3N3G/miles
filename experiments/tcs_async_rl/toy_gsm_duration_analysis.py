@@ -6,6 +6,7 @@ from pathlib import Path
 
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.gsm8k_results import paired_accuracy
+from experiments.tcs_async_rl.gsm8k_time_comparison import allocation_clock
 from experiments.tcs_async_rl.toy_common_gsm_analysis import load
 from experiments.tcs_async_rl.toy_gsm_analysis import seed_summary
 
@@ -32,8 +33,10 @@ def compare(short, long, runs):
         details = {}
         for label, item in [('short', before), ('long', after)]:
             source = json.loads((runs/item['source_policy']/'toy-finalization.json').read_text())
+            _, _, seconds = allocation_clock(source['scheduler'], 'America/Chicago')
             details[label] = {'run': item['source_policy'], 'cold_run': item['run'],
                               'correct': item['point']['correct'], 'updates': source['optimizer_updates'],
+                              'allocated_seconds': seconds,
                               'scheduler': source['scheduler'], 'hf': item['hf']}
         rows.append({'arm': arm, 'seed': seed, 'paired': paired, **details})
     return {'trials': rows, 'seed_summary': seed_summary(rows), 'significance_claims': False,
