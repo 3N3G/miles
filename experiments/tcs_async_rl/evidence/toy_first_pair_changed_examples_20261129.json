@@ -1,0 +1,78 @@
+{
+  "toy-gsm-grpo-s1701-v1": {
+    "improved": {
+      "question_id": "1267",
+      "selection": "uniform within this correctness transition, seed20261129",
+      "rows": {
+        "baseline": {
+          "prompt": "<|im_start|>system\nYou are a helpful assistant. Please put the answer within \\boxed{}.<|im_end|>\n<|im_start|>user\nOn Tuesday, Liza had $800 in her checking account. On Wednesday, she paid her rent, $450. On Thursday, she deposited her $1500 paycheck. On Friday, she paid her electricity and internet bills which were $117 and $100, respectively. Then on Saturday, she paid her phone bill, $70. How much money is left in Liza's account?<|im_end|>\n<|im_start|>assistant\n",
+          "response": "To determine how much money is left in Liza's account, we need to follow the transactions step by step.\n\n1. **Initial amount on Tuesday:**\n   \\[\n   800 \\text{ dollars}\n   \\]\n\n2. **Rent paid on Wednesday:**\n   \\[\n   450 \\text{ dollars}\n   \\]\n   \\[\n   800 - 450 = 350 \\text{ dollars}\n   \\]\n\n3. **Paycheck deposited on Thursday:**\n   \\[\n   1500 \\text{ dollars}\n   \\]\n   \\[\n   350 + 1500 = 1850 \\text{ dollars}\n   \\]\n\n4. **Electricity and internet bills paid on Friday:**\n   \\[\n   117 \\text{ dollars}\n   \\]\n   \\[\n   1850 - 117 = 1733 \\text{ dollars}\n   \\]\n\n5. **Phone bill paid on Saturday:**\n   \\[\n   70 \\text{ dollars}\n   \\]\n   \\[\n   1733 - 70 = 1663 \\text{ dollars}\n   \\]\n\nThus, the amount of money left in Liza's account is:\n\\[\n\\boxed{1663}\n\\]<|im_end|>",
+          "reward": 0,
+          "label": "1563"
+        },
+        "updates-000149": {
+          "prompt": "<|im_start|>system\nYou are a helpful assistant. Please put the answer within \\boxed{}.<|im_end|>\n<|im_start|>user\nOn Tuesday, Liza had $800 in her checking account. On Wednesday, she paid her rent, $450. On Thursday, she deposited her $1500 paycheck. On Friday, she paid her electricity and internet bills which were $117 and $100, respectively. Then on Saturday, she paid her phone bill, $70. How much money is left in Liza's account?<|im_end|>\n<|im_start|>assistant\n",
+          "response": "To determine how much money Liza has left in her account, we need to track her account balance step by step.\n\n1. **Initial amount on Tuesday:**\n   \\[\n   800 \\text{ dollars}\n   \\]\n\n2. **Amount paid on Wednesday:**\n   \\[\n   \\text{Rent} = 450 \\text{ dollars}\n   \\]\n   \\[\n   \\text{New balance} = 800 - 450 = 350 \\text{ dollars}\n   \\]\n\n3. **Amount deposited on Thursday:**\n   \\[\n   \\text{Paycheck} = 1500 \\text{ dollars}\n   \\]\n   \\[\n   \\text{New balance} = 350 + 1500 = 1850 \\text{ dollars}\n   \\]\n\n4. **Amount paid on electricity and internet on Friday:**\n   \\[\n   \\text{Electricity bill} = 117 \\text{ dollars}\n   \\]\n   \\[\n   \\text{Internet bill} = 100 \\text{ dollars}\n   \\]\n   \\[\n   \\text{Total bill} = 117 + 100 = 217 \\text{ dollars}\n   \\]\n   \\[\n   \\text{New balance} = 1850 - 217 = 1633 \\text{ dollars}\n   \\]\n\n5. **Amount paid on phone bill on Saturday:**\n   \\[\n   \\text{Phone bill} = 70 \\text{ dollars}\n   \\]\n   \\[\n   \\text{New balance} = 1633 - 70 = 1563 \\text{ dollars}\n   \\]\n\nThus, the amount of money left in Liza's account is:\n\\[\n\\boxed{1563}\n\\]<|im_end|>",
+          "reward": 1,
+          "label": "1563"
+        }
+      }
+    },
+    "regressed": {
+      "question_id": "2014",
+      "selection": "uniform within this correctness transition, seed20261129",
+      "rows": {
+        "baseline": {
+          "prompt": "<|im_start|>system\nYou are a helpful assistant. Please put the answer within \\boxed{}.<|im_end|>\n<|im_start|>user\nJennifer is building tanks to hold her goldfish. She built 3 tanks that will hold 15 fish each, heated, and filled them. She plans to build the rest of the tanks equipped with heaters, and they will hold 10 fish each. If she needs to build enough tanks to house a total of 75 fish, how many more will she need to build?<|im_end|>\n<|im_start|>assistant\n",
+          "response": "To determine how many more tanks Jennifer needs to build, we first need to calculate the total number of fish that her current tanks can hold. She has already built 3 tanks, each holding 15 fish. Therefore, the total number of fish that the current tanks can hold is:\n\n\\[ 3 \\times 15 = 45 \\text{ fish} \\]\n\nNext, we need to find out how many more fish Jennifer needs to house in total. She needs to house a total of 75 fish, and her current tanks can hold 45 fish. Therefore, the number of additional fish she needs to house is:\n\n\\[ 75 - 45 = 30 \\text{ fish} \\]\n\nSince each of the new tanks will hold 10 fish, the number of additional tanks needed is:\n\n\\[ \\frac{30}{10} = 3 \\text{ tanks} \\]\n\nThus, Jennifer needs to build \\(\\boxed{3}\\) more tanks.<|im_end|>",
+          "reward": 1,
+          "label": "3"
+        },
+        "updates-000149": {
+          "prompt": "<|im_start|>system\nYou are a helpful assistant. Please put the answer within \\boxed{}.<|im_end|>\n<|im_start|>user\nJennifer is building tanks to hold her goldfish. She built 3 tanks that will hold 15 fish each, heated, and filled them. She plans to build the rest of the tanks equipped with heaters, and they will hold 10 fish each. If she needs to build enough tanks to house a total of 75 fish, how many more will she need to build?<|im_end|>\n<|im_start|>assistant\n",
+          "response": "To determine how many more tanks Jennifer needs to build, we first calculate the number of fish already housed in the 3 tanks that she has already built.\n\nEach of these 3 tanks holds 15 fish, so the total number of fish in these tanks is:\n\\[ 3 \\times 15 = 45 \\text{ fish} \\]\n\nJennifer wants to house a total of 75 fish. Therefore, the number of additional fish she needs to house is:\n\\[ 75 - 45 = 30 \\text{ fish} \\]\n\nThese additional 30 fish will be housed in the tanks that she plans to build. Each of these tanks holds 10 fish, so the number of additional tanks needed is:\n\\[ \\frac{30}{10} = 3 \\text{ tanks} \\]\n\nSince she has already built 3 tanks, the number of additional tanks she needs to build is:\n\\[ 3 - 3 = 0 \\]\n\nThus, Jennifer does not need to build any more tanks. The number of additional tanks she needs to build is:\n\\[\n\\boxed{0}\n\\]<|im_end|>",
+          "reward": 0,
+          "label": "3"
+        }
+      }
+    }
+  },
+  "toy-gsm-cispo-s1701-v1": {
+    "improved": {
+      "question_id": "1267",
+      "selection": "uniform within this correctness transition, seed20261129",
+      "rows": {
+        "baseline": {
+          "prompt": "<|im_start|>system\nYou are a helpful assistant. Please put the answer within \\boxed{}.<|im_end|>\n<|im_start|>user\nOn Tuesday, Liza had $800 in her checking account. On Wednesday, she paid her rent, $450. On Thursday, she deposited her $1500 paycheck. On Friday, she paid her electricity and internet bills which were $117 and $100, respectively. Then on Saturday, she paid her phone bill, $70. How much money is left in Liza's account?<|im_end|>\n<|im_start|>assistant\n",
+          "response": "To determine how much money is left in Liza's account, we need to follow the transactions step by step.\n\n1. **Initial amount on Tuesday:**\n   \\[\n   800 \\text{ dollars}\n   \\]\n\n2. **Rent paid on Wednesday:**\n   \\[\n   450 \\text{ dollars}\n   \\]\n   \\[\n   800 - 450 = 350 \\text{ dollars}\n   \\]\n\n3. **Paycheck deposited on Thursday:**\n   \\[\n   1500 \\text{ dollars}\n   \\]\n   \\[\n   350 + 1500 = 1850 \\text{ dollars}\n   \\]\n\n4. **Electricity and internet bills paid on Friday:**\n   \\[\n   117 \\text{ dollars}\n   \\]\n   \\[\n   1850 - 117 = 1733 \\text{ dollars}\n   \\]\n\n5. **Phone bill paid on Saturday:**\n   \\[\n   70 \\text{ dollars}\n   \\]\n   \\[\n   1733 - 70 = 1663 \\text{ dollars}\n   \\]\n\nThus, the amount of money left in Liza's account is:\n\\[\n\\boxed{1663}\n\\]<|im_end|>",
+          "reward": 0,
+          "label": "1563"
+        },
+        "updates-000149": {
+          "prompt": "<|im_start|>system\nYou are a helpful assistant. Please put the answer within \\boxed{}.<|im_end|>\n<|im_start|>user\nOn Tuesday, Liza had $800 in her checking account. On Wednesday, she paid her rent, $450. On Thursday, she deposited her $1500 paycheck. On Friday, she paid her electricity and internet bills which were $117 and $100, respectively. Then on Saturday, she paid her phone bill, $70. How much money is left in Liza's account?<|im_end|>\n<|im_start|>assistant\n",
+          "response": "To determine how much money Liza has left in her account, we need to track her balance step by step after each transaction.\n\n1. Initially, Liza's account balance is $800.\n2. On Wednesday, she paid her rent, which is $450. So, her balance becomes:\n   \\[\n   800 - 450 = 350\n   \\]\n3. On Thursday, she deposited her paycheck, which is $1500. So, her balance becomes:\n   \\[\n   350 + 1500 = 1850\n   \\]\n4. On Friday, she paid her electricity and internet bills, which are $117 and $100, respectively. The total cost of her bills is:\n   \\[\n   117 + 100 = 217\n   \\]\n   So, her balance becomes:\n   \\[\n   1850 - 217 = 1633\n   \\]\n5. On Saturday, she paid her phone bill, which is $70. So, her balance becomes:\n   \\[\n   1633 - 70 = 1563\n   \\]\n\nTherefore, the amount of money left in Liza's account is \\(\\boxed{1563}\\).<|im_end|>",
+          "reward": 1,
+          "label": "1563"
+        }
+      }
+    },
+    "regressed": {
+      "question_id": "1517",
+      "selection": "uniform within this correctness transition, seed20261129",
+      "rows": {
+        "baseline": {
+          "prompt": "<|im_start|>system\nYou are a helpful assistant. Please put the answer within \\boxed{}.<|im_end|>\n<|im_start|>user\nMark is looking to buy a total of 12 pieces of fruit at the store. He has already chosen 3 apples. He has also selected a bunch of bananas containing 4 bananas. How many oranges does he need to pick out to have 12 total pieces of fruit?<|im_end|>\n<|im_start|>assistant\n",
+          "response": "To determine how many oranges Mark needs to pick out, we start by noting the total number of pieces of fruit he needs to buy, which is 12. He has already chosen 3 apples and 4 bananas. Therefore, the number of oranges he needs to pick out is the total number of pieces of fruit minus the number of apples and bananas he has already chosen.\n\nFirst, we calculate the number of oranges he has already chosen:\n\\[ 3 \\text{ apples} + 4 \\text{ bananas} = 7 \\text{ oranges} \\]\n\nNext, we subtract the number of oranges he has already chosen from the total number of pieces of fruit to find out how many more he needs to pick:\n\\[ 12 \\text{ total pieces of fruit} - 7 \\text{ oranges} = 5 \\text{ oranges} \\]\n\nThus, Mark needs to pick out \\(\\boxed{5}\\) oranges to have a total of 12 pieces of fruit.<|im_end|>",
+          "reward": 1,
+          "label": "5"
+        },
+        "updates-000149": {
+          "prompt": "<|im_start|>system\nYou are a helpful assistant. Please put the answer within \\boxed{}.<|im_end|>\n<|im_start|>user\nMark is looking to buy a total of 12 pieces of fruit at the store. He has already chosen 3 apples. He has also selected a bunch of bananas containing 4 bananas. How many oranges does he need to pick out to have 12 total pieces of fruit?<|im_end|>\n<|im_start|>assistant\n",
+          "response": "To determine how many oranges Mark needs to pick, we first need to calculate the number of pieces of fruit he has already chosen. He has chosen 3 apples and 4 bananas. Therefore, the total number of pieces of fruit he has chosen is:\n\n\\[3 \\text{ apples} + 4 \\text{ bananas} = 7 \\text{ pieces of fruit}\\]\n\nSince Mark needs a total of 12 pieces of fruit, the number of pieces of fruit he still needs to pick is:\n\n\\[12 \\text{ total pieces} - 7 \\text{ pieces already chosen} = 5 \\text{ pieces of fruit}\\]\n\nEach piece of fruit consists of 2 pieces of fruit, so the number of oranges he needs to pick is:\n\n\\[\\frac{5 \\text{ pieces of fruit}}{2 \\text{ pieces per fruit}} = 2.5 \\text{ oranges}\\]\n\nSince the number of oranges must be a whole number, and he cannot pick half an orange, Mark needs to pick 3 oranges to have a total of 12 pieces of fruit. Therefore, the number of oranges he needs to pick is:\n\n\\[\\boxed{3}\\]<|im_end|>",
+          "reward": 0,
+          "label": "5"
+        }
+      }
+    }
+  }
+}
