@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified zero-update archive for toy-cd-4b-solvable-cispo-s1701-v2 Jobs: hpcfund/576796 CANCELLED; hpcfund/576795 CANCELLED
-  Next: Monitor native-head qualifier576902 and separate paired-FP32 qualifier576923; main576924/576925 require successful native qualification.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Both4B head paths published a finite update;48/64 turn screen verified; awaiting four-update gates Jobs: hpcfund/576796 CANCELLED; hpcfund/576795 CANCELLED
+  Next: Supervise the critical second4B backward after Adam allocation, then require all four published updates/checkpoints. Main576924/576925 remain gated. Finalize four GSM replications 
 
 ## Next / blocked
 
