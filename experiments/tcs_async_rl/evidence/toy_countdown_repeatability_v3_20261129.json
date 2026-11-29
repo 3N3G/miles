@@ -1,0 +1,60 @@
+{
+  "model": {
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "megatron_model_type": "qwen3.5-4B"
+  },
+  "profile": {
+    "sglang_attention_backend": "triton",
+    "sglang_enable_deterministic_inference": true,
+    "sglang_enable_fp32_lm_head": true,
+    "sglang_disable_radix_cache": true,
+    "sglang_disable_cuda_graph": true
+  },
+  "runtime": {
+    "disable_aiter_greedy_sample": true,
+    "disable_aiter": true
+  },
+  "questions": 96,
+  "actual_engine_flags_verified": true,
+  "published_weights_equal": true,
+  "score_disagreement_ids": [],
+  "exact_token_sequences": 90,
+  "solved": [
+    33,
+    33
+  ],
+  "exact_reward_equal": false,
+  "criterion": {
+    "minimum_exact_token_fraction": 0.95,
+    "maximum_score_disagreements": 0,
+    "require_nonzero_solves": true
+  },
+  "source_evidence": [
+    {
+      "run": "toy-cd-4b-det-fp32-probe-s1701-v3",
+      "hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/f68c1708ce969d043d4fe3c842dfacaaeb53f7a7",
+        "verified_files": 40,
+        "verified_bytes": 10164156,
+        "verified": true
+      }
+    },
+    {
+      "run": "toy-cd-4b-det-fp32-probe-s1702-v3",
+      "hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/c05528c0728b944e85c1e59df1c84af676dff960",
+        "verified_files": 40,
+        "verified_bytes": 10068803,
+        "verified": true
+      }
+    }
+  ],
+  "passed": false,
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/22291cdfd61968701be8868f163bc50a3dbf96a3",
+    "verified_files": 1,
+    "verified_bytes": 1492,
+    "verified": true
+  }
+}
