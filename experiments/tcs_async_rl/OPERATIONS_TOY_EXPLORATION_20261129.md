@@ -39,7 +39,7 @@ The first3B qualifier failed before inference after49 seconds because parser val
 |575481|toy-gsm-checkpoint-reload-v1|Zero-update actual checkpoint reload test|
 |575582|toy-cd-3b-checkonly-probe-v1|384 stochastic check-only trajectories, zero updates|
 
-These are eight reservations. Main Countdown conditions have not launched. At update20 the higher-rate GRPO screen dropped from66.4% to57.0%. Gradients remained finite, entropy increased rather than collapsed, and reference divergence grew. Keep watching the bounded trial. Its three random raw answers include a genuine reasoning error, with correct numeric grading. Do not infer the endpoint yet.
+At10:28 UTC the first eight entries were the follow-up reservations. Main Countdown conditions had not launched. At update20 the higher-rate GRPO screen dropped from66.4% to57.0%. Gradients remained finite, entropy increased rather than collapsed, and reference divergence grew. Its three random raw answers included a genuine reasoning error, with correct numeric grading. The later saved endpoints supersede that intermediate observation.
 
 Update at11:09 UTC: the early higher-rate screens are fully finalized. GRPO saved at59 updates after15:01, ending124/256 versus170/256. CISPO saved at48 updates after14:01, ending65/256 versus168/256. Their final entropy values were0.693/0.355 and reference KL estimates0.180/0.431. Caps rose to13.7%/22.3%. Clean save triggers stopped both for quality degradation. The recorded criterion was posthoc. Do not substitute their worst intermediate scores for their actual saved endpoints.
 
