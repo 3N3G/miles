@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Requested safe checkpoint for576925 with measured evaluation time reserved Jobs: hpcfund/576925 RUNNING; hpcfund/576924 RUNNING
-  Next: Watch final checkpoint publication, final evaluation and terminal archive.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-overfit64-cispo-cold-reload-v1 as577077 within the eight-GPU window Jobs: hpcfund/577077 SUBMITTED; hpcfund/576925 RUNNING
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 

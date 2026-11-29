@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "577077",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "576925",
       "cluster": "hpcfund",
       "status": "RUNNING"
@@ -6107,15 +6112,22 @@
       "actor": "codex",
       "summary": "Requested safe checkpoint for576925 with measured evaluation time reserved",
       "revision": 639
+    },
+    {
+      "id": "fc7f310b-90d3-48fb-b5ee-11b562afc505",
+      "at": "2026-11-29T16:32:23.060941Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-gsm-overfit64-cispo-cold-reload-v1 as577077 within the eight-GPU window",
+      "revision": 640
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Requested safe checkpoint for576925 with measured evaluation time reserved",
-  "nextAction": "Watch final checkpoint publication, final evaluation and terminal archive.",
+  "summary": "Submitted planned toy trialtoy-gsm-overfit64-cispo-cold-reload-v1 as577077 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 639,
-  "updatedAt": "2026-11-29T16:26:20.027840Z"
+  "revision": 640,
+  "updatedAt": "2026-11-29T16:32:23.060941Z"
 }
