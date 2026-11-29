@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived unstarted cancelled toy reservation576749 with zero GPU work Jobs: hpcfund/576749 CANCELLED; hpcfund/576607 CANCELLED
-  Next: Prioritize qualified Countdown main conditions within the remaining window.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-4b-solvable-grpo-s1701-v2 as576795 within the eight-GPU window Jobs: hpcfund/576795 SUBMITTED; hpcfund/576749 CANCELLED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
