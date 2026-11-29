@@ -1,0 +1,11 @@
+# Check optimization on a fixed training subset
+
+Can the existing native optimization path learn a small set with exact rewards? Generalization on256 development questions can remain noisy even when updates work. This diagnostic measures training accuracy directly. It does not estimate held-out performance.
+
+Choose64 of the existing7217 GSM8K training rows uniformly with seed20261129, before inspecting model outcomes. Use those same64 questions for training and evaluation. The original development questions and official test do not enter this diagnostic. Archive the selected source IDs and fully formatted input. Every answer still receives the existing exact boxed-number reward, with no API judge.
+
+Start fresh from the pinned Qwen2.5-0.5B-Instruct weights for each loss. Preserve the qualified deterministic Triton inference mode,1e-6 learning rate,32 prompts times8 answers,256-sample batch,1024-token cap,zero entropy bonus and zero KL penalty. GRPO and CISPO retain their original clips. Request40 minutes per arm on one MI350,400 maximum updates, evaluation every20 and a180-second final-save margin. Keep the original twelve-hour/eight-reservation limits. The dataset restriction is the scientific change.
+
+Save model-only distributed checkpoints with no_save_optim=True. This changes retained state, not the optimization objective. Existing full-state checkpoints remain intact. Measure actual checkpoint bytes and perform an actual inference-only reload of a completed model-only checkpoint. Require equal weight checksums and greedy tokens. Do not depend on this storage mode for larger-model comparisons until reload passes. It cannot restore optimizer moments for an exact training continuation.
+
+Report initial/final accuracy on the64 training questions, exact sampled training return, reward-varied groups, entropy, divergence, caps and update-direction checks. The paired interval resamples these fixed questions and is descriptive. Read random changed answers. Improvement establishes only that this small-set optimization works. Failure calls for more diagnosis of this setting, not a claim that GRPO or CISPO cannot learn GSM8K. Preserve all inputs, configurations and results, then verify W&B and private HF uploads.

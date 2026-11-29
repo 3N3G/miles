@@ -29,7 +29,7 @@ PUBLIC_TRAINING_ARGUMENTS = frozenset("""
     hidden_dropout kl_coef kl_loss_coef kl_loss_type linear_attention_backend log_probs_backend
     log_probs_chunk_size lr lr_decay_style max_position_embeddings max_tokens_per_gpu
     max_weight_staleness mtp_detach_heads mtp_loss_scaling_factor mtp_num_layers n_samples_per_prompt normalize_advantages
-    num_gpus_per_node num_rollout num_steps_per_rollout observe_training_entropy observe_update_direction_steps
+    num_gpus_per_node num_rollout num_steps_per_rollout no_save_optim no_save_rng no_load_optim no_load_rng finetune observe_training_entropy observe_update_direction_steps
     offload_train offload_rollout offload_rollout_level optimizer over_sampling_batch_size pause_generation_mode pipeline_model_parallel_size policy_loss_type
     recompute_granularity recompute_method recompute_num_layers rollout_batch_size
     rollout_max_context_len rollout_max_response_len rollout_num_gpus rollout_num_gpus_per_engine
