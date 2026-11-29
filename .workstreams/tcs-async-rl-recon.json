@@ -6640,15 +6640,22 @@
       "actor": "codex",
       "summary": "Archived toy-gsm-reference2-cispo-s1703-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
       "revision": 698
+    },
+    {
+      "id": "98c086da-2914-4aa6-943c-5a5c2eb1d689",
+      "at": "2026-11-29T18:00:55.391257Z",
+      "actor": "codex",
+      "summary": "All main Countdown and common GSM policies finalized. Final4B overlap qualification running.",
+      "revision": 699
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived toy-gsm-reference2-cispo-s1703-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
-  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
+  "summary": "GSM reference matches256/256 tokens. Common gains5.08pp GRPO/4.95pp CISPO, no winner. Countdown v3 failed90/96 tokens; v4 overlap-disabled pair running. All6 main Countdown sources finalized.",
+  "nextAction": "Finish common GSM report and supervise std controls. Qualify4B v4 before any sampled/protected Countdown inference.",
   "owner": "Codex",
-  "revision": 698,
-  "updatedAt": "2026-11-29T17:59:52.877488Z"
+  "revision": 699,
+  "updatedAt": "2026-11-29T18:00:55.391257Z"
 }
