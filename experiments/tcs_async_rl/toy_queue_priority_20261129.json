@@ -10,7 +10,24 @@
     "576071"
   ],
   "held_at_utc": "2026-11-29T12:19:24.018596+00:00",
-  "status": "held",
+  "status": "released",
   "reason": "Run short Countdown solve-signal and FP32 projection diagnostics before longer queued training.",
-  "training_configurations_changed": false
+  "training_configurations_changed": false,
+  "released_at_utc": "2026-11-29T12:28:35.366633+00:00",
+  "release_gate_actual_scheduler": {
+    "575975": {
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:05:54",
+      "start_cluster_time": "2026-11-29T06:20:37",
+      "end_cluster_time": "2026-11-29T06:26:31"
+    },
+    "576071": {
+      "state": "RUNNING",
+      "exit_code": "0:0",
+      "elapsed": "00:02:29",
+      "start_cluster_time": "2026-11-29T06:26:04",
+      "end_cluster_time": "Unknown"
+    }
+  }
 }
