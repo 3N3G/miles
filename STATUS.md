@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-gsm-cispo-long-s1703-v1: 657 updates and every source trace verified Jobs: hpcfund/576544 COMPLETED; hpcfund/576988 SUBMITTED
-  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Rescheduled unstarted standardization control576976 behind repeatability checks Jobs: hpcfund/576976 CANCELLED; hpcfund/576544 COMPLETED
+  Next: Queue two short deterministic-FP32 inference probes. Keep six main trainings running, then submit byte-identical v4 standardization controls.
 
 ## Next / blocked
 
