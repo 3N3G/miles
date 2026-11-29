@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-3b-small-target-probe-v1: zero new updates. Every source inference trace archived Jobs: hpcfund/575975 COMPLETED; hpcfund/575181 COMPLETED
-  Next: Continue the authorized toy exploration and inspect actual solves.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-gsm-fp32head-qualification-v1: 4 updates and every source trace verified Jobs: hpcfund/576071 COMPLETED; hpcfund/575975 COMPLETED
+  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
 
 ## Next / blocked
 
