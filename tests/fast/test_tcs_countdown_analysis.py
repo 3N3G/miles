@@ -1,14 +1,40 @@
 import copy
 import datetime
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 from experiments.tcs_async_rl.toy_countdown_analysis import timed_points
 from experiments.tcs_async_rl.toy_countdown_stochastic_prepare import replicated_validation
 from experiments.tcs_async_rl.countdown_rollout import evaluation_turn_seed
 from experiments.tcs_async_rl.toy_countdown_stochastic_analysis import paired_change
+from experiments.tcs_async_rl import toy_countdown_stochastic_prepare as staging
 
 
 class CountdownTimingTests(unittest.TestCase):
+    def test_validation_reuse_keeps_the_training_sources_preflight_prompt(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root/'runs/source'
+            common = root/'runs/toy-cd-4b-mixed-grpo-s1701-v3'
+            source.mkdir(parents=True)
+            common.mkdir()
+            configs = root/'configs'
+            configs.mkdir()
+            config = {'benchmark': 'countdown', 'condition': 'solvable', 'runtime_overrides': {},
+                      'allocation': {}, 'shared': {}, 'partitions': {}}
+            (source/'approved-config.json').write_text(json.dumps(config))
+            (source/'train.jsonl').write_text('training-source\n')
+            (source/'expected-prompt.txt').write_text('training-prompt')
+            (common/'expected-prompt.txt').write_text('different-validation-source-prompt')
+            (common/'validation.jsonl').write_text(''.join(json.dumps({'metadata': {'source_row': str(i)}})+'\n'
+                                                         for i in range(128)))
+            with patch.object(staging, 'ROOT', configs), patch.object(staging, 'RUNS', root/'runs'):
+                staging.prepare('toy-stochastic-test', 'source', initial=True)
+            self.assertEqual((root/'runs/toy-stochastic-test/expected-prompt.txt').read_text(), 'training-prompt')
+
     def test_uncertainty_resamples_original_questions_instead_of_replicas(self):
         result = paired_change({'q1': 0, 'q2': 0}, {'q1': 1, 'q2': 0}, resamples=1000)
         self.assertEqual(result['questions'], 2)

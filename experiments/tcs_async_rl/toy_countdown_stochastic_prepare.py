@@ -68,7 +68,8 @@ def prepare(name, source_run, *, initial=False):
                                      'bootstrap_unit': '128 original question IDs,96 for solvable accuracy'}
     directory.mkdir()
     os.link(source/'train.jsonl', directory/'train.jsonl')
-    os.link(common/'expected-prompt.txt', directory/'expected-prompt.txt')
+    # GPU preflight formats the first training row, even in an evaluation-only job.
+    os.link(source/'expected-prompt.txt', directory/'expected-prompt.txt')
     (directory/'validation.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in replicated_validation(rows)))
     write_json(config_path,config)
     (directory/'approved-config.json').write_bytes(config_path.read_bytes())
