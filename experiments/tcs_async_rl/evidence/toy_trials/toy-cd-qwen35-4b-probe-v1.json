@@ -1,0 +1,20 @@
+{
+  "run": "toy-cd-qwen35-4b-probe-v1",
+  "job_id": "576445",
+  "scheduler": {
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "elapsed": "00:00:37"
+  },
+  "optimizer_updates": 0,
+  "generated_answers": 0,
+  "failure_phase": "synthetic tokenization preflight",
+  "exception": "Countdown assistant prefix differs from its initial prompt",
+  "repair": "Use nonempty synthetic reasoning to avoid merged newline tokens. Keep actual prompts and inputs unchanged.",
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/02a0039b37a6791ce3abc9c7dc2d09894ddabd8f",
+    "verified_files": 19,
+    "verified_bytes": 6593412,
+    "verified": true
+  }
+}
