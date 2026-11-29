@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-gsm-overfit64-cispo-cold-reload-v1: zero new updates. Reload weights match=True; exact responses=35/64 Jobs: hpcfund/577077 COMPLETED; hpcfund/576975 RUNNING
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-4b-det-fp32-probe-s1701-v1: zero new updates. Every source inference trace archived Jobs: hpcfund/577012 COMPLETED; hpcfund/577077 COMPLETED
   Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked

@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "577012",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
       "id": "577077",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1087,11 +1092,6 @@
     },
     {
       "id": "577015",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "577012",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -6192,15 +6192,22 @@
       "actor": "codex",
       "summary": "Archived toy-gsm-overfit64-cispo-cold-reload-v1: zero new updates. Reload weights match=True; exact responses=35/64",
       "revision": 649
+    },
+    {
+      "id": "5f7743e8-4892-4bf7-9a2e-b45a6a7d91c5",
+      "at": "2026-11-29T16:45:24.752939Z",
+      "actor": "codex",
+      "summary": "Archived toy-cd-4b-det-fp32-probe-s1701-v1: zero new updates. Every source inference trace archived",
+      "revision": 650
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived toy-gsm-overfit64-cispo-cold-reload-v1: zero new updates. Reload weights match=True; exact responses=35/64",
+  "summary": "Archived toy-cd-4b-det-fp32-probe-s1701-v1: zero new updates. Every source inference trace archived",
   "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
   "owner": "Codex",
-  "revision": 649,
-  "updatedAt": "2026-11-29T16:43:53.649494Z"
+  "revision": 650,
+  "updatedAt": "2026-11-29T16:45:24.752939Z"
 }
