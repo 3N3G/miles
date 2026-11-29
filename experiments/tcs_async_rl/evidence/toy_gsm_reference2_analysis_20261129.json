@@ -1,0 +1,78 @@
+{
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/28733df5ca8ebc85725b55477958a3fc8f7eab6e",
+    "verified_files": 5,
+    "verified_bytes": 608728,
+    "verified": true
+  },
+  "baseline_correct": 173,
+  "seed_summary": {
+    "cispo": {
+      "seeds": 3,
+      "individual_changes": [
+        0.0546875,
+        0.0390625,
+        0.0546875
+      ],
+      "mean_change": 0.049479166666666664,
+      "observed_seed_bootstrap_95_interval": [
+        0.0390625,
+        0.0546875
+      ],
+      "limit": "Resamples only the observed training seeds. Few seeds and inference variation limit precision."
+    },
+    "reference": {
+      "seeds": 3,
+      "individual_changes": [
+        0.05078125,
+        0.08203125,
+        0.01953125
+      ],
+      "mean_change": 0.05078125,
+      "observed_seed_bootstrap_95_interval": [
+        0.01953125,
+        0.08203125
+      ],
+      "limit": "Resamples only the observed training seeds. Few seeds and inference variation limit precision."
+    }
+  },
+  "loss_contrast": {
+    "direction": "CISPO minus GRPO accuracy gain",
+    "training_seeds": [
+      1701,
+      1702,
+      1703
+    ],
+    "individual_differences": [
+      0.00390625,
+      -0.04296875,
+      0.03515625
+    ],
+    "mean_difference": -0.0013020833333333333,
+    "observed_paired_seed_bootstrap_95_interval": [
+      -0.04296875,
+      0.03515625
+    ],
+    "limit": "Resamples only the observed paired training seeds. Three seeds give limited precision."
+  },
+  "raw_review": {
+    "sampled_pairs": 12,
+    "unique_questions": 9,
+    "responses_read": 24,
+    "sampling": "One uniform correction and regression per source policy, fixed seed20261129.",
+    "reviewer": "Codex, current session. Not a separate human labeling study.",
+    "observed_grades_agree_with_references": true,
+    "examples": {
+      "1267": "Correct balance1563. Initial1663 omitted the100 internet bill. All three sampled corrections include it.",
+      "5384": "680 is correct. Trained response sums200+160+320 as780.",
+      "4821": "482 is correct. Trained response multiplies yearly cost by12 again.",
+      "118": "13 is correct. Initial response incorrectly sums weekly skill levels to48.",
+      "5523": "Benchmark reference12 months. Both sampled regressions fail the net-cost calculation.",
+      "1517": "5 oranges is correct. Initial response subtracts each fruit group separately and answers8.",
+      "5717": "276 cookies is correct. Trained response adds2 boxes as2 cookies.",
+      "1291": "4 second graders is correct. Initial response subtracts incorrectly and lacks a box.",
+      "5191": "160 dollars is correct. Trained response treats80 percentage points as0.8."
+    },
+    "limit": "Nine reused development questions, selected within correction/regression strata. No claim of representative overall reasoning quality."
+  }
+}
