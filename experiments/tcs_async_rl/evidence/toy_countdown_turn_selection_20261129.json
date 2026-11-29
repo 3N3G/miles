@@ -1,0 +1,14 @@
+{
+  "toy-cd-qwen35-4b-turn16k-probe-v1": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/d46f27dc7583bf14db53e29a5308080b3432d264",
+    "verified_files": 43,
+    "verified_bytes": 10508379,
+    "verified": true
+  },
+  "toy-countdown-main-input-audit-v3": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/b1706dbd259c5c3ac5780d780701bd0185a2b31d",
+    "verified_files": 1,
+    "verified_bytes": 5063,
+    "verified": true
+  }
+}

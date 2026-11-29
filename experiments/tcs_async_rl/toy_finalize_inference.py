@@ -79,11 +79,11 @@ def checksum_events(directory):
             and datetime.datetime.fromisoformat(row["timestamp"]) >= submitted]
 
 
-def audit_countdown(directory):
+def audit_countdown(directory, trace="evaluations/baseline.jsonl.gz", *, examples_name="audited-raw-examples.json"):
     from experiments.tcs_async_rl.countdown_artifacts import summarize_rows
     from experiments.tcs_async_rl.countdown_env import CountdownEpisode
 
-    rows = read_trace(directory, "evaluations/baseline.jsonl.gz")
+    rows = read_trace(directory, trace)
     for row in rows:
         meta = row["metadata"]
         episode = CountdownEpisode(meta["countdown_task"], allow_give_up=meta["allow_give_up"],
@@ -95,14 +95,14 @@ def audit_countdown(directory):
             raise ValueError("Portable inference reward fails independent exact replay")
     selected = random.Random(20261129).sample(range(len(rows)), min(3, len(rows)))
     examples = sorted(set(selected) | {i for i, row in enumerate(rows) if row["reward"]["solved"]})
-    write_json(directory / "audited-raw-examples.json", {
+    write_json(directory / examples_name, {
         "random_seed": 20261129, "random_indices": selected, "all_successes_also_included": True,
         "examples": [{"index": i, "task": rows[i]["metadata"]["countdown_task"],
                       "transcript": rows[i]["metadata"]["countdown_transcript"],
                       "assistant_and_tool_messages": rows[i]["metadata"]["messages"],
                       "reward": rows[i]["reward"], "status": rows[i]["status"]} for i in examples]})
     return {"exact_replayed_trajectories": len(rows), "recomputed": summarize_rows(rows),
-            "raw_examples": "audited-raw-examples.json"}
+            "raw_examples": examples_name}
 
 
 def compare_reload(directory, source):

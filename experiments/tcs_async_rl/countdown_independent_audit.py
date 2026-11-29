@@ -43,7 +43,7 @@ def exact_value(expression, numbers):
     return value
 
 
-def audit(directory, trace):
+def audit(directory, trace, *, output_name='independent-arithmetic-audit.json'):
     rows = read_trace(directory, trace)
     verified = []
     for row in rows:
@@ -71,7 +71,7 @@ def audit(directory, trace):
     result = {'trace': trace, 'answers': len(rows), 'solves': len(verified),
               'independent_arithmetic_and_model_action_passed': True,
               'uses_original_evaluator': False, 'verified_solves': verified}
-    write_json(directory / 'independent-arithmetic-audit.json', result)
+    write_json(directory / output_name, result)
     return result
 
 

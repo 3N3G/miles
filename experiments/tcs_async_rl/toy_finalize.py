@@ -75,13 +75,26 @@ def finalize(directory):
     after = json.loads((directory / f"evaluations/updates-{updates:06d}.json").read_text())
     paired = paired_accuracy(before["scores"], after["scores"], seed=20261129)
     paired.pop("bonferroni_two_comparisons_p")
+    countdown_audits = {}
+    config = json.loads((directory / "approved-config.json").read_text())
+    if config["benchmark"] == "countdown":
+        from experiments.tcs_async_rl.countdown_independent_audit import audit
+        from experiments.tcs_async_rl.toy_finalize_inference import audit_countdown
+
+        for label, point in (("baseline", before), ("final", after)):
+            replay = audit_countdown(directory, point["responses"],
+                                     examples_name=f"audited-{label}-raw-examples.json")
+            arithmetic = audit(directory, point["responses"],
+                               output_name=f"independent-{label}-arithmetic-audit.json")
+            countdown_audits[label] = {"replay": replay, "independent_arithmetic": arithmetic}
     summary = {"run": directory.name, "job_id": submission["job_id"],
                "source_commit": submission["source_commit"], "scheduler": scheduler,
                "optimizer_updates": updates, "source_inventory": source, "coverage": coverage,
                "paired": paired, "wandb": wandb,
                "baseline": {k: v for k, v in before.items() if k != "scores"},
                "final": {k: v for k, v in after.items() if k != "scores"},
-               "diagnostic_first": native[0], "diagnostic_last": native[-1]}
+               "diagnostic_first": native[0], "diagnostic_last": native[-1],
+               **({"countdown_audits": countdown_audits} if countdown_audits else {})}
     write_json(directory / "toy-finalization.json", summary)
     publication = archive_snapshot(directory)
     write_json(directory / "final-publication.json", publication)
