@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-grpo-overfit64-s1701-v1 as575914 within the eight-GPU window Jobs: hpcfund/575914 SUBMITTED; hpcfund/575890 SUBMITTED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-gsm-checkpoint-reload-v2: zero new updates. Reload weights match=True; exact responses=247/256 Jobs: hpcfund/575885 COMPLETED; hpcfund/575914 SUBMITTED
+  Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
 
