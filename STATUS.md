@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Final Countdown gate passed=False: 92/96 tokens, 1 changed verdicts Jobs: hpcfund/577196 COMPLETED; hpcfund/577195 COMPLETED
-  Next: Keep supplied Countdown sets untouched. Finish std sources and the three-seed GSM reducer comparison under the qualified GSM numerical reference.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-cd-4b-solvable-std-grpo-s1701-v5: 22 updates and every source trace verified Jobs: hpcfund/577078 COMPLETED; hpcfund/577196 COMPLETED
+  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
 
 ## Next / blocked
 
