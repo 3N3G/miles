@@ -6581,15 +6581,22 @@
       "actor": "codex",
       "summary": "Archived toy-cd-4b-det-fp32-probe-s1701-v3: zero new updates. Every source inference trace archived",
       "revision": 691
+    },
+    {
+      "id": "173d6367-6e8a-4d3c-9200-35745518c04a",
+      "at": "2026-11-29T17:53:12.961141Z",
+      "actor": "codex",
+      "summary": "Countdown v3 repeatability passed=False: 90/96 tokens, 0 changed verdicts",
+      "revision": 692
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived toy-cd-4b-det-fp32-probe-s1701-v3: zero new updates. Every source inference trace archived",
-  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
+  "summary": "Countdown v3 repeatability passed=False: 90/96 tokens, 0 changed verdicts",
+  "nextAction": "If the unchanged gate passed, stage and run common sampled development measurements before protected selection.",
   "owner": "Codex",
-  "revision": 691,
-  "updatedAt": "2026-11-29T17:52:38.778096Z"
+  "revision": 692,
+  "updatedAt": "2026-11-29T17:53:12.961141Z"
 }

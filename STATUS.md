@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-4b-det-fp32-probe-s1701-v3: zero new updates. Every source inference trace archived Jobs: hpcfund/577158 COMPLETED; hpcfund/577159 COMPLETED
-  Next: Continue the authorized toy exploration and inspect actual solves.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Countdown v3 repeatability passed=False: 90/96 tokens, 0 changed verdicts Jobs: hpcfund/577158 COMPLETED; hpcfund/577159 COMPLETED
+  Next: If the unchanged gate passed, stage and run common sampled development measurements before protected selection.
 
 ## Next / blocked
 
