@@ -5655,15 +5655,22 @@
       "actor": "codex",
       "summary": "Fully finalized toy-gsm-cispo-kl1e2-s1701-v1: 126 updates and every source trace verified",
       "revision": 588
+    },
+    {
+      "id": "b19c52d1-fb6a-4f9c-93df-b8351ae399b9",
+      "at": "2026-11-29T13:03:02.151569Z",
+      "actor": "codex",
+      "summary": "Verified long-run time curves, six raw answer pairs and1393 per-update group summaries",
+      "revision": 589
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Fully finalized toy-gsm-cispo-kl1e2-s1701-v1: 126 updates and every source trace verified",
-  "nextAction": "Continue the authorized toy comparisons within the original deadline and GPU cap.",
+  "summary": "Verified long-run time curves, six raw answer pairs and1393 per-update group summaries",
+  "nextAction": "Supervise the other long seeds and qualify the4B Countdown solve signal before main training.",
   "owner": "Codex",
-  "revision": 588,
-  "updatedAt": "2026-11-29T12:59:52.406093Z"
+  "revision": 589,
+  "updatedAt": "2026-11-29T13:03:02.151569Z"
 }

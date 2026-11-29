@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-gsm-cispo-kl1e2-s1701-v1: 126 updates and every source trace verified Jobs: hpcfund/575890 COMPLETED; hpcfund/576544 SUBMITTED
-  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified long-run time curves, six raw answer pairs and1393 per-update group summaries Jobs: hpcfund/575890 COMPLETED; hpcfund/576544 SUBMITTED
+  Next: Supervise the other long seeds and qualify the4B Countdown solve signal before main training.
 
 ## Next / blocked
 
