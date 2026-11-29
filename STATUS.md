@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): Comparing completed GSM8K runs at equal elapsed GPU time. Original results and configurations remain frozen. Jobs: hpcfund/563768 COMPLETED; hpcfund/562347 FAILED
-  Next: Build measured accuracy-versus-time curves and compare the common12m49s budget. Report checkpoint timing gaps explicitly. No new GPU job or changed training hyperparameter.
+- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): Time view near13min: reference68.8%, async69.1%,38s measurement gap. No clear winner. Curves and archive verified. Jobs: hpcfund/563768 COMPLETED; hpcfund/562347 FAILED
+  Next: Finish the analysis record. Original results stay unchanged. A full51-minute asynchronous training comparison is not present in these data and would need a longer run.
 
 ## Next / blocked
 

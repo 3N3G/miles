@@ -4610,15 +4610,22 @@
       "actor": "codex",
       "summary": "Comparing completed GSM8K runs at equal elapsed GPU time. Original results and configurations remain frozen.",
       "revision": 476
+    },
+    {
+      "id": "c787a229-8722-4feb-addd-c076457f9fb7",
+      "at": "2026-11-29T03:59:51.270523Z",
+      "actor": "codex",
+      "summary": "Time view near13min: reference68.8%, async69.1%,38s measurement gap. No clear winner. Curves and archive verified.",
+      "revision": 477
     }
   ],
   "projectId": "understanding",
   "title": "Validate the RL pipeline with an exact-reward GSM8K control",
   "endpoint": "Run the approved exact-reward GSM8K reference and conditional CISPO stages within four total eight-GPU node-hours. Supervise through final evaluation, proof checks and verified HF/W&B publication.",
   "state": "running",
-  "summary": "Comparing completed GSM8K runs at equal elapsed GPU time. Original results and configurations remain frozen.",
-  "nextAction": "Build measured accuracy-versus-time curves and compare the common12m49s budget. Report checkpoint timing gaps explicitly. No new GPU job or changed training hyperparameter.",
+  "summary": "Time view near13min: reference68.8%, async69.1%,38s measurement gap. No clear winner. Curves and archive verified.",
+  "nextAction": "Finish the analysis record. Original results stay unchanged. A full51-minute asynchronous training comparison is not present in these data and would need a longer run.",
   "owner": "Codex",
-  "revision": 476,
-  "updatedAt": "2026-11-29T03:48:35.336972Z"
+  "revision": 477,
+  "updatedAt": "2026-11-29T03:59:51.270523Z"
 }
