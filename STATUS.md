@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-cd-3b-qualification-v2: 4 updates and every source trace verified Jobs: hpcfund/575193 COMPLETED; hpcfund/575582 SUBMITTED
-  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-3b-checkonly-probe-v2 as575793 within the eight-GPU window Jobs: hpcfund/575793 SUBMITTED; hpcfund/575193 COMPLETED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
