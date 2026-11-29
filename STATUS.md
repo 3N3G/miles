@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-cd-4b-solvable-cispo-s1701-v3: 25 updates and every source trace verified Jobs: hpcfund/576925 COMPLETED; hpcfund/576974 RUNNING
-  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-4b-solvable-std-cispo-s1701-v5 as577091 within the eight-GPU window Jobs: hpcfund/577091 SUBMITTED; hpcfund/576925 COMPLETED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
