@@ -1,0 +1,44 @@
+{
+  "run": "toy-cd-qwen35-4b-qualification-v1",
+  "job_id": "576600",
+  "scheduler": {
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "elapsed": "00:17:31",
+    "start_cluster_time": "2026-11-29T07:07:31",
+    "end_cluster_time": "2026-11-29T07:25:02"
+  },
+  "optimizer_updates": 1,
+  "failure_phase": "second actor training update, observed entropy allocation",
+  "exception": "torch.OutOfMemoryError: attempted8.32GiB with3.45GiB free.243.52GiB allocated and32.22GiB reserved but unallocated.",
+  "first_update_finite": true,
+  "source_inventory": {
+    "latest_iteration": 0,
+    "checkpoint_files": {
+      "metadata.json": 63,
+      ".metadata": 252295,
+      "__0_0.distcp": 9080295903
+    },
+    "traces": {
+      "rollout_data/rollout-0.jsonl.gz": 2592551,
+      "rollout_data/rollout-1.jsonl.gz": 3749135,
+      "evaluations/baseline.jsonl.gz": 3382922,
+      "evaluations/updates-000001.jsonl.gz": 3470523
+    }
+  },
+  "coverage": {
+    "remote_trace_files": 4,
+    "remote_trace_bytes": 13195131,
+    "all_source_traces_covered": true,
+    "checkpoint_reload_test_performed": false
+  },
+  "repair_plan": "PLAN_TOY_COUNTDOWN_QWEN35_MEMORY_REPAIR_20261129.md",
+  "repair_job_id": "576772",
+  "original_checkpoint_preserved": true,
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/d6f65d57d39a5630beaf37b3cb36da5ae0d25502",
+    "verified_files": 43,
+    "verified_bytes": 10285179,
+    "verified": true
+  }
+}
