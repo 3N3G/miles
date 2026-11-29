@@ -1,0 +1,21 @@
+{
+  "at_utc": "2026-11-29T09:10:08.278701+00:00",
+  "old_pending_job": "574437",
+  "old_setting": {
+    "questions": 32,
+    "answers_per_question": 8,
+    "answers_per_update": 256,
+    "response_budget": 4096,
+    "finalization_margin_seconds": 180
+  },
+  "new_qualification_setting": {
+    "questions": 8,
+    "answers_per_question": 4,
+    "answers_per_update": 32,
+    "response_budget": 4096,
+    "finalization_margin_seconds": 300
+  },
+  "reason": "Measure multi-turn trajectory time on a small batch before choosing main trial walltime and final-evaluation reserve. A256-answer update at the full cap could outlast the previous180-second save reserve.",
+  "reward": "countdown_v3_cap_cost",
+  "scientific_main_comparisons": "Remain matched at32 questions times8 answers initially; set allocation and save reserve using measured qualification timing. Qualification curves are not comparisons of losses."
+}
