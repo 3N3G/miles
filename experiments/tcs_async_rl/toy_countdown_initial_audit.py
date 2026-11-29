@@ -85,6 +85,7 @@ if __name__ == '__main__':
     parser.add_argument('--runs', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     result = audit(args.runs)
     write_json(args.output, result)
     print(json.dumps([{key: row[key] for key in ('condition', 'questions', 'score_disagreement_questions',
