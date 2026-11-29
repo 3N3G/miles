@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Confirmed zero-allocation cancellation of own trial574269: Replace reward-v1 qualification before any Countdown inference or training Jobs: hpcfund/574269 CANCELLED; hpcfund/574344 CANCELLED
-  Next: Inspect the three-minute Torch probe, then run the fresh reward-v2 Countdown qualification on qualified hardware.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Countdown reward-v2 qualification574437 queued; original reward and failure artifacts remain preserved Jobs: hpcfund/574437 SUBMITTED; hpcfund/574269 CANCELLED
+  Next: Watch basic Torch probe574347 and MI350 qualification574147. Start learning comparisons after hardware qualification.
 
 ## Next / blocked
 
