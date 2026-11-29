@@ -6,7 +6,7 @@ import statistics
 from pathlib import Path
 
 from experiments.tcs_async_rl.countdown_env import REWARD_SETTINGS, CountdownEpisode
-from experiments.tcs_async_rl.gsm8k_artifacts import write_json, write_rows
+from experiments.tcs_async_rl.gsm8k_artifacts import duplicate_fraction, write_json, write_rows
 from experiments.tcs_async_rl.rl_artifacts import file_sha256, portable_sample
 
 
@@ -70,6 +70,7 @@ def log_training(rollout_id, args, samples, rollout_extra_metrics, rollout_time)
     for row in rows:
         groups[row["group_index"]].append(row["reward"])
     report = {"optimizer_step": rollout_id, **summarize_rows(rows), "groups": len(groups),
+              "duplicate_fraction": duplicate_fraction(rows),
               "varied_groups": sum(len({r["reward"] for r in rs}) > 1 for rs in groups.values()),
               "terminal_varied_groups": sum(len({r["terminal_reward"] for r in rs}) > 1 for rs in groups.values()),
               "path": str(output.relative_to(root)), "sha256": file_sha256(output)}

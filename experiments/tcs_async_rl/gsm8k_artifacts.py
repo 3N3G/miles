@@ -53,6 +53,17 @@ def summarize_rows(rows):
     }
 
 
+def duplicate_fraction(rows):
+    """Count repeated assistant token trajectories within their prompt group."""
+    groups = collections.defaultdict(list)
+    for row in rows:
+        tokens = row["tokens"][-row["response_length"]:]
+        mask = row["loss_mask"]
+        active = tokens if mask is None else [token for token, keep in zip(tokens, mask, strict=True) if keep]
+        groups[row["group_index"]].append(tuple(active))
+    return sum(len(values) - len(set(values)) for values in groups.values()) / len(rows)
+
+
 def log_training(rollout_id, args, samples, rollout_extra_metrics, rollout_time):
     root = Path(args.save_debug_rollout_data).parent.parent
     rows = numeric_rows(samples)
@@ -67,6 +78,7 @@ def log_training(rollout_id, args, samples, rollout_extra_metrics, rollout_time)
         "groups": len(groups),
         "varied_groups": sum(len(set(scores)) > 1 for scores in groups.values()),
         "group_variation": [len(set(scores)) > 1 for scores in groups.values()],
+        "duplicate_fraction": duplicate_fraction(rows),
         "path": str(output.relative_to(root)),
         "sha256": file_sha256(output),
     }

@@ -210,6 +210,13 @@ def read_native_metrics(directory, *, allow_pending=False, require_publication=F
             rows[step].update({f"rollout/countdown/{key}": value for key, value in summary["metrics"].items()})
             rows[step]["rollout/countdown/varied_group_fraction"] = summary["varied_groups"] / summary["groups"]
             rows[step]["rollout/countdown/terminal_varied_group_fraction"] = summary["terminal_varied_groups"] / summary["groups"]
+    if approved.get("benchmark") in ("gsm8k", "countdown"):
+        for step in observed:
+            path = directory / "training-summaries" / f"{step:06d}.json"
+            if path.exists():
+                summary = json.loads(path.read_text())
+                if "duplicate_fraction" in summary:
+                    rows[step]["rollout/duplicate_fraction"] = summary["duplicate_fraction"]
     return [rows[step] for step in observed]
 
 

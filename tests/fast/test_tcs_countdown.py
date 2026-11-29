@@ -4,6 +4,7 @@ import unittest
 from experiments.tcs_async_rl.countdown_env import CountdownEpisode, format_input, parse_call
 from experiments.tcs_async_rl.countdown_math import evaluate, reach, solving_subsets
 from experiments.tcs_async_rl.countdown_prepare import task_key
+from experiments.tcs_async_rl.gsm8k_artifacts import duplicate_fraction
 
 
 class CountdownTests(unittest.TestCase):
@@ -55,6 +56,11 @@ class CountdownTests(unittest.TestCase):
         episode=CountdownEpisode(self.task,allow_give_up=False)
         self.assertAlmostEqual(episode.finish(capped=True)['reward'],-.35)
         self.assertLess(episode.finish(capped=True)['reward'],-.25-40*.002)
+
+    def test_duplicate_metric_uses_prompt_groups_and_excludes_tool_observations(self):
+        rows=[{'group_index':group,'tokens':[99,*tokens],'response_length':len(tokens),'loss_mask':[1,0]}
+              for group,tokens in [(0,[5,20]),(0,[5,21]),(1,[5,20]),(1,[6,20])]]
+        self.assertEqual(duplicate_fraction(rows),.25)
 
     def test_tools_and_labels_do_not_leak_hidden_solvability(self):
         for allow in (False,True):
