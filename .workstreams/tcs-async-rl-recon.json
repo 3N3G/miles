@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "577298",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "577272",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -6906,15 +6911,22 @@
       "actor": "codex",
       "summary": "Finalized first four token-average sources and staged matched seed2 cold checks",
       "revision": 726
+    },
+    {
+      "id": "473823ee-36b2-473b-8fed-391142fef0a1",
+      "at": "2026-11-29T18:54:34.614318Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-gsm-reducer-response-cispo-s1703-v1 as577298 within the eight-GPU window",
+      "revision": 727
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Four token-average GSM sources finalized. Last seed pair runs. Countdown numerical comparisons failed qualification. All eight Countdown training sources finalized.",
-  "nextAction": "Finish the last GSM source pair and twelve common-runtime saved-policy checks, then archive paired reducer results and compute accounting.",
+  "summary": "Submitted planned toy trialtoy-gsm-reducer-response-cispo-s1703-v1 as577298 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 726,
-  "updatedAt": "2026-11-29T18:51:40.880044Z"
+  "revision": 727,
+  "updatedAt": "2026-11-29T18:54:34.614318Z"
 }

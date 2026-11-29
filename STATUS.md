@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Four token-average GSM sources finalized. Last seed pair runs. Countdown numerical comparisons failed qualification. All eight Countdown training sources finalized. Jobs: hpcfund/577272 COMPLETED; hpcfund/577244 COMPLETED
-  Next: Finish the last GSM source pair and twelve common-runtime saved-policy checks, then archive paired reducer results and compute accounting.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-reducer-response-cispo-s1703-v1 as577298 within the eight-GPU window Jobs: hpcfund/577298 SUBMITTED; hpcfund/577272 COMPLETED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
