@@ -1,6 +1,7 @@
 """Isolated Countdown check/give-up environment and its exact reward contract."""
 
 import json
+import html
 import re
 from pathlib import Path
 
@@ -24,7 +25,7 @@ DEMONSTRATION_PATH = Path(__file__).with_name("countdown_positive_demos_20261129
 DEMONSTRATIONS = json.loads(DEMONSTRATION_PATH.read_text())["demonstrations"]
 
 
-def demonstration_messages():
+def demonstration_messages(*, plan_before_call=True):
     messages = []
     for index, demo in enumerate(DEMONSTRATIONS):
         identity = f"call_example_{index}"
@@ -33,7 +34,7 @@ def demonstration_messages():
                 "Worked example. Choose exactly FOUR of these TEN numbers. "
                 "Every intermediate value must be a positive integer."
                 f"\nNumbers: {demo['task']['numbers']}\nTarget: {demo['task']['target']}")},
-            {"role": "assistant", "content": demo["reasoning"], "tool_calls": [{"id": identity,
+            {"role": "assistant", "content": demo["reasoning"] if plan_before_call else "", "tool_calls": [{"id": identity,
              "type": "function", "function": {"name": "check", "arguments": {"expression": demo["expression"]}}}]},
             {"role": "tool", "name": "check", "tool_call_id": identity, "content": demo["feedback"]},
         ])
@@ -52,7 +53,7 @@ def tool_specs(allow_give_up):
     return tools
 
 
-def format_input(task, *, allow_give_up, split):
+def format_input(task, *, allow_give_up, split, plan_before_call=True):
     instruction = (
         "New independent puzzle. Select exactly FOUR numbers from the list of TEN. Ignore the other SIX. "
         "Your expression must contain exactly four number literals. A solution may or may not exist. "
@@ -60,35 +61,63 @@ def format_input(task, *, allow_give_up, split):
         "Use +, -, *, / and parentheses. Every intermediate result must be a positive whole number. "
         "Call check with your expression to test it. You have at most 40 tool calls. "
         "After an incorrect check, change your expression and call check again. Stop after a correct check. "
-        "Plan briefly in at most 100 words, then end with exactly one tool call per turn. "
-        "Name your four chosen cards and calculate the candidate before calling check. "
-        "Use the checker's reported value to plan a different expression after a failed check. "
     )
+    if plan_before_call:
+        instruction += ("Plan briefly in at most 100 words, then end with exactly one tool call per turn. "
+                        "Name your four chosen cards and calculate the candidate before calling check. "
+                        "Use the checker's reported value to plan a different expression after a failed check. ")
+    else:
+        instruction += "Respond with exactly one tool call per turn. Do not narrate or repeat the checker's feedback. "
     if allow_give_up:
         instruction += "You may call give_up to end without a solution. "
+    system = ("You solve arithmetic puzzles using the available tools. Checker feedback describes YOUR previous "
+              "expression. " + ("Choose four cards, plan briefly, then call a tool." if plan_before_call else
+                                "Correct it instead of explaining the error. Use tool calls only."))
     return {
-        "messages": [{"role": "system", "content": (
-                         "You solve arithmetic puzzles using the available tools. Checker feedback describes YOUR "
-                         "previous expression. Choose four cards, plan briefly, then call a tool.")},
-                     *demonstration_messages(),
+        "messages": [{"role": "system", "content": system},
+                     *demonstration_messages(plan_before_call=plan_before_call),
                      {"role": "user", "content": instruction + f"\nNumbers: {task['numbers']}\nTarget: {task['target']}"}],
         "tools": tool_specs(allow_give_up), "label": str(task["target"]),
         "metadata": {"source_row": task["id"], "control_split": split,
                      "countdown_task": task, "allow_give_up": allow_give_up,
-                     "reward_protocol": REWARD_SETTINGS["protocol"], "prompt_protocol": PROMPT_PROTOCOL},
+                     "reward_protocol": REWARD_SETTINGS["protocol"],
+                     "prompt_protocol": PROMPT_PROTOCOL if plan_before_call else "countdown_positive_tools_v1"},
     }
 
 
-def parse_call(text):
+def parse_call(text, *, thinking=False):
+    if thinking:
+        if "</think>" not in text:
+            raise ValueError("A reasoning turn must finish before its tool call")
+        text = text.rsplit("</think>", 1)[1]
     calls = re.findall(r"<tool_call>\s*(.*?)\s*</tool_call>", text, flags=re.DOTALL)
     if len(calls) != 1:
-        raise ValueError("Use exactly one <tool_call> JSON object per response.")
+        raise ValueError("Use exactly one complete <tool_call> per response.")
+    if calls[0].lstrip().startswith("<function="):
+        return parse_xml_call(calls[0])
     value = json.loads(calls[0])
     if not isinstance(value, dict) or set(value) != {"name", "arguments"}:
         raise ValueError("A tool call needs name and arguments.")
     if not isinstance(value["name"], str) or not isinstance(value["arguments"], dict):
         raise ValueError("Tool name must be text and arguments must be an object.")
     return value["name"], value["arguments"]
+
+
+def parse_xml_call(body):
+    """Read the pinned Qwen3.5 template's function/parameter syntax, without executing XML."""
+    function = re.fullmatch(r"\s*<function=([A-Za-z_]\w*)>\s*(.*?)\s*</function>\s*", body, re.DOTALL)
+    if function is None:
+        raise ValueError("Malformed Qwen function block")
+    arguments, position = {}, 0
+    content = function[2]
+    for parameter in re.finditer(r"<parameter=([A-Za-z_]\w*)>\s*(.*?)\s*</parameter>", content, re.DOTALL):
+        if content[position:parameter.start()].strip() or parameter[1] in arguments:
+            raise ValueError("Unexpected text or duplicate function parameter")
+        arguments[parameter[1]] = html.unescape(parameter[2].strip())
+        position = parameter.end()
+    if content[position:].strip():
+        raise ValueError("Unparsed function parameters")
+    return function[1], arguments
 
 
 class CountdownEpisode:

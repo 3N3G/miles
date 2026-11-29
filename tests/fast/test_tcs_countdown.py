@@ -11,11 +11,25 @@ from experiments.tcs_async_rl.countdown_math import evaluate, reach, solving_sub
 from experiments.tcs_async_rl.countdown_artifacts import summarize_rows
 from experiments.tcs_async_rl.countdown_prepare import task_key
 from experiments.tcs_async_rl.gsm8k_artifacts import duplicate_fraction
-from experiments.tcs_async_rl.countdown_rollout import missing_separator
+from experiments.tcs_async_rl.countdown_rollout import missing_separator, turn_token_budget
 from experiments.tcs_async_rl import toy_submit
 
 
 class CountdownTests(unittest.TestCase):
+    def test_native_qwen35_function_syntax_and_duplicate_parameter_rejection(self):
+        call='<tool_call><function=check><parameter=expression>2 + 3 + 4 + 5</parameter></function></tool_call>'
+        self.assertEqual(parse_call('<think>plan</think>'+call),('check',{'expression':'2 + 3 + 4 + 5'}))
+        self.assertEqual(parse_call('Hypothetical '+call+'</think>'+call,thinking=True),
+                         ('check',{'expression':'2 + 3 + 4 + 5'}))
+        with self.assertRaisesRegex(ValueError,'finish'):parse_call(call,thinking=True)
+        self.assertEqual(parse_call('<tool_call><function=give_up></function></tool_call>'),('give_up',{}))
+        repeated=call.replace('</function>','<parameter=expression>6</parameter></function>')
+        with self.assertRaises(ValueError):parse_call(repeated)
+        with self.assertRaises(ValueError):parse_call(call+call)
+        self.assertEqual(turn_token_budget({'max_output_tokens_per_turn':8192}),8192)
+        for invalid in [0,-1,True,1.5]:
+            with self.assertRaises(ValueError):turn_token_budget({'max_output_tokens_per_turn':invalid})
+
     def setUp(self):
         self.task = {"id": "control", "numbers": [5,23,34,53,54,59,67,74,90,94],
                      "target": "2214", "subsets": 9, "band": "b0_easy"}

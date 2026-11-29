@@ -8,8 +8,16 @@ from experiments.tcs_async_rl.countdown_env import MAX_CALLS, REWARD_SETTINGS, C
 MAX_TURN_TOKENS = 1024
 
 
-def generation_limits():
-    return {"max_tool_calls": MAX_CALLS, "max_output_tokens_per_turn": MAX_TURN_TOKENS,
+def turn_token_budget(metadata):
+    value = metadata.get("max_output_tokens_per_turn", MAX_TURN_TOKENS)
+    if type(value) is not int or value <= 0:
+        raise ValueError("Per-turn output budget must be a positive integer")
+    return value
+
+
+def generation_limits(*, max_turn_tokens=MAX_TURN_TOKENS):
+    value = turn_token_budget({"max_output_tokens_per_turn": max_turn_tokens})
+    return {"max_tool_calls": MAX_CALLS, "max_output_tokens_per_turn": value,
             "trajectory_budget_counts_tool_observations": True}
 
 
@@ -106,6 +114,7 @@ async def generate(input):
     if sample.response_length:
         raise ValueError("Countdown requires a fresh sample, not a partial trajectory")
     metadata = sample.metadata
+    max_turn_tokens = turn_token_budget(metadata)
     if metadata["reward_protocol"] != REWARD_SETTINGS["protocol"]:
         raise ValueError("Input reward protocol differs from the frozen environment")
     episode = CountdownEpisode(metadata["countdown_task"], allow_give_up=metadata["allow_give_up"])
@@ -119,7 +128,7 @@ async def generate(input):
         if remaining <= 0:
             sample.status = Sample.Status.TRUNCATED
             break
-        sampling = {**input.sampling_params, "max_new_tokens": min(MAX_TURN_TOKENS, remaining)}
+        sampling = {**input.sampling_params, "max_new_tokens": min(max_turn_tokens, remaining)}
         payload, halted = compute_request_payload(
             args, sample.tokens, sampling, evaluation=input.evaluation,
             kv_cache_namespace=sample.kv_cache_namespace)
@@ -135,7 +144,7 @@ async def generate(input):
             sample.status = Sample.Status.TRUNCATED
             break
         try:
-            name, arguments = parse_call(output["text"])
+            name, arguments = parse_call(output["text"], thinking=metadata.get("thinking_enabled", False))
         except (ValueError, TypeError, json.JSONDecodeError):
             name, arguments = "invalid_call", {}
         feedback = episode.step(name, arguments)
