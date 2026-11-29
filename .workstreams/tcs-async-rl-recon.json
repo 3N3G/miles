@@ -1027,6 +1027,11 @@
   ],
   "jobs": [
     {
+      "id": "574543",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "574437",
       "cluster": "hpcfund",
       "status": "CANCELLED"
@@ -4793,15 +4798,22 @@
       "actor": "codex",
       "summary": "Replace the still-pending Countdown qualifier before inference; exact token boundary repair passes46 CPU checks",
       "revision": 494
+    },
+    {
+      "id": "6781a805-da47-454f-9d7f-45f312d7f905",
+      "at": "2026-11-29T09:17:48.028602Z",
+      "actor": "codex",
+      "summary": "MI350 runtime qualifier completed4 finite updates; Countdown v3 qualifier574543 submitted with exact masked tool boundaries",
+      "revision": 495
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Replace the still-pending Countdown qualifier before inference; exact token boundary repair passes46 CPU checks",
-  "nextAction": "Finish MI350 qualifier and submit the small Countdown v3 qualifier with canonical masked tool boundaries.",
+  "summary": "MI350 runtime qualifier completed4 finite updates; Countdown v3 qualifier574543 submitted with exact masked tool boundaries",
+  "nextAction": "Finalize qualifier archive and W&B readback, supervise matched GSM8K trials, and inspect Countdown tool/reward outcomes.",
   "owner": "Codex",
-  "revision": 494,
-  "updatedAt": "2026-11-29T09:15:46.485011Z"
+  "revision": 495,
+  "updatedAt": "2026-11-29T09:17:48.028602Z"
 }

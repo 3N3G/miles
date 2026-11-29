@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Replace the still-pending Countdown qualifier before inference; exact token boundary repair passes46 CPU checks Jobs: hpcfund/574437 CANCELLED; hpcfund/574147 RUNNING
-  Next: Finish MI350 qualifier and submit the small Countdown v3 qualifier with canonical masked tool boundaries.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): MI350 runtime qualifier completed4 finite updates; Countdown v3 qualifier574543 submitted with exact masked tool boundaries Jobs: hpcfund/574543 SUBMITTED; hpcfund/574437 CANCELLED
+  Next: Finalize qualifier archive and W&B readback, supervise matched GSM8K trials, and inspect Countdown tool/reward outcomes.
 
 ## Next / blocked
 
