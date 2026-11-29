@@ -1,9 +1,19 @@
 import unittest
 
 from experiments.tcs_async_rl.countdown_independent_audit import exact_value, verify_rows
+from experiments.tcs_async_rl.toy_countdown_unsubmitted import candidates
 
 
 class IndependentCountdownTests(unittest.TestCase):
+    def test_generated_expression_scan_does_not_salvage_decimals_or_wrong_card_count(self):
+        cards = [5, 23, 34, 53, 54, 59, 67, 74, 90, 94]
+        text = 'Candidate: 54 * (5 + (59 - 23)) = 2214'
+        self.assertEqual(candidates(text, cards, 2214), ['54 * (5 + (59 - 23))'])
+        for text in ['Candidate: 54.0 * (5 + (59 - 23)) = 2214', '54 * 41 = 2214',
+                     '54 * (5 + (59 - 24)) = 2214']:
+            with self.subTest(text=text):
+                self.assertEqual(candidates(text, cards, 2214), [])
+
     def test_recorded_solve_must_be_the_actual_model_action(self):
         expression = '54 * (5 + (59 - 23))'
         row = {'reward': {'solved': True}, 'metadata': {
