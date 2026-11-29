@@ -110,6 +110,14 @@ def compare_reload(directory, source):
     old = next(row for row in checksum_events(original) if row["rollout_id"] == source["checkpoint_iteration"])
     new = checksum_events(directory)[0]
     equal_weights = old["engine_checksums"] == new["engine_checksums"]
+    comparison = source.get("comparison", "exact_replay")
+    if comparison == "weights_only":
+        if not source.get("reason"):
+            raise ValueError("A weights-only check needs its predeclared changed-evaluation reason")
+        return {"source": source, "published_weight_checksums_equal": equal_weights,
+                "exact_replay_attempted": False, "reason": source["reason"]}
+    if comparison != "exact_replay":
+        raise ValueError("Unknown checkpoint comparison mode")
     old_summary = json.loads((original / f"evaluations/updates-{source['checkpoint_iteration']+1:06d}.json").read_text())
     old_rows = read_trace(original, old_summary["responses"])
     new_rows = read_trace(directory, "evaluations/baseline.jsonl.gz")
@@ -164,9 +172,14 @@ def finalize(directory):
     subprocess.run(["git", "add", str(evidence)], cwd=repo, check=True)
     subprocess.run(["git", "commit", "--only", "-m", f"Verify zero-update inference for {directory.name}",
                     "--", str(evidence)], cwd=repo, check=True)
-    outcome = (f"Reload weights match={result['reload']['published_weight_checksums_equal']}; "
-               f"exact responses={result['reload']['exact_matching_questions']}/{result['reload']['questions']}"
-               if "reload" in result else "Every source inference trace archived")
+    outcome = "Every source inference trace archived"
+    if "reload" in result:
+        reloaded = result['reload']
+        outcome = f"Reload weights match={reloaded['published_weight_checksums_equal']}"
+        if 'exact_matching_questions' in reloaded:
+            outcome += f"; exact responses={reloaded['exact_matching_questions']}/{reloaded['questions']}"
+        else:
+            outcome += "; changed evaluation protocol, no exact-response claim"
     record(repo, {"job_id": submission["job_id"], "status": "COMPLETED", "run": directory.name,
                   "optimizer_updates": 0, "hf": publication, "evidence": str(evidence)},
            summary=f"Archived {directory.name}: zero new updates. {outcome}",

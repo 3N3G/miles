@@ -8,10 +8,21 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from experiments.tcs_async_rl.toy_finalize_inference import read_trace
+from experiments.tcs_async_rl.toy_finalize_inference import compare_reload, read_trace
 
 
 class TraceReadbackTests(unittest.TestCase):
+    def test_changed_sampler_checks_weights_without_claiming_exact_replay(self):
+        old = [{'rollout_id': 3, 'engine_checksums': [{'weight': 1}]}]
+        new = [{'engine_checksums': [{'weight': 1}]}]
+        source = {'run': 'original', 'checkpoint_iteration': 3, 'comparison': 'weights_only',
+                  'reason': 'Predeclared stochastic replicas differ from original greedy evaluation.'}
+        with patch('experiments.tcs_async_rl.toy_finalize_inference.checksum_events', side_effect=[old, new]):
+            result = compare_reload(Path('/runs/new'), source)
+        self.assertTrue(result['published_weight_checksums_equal'])
+        self.assertFalse(result['exact_replay_attempted'])
+        self.assertNotIn('all_tokens_and_rewards_equal', result)
+
     def test_concurrent_audits_have_independent_verified_files(self):
         payload = gzip.compress(b'{"reward": 1}\n')
         entry = {"bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest()}

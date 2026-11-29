@@ -1,0 +1,83 @@
+"""Freeze secondary stochastic validation without changing the main greedy metric."""
+
+import argparse
+import copy
+import json
+import os
+from pathlib import Path
+
+from experiments.tcs_async_rl.gsm8k_artifacts import write_json
+from experiments.tcs_async_rl.rl_artifacts import file_sha256
+
+ROOT = Path(__file__).parent
+RUNS = Path('/home/ubuntu/.cache/miles/tcs-async-rl/runs')
+
+
+def replicated_validation(rows, replicas=4):
+    result = []
+    for row in rows:
+        original = str(row['metadata']['source_row'])
+        for replica in range(replicas):
+            item = copy.deepcopy(row)
+            item['metadata'].update(source_row=f'{original}__replica_{replica}',
+                                    evaluation_question_id=original, stochastic_replica=replica)
+            result.append(item)
+    return result
+
+
+def prepare(name, source_run, *, initial=False):
+    source = RUNS / source_run
+    config = json.loads((source / 'approved-config.json').read_text())
+    assert config['benchmark'] == 'countdown'
+    allow = config['condition'] == 'mixed-giveup'
+    common = RUNS / f"toy-cd-4b-{'mixed-giveup' if allow else 'mixed'}-grpo-s1701-v3"
+    rows = [json.loads(line) for line in (common / 'validation.jsonl').open()]
+    assert len(rows) == 128 and len({row['metadata']['source_row'] for row in rows}) == 128
+    directory, config_path = RUNS / name, ROOT / f'{name}.json'
+    if directory.exists() or config_path.exists():
+        raise ValueError('Stochastic screens are immutable. Choose a fresh name.')
+    if not initial:
+        final = json.loads((source / 'toy-finalization.json').read_text())
+        if not final['coverage']['all_source_traces_covered'] or not final['wandb']['passed']:
+            raise ValueError('Finalize the actual source policy before screening it')
+        submission = json.loads((source / 'submission.json').read_text())
+        config['evaluation_source'] = {
+            'run': source_run, 'checkpoint_iteration': final['optimizer_updates']-1,
+            'expected_new_optimizer_updates': 0, 'comparison': 'weights_only',
+            'reason': 'Predeclared stochastic validation uses128 unique questions with four independent answers each.'}
+        config['runtime_overrides'].update(load=submission['remote_run']+'/checkpoints',
+                                            finetune=False, reset_rollout_state=True)
+    config.update(trial=name, seed=20261129, evaluation_only=True,
+                  plan='PLAN_TOY_COUNTDOWN_STOCHASTIC_VALIDATION_20261129.md',
+                  purpose='Secondary expected-return validation at the actual training sampler; zero new optimizer updates.')
+    config['allocation']['jit_cache_namespace']='mi3501x-'+name
+    config['shared'].update(maximum_optimizer_updates=1, seeds=[20261129], rollout_seed=20261129,
+                            eval_temperature=1.0, eval_top_k=-1, eval_top_p=1.0, n_samples_per_eval_prompt=1)
+    config['runtime_overrides']['save_interval']=1
+    config['partitions'].update(development_rows=512, unique_development_questions=128,
+                                unique_solvable_questions=96, unique_impossible_questions=32,
+                                independent_answers_per_question=4)
+    config['stochastic_validation']={'source_policy': 'initial_hf' if initial else source_run,
+                                     'input_source': common.name, 'replicas': 4,
+                                     'bootstrap_unit': '128 original question IDs,96 for solvable accuracy'}
+    directory.mkdir()
+    os.link(source/'train.jsonl', directory/'train.jsonl')
+    os.link(common/'expected-prompt.txt', directory/'expected-prompt.txt')
+    (directory/'validation.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in replicated_validation(rows)))
+    write_json(config_path,config)
+    (directory/'approved-config.json').write_bytes(config_path.read_bytes())
+    write_json(directory/'input-provenance.json',{
+        'source_policy':config['stochastic_validation']['source_policy'],
+        'common_validation_sha256':file_sha256(common/'validation.jsonl'),
+        'replicated_validation_sha256':file_sha256(directory/'validation.jsonl'),
+        'replica_ids_not_added_to_model_messages':True, 'zero_new_optimizer_updates':True})
+    print(name,flush=True)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--name',required=True)
+    parser.add_argument('--source-run',required=True)
+    parser.add_argument('--initial',action='store_true')
+    args=parser.parse_args()
+    prepare(args.name,args.source_run,initial=args.initial)

@@ -3,9 +3,22 @@ import datetime
 import unittest
 
 from experiments.tcs_async_rl.toy_countdown_analysis import timed_points
+from experiments.tcs_async_rl.toy_countdown_stochastic_prepare import replicated_validation
 
 
 class CountdownTimingTests(unittest.TestCase):
+    def test_replicas_keep_prompts_and_original_question_identity(self):
+        row = {'messages': [{'role': 'user', 'content': 'target42'}],
+               'metadata': {'source_row': 'question', 'countdown_task': {'id': 'question'}}}
+        before = copy.deepcopy(row)
+        result = replicated_validation([row])
+        self.assertEqual(row, before)
+        self.assertEqual(len({item['metadata']['source_row'] for item in result}), 4)
+        self.assertTrue(all(item['messages'] == row['messages'] for item in result))
+        self.assertTrue(all(item['metadata']['evaluation_question_id'] == 'question' for item in result))
+        result[0]['messages'][0]['content'] = 'changed'
+        self.assertEqual(result[1]['messages'], before['messages'])
+
     def setUp(self):
         self.start = datetime.datetime(2026, 11, 29, tzinfo=datetime.UTC)
         self.end = self.start + datetime.timedelta(hours=1)
