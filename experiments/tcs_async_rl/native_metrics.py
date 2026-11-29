@@ -23,7 +23,7 @@ PUBLIC_TRAINING_ARGUMENTS = frozenset("""
     accumulate_allreduce_grads_in_fp32 actor_num_gpus_per_node actor_num_nodes
     adam_beta1 adam_beta2 advantage_estimator apply_chat_template apply_chat_template_kwargs
     async_data_buffer_capacity_factor async_max_concurrent_samples async_unused_samples_handler
-    attention_backend attention_dropout balance_data bf16 calculate_per_token_loss ckpt_format clip_grad colocate context_parallel_size
+    attention_backend attention_dropout attention_softmax_in_fp32 balance_data bf16 calculate_per_token_loss ckpt_format clip_grad colocate context_parallel_size
     custom_generate_function_path custom_rollout_log_function_path dynamic_sampling_filter_path
     enable_mtp_training entropy_coef eps_clip eps_clip_high fully_async global_batch_size group_rm grpo_std_normalization
     hidden_dropout kl_coef kl_loss_coef kl_loss_type linear_attention_backend log_probs_backend
@@ -36,7 +36,10 @@ PUBLIC_TRAINING_ARGUMENTS = frozenset("""
     rollout_sample_filter_path rollout_shuffle rollout_skip_special_tokens rollout_temperature rollout_top_k rollout_top_p
     rm_type reward_key eval_reward_key
     reset_rollout_state rewards_normalization rollout_seed save_interval seed seq_length sequence_parallel
-    sglang_context_length sglang_enable_prefill_weight_versions sglang_max_running_requests
+    sglang_attention_backend sglang_context_length sglang_decode_attention_backend sglang_dtype
+    sglang_enable_deterministic_inference sglang_enable_fp32_lm_head sglang_enable_prefill_only_deterministic_inference
+    sglang_enable_prefill_weight_versions sglang_kv_cache_dtype sglang_max_running_requests
+    sglang_prefill_attention_backend sglang_sampling_backend
     sglang_mem_fraction_static single_checkpoint skip_actor_forward_only tensor_model_parallel_size
     stop_after_save_trigger train_backend use_checkpoint_opt_param_scheduler use_distributed_optimizer use_dynamic_batch_size
     update_weights_interval use_kl_loss use_rollout_logprobs use_sampling_support_replay weight_decay
@@ -64,6 +67,13 @@ def training_log_config(directory, resolved):
     scope = approved.get("scope", {})
     validated = directory / "validated-native-arguments.json"
     arguments = json.loads(validated.read_text())["validated"] if validated.exists() else resolved["args"]
+    submission_path = directory / "submission.json"
+    submission = json.loads(submission_path.read_text()) if submission_path.exists() else {}
+    engine_fields = {"attention_backend", "prefill_attention_backend", "decode_attention_backend",
+                     "enable_deterministic_inference", "enable_fp32_lm_head", "dtype", "kv_cache_dtype",
+                     "sampling_backend", "tp_size", "dp_size", "context_length", "random_seed"}
+    engine = next((row["server_info"] for row in _complete_rows(directory / "events/inference_controller.jsonl")
+                   if row["type"] == "engine_env_report"), {})
     result = {
         **provenance_config(directory, resolved, approved),
         "native_metrics_source": "VM single writer",
@@ -71,6 +81,7 @@ def training_log_config(directory, resolved):
         "training_arguments_source": (
             "validated-native-arguments.json:validated" if validated.exists() else "resolved-config.json:args"
         ),
+        "inference_engine": {key: value for key, value in engine.items() if key in engine_fields},
         "resolved_config_sha256": hashlib.sha256(
             (directory / "resolved-config.json").read_bytes()
         ).hexdigest(),
@@ -86,6 +97,9 @@ def training_log_config(directory, resolved):
             "walltime": approved.get("allocation", {}).get("walltime"),
             "maximum_gpu_hours": scope.get("maximum_gpu_hours"),
             "judge_usd_cap": scope.get("judge_usd_cap"),
+            "walltime_seconds": submission.get("walltime_seconds"),
+            "finalization_margin_seconds": approved.get("finalization_margin_seconds"),
+            "authorization_file": approved.get("authorization_file"),
             **{
                 name: value
                 for name, value in approved.get("resource_stop", {}).items()
@@ -503,20 +517,22 @@ def sync_live_audit(directory, output, scheduler_state):
         if pending or terminal or heartbeat_due:
             client_directory = output.parent / ".wandb-clients" / output.name
             client_directory.mkdir(parents=True, exist_ok=True)
+            log_config = training_log_config(directory, config)
             run = wandb.init(
                 entity=args["wandb_team"],
                 project=args["wandb_project"],
                 id=online_id,
                 resume="allow",
                 dir=str(client_directory),
-                config=training_log_config(directory, config),
+                config=log_config,
                 settings=wandb.Settings(mode="online", x_update_finish_state=close_run),
             )
             if (previous or submitted) and not run.resumed:
                 run.finish(exit_code=1)
                 raise RuntimeError("Live metric publication did not resume its existing run")
             try:
-                publish_run_setup(run, directory, training_log_config(directory, config))
+                run.config.update(log_config, allow_val_change=True)
+                publish_run_setup(run, directory, log_config)
                 publish_audit(pending, run, curated=config.get("benchmark") in ("gsm8k", "countdown"))
                 delivered_evaluations = None
                 if config.get("benchmark") in ("gsm8k", "countdown"):

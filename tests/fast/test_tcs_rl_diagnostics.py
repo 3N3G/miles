@@ -195,6 +195,8 @@ class DiagnosticTests(unittest.TestCase):
                 "n_samples_per_prompt": 32,
                 "use_dynamic_batch_size": True,
                 "max_tokens_per_gpu": 98304,
+                "sglang_enable_deterministic_inference": True,
+                "sglang_attention_backend": "triton",
                 "wandb_key": "test-only-secret",
                 "api_key": "test-only-secret",
                 "rm_url": "https://example.invalid/private-query",
@@ -203,10 +205,20 @@ class DiagnosticTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             (root / "resolved-config.json").write_text(json.dumps(resolved))
+            (root / "submission.json").write_text(json.dumps({"walltime_seconds":1800}))
+            (root / "events").mkdir()
+            (root / "events/inference_controller.jsonl").write_text(json.dumps({
+                "type":"engine_env_report", "server_info":{
+                    "attention_backend":"triton", "enable_deterministic_inference":True,
+                    "enable_fp32_lm_head":False, "api_key":"test-only-secret"}})+'\n')
             result = training_log_config(root, resolved)
         self.assertEqual(result["training"]["lr"], 1e-6)
         self.assertEqual(result["training"]["global_batch_size"], 128)
         self.assertTrue(result["training"]["use_dynamic_batch_size"])
+        self.assertTrue(result["training"]["sglang_enable_deterministic_inference"])
+        self.assertEqual(result["inference_engine"]["attention_backend"],"triton")
+        self.assertFalse(result["inference_engine"]["enable_fp32_lm_head"])
+        self.assertEqual(result["run_limits"]["walltime_seconds"],1800)
         self.assertNotIn("test-only-secret", json.dumps(result))
         self.assertNotIn("private-query", json.dumps(result))
 
