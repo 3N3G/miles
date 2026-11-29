@@ -1,0 +1,11 @@
+{
+  "runs_verified": 13,
+  "terminal_states_preserved": true,
+  "history_rows_appended": 0,
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/8aa90c6fcca4ee68b14015094d01011c28255170",
+    "verified_files": 27,
+    "verified_bytes": 267584,
+    "verified": true
+  }
+}
