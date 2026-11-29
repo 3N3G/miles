@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576976",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "577015",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -1042,11 +1047,6 @@
     },
     {
       "id": "576988",
-      "cluster": "hpcfund",
-      "status": "CANCELLED"
-    },
-    {
-      "id": "576976",
       "cluster": "hpcfund",
       "status": "CANCELLED"
     },
@@ -6072,15 +6072,22 @@
       "actor": "codex",
       "summary": "Measured initial-policy evaluation instability and prepared gated common-backend confirmations",
       "revision": 634
+    },
+    {
+      "id": "ec62a4c7-30ad-4be0-80ef-fd05e9a02c3e",
+      "at": "2026-11-29T15:56:21.352816Z",
+      "actor": "codex",
+      "summary": "Archived zero-work cancellation576976 before replacing the standardization control",
+      "revision": 635
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Six Countdown runs remain healthy. Identical initial weights still give25/96 greedy correctness disagreements. Two repeatability probes are queued. All six longer GSM runs are finalized, pending common cold confirmation.",
-  "nextAction": "Qualify repeatable measurement, cold-reload the positive control, then finish the primary matrix and common checkpoint evaluation within20:22 UTC.",
+  "summary": "Archived zero-work cancellation576976 before replacing the standardization control",
+  "nextAction": "Qualify common inference and supervise the primary Countdown matrix.",
   "owner": "Codex",
-  "revision": 634,
-  "updatedAt": "2026-11-29T15:52:15.748363Z"
+  "revision": 635,
+  "updatedAt": "2026-11-29T15:56:21.352816Z"
 }
