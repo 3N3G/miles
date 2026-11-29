@@ -32,6 +32,9 @@ def initial(directory):
                      if row['type'] == 'inference_engine_weight_checksum' and row['rollout_id'] == -1)
     validated = json.loads((directory/'validated-native-arguments.json').read_text())['validated']
     settings = {key: value for key, value in validated.items() if key.startswith('eval_') or key.startswith('sglang_')}
+    remote = json.loads((directory/'submission.json').read_text())['remote_run']
+    if 'eval_datasets' in settings:
+        settings['eval_datasets'] = [value.replace(remote, '<RUN>') for value in settings['eval_datasets']]
     for key in ('eval_prompt_data', 'eval_config', 'sglang_port', 'sglang_router_port', 'sglang_router_ip'):
         settings.pop(key, None)
     return by_id, checksums, settings
