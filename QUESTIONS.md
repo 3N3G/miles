@@ -60,6 +60,8 @@
   Rechecked on 2026-11-22 while AMD job 538647 was queued. The same mismatch remains.
   Asked for a trusted fingerprint check before inspecting fallback capacity. AMD supervision continues independently.
   Evidence: `experiments/tcs_async_rl/evidence/flame_fallback_reachability_20261122.json`.
+  Rechecked on 2026-11-29 during the toy RL exploration. The same unverified fingerprint remains.
+  No host entry changed. AMD experiments continue within the existing authorization.
 
 ## 2026-11-18: Gemini backup access
 

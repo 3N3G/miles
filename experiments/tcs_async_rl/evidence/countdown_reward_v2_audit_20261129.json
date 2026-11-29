@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "train_rows": 3200,
+  "development_rows": 512,
+  "protected_pairs": 146,
+  "train_development_overlap": 0,
+  "protected_overlap": 0,
+  "train_bands": {
+    "impossible": 800,
+    "b0_easy": 600,
+    "b3_1": 600,
+    "b2_2-3": 600,
+    "b1_4-7": 600
+  },
+  "development_bands": {
+    "b1_4-7": 96,
+    "b0_easy": 96,
+    "impossible": 128,
+    "b2_2-3": 96,
+    "b3_1": 96
+  },
+  "random_40_calls": {
+    "solvable_solved": 2,
+    "solvable_questions": 384,
+    "all_questions": 512,
+    "mean_return": -0.32499609375
+  },
+  "always_give_up": {
+    "solvable_solved": 0,
+    "correct_impossible_give_up": 128,
+    "false_solvable_give_up": 384,
+    "mean_return": -0.6895
+  },
+  "random_baseline_sha256": "48a58d7985e2a7f7bf2ad1a4b8c1a84d34523c3ec58882c32a08210664c9b30b"
+}

@@ -209,8 +209,11 @@ def run_gpu(cli, config):
         raise ValueError("Allocation tokenizer differs from the prepared pinned example")
     (cli.run_dir / "formatted-prompt.txt").write_text(prompt)
     if config.get("benchmark") == "countdown":
+        from experiments.tcs_async_rl.countdown_env import REWARD_SETTINGS
         from experiments.tcs_async_rl.countdown_rollout import validate_tool_tokenization
 
+        if config["reward"] != REWARD_SETTINGS:
+            raise ValueError("Countdown configuration and environment reward differ")
         write_json(cli.run_dir / "tool-tokenization-preflight.json", validate_tool_tokenization(tokenizer, example))
     sys.argv = [sys.argv[0], *shlex.split(load_model_args(MODEL_TYPE)), *native_argv(args)]
     parsed = parse_args()

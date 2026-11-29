@@ -8,6 +8,9 @@ from experiments.tcs_async_rl.countdown_math import evaluate
 MAX_CALLS = 40
 TURN_COST = 0.002
 INVALID_COST = 0.01
+REWARD_SETTINGS = {"protocol": "countdown_v2_false_abstention", "success": 1.0,
+                   "impossible_give_up": 0.25, "false_give_up": -1.0, "budget": -0.25,
+                   "call_cost": TURN_COST, "invalid_cost": INVALID_COST}
 
 
 def tool_specs(allow_give_up):
@@ -36,7 +39,8 @@ def format_input(task, *, allow_give_up, split):
                      {"role": "user", "content": instruction + f"\nNumbers: {task['numbers']}\nTarget: {task['target']}"}],
         "tools": tool_specs(allow_give_up), "label": str(task["target"]),
         "metadata": {"source_row": task["id"], "control_split": split,
-                     "countdown_task": task, "allow_give_up": allow_give_up},
+                     "countdown_task": task, "allow_give_up": allow_give_up,
+                     "reward_protocol": REWARD_SETTINGS["protocol"]},
     }
 
 
@@ -95,8 +99,9 @@ class CountdownEpisode:
             self.outcome = "budget"
         if self.outcome == "success" and not solvable:
             raise ValueError("Verifier accepted a certified-impossible task")
-        terminal = 1.0 if self.outcome == "success" else (
-            0.25 if self.outcome == "give_up" and not solvable else -0.25)
+        terminal = REWARD_SETTINGS["success"] if self.outcome == "success" else (
+            REWARD_SETTINGS["impossible_give_up"] if self.outcome == "give_up" and not solvable
+            else REWARD_SETTINGS["false_give_up"] if self.outcome == "give_up" else REWARD_SETTINGS["budget"])
         return {"reward": terminal - TURN_COST * self.calls - INVALID_COST * self.invalid,
                 "terminal_reward": terminal, "solved": int(self.outcome == "success"),
                 "solvable": int(solvable), "gave_up": int(self.outcome == "give_up"),

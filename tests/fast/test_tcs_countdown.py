@@ -21,7 +21,7 @@ class CountdownTests(unittest.TestCase):
                 self.assertIsNotNone(evaluate(expr, self.task['numbers'])[1])
 
     def test_give_up_is_labelled_separately_from_solving(self):
-        for subsets, terminal in ((0,.25),(9,-.25)):
+        for subsets, terminal in ((0,.25),(9,-1)):
             task = {**self.task, 'subsets':subsets}
             episode = CountdownEpisode(task, allow_give_up=True)
             episode.step('give_up', {})
@@ -41,6 +41,15 @@ class CountdownTests(unittest.TestCase):
         self.assertAlmostEqual(episode.finish()['reward'], -.33)
         with self.assertRaises(RuntimeError):
             episode.step('check', {'expression':'5'})
+
+    def test_unconditional_give_up_does_not_beat_valid_search_in_the_mixed_set(self):
+        values=[]
+        for subsets in (9,9,9,0):
+            episode=CountdownEpisode({**self.task,'subsets':subsets},allow_give_up=True)
+            episode.step('give_up',{})
+            values.append(episode.finish()['reward'])
+        self.assertAlmostEqual(sum(values)/4,-.6895)
+        self.assertLess(sum(values)/4,-.25-40*.002)
 
     def test_tools_and_labels_do_not_leak_hidden_solvability(self):
         for allow in (False,True):

@@ -82,6 +82,7 @@ def training_log_config(directory, resolved):
         result.update(
             benchmark=resolved["benchmark"], arm=resolved["arm"], model=approved["model"], data=approved["data"],
             reward_definition=approved.get("reward_definition", "Native math checker: boxed numeric answer equivalence, reward0 or1. No API judge."),
+            reward_settings=approved.get("reward"),
             benchmark_settings={key: approved[key] for key in ("shared", "arms", "partitions")},
         )
     return result

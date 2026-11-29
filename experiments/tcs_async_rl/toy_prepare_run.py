@@ -8,7 +8,7 @@ import random
 import subprocess
 from pathlib import Path
 
-from experiments.tcs_async_rl.countdown_env import format_input
+from experiments.tcs_async_rl.countdown_env import REWARD_SETTINGS, format_input
 from experiments.tcs_async_rl.gsm8k_control import render_job
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
@@ -49,8 +49,9 @@ def stage(cli):
                           "protected_eval_used_for_training": False, "condition": condition}
         config["partitions"] = {"development_source": "fresh seeds101/105", "supplied_eval_uses_before_selection": 0}
         config["reward_definition"] = (
-            "Exact four-number positive-integer arithmetic verifier. Success+1; impossible give_up+0.25; "
-            "false give_up/budget-0.25; each call-0.002; each invalid call-0.01. Primary accuracy is solvable solve rate.")
+            "Exact four-number positive-integer arithmetic verifier. " + json.dumps(REWARD_SETTINGS, sort_keys=True)
+            + ". Primary accuracy is solvable solve rate.")
+        config["reward"] = REWARD_SETTINGS
         config["shared"].update(rollout_max_response_len=4096, eval_max_response_len=4096)
         config["runtime_overrides"].update(
             tool_key="tools", reward_key="reward", seq_length=8192, sglang_context_length=8192,

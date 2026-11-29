@@ -3,7 +3,7 @@
 import json
 from copy import deepcopy
 
-from experiments.tcs_async_rl.countdown_env import MAX_CALLS, CountdownEpisode, parse_call
+from experiments.tcs_async_rl.countdown_env import MAX_CALLS, REWARD_SETTINGS, CountdownEpisode, parse_call
 
 
 def validate_tool_tokenization(tokenizer, example):
@@ -51,6 +51,8 @@ async def generate(input):
     if sample.response_length:
         raise ValueError("Countdown requires a fresh sample, not a partial trajectory")
     metadata = sample.metadata
+    if metadata["reward_protocol"] != REWARD_SETTINGS["protocol"]:
+        raise ValueError("Input reward protocol differs from the frozen environment")
     episode = CountdownEpisode(metadata["countdown_task"], allow_give_up=metadata["allow_give_up"])
     sample.tokens = compute_prompt_ids_from_sample(input.state, sample, tools=metadata["tools"])
     url = f"http://{args.sglang_router_ip}:{args.sglang_router_port}/generate"
