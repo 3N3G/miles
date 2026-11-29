@@ -1031,14 +1031,14 @@
   ],
   "jobs": [
     {
+      "id": "576445",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
       "id": "576334",
       "cluster": "hpcfund",
       "status": "COMPLETED"
-    },
-    {
-      "id": "576445",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
     },
     {
       "id": "576359",
@@ -5574,15 +5574,22 @@
       "actor": "codex",
       "summary": "Archived toy-gsm-fp32head-reload-v1: zero new updates. Reload weights match=True; exact responses=254/256",
       "revision": 580
+    },
+    {
+      "id": "24a45353-d6d9-4a2f-91f3-a3c12510a469",
+      "at": "2026-11-29T12:57:12.506218Z",
+      "actor": "codex",
+      "summary": "Archived zero-answer Qwen3.5 synthetic-prefix failure; prepared token-stable reasoning repair",
+      "revision": 581
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived toy-gsm-fp32head-reload-v1: zero new updates. Reload weights match=True; exact responses=254/256",
-  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
+  "summary": "Archived zero-answer Qwen3.5 synthetic-prefix failure; prepared token-stable reasoning repair",
+  "nextAction": "Validate the actual native append path and rerun the unchanged 4B probe.",
   "owner": "Codex",
-  "revision": 580,
-  "updatedAt": "2026-11-29T12:51:53.710814Z"
+  "revision": 581,
+  "updatedAt": "2026-11-29T12:57:12.506218Z"
 }

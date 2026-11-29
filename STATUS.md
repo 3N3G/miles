@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-gsm-fp32head-reload-v1: zero new updates. Reload weights match=True; exact responses=254/256 Jobs: hpcfund/576334 COMPLETED; hpcfund/576445 SUBMITTED
-  Next: Continue the authorized toy exploration and inspect actual solves.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived zero-answer Qwen3.5 synthetic-prefix failure; prepared token-stable reasoning repair Jobs: hpcfund/576445 FAILED; hpcfund/576334 COMPLETED
+  Next: Validate the actual native append path and rerun the unchanged 4B probe.
 
 ## Next / blocked
 
