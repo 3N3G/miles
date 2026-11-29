@@ -29,7 +29,19 @@
   },
   "wandb": {
     "training_rows_expected": 0,
-    "reason": "No optimizer update occurred"
+    "reason": "No optimizer update occurred",
+    "inherited_history_annotation": {
+      "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/gsm8k-reference-261129-114021-161-native",
+      "verified": true,
+      "state_preserved": "finished",
+      "new_history_rows_sent": 0,
+      "evaluation_only": true,
+      "actual_new_optimizer_updates": 0,
+      "inherited_history_rows": 4,
+      "source_run": "toy-gsm-deterministic-s1701-v1",
+      "source_checkpoint_iteration": 3,
+      "reason": "The original monitor counted checkpoint-restored events. All optimizer timestamps predate this submission."
+    }
   },
   "reload": {
     "source": {
@@ -58,9 +70,9 @@
     "published_weight_digest": "bdb58416478273b1ffe88c46d06d0ea6ae1785a0d3083d3e424581f324e678d4"
   },
   "hf": {
-    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/2d359014c1345b880e8c0a6180c1e69c8836cf18",
-    "verified_files": 45,
-    "verified_bytes": 11027120,
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/bfc00d90e993f8acd657bcf1238c383889535881",
+    "verified_files": 47,
+    "verified_bytes": 11028541,
     "verified": true
   }
 }
