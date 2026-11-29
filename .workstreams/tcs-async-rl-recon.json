@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "577195",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "577158",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -6588,15 +6593,22 @@
       "actor": "codex",
       "summary": "Countdown v3 repeatability passed=False: 90/96 tokens, 0 changed verdicts",
       "revision": 692
+    },
+    {
+      "id": "30c70cac-5889-4d43-a301-02c4019e3e69",
+      "at": "2026-11-29T17:56:50.027604Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-cd-4b-det-fp32-probe-s1701-v4 as577195 within the eight-GPU window",
+      "revision": 693
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Countdown v3 repeatability passed=False: 90/96 tokens, 0 changed verdicts",
-  "nextAction": "If the unchanged gate passed, stage and run common sampled development measurements before protected selection.",
+  "summary": "Submitted planned toy trialtoy-cd-4b-det-fp32-probe-s1701-v4 as577195 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 692,
-  "updatedAt": "2026-11-29T17:53:12.961141Z"
+  "revision": 693,
+  "updatedAt": "2026-11-29T17:56:50.027604Z"
 }

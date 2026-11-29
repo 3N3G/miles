@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Countdown v3 repeatability passed=False: 90/96 tokens, 0 changed verdicts Jobs: hpcfund/577158 COMPLETED; hpcfund/577159 COMPLETED
-  Next: If the unchanged gate passed, stage and run common sampled development measurements before protected selection.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-4b-det-fp32-probe-s1701-v4 as577195 within the eight-GPU window Jobs: hpcfund/577195 SUBMITTED; hpcfund/577158 COMPLETED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
