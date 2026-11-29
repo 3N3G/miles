@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-qwen35-4b-qualification-v3 as576902 within the eight-GPU window Jobs: hpcfund/576902 SUBMITTED; hpcfund/576796 CANCELLED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-qwen35-4b-turn16k-probe-v1: zero new updates. Every source inference trace archived Jobs: hpcfund/576603 COMPLETED; hpcfund/576902 SUBMITTED
+  Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
 
