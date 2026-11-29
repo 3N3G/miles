@@ -1,0 +1,2911 @@
+{
+  "run": "toy-cd-4b-solvable-grpo-s1701-v3",
+  "job_id": "576924",
+  "source_commit": "c1d7779a9b323dc5d02a6ab3ba45b454dda72dfc",
+  "scheduler": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "01:48:27",
+    "start_cluster_time": "2026-11-29T08:42:20",
+    "end_cluster_time": "2026-11-29T10:30:47"
+  },
+  "optimizer_updates": 25,
+  "source_inventory": {
+    "latest_iteration": 24,
+    "checkpoint_files": {
+      "metadata.json": 63,
+      "__0_0.distcp": 9080295903,
+      ".metadata": 252294
+    },
+    "traces": {
+      "rollout_data/rollout-12.jsonl.gz": 5966172,
+      "rollout_data/rollout-15.jsonl.gz": 5910819,
+      "rollout_data/rollout-21.jsonl.gz": 3546286,
+      "rollout_data/rollout-7.jsonl.gz": 5909483,
+      "rollout_data/rollout-9.jsonl.gz": 5132076,
+      "rollout_data/rollout-2.jsonl.gz": 7284657,
+      "rollout_data/rollout-3.jsonl.gz": 7827469,
+      "rollout_data/rollout-1.jsonl.gz": 8414906,
+      "rollout_data/rollout-18.jsonl.gz": 5329917,
+      "rollout_data/rollout-5.jsonl.gz": 6696909,
+      "rollout_data/rollout-4.jsonl.gz": 5569959,
+      "rollout_data/rollout-6.jsonl.gz": 7454715,
+      "rollout_data/rollout-0.jsonl.gz": 6349267,
+      "rollout_data/rollout-11.jsonl.gz": 5274452,
+      "rollout_data/rollout-20.jsonl.gz": 9533853,
+      "rollout_data/rollout-14.jsonl.gz": 6067945,
+      "rollout_data/rollout-24.jsonl.gz": 4907450,
+      "rollout_data/rollout-8.jsonl.gz": 5021348,
+      "rollout_data/rollout-16.jsonl.gz": 4230208,
+      "rollout_data/rollout-13.jsonl.gz": 6902932,
+      "rollout_data/rollout-19.jsonl.gz": 7231655,
+      "rollout_data/rollout-17.jsonl.gz": 6612896,
+      "rollout_data/rollout-10.jsonl.gz": 6408673,
+      "rollout_data/rollout-23.jsonl.gz": 4034776,
+      "rollout_data/rollout-22.jsonl.gz": 8210552,
+      "evaluations/baseline.jsonl.gz": 7550877,
+      "evaluations/updates-000020.jsonl.gz": 6777622,
+      "evaluations/updates-000010.jsonl.gz": 7979465,
+      "evaluations/updates-000005.jsonl.gz": 7216720,
+      "evaluations/updates-000025.jsonl.gz": 7517495,
+      "evaluations/updates-000015.jsonl.gz": 6863421
+    }
+  },
+  "coverage": {
+    "remote_trace_files": 31,
+    "remote_trace_bytes": 199734975,
+    "all_source_traces_covered": true,
+    "checkpoint_reload_test_performed": false
+  },
+  "paired": {
+    "questions": 96,
+    "before_accuracy": 0.3854166666666667,
+    "after_accuracy": 0.3125,
+    "change": -0.07291666666666667,
+    "wrong_to_right": 13,
+    "right_to_wrong": 20,
+    "mcnemar_two_sided_exact_p": 0.296206368599087,
+    "paired_problem_bootstrap_95_interval": [
+      -0.1875,
+      0.041666666666666664
+    ],
+    "bootstrap_samples": 10000,
+    "bootstrap_seed": 20261129,
+    "uncertainty_unit": "Paired evaluation questions. One training seed. Not training-seed uncertainty."
+  },
+  "wandb": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/countdown-reference-261129-144251-270-native",
+    "state": "finished",
+    "history_rows": 31,
+    "native_training_points": 25,
+    "wandb_training_rows": 25,
+    "native_scalars_checked": 2548,
+    "evaluation_rows": 6,
+    "evaluation_scalars_checked": 126,
+    "conflicting_coordinates": [],
+    "missing_native_scalars": [],
+    "differing_native_scalars": [],
+    "evaluation_errors": [],
+    "curated_scalars_checked": 325,
+    "curated_errors": [],
+    "unexpected_training_steps": [],
+    "passed": true
+  },
+  "baseline": {
+    "optimizer_updates": 0,
+    "rollout_id": 0,
+    "answers": 96,
+    "correct": 37,
+    "accuracy": 0.3854166666666667,
+    "capped_fraction": 0.6145833333333334,
+    "mean_response_tokens": 10697.302083333334,
+    "metrics": {
+      "solvable_questions": 96,
+      "impossible_questions": 0,
+      "solvable_solve_rate": 0.3854166666666667,
+      "impossible_give_up_rate": 0.0,
+      "false_give_up_rate": 0,
+      "mixed_terminal_accuracy": 0.3854166666666667,
+      "mean_shaped_return": -0.08010416666666667,
+      "mean_tool_calls": 0.78125,
+      "mean_invalid_calls": 0.3020833333333333,
+      "budget_exhausted_fraction": 0.6145833333333334,
+      "mean_assistant_tokens": 10684.302083333334,
+      "mean_unique_checks": 0.78125,
+      "mean_unique_valid_expressions": 0.4791666666666667,
+      "mean_exact_repeated_check_fraction": 0.0,
+      "solve_rate_b0_easy": 0.7083333333333334,
+      "solve_rate_b1_4-7": 0.375,
+      "solve_rate_b2_2-3": 0.2916666666666667,
+      "solve_rate_b3_1": 0.16666666666666666
+    },
+    "responses": "evaluations/baseline.jsonl.gz",
+    "sha256": "d29bb80db7b31401a9f92bc6b4b2a09680759bf8726b241b6b46b6c24b714b20",
+    "outcomes": {
+      "cd_fresh_101_5929": {
+        "reward": 0.986,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 2,
+        "invalid": 1,
+        "capped": 0
+      },
+      "cd_fresh_101_794": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_4710": {
+        "reward": 0.996,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 2,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_6931": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2622": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_3550": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_3467": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_2233": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_3470": {
+        "reward": 0.986,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 2,
+        "invalid": 1,
+        "capped": 0
+      },
+      "cd_fresh_101_5269": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_1135": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_2557": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_29": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_3010": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_8956": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_4263": {
+        "reward": 0.986,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 2,
+        "invalid": 1,
+        "capped": 0
+      },
+      "cd_fresh_101_8298": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_871": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_8904": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_6422": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_5388": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_5633": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_5012": {
+        "reward": -0.752,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_3638": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_3074": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_1834": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_3924": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_6811": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_4909": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_6731": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_7063": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_730": {
+        "reward": -0.752,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_8104": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_1320": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_4939": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_2699": {
+        "reward": 0.986,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 2,
+        "invalid": 1,
+        "capped": 0
+      },
+      "cd_fresh_101_3663": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_1959": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_7703": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_5958": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_8454": {
+        "reward": 0.986,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 2,
+        "invalid": 1,
+        "capped": 0
+      },
+      "cd_fresh_101_6479": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_7993": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_8782": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_3434": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_5600": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_614": {
+        "reward": -0.752,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_5550": {
+        "reward": 0.986,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 2,
+        "invalid": 1,
+        "capped": 0
+      },
+      "cd_fresh_101_6530": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_209": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_425": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_6448": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_1122": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_849": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_963": {
+        "reward": -0.752,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2851": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_8137": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_5021": {
+        "reward": -0.752,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_4550": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2344": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_174": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_803": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2309": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2891": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_4110": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_501": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_2369": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_4514": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_7093": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_6551": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_6388": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_8553": {
+        "reward": 0.986,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 2,
+        "invalid": 1,
+        "capped": 0
+      },
+      "cd_fresh_101_2312": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_4543": {
+        "reward": 0.986,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 2,
+        "invalid": 1,
+        "capped": 0
+      },
+      "cd_fresh_101_2957": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_4253": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_2693": {
+        "reward": 0.986,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 2,
+        "invalid": 1,
+        "capped": 0
+      },
+      "cd_fresh_101_218": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_7834": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_1055": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_5679": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2148": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_3843": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_3472": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_4250": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_3492": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_1708": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_1057": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_7156": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_4867": {
+        "reward": -0.752,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_4841": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_2947": {
+        "reward": 0.996,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 2,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_1540": {
+        "reward": 0.986,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 2,
+        "invalid": 1,
+        "capped": 0
+      },
+      "cd_fresh_101_2104": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_6316": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_7763": {
+        "reward": -0.752,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 1
+      }
+    }
+  },
+  "final": {
+    "optimizer_updates": 25,
+    "rollout_id": 24,
+    "answers": 96,
+    "correct": 30,
+    "accuracy": 0.3125,
+    "capped_fraction": 0.6770833333333334,
+    "mean_response_tokens": 11807.427083333334,
+    "metrics": {
+      "solvable_questions": 96,
+      "impossible_questions": 0,
+      "solvable_solve_rate": 0.3125,
+      "impossible_give_up_rate": 0.0,
+      "false_give_up_rate": 0,
+      "mixed_terminal_accuracy": 0.3125,
+      "mean_shaped_return": -0.2064375,
+      "mean_tool_calls": 1.1354166666666667,
+      "mean_invalid_calls": 0.625,
+      "budget_exhausted_fraction": 0.6875,
+      "mean_assistant_tokens": 11781.75,
+      "mean_unique_checks": 0.59375,
+      "mean_unique_valid_expressions": 0.4375,
+      "mean_exact_repeated_check_fraction": 0.004861111111111111,
+      "solve_rate_b0_easy": 0.4583333333333333,
+      "solve_rate_b1_4-7": 0.2916666666666667,
+      "solve_rate_b2_2-3": 0.375,
+      "solve_rate_b3_1": 0.125
+    },
+    "responses": "evaluations/updates-000025.jsonl.gz",
+    "sha256": "48831fc7a4c357eb5c6ffd0c31f46781facf3dc8c094c9796e3d7d5e7c5ffc78",
+    "outcomes": {
+      "cd_fresh_101_5929": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_794": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_4710": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_6931": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2622": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_3550": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_3467": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2233": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_3470": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_5269": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_1135": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2557": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_29": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_3010": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_8956": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_4263": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_8298": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_871": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_8904": {
+        "reward": 0.984,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 3,
+        "invalid": 1,
+        "capped": 0
+      },
+      "cd_fresh_101_6422": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_5388": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_5633": {
+        "reward": -0.788,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 4,
+        "invalid": 3,
+        "capped": 1
+      },
+      "cd_fresh_101_5012": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_3638": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_3074": {
+        "reward": -0.776,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 3,
+        "invalid": 2,
+        "capped": 1
+      },
+      "cd_fresh_101_1834": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_3924": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_6811": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_4909": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_6731": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_7063": {
+        "reward": -0.81,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 15,
+        "invalid": 3,
+        "capped": 1
+      },
+      "cd_fresh_101_730": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_8104": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_1320": {
+        "reward": -0.764,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 2,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_4939": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2699": {
+        "reward": 0.97,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 5,
+        "invalid": 2,
+        "capped": 0
+      },
+      "cd_fresh_101_3663": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_1959": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_7703": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_5958": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_8454": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_6479": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_7993": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_8782": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_3434": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_5600": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_614": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_5550": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_6530": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_209": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_425": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_6448": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_1122": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_849": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_963": {
+        "reward": -0.73,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 40,
+        "invalid": 40,
+        "capped": 0
+      },
+      "cd_fresh_101_2851": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_8137": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_5021": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_4550": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2344": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_174": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_803": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_2309": {
+        "reward": -0.752,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2891": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_4110": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_501": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_2369": {
+        "reward": 0.986,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 2,
+        "invalid": 1,
+        "capped": 0
+      },
+      "cd_fresh_101_4514": {
+        "reward": -0.762,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 1,
+        "invalid": 1,
+        "capped": 1
+      },
+      "cd_fresh_101_7093": {
+        "reward": 0.962,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 4,
+        "invalid": 3,
+        "capped": 0
+      },
+      "cd_fresh_101_6551": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_6388": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_8553": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2312": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_4543": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2957": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_4253": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2693": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_218": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_7834": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_1055": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_5679": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2148": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_3843": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_3472": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_4250": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_3492": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_1708": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_1057": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_7156": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_4867": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_4841": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2947": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_1540": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_2104": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      },
+      "cd_fresh_101_6316": {
+        "reward": 0.998,
+        "terminal_reward": 1.0,
+        "solved": 1,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 0,
+        "calls": 1,
+        "invalid": 0,
+        "capped": 0
+      },
+      "cd_fresh_101_7763": {
+        "reward": -0.75,
+        "terminal_reward": -0.25,
+        "solved": 0,
+        "solvable": 1,
+        "gave_up": 0,
+        "budget_exhausted": 1,
+        "calls": 0,
+        "invalid": 0,
+        "capped": 1
+      }
+    }
+  },
+  "diagnostic_first": {
+    "optimizer_step": 0,
+    "rollout/response_lengths": 7810.109375,
+    "rollout/rewards": -8.381903171539307e-09,
+    "rollout/truncated": 0.265625,
+    "rollout/rollout_log_probs": -0.4262664020061493,
+    "rollout/raw_reward": 0.5140312499999999,
+    "rollout/total_lengths": 8600.734375,
+    "rollout/ref_log_probs": -0.42654502391815186,
+    "rollout/advantages": -2.7939677238464355e-09,
+    "rollout/returns": -2.7939677238464355e-09,
+    "rollout/step": 0,
+    "train/loss": -2.3463740944862366e-05,
+    "train/pg_loss": -2.3463740944862366e-05,
+    "train/entropy_loss": 0.4295334815979004,
+    "train/pg_clipfrac": 0.0001376095024170354,
+    "train/ppo_kl": 0.0002786316617857665,
+    "train/ess_ratio": 0.9993377923965454,
+    "train/train_rollout_logprob_abs_diff": 0.009050220251083374,
+    "train/train_rollout_kl": 0.0003305680293124169,
+    "train/kl_loss": -6.275105435271655e-11,
+    "train/full_policy_entropy": 0.4295334815979004,
+    "train/grad_norm": 0.34950003027915955,
+    "train/num_microbatches": 32,
+    "train/lr-pg_0": 1e-06,
+    "train/lr-pg_1": 1e-06,
+    "train/step": 0,
+    "train/update_direction/samples": 64,
+    "train/update_direction/positive_advantage_samples": 33,
+    "train/update_direction/negative_advantage_samples": 31,
+    "train/update_direction/surrogate_gain": 0.0005549048140760515,
+    "train/update_direction/positive_advantage_mean_logprob_change": 0.0007648097773309212,
+    "train/update_direction/negative_advantage_mean_logprob_change": -0.00018399868063610365,
+    "perf/sleep_time": 3.456000566482544,
+    "perf/update_weights_implementation_time": 0.46331000328063965,
+    "perf/finalize_and_resume_engines_time": 0.008945465087890625,
+    "perf/update_weights_time": 0.5103127956390381,
+    "perf/wake_up_time": 1.8698725700378418,
+    "perf/data_preprocess_time": 0.0851132869720459,
+    "perf/train_wait_time": 432.53806495666504,
+    "perf/ref_log_probs_time": 84.14640998840332,
+    "perf/log_probs_time": 15.844157218933105,
+    "perf/actor_train_time": 114.49855399131775,
+    "perf/train_time": 214.93599653244019,
+    "perf/log_probs_tflops": 317.0158111954558,
+    "perf/ref_log_probs_tflops": 59.69177240194373,
+    "perf/actor_train_tflops": 131.60467564985905,
+    "perf/actor_train_tok_per_s": 4807.458092804732,
+    "perf/step_time": 647.4740614891052,
+    "perf/wait_time_ratio": 0.6680392168326934,
+    "rollout/fully_async/queue_size": 0,
+    "rollout/fully_async/aborted_groups_filtered": 0,
+    "rollout/fully_async/stale_groups_filtered": 0,
+    "rollout/raw_reward_unfiltered": 0.5140312499999999,
+    "rollout/fully_async/avg_staleness": 0.0,
+    "rollout/fully_async/max_staleness": 0,
+    "rollout/fully_async/avg_post_generation_staleness": 0.0,
+    "rollout/fully_async/max_post_generation_staleness": 0,
+    "rollout/fully_async/avg_generation_version_span": 0.0,
+    "rollout/fully_async/max_generation_version_span": 0,
+    "rollout/fully_async/token_weighted_staleness": 0.0,
+    "rollout/fully_async/weight_version_sample_coverage": 1.0,
+    "rollout/num_training_samples": 64,
+    "rollout/episode_raw_reward": 0.5140312499999999,
+    "rollout/episode_response_length/mean": 7737.125,
+    "rollout/episode_response_length/median": 3933.0,
+    "rollout/episode_response_length/max": 16353,
+    "rollout/episode_response_length/min": 617,
+    "rollout/episode_total_response_length/mean": 7810.109375,
+    "rollout/response_len/mean": 7737.125,
+    "rollout/response_len/median": 3933.0,
+    "rollout/response_len/max": 16353,
+    "rollout/response_len/min": 617,
+    "rollout/zero_std/all_zero_percentage": 0.0,
+    "rollout/zero_std/all_one_percentage": 0.0,
+    "rollout/prefix_cache_hit_rate": 0.9623494392528535,
+    "rollout/avg_cached_tokens_per_sample": 10871.0,
+    "rollout/repetition_frac": 0.0,
+    "rollout/truncated_ratio": 0.265625,
+    "rollout/weight_version/mean": 0.0,
+    "rollout/weight_version/median": 0.0,
+    "rollout/weight_version/max": 0,
+    "rollout/weight_version/min": 0,
+    "rollout/weight_version/mixed_version_ratio": 0.0,
+    "perf/rollout_time": 172.09916234016418,
+    "perf/tokens_per_gpu_per_sec": 2904.4127420679874,
+    "perf/longest_sample_tokens_per_sec": 95.20092821611794,
+    "perf/effective_tokens_per_gpu_per_sec": 2877.271412984889,
+    "perf/longest_effective_sample_tokens_per_sec": 95.02079950672466,
+    "rollout/countdown/solvable_questions": 64,
+    "rollout/countdown/impossible_questions": 0,
+    "rollout/countdown/solvable_solve_rate": 0.734375,
+    "rollout/countdown/impossible_give_up_rate": 0.0,
+    "rollout/countdown/false_give_up_rate": 0,
+    "rollout/countdown/mixed_terminal_accuracy": 0.734375,
+    "rollout/countdown/mean_shaped_return": 0.5140312499999999,
+    "rollout/countdown/mean_tool_calls": 2.828125,
+    "rollout/countdown/mean_invalid_calls": 1.546875,
+    "rollout/countdown/budget_exhausted_fraction": 0.265625,
+    "rollout/countdown/mean_assistant_tokens": 7737.125,
+    "rollout/countdown/mean_unique_checks": 2.8125,
+    "rollout/countdown/mean_unique_valid_expressions": 1.28125,
+    "rollout/countdown/mean_exact_repeated_check_fraction": 0.001953125,
+    "rollout/countdown/solve_rate_b1_4-7": 1,
+    "rollout/countdown/solve_rate_b2_2-3": 0.375,
+    "rollout/countdown/solve_rate_b3_1": 0.5625,
+    "rollout/countdown/varied_group_fraction": 1.0,
+    "rollout/countdown/terminal_varied_group_fraction": 0.5,
+    "rollout/duplicate_fraction": 0.0
+  },
+  "diagnostic_last": {
+    "optimizer_step": 24,
+    "rollout/response_lengths": 5938.015625,
+    "rollout/rewards": -4.190951585769653e-08,
+    "rollout/truncated": 0.140625,
+    "rollout/rollout_log_probs": -0.3876933455467224,
+    "rollout/raw_reward": 0.73984375,
+    "rollout/total_lengths": 6729.140625,
+    "rollout/ref_log_probs": -0.4041329324245453,
+    "rollout/advantages": -2.7939677238464355e-08,
+    "rollout/returns": -2.7939677238464355e-08,
+    "rollout/step": 24,
+    "train/loss": 3.237789496779442e-05,
+    "train/pg_loss": 3.237789496779442e-05,
+    "train/entropy_loss": 0.3890918791294098,
+    "train/pg_clipfrac": 0.000487862853333354,
+    "train/ppo_kl": 0.0003411046927794814,
+    "train/ess_ratio": 0.9991277456283569,
+    "train/train_rollout_logprob_abs_diff": 0.010189564898610115,
+    "train/train_rollout_kl": 0.00042661046609282494,
+    "train/kl_loss": 0.015315620228648186,
+    "train/full_policy_entropy": 0.3890918791294098,
+    "train/grad_norm": 0.1512252390384674,
+    "train/num_microbatches": 25,
+    "train/lr-pg_0": 1e-06,
+    "train/lr-pg_1": 1e-06,
+    "train/step": 24,
+    "perf/sleep_time": 11.879217624664307,
+    "perf/update_weights_implementation_time": 0.4149513244628906,
+    "perf/finalize_and_resume_engines_time": 0.008866548538208008,
+    "perf/update_weights_time": 0.43448829650878906,
+    "perf/wake_up_time": 5.446831703186035,
+    "perf/data_preprocess_time": 0.06975078582763672,
+    "perf/train_wait_time": 104.26675748825073,
+    "perf/ref_log_probs_time": 6.086121082305908,
+    "perf/actor_train_time": 24.144058227539062,
+    "perf/train_time": 30.575236082077026,
+    "perf/ref_log_probs_tflops": 613.4654131639401,
+    "perf/actor_train_tflops": 463.9184617353101,
+    "perf/actor_train_tok_per_s": 17837.307876799983,
+    "perf/step_time": 134.84199357032776,
+    "perf/wait_time_ratio": 0.7732513790955612,
+    "rollout/fully_async/queue_size": 0,
+    "rollout/fully_async/aborted_groups_filtered": 0,
+    "rollout/fully_async/stale_groups_filtered": 1,
+    "rollout/raw_reward_unfiltered": 0.7433888888888883,
+    "rollout/fully_async/avg_staleness": 1.5,
+    "rollout/fully_async/max_staleness": 2,
+    "rollout/fully_async/avg_post_generation_staleness": 0.0,
+    "rollout/fully_async/max_post_generation_staleness": 0,
+    "rollout/fully_async/avg_generation_version_span": 1.5,
+    "rollout/fully_async/max_generation_version_span": 2,
+    "rollout/fully_async/token_weighted_staleness": 0.9354525028350978,
+    "rollout/fully_async/weight_version_sample_coverage": 1.0,
+    "rollout/num_training_samples": 64,
+    "rollout/episode_raw_reward": 0.73984375,
+    "rollout/episode_response_length/mean": 5897.0625,
+    "rollout/episode_response_length/median": 3848.5,
+    "rollout/episode_response_length/max": 16384,
+    "rollout/episode_response_length/min": 601,
+    "rollout/episode_total_response_length/mean": 5938.015625,
+    "rollout/response_len/mean": 5897.0625,
+    "rollout/response_len/median": 3848.5,
+    "rollout/response_len/max": 16384,
+    "rollout/response_len/min": 601,
+    "rollout/zero_std/all_zero_percentage": 0.0,
+    "rollout/zero_std/all_one_percentage": 0.0,
+    "rollout/prefix_cache_hit_rate": 0.9574801201489104,
+    "rollout/avg_cached_tokens_per_sample": 7740.0,
+    "rollout/repetition_frac": 0.0,
+    "rollout/truncated_ratio": 0.140625,
+    "rollout/weight_version/mean": 22.5,
+    "rollout/weight_version/median": 22.5,
+    "rollout/weight_version/max": 23,
+    "rollout/weight_version/min": 22,
+    "rollout/weight_version/mixed_version_ratio": 0.5625,
+    "perf/rollout_time": 85.22193503379822,
+    "perf/tokens_per_gpu_per_sec": 4459.333149960541,
+    "perf/longest_sample_tokens_per_sec": 192.25097380741542,
+    "perf/effective_tokens_per_gpu_per_sec": 4428.578157141374,
+    "perf/longest_effective_sample_tokens_per_sec": 192.25097380741542,
+    "rollout/countdown/solvable_questions": 64,
+    "rollout/countdown/impossible_questions": 0,
+    "rollout/countdown/solvable_solve_rate": 0.859375,
+    "rollout/countdown/impossible_give_up_rate": 0.0,
+    "rollout/countdown/false_give_up_rate": 0,
+    "rollout/countdown/mixed_terminal_accuracy": 0.859375,
+    "rollout/countdown/mean_shaped_return": 0.73984375,
+    "rollout/countdown/mean_tool_calls": 2.109375,
+    "rollout/countdown/mean_invalid_calls": 0.984375,
+    "rollout/countdown/budget_exhausted_fraction": 0.140625,
+    "rollout/countdown/mean_assistant_tokens": 5897.0625,
+    "rollout/countdown/mean_unique_checks": 1.984375,
+    "rollout/countdown/mean_unique_valid_expressions": 1.125,
+    "rollout/countdown/mean_exact_repeated_check_fraction": 0.001736111111111111,
+    "rollout/countdown/solve_rate_b0_easy": 1,
+    "rollout/countdown/solve_rate_b1_4-7": 0.5625,
+    "rollout/countdown/solve_rate_b2_2-3": 0.875,
+    "rollout/countdown/varied_group_fraction": 1.0,
+    "rollout/countdown/terminal_varied_group_fraction": 0.25,
+    "rollout/duplicate_fraction": 0.0
+  },
+  "countdown_audits": {
+    "baseline": {
+      "replay": {
+        "exact_replayed_trajectories": 96,
+        "recomputed": {
+          "answers": 96,
+          "correct": 37,
+          "accuracy": 0.3854166666666667,
+          "capped_fraction": 0.6145833333333334,
+          "mean_response_tokens": 10697.302083333334,
+          "metrics": {
+            "solvable_questions": 96,
+            "impossible_questions": 0,
+            "solvable_solve_rate": 0.3854166666666667,
+            "impossible_give_up_rate": 0.0,
+            "false_give_up_rate": 0,
+            "mixed_terminal_accuracy": 0.3854166666666667,
+            "mean_shaped_return": -0.08010416666666667,
+            "mean_tool_calls": 0.78125,
+            "mean_invalid_calls": 0.3020833333333333,
+            "budget_exhausted_fraction": 0.6145833333333334,
+            "mean_assistant_tokens": 10684.302083333334,
+            "mean_unique_checks": 0.78125,
+            "mean_unique_valid_expressions": 0.4791666666666667,
+            "mean_exact_repeated_check_fraction": 0.0,
+            "solve_rate_b0_easy": 0.7083333333333334,
+            "solve_rate_b1_4-7": 0.375,
+            "solve_rate_b2_2-3": 0.2916666666666667,
+            "solve_rate_b3_1": 0.16666666666666666
+          }
+        },
+        "raw_examples": "audited-baseline-raw-examples.json"
+      },
+      "independent_arithmetic": {
+        "trace": "evaluations/baseline.jsonl.gz",
+        "answers": 96,
+        "solves": 37,
+        "independent_arithmetic_and_model_action_passed": true,
+        "uses_original_evaluator": false,
+        "verified_solves": [
+          {
+            "id": "cd_fresh_101_5929",
+            "expression": "81 * (40 + 33 + 26)",
+            "value": 8019
+          },
+          {
+            "id": "cd_fresh_101_794",
+            "expression": "(25 - 7) * (59 - 2)",
+            "value": 1026
+          },
+          {
+            "id": "cd_fresh_101_4710",
+            "expression": "76 * (38 - 20 / 2)",
+            "value": 2128
+          },
+          {
+            "id": "cd_fresh_101_3467",
+            "expression": "62 * (19 + 17) + 16",
+            "value": 2248
+          },
+          {
+            "id": "cd_fresh_101_2233",
+            "expression": "34 * (37 - (86 - 81))",
+            "value": 1088
+          },
+          {
+            "id": "cd_fresh_101_3470",
+            "expression": "26 * 27 * (46 - 41)",
+            "value": 3510
+          },
+          {
+            "id": "cd_fresh_101_5269",
+            "expression": "72 * 14 + 71 + 64",
+            "value": 1143
+          },
+          {
+            "id": "cd_fresh_101_1135",
+            "expression": "10 * 19 * (53 - 39)",
+            "value": 2660
+          },
+          {
+            "id": "cd_fresh_101_29",
+            "expression": "54 * 27 - (78 - 65)",
+            "value": 1445
+          },
+          {
+            "id": "cd_fresh_101_4263",
+            "expression": "84 * (42 + 63 - 53)",
+            "value": 4368
+          },
+          {
+            "id": "cd_fresh_101_871",
+            "expression": "(88 - (41 - 29)) * 80",
+            "value": 6080
+          },
+          {
+            "id": "cd_fresh_101_5388",
+            "expression": "62 * 58 - (20 - 15)",
+            "value": 3591
+          },
+          {
+            "id": "cd_fresh_101_4909",
+            "expression": "79 * 43 - (74 - 54)",
+            "value": 3377
+          },
+          {
+            "id": "cd_fresh_101_6731",
+            "expression": "94 * (75 - 28) - 19",
+            "value": 4399
+          },
+          {
+            "id": "cd_fresh_101_7063",
+            "expression": "36 * (97 + 19) + 5",
+            "value": 4181
+          },
+          {
+            "id": "cd_fresh_101_2699",
+            "expression": "85 * 38 + 60 + 24",
+            "value": 3314
+          },
+          {
+            "id": "cd_fresh_101_3663",
+            "expression": "56 * 86 + 60 - 45",
+            "value": 4831
+          },
+          {
+            "id": "cd_fresh_101_7703",
+            "expression": "36 * 13 * (57 - 40)",
+            "value": 7956
+          },
+          {
+            "id": "cd_fresh_101_8454",
+            "expression": "53 * (74 + 48 + 6)",
+            "value": 6784
+          },
+          {
+            "id": "cd_fresh_101_5550",
+            "expression": "44 * 59 - (76 + 34)",
+            "value": 2486
+          },
+          {
+            "id": "cd_fresh_101_8137",
+            "expression": "88 * 69 + 43 + 18",
+            "value": 6133
+          },
+          {
+            "id": "cd_fresh_101_4110",
+            "expression": "92 * (26 + 8 * 2)",
+            "value": 3864
+          },
+          {
+            "id": "cd_fresh_101_501",
+            "expression": "68 * (39 + 3) + 34",
+            "value": 2890
+          },
+          {
+            "id": "cd_fresh_101_4514",
+            "expression": "87 * 18 - (27 + 36)",
+            "value": 1503
+          },
+          {
+            "id": "cd_fresh_101_7093",
+            "expression": "81 * 18 + 22 + 20",
+            "value": 1500
+          },
+          {
+            "id": "cd_fresh_101_6551",
+            "expression": "(45 + 9) * 70 - 51",
+            "value": 3729
+          },
+          {
+            "id": "cd_fresh_101_6388",
+            "expression": "(72 - 37) * (52 - 20)",
+            "value": 1120
+          },
+          {
+            "id": "cd_fresh_101_8553",
+            "expression": "(96 - 65) * (85 - 29)",
+            "value": 1736
+          },
+          {
+            "id": "cd_fresh_101_4543",
+            "expression": "93 * (78 + 22) - 60",
+            "value": 9240
+          },
+          {
+            "id": "cd_fresh_101_4253",
+            "expression": "78 * 67 + (50 - 34)",
+            "value": 5242
+          },
+          {
+            "id": "cd_fresh_101_2693",
+            "expression": "66 * (83 - (9 + 3))",
+            "value": 4686
+          },
+          {
+            "id": "cd_fresh_101_1055",
+            "expression": "54 * (91 + 2 * 10)",
+            "value": 5994
+          },
+          {
+            "id": "cd_fresh_101_4250",
+            "expression": "72 * 74 - (84 - 65)",
+            "value": 5309
+          },
+          {
+            "id": "cd_fresh_101_3492",
+            "expression": "85 * (64 - 14) + 48",
+            "value": 4298
+          },
+          {
+            "id": "cd_fresh_101_2947",
+            "expression": "51 * 49 + 6 + 47",
+            "value": 2552
+          },
+          {
+            "id": "cd_fresh_101_1540",
+            "expression": "67 * 79 - (24 + 7)",
+            "value": 5262
+          },
+          {
+            "id": "cd_fresh_101_6316",
+            "expression": "82 * (65 + 5) + 18",
+            "value": 5758
+          }
+        ]
+      }
+    },
+    "final": {
+      "replay": {
+        "exact_replayed_trajectories": 96,
+        "recomputed": {
+          "answers": 96,
+          "correct": 30,
+          "accuracy": 0.3125,
+          "capped_fraction": 0.6770833333333334,
+          "mean_response_tokens": 11807.427083333334,
+          "metrics": {
+            "solvable_questions": 96,
+            "impossible_questions": 0,
+            "solvable_solve_rate": 0.3125,
+            "impossible_give_up_rate": 0.0,
+            "false_give_up_rate": 0,
+            "mixed_terminal_accuracy": 0.3125,
+            "mean_shaped_return": -0.2064375,
+            "mean_tool_calls": 1.1354166666666667,
+            "mean_invalid_calls": 0.625,
+            "budget_exhausted_fraction": 0.6875,
+            "mean_assistant_tokens": 11781.75,
+            "mean_unique_checks": 0.59375,
+            "mean_unique_valid_expressions": 0.4375,
+            "mean_exact_repeated_check_fraction": 0.004861111111111111,
+            "solve_rate_b0_easy": 0.4583333333333333,
+            "solve_rate_b1_4-7": 0.2916666666666667,
+            "solve_rate_b2_2-3": 0.375,
+            "solve_rate_b3_1": 0.125
+          }
+        },
+        "raw_examples": "audited-final-raw-examples.json"
+      },
+      "independent_arithmetic": {
+        "trace": "evaluations/updates-000025.jsonl.gz",
+        "answers": 96,
+        "solves": 30,
+        "independent_arithmetic_and_model_action_passed": true,
+        "uses_original_evaluator": false,
+        "verified_solves": [
+          {
+            "id": "cd_fresh_101_5929",
+            "expression": "81 * (35 + 40 + 24)",
+            "value": 8019
+          },
+          {
+            "id": "cd_fresh_101_4710",
+            "expression": "76 * (45 - 2 - 15)",
+            "value": 2128
+          },
+          {
+            "id": "cd_fresh_101_2557",
+            "expression": "18 * 11 * (73 - 67)",
+            "value": 1188
+          },
+          {
+            "id": "cd_fresh_101_29",
+            "expression": "54 * 27 - (78 - 65)",
+            "value": 1445
+          },
+          {
+            "id": "cd_fresh_101_3010",
+            "expression": "46 * 52 + 4 * 10",
+            "value": 2432
+          },
+          {
+            "id": "cd_fresh_101_8956",
+            "expression": "71 * 28 - 4 / 2",
+            "value": 1986
+          },
+          {
+            "id": "cd_fresh_101_4263",
+            "expression": "78 * (62 - 22 + 16)",
+            "value": 4368
+          },
+          {
+            "id": "cd_fresh_101_8904",
+            "expression": "74 * 17 - (71 - 42)",
+            "value": 1229
+          },
+          {
+            "id": "cd_fresh_101_5388",
+            "expression": "77 * 45 + 68 + 58",
+            "value": 3591
+          },
+          {
+            "id": "cd_fresh_101_1834",
+            "expression": "44 * 84 - 78 - 22",
+            "value": 3596
+          },
+          {
+            "id": "cd_fresh_101_3924",
+            "expression": "92 * 13 - (68 + 20)",
+            "value": 1108
+          },
+          {
+            "id": "cd_fresh_101_4909",
+            "expression": "54 * 62 + 72 - 43",
+            "value": 3377
+          },
+          {
+            "id": "cd_fresh_101_2699",
+            "expression": "85 * 38 + 60 + 24",
+            "value": 3314
+          },
+          {
+            "id": "cd_fresh_101_3663",
+            "expression": "56 * 86 + 60 - 45",
+            "value": 4831
+          },
+          {
+            "id": "cd_fresh_101_7703",
+            "expression": "36 * 13 * (57 - 40)",
+            "value": 7956
+          },
+          {
+            "id": "cd_fresh_101_8454",
+            "expression": "53 * (74 + 48 + 6)",
+            "value": 6784
+          },
+          {
+            "id": "cd_fresh_101_5600",
+            "expression": "95 * (96 - 25) + 56",
+            "value": 6801
+          },
+          {
+            "id": "cd_fresh_101_8137",
+            "expression": "88 * 69 + 43 + 18",
+            "value": 6133
+          },
+          {
+            "id": "cd_fresh_101_174",
+            "expression": "10 * 32 * (68 - 46)",
+            "value": 7040
+          },
+          {
+            "id": "cd_fresh_101_501",
+            "expression": "82 * (48 - 13) + 20",
+            "value": 2890
+          },
+          {
+            "id": "cd_fresh_101_2369",
+            "expression": "23 * (49 + 27 - 15)",
+            "value": 1403
+          },
+          {
+            "id": "cd_fresh_101_7093",
+            "expression": "81 * 18 + 20 + 22",
+            "value": 1500
+          },
+          {
+            "id": "cd_fresh_101_6388",
+            "expression": "(92 + 20) * (62 - 52)",
+            "value": 1120
+          },
+          {
+            "id": "cd_fresh_101_2312",
+            "expression": "78 * 19 + 45 - 12",
+            "value": 1515
+          },
+          {
+            "id": "cd_fresh_101_2957",
+            "expression": "94 * 46 - (93 - 64)",
+            "value": 4295
+          },
+          {
+            "id": "cd_fresh_101_3472",
+            "expression": "(86 - 29) * (51 + 49)",
+            "value": 5700
+          },
+          {
+            "id": "cd_fresh_101_4250",
+            "expression": "72 * 74 - (84 - 65)",
+            "value": 5309
+          },
+          {
+            "id": "cd_fresh_101_3492",
+            "expression": "85 * (64 - 14) + 48",
+            "value": 4298
+          },
+          {
+            "id": "cd_fresh_101_1708",
+            "expression": "57 * 79 + 43 + 53",
+            "value": 4599
+          },
+          {
+            "id": "cd_fresh_101_6316",
+            "expression": "82 * (65 + 5) + 18",
+            "value": 5758
+          }
+        ]
+      }
+    }
+  },
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/1c617ea8d1703c85c35f3ef581a9ee4f2739f9fa",
+    "verified_files": 82,
+    "verified_bytes": 18566197,
+    "verified": true
+  }
+}
