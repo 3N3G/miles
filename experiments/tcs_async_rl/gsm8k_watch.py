@@ -47,7 +47,7 @@ def archive_ready(directory, *, force=False):
         })
 
 
-def stage_outputs(directory, submission, *, bounded):
+def stage_outputs(directory, submission, *, bounded, terminal):
     # Serialize only staging and verified eviction. A remote history-indexing
     # delay must not retain raw traces or block other trials' observations.
     lock_context = (directory.parent / ".toy-monitor.lock").open("a") if bounded else nullcontext()
@@ -57,16 +57,18 @@ def stage_outputs(directory, submission, *, bounded):
             archive_ready(directory, force=shutil.disk_usage(directory).free < 2 * 2**30)
         if shutil.disk_usage(directory).free < 2 * 2**30:
             raise RuntimeError("VM reserve below2 GiB. Foreground storage diagnosis required before syncing.")
-        sync_outputs(submission["remote_run"], directory, bounded=bounded)
+        remaining = sync_outputs(submission["remote_run"], directory, bounded=bounded)
         if bounded:
-            archive_ready(directory)
+            archive_ready(directory, force=terminal)
+    return remaining
 
 
 def _cycle(directory, *, bounded):
     submission = json.loads((directory / "submission.json").read_text())
     scheduler = remote_state(submission["job_id"])
+    terminal = scheduler["state"] not in ACTIVE and scheduler["state"] != "UNKNOWN"
     heartbeat(directory, "syncing", job_id=submission["job_id"], scheduler=scheduler)
-    stage_outputs(directory, submission, bounded=bounded)
+    remaining = stage_outputs(directory, submission, bounded=bounded, terminal=terminal)
     native = read_native_metrics(directory, allow_pending=True, require_publication=True)
     evaluations = [json.loads(p.read_text()) for p in (directory / "evaluations").glob("*.json")]
     latest = max(evaluations, key=lambda point: point["optimizer_updates"]) if evaluations else None
@@ -89,9 +91,8 @@ def _cycle(directory, *, bounded):
     heartbeat(directory, "archiving", wandb=receipt)
     if not bounded:
         archive_ready(directory)
-    terminal = scheduler["state"] not in ACTIVE and scheduler["state"] != "UNKNOWN"
-    ready = terminal and receipt.get("verified_points") == len(native)
-    result = heartbeat(directory, "terminal_observed" if ready else "waiting", scheduler=scheduler, last_error_type=None, archived_trace_files=len(read_index(directory)))
+    ready = terminal and receipt.get("verified_points") == len(native) and (not bounded or remaining == 0)
+    result = heartbeat(directory, "terminal_observed" if ready else "waiting", scheduler=scheduler, last_error_type=None, archived_trace_files=len(read_index(directory)), remaining_trace_files=remaining)
     if ready:
         write_json(directory / "monitor-complete.json", result)
     return ready

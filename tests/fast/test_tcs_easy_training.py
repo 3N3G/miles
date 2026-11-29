@@ -660,6 +660,25 @@ class ArchiveTests(unittest.TestCase):
                     copy_trace_batch(Path("/remote"), root)
             self.assertEqual(invoke.call_count, 1)
 
+    def test_evaluation_transcripts_are_bounded_and_evicted_only_after_verification(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root/'evaluations').mkdir()
+            path=root/'evaluations/baseline.jsonl.gz'
+            path.write_bytes(b'portable evaluation')
+            from experiments.tcs_async_rl.rl_archive import trace_paths
+            self.assertEqual(trace_paths(root),[path])
+            calls=[]
+            def verify(directory,receipt,entries):
+                self.assertTrue(path.exists())
+                self.assertIn('evaluations/baseline.jsonl.gz',entries)
+                calls.append('verified')
+            with patch('experiments.tcs_async_rl.rl_archive.upload_run',return_value='immutable'):
+                archive_chunks(root,verify=verify)
+            self.assertEqual(calls,['verified'])
+            self.assertFalse(path.exists())
+            self.assertIn('evaluations/baseline.jsonl.gz',read_index(root))
+
     def test_one_oversized_trace_is_staged_alone_and_keeps_the_vm_reserve(self):
         for free, fits in [(2 * 2**30, True), (2**30 + 100 * 2**20, False)]:
             with tempfile.TemporaryDirectory() as name:

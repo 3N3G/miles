@@ -56,7 +56,8 @@ def read_index(directory):
 def trace_paths(directory):
     return [
         p
-        for p in (directory / "rollout_data").rglob("*.gz")
+        for folder in ("rollout_data", "evaluations")
+        for p in (directory / folder).rglob("*.gz")
         if p.is_file() and not p.is_symlink() and p.name.endswith((".jsonl.gz", ".generated.json.gz"))
     ]
 
@@ -184,7 +185,8 @@ def copy_trace_batch(remote_directory, directory):
         "import json; from pathlib import Path; "
         f"root=Path({str(remote_directory)!r}); "
         "print(json.dumps([(str(p.relative_to(root)),p.stat().st_size) "
-        "for p in (root/'rollout_data').rglob('*.gz') if p.is_file() and not p.is_symlink()]))"
+        "for folder in ('rollout_data','evaluations') "
+        "for p in (root/folder).rglob('*.gz') if p.is_file() and not p.is_symlink()]))"
     )
     result = subprocess.run(
         ["ssh", "amd", "python3 -c " + shlex.quote(code)], capture_output=True, text=True, check=True, timeout=60
@@ -197,7 +199,7 @@ def copy_trace_batch(remote_directory, directory):
     selected, total = [], 0
     for name, size in sorted(pending, key=lambda x: (not x[0].endswith(".jsonl.gz"), x[0])):
         path = Path(name)
-        if path.is_absolute() or ".." in path.parts or path.parts[0] != "rollout_data":
+        if path.is_absolute() or ".." in path.parts or path.parts[0] not in ("rollout_data", "evaluations"):
             raise ValueError("Remote trace escaped its run directory")
         # Larger optimizer batches can produce an atomic file over 64 MiB.
         # Stage it alone, with the same free-space reserve, then archive it.

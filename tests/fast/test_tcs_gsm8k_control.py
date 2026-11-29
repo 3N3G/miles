@@ -63,7 +63,7 @@ class GsmControlTests(unittest.TestCase):
             (root/'submission.json').write_text(json.dumps({'job_id':'1','remote_run':'/work/run'}))
             with patch.object(gsm8k_watch.shutil,'disk_usage',return_value=types.SimpleNamespace(free=4*2**30)), \
                  patch.object(gsm8k_watch,'remote_state',return_value={'state':'UNKNOWN'}), \
-                 patch.object(gsm8k_watch,'sync_outputs') as sync, \
+                 patch.object(gsm8k_watch,'sync_outputs',return_value=0) as sync, \
                  patch.object(gsm8k_watch,'read_native_metrics',return_value=[]), \
                  patch.object(gsm8k_watch,'trace_paths',return_value=[]), \
                  patch.object(gsm8k_watch,'read_index',return_value={}):
@@ -96,6 +96,25 @@ class GsmControlTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError,'indexing'):
                     gsm8k_watch.cycle(root)
             self.assertEqual(order,['archive','sync','archive','publish'])
+
+    def test_toy_terminal_completion_requires_all_remote_traces_staged_and_archived(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)/'run'
+            root.mkdir()
+            (root/'approved-config.json').write_text(json.dumps({'status':'approved_toy_exploration_20261129'}))
+            (root/'submission.json').write_text(json.dumps({'job_id':'1','remote_run':'/work/run'}))
+            with patch.object(gsm8k_watch.shutil,'disk_usage',return_value=types.SimpleNamespace(free=4*2**30)), \
+                 patch.object(gsm8k_watch,'remote_state',return_value={'state':'COMPLETED'}), \
+                 patch.object(gsm8k_watch,'sync_outputs',side_effect=[1,0]), \
+                 patch.object(gsm8k_watch,'archive_ready') as archive, \
+                 patch.object(gsm8k_watch,'read_native_metrics',return_value=[{'optimizer_step':0}]), \
+                 patch.object(gsm8k_watch,'sync_native_wandb',return_value={'verified_points':1}), \
+                 patch.object(gsm8k_watch,'read_index',return_value={}):
+                self.assertFalse(gsm8k_watch.cycle(root))
+                self.assertFalse((root/'monitor-complete.json').exists())
+                self.assertTrue(gsm8k_watch.cycle(root))
+                self.assertTrue((root/'monitor-complete.json').exists())
+                self.assertEqual(archive.call_args.kwargs,{'force':True})
 
     def test_bridge_cache_uses_work_storage_and_reaches_workers_without_home_or_keys(self):
         with tempfile.TemporaryDirectory() as name, patch.dict(os.environ, {}, clear=True):
