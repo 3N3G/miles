@@ -1,0 +1,58 @@
+{
+  "questions": 256,
+  "exact_token_sequences": 256,
+  "score_disagreement_ids": [],
+  "published_weights_equal": true,
+  "solved": [
+    173,
+    173
+  ],
+  "passed": true,
+  "criterion": {
+    "minimum_exact_token_fraction": 0.95,
+    "maximum_score_disagreements": 0,
+    "require_nonzero_solves": true
+  },
+  "preselected_baseline": "toy-gsm-reference2-initial-s1701-v1",
+  "model": {
+    "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+  },
+  "profile": {
+    "sglang_attention_backend": "triton",
+    "sglang_enable_deterministic_inference": true,
+    "sglang_enable_fp32_lm_head": false,
+    "sglang_disable_radix_cache": false,
+    "sglang_disable_cuda_graph": true
+  },
+  "runtime": {
+    "disable_aiter_greedy_sample": true,
+    "disable_aiter": true
+  },
+  "source_evidence": [
+    {
+      "run": "toy-gsm-reference2-initial-s1701-v1",
+      "hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/f1e1c337b7c91c4235758492e6b00874eef8a7a7",
+        "verified_files": 36,
+        "verified_bytes": 9576960,
+        "verified": true
+      }
+    },
+    {
+      "run": "toy-gsm-reference2-initial-s1702-v1",
+      "hf": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/3e0580cb883654255859b2a8a3308d1360ffeaab",
+        "verified_files": 36,
+        "verified_bytes": 9582553,
+        "verified": true
+      }
+    }
+  ],
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/e872533f6eb5e0b176ea53cb74a45703c0ecb501",
+    "verified_files": 1,
+    "verified_bytes": 1463,
+    "verified": true
+  }
+}
