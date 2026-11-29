@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified768 Countdown training trajectories and451 real model solves; common evaluation probes remain queued Jobs: hpcfund/576988 CANCELLED; hpcfund/576976 CANCELLED
-  Next: Watch the six main jobs, then qualify repeatable measurement and cold-check saved policies.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Requested safe checkpoint for576924 with measured evaluation time reserved Jobs: hpcfund/576924 RUNNING; hpcfund/576988 CANCELLED
+  Next: Watch final checkpoint publication, final evaluation and terminal archive.
 
 ## Next / blocked
 
