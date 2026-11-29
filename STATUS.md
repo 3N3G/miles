@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Both matched GSM8K losses queued behind qualification574147; exact Countdown data matching repaired Jobs: hpcfund/574250 SUBMITTED; hpcfund/574249 SUBMITTED
-  Next: Complete fresh development split, validate Countdown token masks in its GPU qualification, and inspect live GSM8K metrics.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Countdown GPU qualification574269 queued; fresh3200/512 splits pass exact reward and overlap audits Jobs: hpcfund/574269 SUBMITTED; hpcfund/574250 SUBMITTED
+  Next: Qualify an available MI300 GPU to reduce queue delay, preserving matched comparisons within each GPU type.
 
 ## Next / blocked
 
