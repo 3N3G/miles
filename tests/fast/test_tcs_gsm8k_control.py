@@ -22,6 +22,17 @@ from experiments.tcs_async_rl.gsm8k_results import analyze, paired_accuracy
 
 
 class GsmControlTests(unittest.TestCase):
+    def test_toy_comparison_changes_only_loss_and_clip_settings(self):
+        config = json.loads(CONFIG.with_name("toy_gsm8k_qualification_20261129.json").read_text())
+        resolved = [resolved_args(config, arm=arm, work_dir=Path('/work'),
+                                  run_dir=Path('/run'), run_id='matched')
+                    for arm in ('reference', 'cispo')]
+        changed = {key for key in resolved[0] if resolved[0][key] != resolved[1][key]}
+        self.assertEqual(changed, {'policy_loss_type', 'eps_clip', 'eps_clip_high'})
+        self.assertEqual(resolved[0]['actor_num_gpus_per_node'], 1)
+        self.assertTrue(resolved[0]['colocate'])
+        self.assertNotIn('dynamic_sampling_filter_path', resolved[0])
+
     def test_watcher_verifies_the_same_snapshot_before_archiving(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)

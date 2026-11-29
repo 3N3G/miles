@@ -24,6 +24,7 @@ from experiments.tcs_async_rl.rl_smoke import native_argv
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = Path(__file__).with_name("gsm8k_control.approved_20261126.json")
 MODEL_TYPE = "qwen2.5-0.5B"
+APPROVED_STATUSES = ("approved_20261126", "approved_toy_exploration_20261129")
 
 
 def configure_bridge_cache(work_dir):
@@ -42,7 +43,7 @@ def forwarded_runtime_environment(environment):
 
 
 def resolved_args(config, *, arm, work_dir, run_dir, run_id):
-    if config["status"] != "approved_20261126" or arm not in ("reference", "cispo"):
+    if config["status"] not in APPROVED_STATUSES or arm not in ("reference", "cispo"):
         raise ValueError("Requires the approved control and a declared arm")
     shared, allocation = config["shared"], config["allocation"]
     selected = next(item for item in config["arms"] if item["id"] == arm)
@@ -80,6 +81,9 @@ def resolved_args(config, *, arm, work_dir, run_dir, run_id):
         custom_megatron_post_save_hook_path="experiments.tcs_async_rl.rl_artifacts.retain_latest_checkpoint",
         save_trigger_sentinel=str(run_dir / "checkpoint-request"), stop_after_save_trigger=True,
     )
+    # New experiments own explicit overrides. Previously used configurations
+    # have none, so their resolved command remains byte-for-byte unchanged.
+    args.update(config.get("runtime_overrides", {}))
     return args
 
 
@@ -150,14 +154,21 @@ def run_host(cli, config):
     prefix = container_prefix(image=image, repo=ROOT, work_dir=cli.work_dir,
                               isolate_processes=True, runtime_dir=runtime,
                               cache_namespace=config["allocation"]["partition"])
-    # Leave fifteen minutes for a completed save, final eval and orderly cleanup.
+    # Preserve the original control's margin; short toy trials declare their own.
     def request_save():
         if not (cli.run_dir / "training-finished.json").exists():
             (cli.run_dir / "checkpoint-request").touch()
     seconds = json.loads((cli.run_dir / "submission.json").read_text())["walltime_seconds"]
     if not 60 <= seconds <= 7200:
         raise ValueError("Invalid allocation budget")
-    timer = threading.Timer(max(1, seconds - 15 * 60), request_save)
+    if config["status"] == "approved_toy_exploration_20261129":
+        authorization = json.loads((cli.config.parent / config["authorization_file"]).read_text())
+        remaining = (datetime.datetime.fromisoformat(authorization["deadline_utc"])
+                     - datetime.datetime.now(datetime.UTC)).total_seconds()
+        if remaining <= config["finalization_margin_seconds"]:
+            raise RuntimeError("The authorized exploration window has ended")
+        seconds = min(seconds, remaining)
+    timer = threading.Timer(max(1, seconds - config.get("finalization_margin_seconds", 15 * 60)), request_save)
     timer.daemon = True
     timer.start()
     try:
@@ -208,7 +219,7 @@ def run_gpu(cli, config):
         "loaded_type": type(bridge).__name__, "passed": True,
     })
     write_json(cli.run_dir / "resolved-config.json", {
-        "args": args, "run_id": run_id, "benchmark": "gsm8k", "arm": cli.arm,
+        "args": args, "run_id": run_id, "benchmark": config.get("benchmark", "gsm8k"), "arm": cli.arm,
         "dataset_sha256": {name: file_sha256(cli.run_dir / f"{name}.jsonl") for name in ("train", "validation")},
         "runtime_versions": {name: importlib.metadata.version(name) for name in ("torch", "transformers", "ray")},
     })
@@ -218,7 +229,8 @@ def run_gpu(cli, config):
         os.environ["CUDA_VISIBLE_DEVICES"] = os.environ["HIP_VISIBLE_DEVICES"]
     forwarded = forwarded_runtime_environment(os.environ)
     backend.execute_train(train_args=shlex.join(native_argv(args)), num_gpus_per_node=physical_gpus,
-                          megatron_model_type=MODEL_TYPE, train_script="experiments/tcs_async_rl/gsm8k_driver.py",
+                          megatron_model_type=MODEL_TYPE,
+                          train_script=config.get("train_script", "experiments/tcs_async_rl/gsm8k_driver.py"),
                           extra_env_vars=forwarded, job_lifetime="launcher")
     write_json(cli.run_dir / "training-finished.json", {"launcher_completed": True, "run_id": run_id})
 
@@ -233,7 +245,7 @@ def main():
     parser.add_argument("--expected-commit")
     cli = parser.parse_args()
     config = json.loads(cli.config.read_text())
-    if config["status"] != "approved_20261126":
+    if config["status"] not in APPROVED_STATUSES:
         raise ValueError("Unapproved control")
     (run_host if cli.phase == "host" else run_gpu)(cli, config)
 
