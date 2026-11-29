@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Claimed12-hour toy-RL exploration. Reading Countdown generator/verifier and GPU availability. Existing eval sets remain excluded from training. Jobs: hpcfund/563768 COMPLETED; hpcfund/562347 FAILED
+  Next: Write the delegated experiment plan and reward protocol, generate fresh overlap-free data, qualify one-GPU runtime and launch matched loss/batch comparisons.
 
 ## Next / blocked
 
@@ -16,6 +17,5 @@
 
 ## Finished
 
-- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): Time view near13min: reference68.8%, async69.1%;38s measurement gap, one question difference. No clear winner. All artifacts verified. Jobs: hpcfund/563768 COMPLETED; hpcfund/562347 FAILED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- 1 more records in `.workstreams/`.
+- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.

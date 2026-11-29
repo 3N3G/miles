@@ -1,0 +1,22 @@
+{
+  "started_at_utc": "2026-11-29T08:22:26+00:00",
+  "deadline_utc": "2026-11-29T20:22:26+00:00",
+  "wall_clock_seconds": 43200,
+  "maximum_simultaneous_gpus": 8,
+  "maximum_allocated_gpu_seconds": 345600,
+  "models_initially": [
+    "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775"
+  ],
+  "paid_judge_calls": 0,
+  "authorization": "User asked to spend the next12 hours exploring CISPO/GRPO setups on GSM8K and Countdown, explicitly delegated a reasonable Countdown reward setup and requested fresh training data with all supplied files kept as evaluation.",
+  "source_countdown_repository": "/home/ubuntu/persistence-modeling",
+  "protected_eval_glob": "data/tasks_cd*.jsonl",
+  "generation_seeds_excluded": [
+    0,
+    1
+  ],
+  "agent_session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "machine": "home",
+  "original_directory": "/home/ubuntu/miles",
+  "standing_permissions": "This explicit exploration request covers the recorded toy experiments and their bounded GPU jobs; routine repairs and prompt validation remain authorized. No changes to previous completed experiments."
+}

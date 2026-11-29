@@ -4636,15 +4636,22 @@
       "actor": "codex",
       "summary": "Completed requested elapsed-time comparison using native measurements and verified artifacts",
       "revision": 478
+    },
+    {
+      "id": "8306c140-7336-412d-b849-f0a4bf481d92",
+      "at": "2026-11-29T08:25:08.347827Z",
+      "actor": "codex",
+      "summary": "Started user-authorized12-hour CISPO/GRPO exploration with protected Countdown eval sets",
+      "revision": 479
     }
   ],
   "projectId": "understanding",
-  "title": "Validate the RL pipeline with an exact-reward GSM8K control",
-  "endpoint": "Run the approved exact-reward GSM8K reference and conditional CISPO stages within four total eight-GPU node-hours. Supervise through final evaluation, proof checks and verified HF/W&B publication.",
-  "state": "finished",
-  "summary": "Time view near13min: reference68.8%, async69.1%;38s measurement gap, one question difference. No clear winner. All artifacts verified.",
-  "nextAction": "No required analysis work or GPU jobs remain. Existing CISPO data end after12m49s. A full51-minute matched training comparison would need a longer run.",
+  "title": "Explore CISPO and GRPO on exact-reward toy tasks",
+  "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
+  "state": "running",
+  "summary": "Claimed12-hour toy-RL exploration. Reading Countdown generator/verifier and GPU availability. Existing eval sets remain excluded from training.",
+  "nextAction": "Write the delegated experiment plan and reward protocol, generate fresh overlap-free data, qualify one-GPU runtime and launch matched loss/batch comparisons.",
   "owner": "Codex",
-  "revision": 478,
-  "updatedAt": "2026-11-29T03:59:52.606590Z"
+  "revision": 479,
+  "updatedAt": "2026-11-29T08:25:08.347827Z"
 }
