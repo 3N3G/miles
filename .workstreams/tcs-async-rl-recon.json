@@ -341,6 +341,10 @@
   ],
   "evidence": [
     {
+      "path": "experiments/tcs_async_rl/RESULTS_TOY_GSM_FIRST_SEEDS_20261129.md",
+      "label": "Six completed matched toy trials: every seed improves, uncertainty and inference variation retained"
+    },
+    {
       "path": "experiments/tcs_async_rl/GSM8K_TIME_COMPARISON.md",
       "label": "User-requested time comparison: measured checkpoints and gaps"
     },
@@ -5052,15 +5056,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-gsm-cispo-long-s1701-v1 as575181 within the eight-GPU window",
       "revision": 521
+    },
+    {
+      "id": "991aadc9-dae0-4b86-970d-b292aab5ea88",
+      "at": "2026-11-29T10:25:27.858247Z",
+      "actor": "codex",
+      "summary": "Verified all six initial matched toy trials and their native-time analysis",
+      "revision": 522
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-gsm-cispo-long-s1701-v1 as575181 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "All six initial matched GSM8K trials finalized. Mean gains: GRPO5.47pp and CISPO6.51pp. Eight bounded follow-ups are running or queued.",
+  "nextAction": "Supervise higher-rate and long-duration trials, reproducible-inference qualifications and repaired Countdown tool use. Deadline20:22:26 UTC.",
   "owner": "Codex",
-  "revision": 521,
-  "updatedAt": "2026-11-29T10:21:55.009557Z"
+  "revision": 522,
+  "updatedAt": "2026-11-29T10:25:27.858247Z"
 }

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-cispo-long-s1701-v1 as575181 within the eight-GPU window Jobs: hpcfund/575181 SUBMITTED; hpcfund/575180 SUBMITTED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): All six initial matched GSM8K trials finalized. Mean gains: GRPO5.47pp and CISPO6.51pp. Eight bounded follow-ups are running or queued. Jobs: hpcfund/575181 SUBMITTED; hpcfund/575180 SUBMITTED
+  Next: Supervise higher-rate and long-duration trials, reproducible-inference qualifications and repaired Countdown tool use. Deadline20:22:26 UTC.
 
 ## Next / blocked
 
