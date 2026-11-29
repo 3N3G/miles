@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "577012",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "576988",
       "cluster": "hpcfund",
       "status": "CANCELLED"
@@ -6041,15 +6046,22 @@
       "actor": "codex",
       "summary": "Rescheduled unstarted standardization control576988 behind repeatability checks",
       "revision": 631
+    },
+    {
+      "id": "b1cd241a-5585-41d3-bacc-472d032fcd0c",
+      "at": "2026-11-29T15:39:40.100871Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-cd-4b-det-fp32-probe-s1701-v1 as577012 within the eight-GPU window",
+      "revision": 632
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Rescheduled unstarted standardization control576988 behind repeatability checks",
-  "nextAction": "Queue two short deterministic-FP32 inference probes. Keep six main trainings running, then submit byte-identical v4 standardization controls.",
+  "summary": "Submitted planned toy trialtoy-cd-4b-det-fp32-probe-s1701-v1 as577012 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 631,
-  "updatedAt": "2026-11-29T15:39:28.845568Z"
+  "revision": 632,
+  "updatedAt": "2026-11-29T15:39:40.100871Z"
 }
