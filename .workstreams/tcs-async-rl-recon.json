@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576957",
+      "cluster": "hpcfund",
+      "status": "RUNNING"
+    },
+    {
       "id": "576924",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1114,11 +1119,6 @@
       "id": "576902",
       "cluster": "hpcfund",
       "status": "COMPLETED"
-    },
-    {
-      "id": "576957",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
     },
     {
       "id": "576796",
@@ -6138,15 +6138,22 @@
       "actor": "codex",
       "summary": "Fully finalized toy-cd-4b-solvable-grpo-s1701-v3: 25 updates and every source trace verified",
       "revision": 642
+    },
+    {
+      "id": "1cb1c804-38ad-40d1-bde8-2b6f96431fe9",
+      "at": "2026-11-29T16:35:55.719696Z",
+      "actor": "codex",
+      "summary": "Requested safe checkpoint for576957 with measured evaluation time reserved",
+      "revision": 643
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Fully finalized toy-cd-4b-solvable-grpo-s1701-v3: 25 updates and every source trace verified",
-  "nextAction": "Continue the authorized toy comparisons within the original deadline and GPU cap.",
+  "summary": "Requested safe checkpoint for576957 with measured evaluation time reserved",
+  "nextAction": "Watch final checkpoint publication, final evaluation and terminal archive.",
   "owner": "Codex",
-  "revision": 642,
-  "updatedAt": "2026-11-29T16:34:06.211559Z"
+  "revision": 643,
+  "updatedAt": "2026-11-29T16:35:55.719696Z"
 }
