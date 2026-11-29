@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): Comparing completed GSM8K runs at equal elapsed GPU time. Original results and configurations remain frozen. Jobs: hpcfund/563768 COMPLETED; hpcfund/562347 FAILED
+  Next: Build measured accuracy-versus-time curves and compare the common12m49s budget. Report checkpoint timing gaps explicitly. No new GPU job or changed training hyperparameter.
 
 ## Next / blocked
 
@@ -16,6 +17,5 @@
 
 ## Finished
 
-- [Validate the RL pipeline with an exact-reward GSM8K control](.workstreams/tcs-async-rl-recon.json): Both250-update controls complete. Reference67.2% to72.3%; async65.6% to69.1%. Both gain intervals include zero. All final artifacts verified. Jobs: hpcfund/563768 COMPLETED; hpcfund/562347 FAILED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- 1 more records in `.workstreams/`.
+- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.

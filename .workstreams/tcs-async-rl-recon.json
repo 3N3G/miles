@@ -4603,15 +4603,22 @@
       "actor": "codex",
       "summary": "Completed approved GSM8K controls and all terminal publication checks; reliable learning remains unestablished",
       "revision": 475
+    },
+    {
+      "id": "81ed81af-8aed-4c83-9645-702e9d0917d1",
+      "at": "2026-11-29T03:48:35.336972Z",
+      "actor": "codex",
+      "summary": "Comparing completed GSM8K runs at equal elapsed GPU time. Original results and configurations remain frozen.",
+      "revision": 476
     }
   ],
   "projectId": "understanding",
   "title": "Validate the RL pipeline with an exact-reward GSM8K control",
   "endpoint": "Run the approved exact-reward GSM8K reference and conditional CISPO stages within four total eight-GPU node-hours. Supervise through final evaluation, proof checks and verified HF/W&B publication.",
-  "state": "finished",
-  "summary": "Both250-update controls complete. Reference67.2% to72.3%; async65.6% to69.1%. Both gain intervals include zero. All final artifacts verified.",
-  "nextAction": "No GPU jobs or required finalization work remain. A matched-setting comparison or training-seed replication is a separate research decision.",
+  "state": "running",
+  "summary": "Comparing completed GSM8K runs at equal elapsed GPU time. Original results and configurations remain frozen.",
+  "nextAction": "Build measured accuracy-versus-time curves and compare the common12m49s budget. Report checkpoint timing gaps explicitly. No new GPU job or changed training hyperparameter.",
   "owner": "Codex",
-  "revision": 475,
-  "updatedAt": "2026-11-28T14:50:14.548042Z"
+  "revision": 476,
+  "updatedAt": "2026-11-29T03:48:35.336972Z"
 }
