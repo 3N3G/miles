@@ -1,0 +1,86 @@
+{
+  "run": "toy-gsm-overfit64-cispo-cold-reload-v1",
+  "job_id": "577077",
+  "scheduler": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:04:52",
+    "start_cluster_time": "2026-11-29T10:33:03",
+    "end_cluster_time": "2026-11-29T10:37:55"
+  },
+  "optimizer_updates": 0,
+  "evaluation_only": true,
+  "coverage": {
+    "all_source_traces_covered": true,
+    "remote_trace_files": 1,
+    "remote_trace_bytes": 163253
+  },
+  "evaluation": {
+    "optimizer_updates": 0,
+    "rollout_id": 181,
+    "answers": 64,
+    "correct": 62,
+    "accuracy": 0.96875,
+    "valid_box_fraction": 1,
+    "capped_fraction": 0,
+    "mean_response_tokens": 244.9375,
+    "responses": "evaluations/baseline.jsonl.gz",
+    "sha256": "910d520bafc27676bac6babd5b3c12907c3911a91028e3c7e1313cc98e7bd96d"
+  },
+  "wandb": {
+    "training_rows_expected": 0,
+    "reason": "No optimizer update occurred"
+  },
+  "reload": {
+    "source": {
+      "run": "toy-gsm-cispo-overfit64-s1701-v2",
+      "checkpoint_iteration": 181,
+      "expected_new_optimizer_updates": 0
+    },
+    "questions": 64,
+    "exact_matching_questions": 35,
+    "all_tokens_and_rewards_equal": false,
+    "changed_response_ids": [
+      "198",
+      "5696",
+      "1328",
+      "7252",
+      "3355",
+      "6095",
+      "226",
+      "666",
+      "447",
+      "2025",
+      "4367",
+      "746",
+      "5437",
+      "5209",
+      "5219",
+      "4783",
+      "5255",
+      "5161",
+      "3742",
+      "2012",
+      "5970",
+      "3324",
+      "194",
+      "4790",
+      "4166",
+      "4832",
+      "140",
+      "6669",
+      "2953"
+    ],
+    "changed_reward_ids": [],
+    "all_rewards_equal": true,
+    "strict_diagnostic_passed": false,
+    "published_weight_checksums_equal": true,
+    "published_weight_digest": "ec872ff3b3b26c112698574c1cd2495e7d68a56424f0aea82a70e538374d3488"
+  },
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/a6b2d69bf26ce9564c21a4b53d9af168b44d9e98",
+    "verified_files": 35,
+    "verified_bytes": 7489046,
+    "verified": true
+  }
+}
