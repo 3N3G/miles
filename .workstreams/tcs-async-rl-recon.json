@@ -1031,12 +1031,12 @@
   ],
   "jobs": [
     {
-      "id": "576749",
+      "id": "576607",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "CANCELLED"
     },
     {
-      "id": "576607",
+      "id": "576749",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -5731,15 +5731,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-gsm-cispo-triton-long-s1701-v1 as576749 within the eight-GPU window",
       "revision": 596
+    },
+    {
+      "id": "f3942d86-caa6-4005-94de-e3547fd23f89",
+      "at": "2026-11-29T13:25:41.785621Z",
+      "actor": "codex",
+      "summary": "Cancelled unstarted toy reservation576607 to prioritize Countdown within the original window",
+      "revision": 597
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-gsm-cispo-triton-long-s1701-v1 as576749 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "Cancelled unstarted toy reservation576607 to prioritize Countdown within the original window",
+  "nextAction": "Queue gated Countdown main conditions after their frozen prerequisite, with8k turns while the optional budget probe waits.",
   "owner": "Codex",
-  "revision": 596,
-  "updatedAt": "2026-11-29T13:24:02.088130Z"
+  "revision": 597,
+  "updatedAt": "2026-11-29T13:25:41.785621Z"
 }

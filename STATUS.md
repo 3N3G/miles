@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-cispo-triton-long-s1701-v1 as576749 within the eight-GPU window Jobs: hpcfund/576749 SUBMITTED; hpcfund/576607 SUBMITTED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Cancelled unstarted toy reservation576607 to prioritize Countdown within the original window Jobs: hpcfund/576607 CANCELLED; hpcfund/576749 SUBMITTED
+  Next: Queue gated Countdown main conditions after their frozen prerequisite, with8k turns while the optional budget probe waits.
 
 ## Next / blocked
 
