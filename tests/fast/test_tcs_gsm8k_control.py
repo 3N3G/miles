@@ -44,7 +44,8 @@ class GsmControlTests(unittest.TestCase):
             def archive(*args):
                 order.append('archive')
                 return 'https://example.org/immutable'
-            with patch.object(gsm8k_watch,'remote_state',return_value={'state':'RUNNING'}), \
+            with patch.object(gsm8k_watch.shutil,'disk_usage',return_value=types.SimpleNamespace(free=4*2**30)), \
+                 patch.object(gsm8k_watch,'remote_state',return_value={'state':'RUNNING'}), \
                  patch.object(gsm8k_watch,'sync_outputs',side_effect=lambda *a,**k: order.append('sync')), \
                  patch.object(gsm8k_watch,'read_native_metrics',return_value=[{'optimizer_step':0}]), \
                  patch.object(gsm8k_watch,'sync_native_wandb',side_effect=publish), \
@@ -60,7 +61,8 @@ class GsmControlTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             (root/'submission.json').write_text(json.dumps({'job_id':'1','remote_run':'/work/run'}))
-            with patch.object(gsm8k_watch,'remote_state',return_value={'state':'UNKNOWN'}), \
+            with patch.object(gsm8k_watch.shutil,'disk_usage',return_value=types.SimpleNamespace(free=4*2**30)), \
+                 patch.object(gsm8k_watch,'remote_state',return_value={'state':'UNKNOWN'}), \
                  patch.object(gsm8k_watch,'sync_outputs') as sync, \
                  patch.object(gsm8k_watch,'read_native_metrics',return_value=[]), \
                  patch.object(gsm8k_watch,'trace_paths',return_value=[]), \
@@ -72,6 +74,28 @@ class GsmControlTests(unittest.TestCase):
                     with self.assertRaisesRegex(RuntimeError,'reserve'):
                         gsm8k_watch.cycle(root)
                 sync.assert_not_called()
+
+    def test_toy_archive_precedes_publication_failure_and_releases_staging_lock(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)/'run'
+            root.mkdir()
+            (root/'approved-config.json').write_text(json.dumps({'status':'approved_toy_exploration_20261129'}))
+            (root/'submission.json').write_text(json.dumps({'job_id':'1','remote_run':'/work/run'}))
+            order = []
+            def publish(*args):
+                with (root.parent/'.toy-monitor.lock').open('a') as lock:
+                    gsm8k_watch.fcntl.flock(lock, gsm8k_watch.fcntl.LOCK_EX | gsm8k_watch.fcntl.LOCK_NB)
+                order.append('publish')
+                raise RuntimeError('remote history indexing')
+            with patch.object(gsm8k_watch.shutil,'disk_usage',return_value=types.SimpleNamespace(free=4*2**30)), \
+                 patch.object(gsm8k_watch,'remote_state',return_value={'state':'COMPLETED'}), \
+                 patch.object(gsm8k_watch,'sync_outputs',side_effect=lambda *a,**k: order.append('sync')), \
+                 patch.object(gsm8k_watch,'archive_ready',side_effect=lambda *a,**k: order.append('archive')), \
+                 patch.object(gsm8k_watch,'read_native_metrics',return_value=[{'optimizer_step':0}]), \
+                 patch.object(gsm8k_watch,'sync_native_wandb',side_effect=publish):
+                with self.assertRaisesRegex(RuntimeError,'indexing'):
+                    gsm8k_watch.cycle(root)
+            self.assertEqual(order,['archive','sync','archive','publish'])
 
     def test_bridge_cache_uses_work_storage_and_reaches_workers_without_home_or_keys(self):
         with tempfile.TemporaryDirectory() as name, patch.dict(os.environ, {}, clear=True):

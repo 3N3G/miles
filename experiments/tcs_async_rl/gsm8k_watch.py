@@ -7,6 +7,7 @@ import json
 import os
 import shutil
 import time
+from contextlib import nullcontext
 from pathlib import Path
 
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
@@ -32,22 +33,40 @@ def heartbeat(directory, phase, **values):
 def cycle(directory):
     config_path = directory / "approved-config.json"
     toy = config_path.exists() and json.loads(config_path.read_text()).get("status") == "approved_toy_exploration_20261129"
-    if toy:
-        # Concurrent toy trials share this small VM. Stage, publish and evict
-        # one bounded trace batch at a time instead of multiplying peak usage.
-        with (directory.parent / ".toy-monitor.lock").open("a") as lock:
+    return _cycle(directory, bounded=toy)
+
+
+def archive_ready(directory, *, force=False):
+    paths = trace_paths(directory)
+    if paths and (force or sum(path.stat().st_size for path in paths) >= 64 * 2**20):
+        archived = archive_chunks(directory)
+        write_json(directory / "last-incremental-archive.json", {
+            "at_utc": datetime.datetime.now(datetime.UTC).isoformat(),
+            "receipt": archived,
+            "archived_trace_files": len(read_index(directory)),
+        })
+
+
+def stage_outputs(directory, submission, *, bounded):
+    # Serialize only staging and verified eviction. A remote history-indexing
+    # delay must not retain raw traces or block other trials' observations.
+    lock_context = (directory.parent / ".toy-monitor.lock").open("a") if bounded else nullcontext()
+    with lock_context as lock:
+        if bounded:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            return _cycle(directory, bounded=True)
-    return _cycle(directory, bounded=False)
+            archive_ready(directory, force=shutil.disk_usage(directory).free < 2 * 2**30)
+        if shutil.disk_usage(directory).free < 2 * 2**30:
+            raise RuntimeError("VM reserve below2 GiB. Foreground storage diagnosis required before syncing.")
+        sync_outputs(submission["remote_run"], directory, bounded=bounded)
+        if bounded:
+            archive_ready(directory)
 
 
 def _cycle(directory, *, bounded):
     submission = json.loads((directory / "submission.json").read_text())
     scheduler = remote_state(submission["job_id"])
     heartbeat(directory, "syncing", job_id=submission["job_id"], scheduler=scheduler)
-    if shutil.disk_usage(directory).free < 2 * 2**30:
-        raise RuntimeError("VM reserve below2 GiB. Foreground storage diagnosis required before syncing.")
-    sync_outputs(submission["remote_run"], directory, bounded=bounded)
+    stage_outputs(directory, submission, bounded=bounded)
     native = read_native_metrics(directory, allow_pending=True, require_publication=True)
     evaluations = [json.loads(p.read_text()) for p in (directory / "evaluations").glob("*.json")]
     latest = max(evaluations, key=lambda point: point["optimizer_updates"]) if evaluations else None
@@ -68,16 +87,8 @@ def _cycle(directory, *, bounded):
             if receipt.get("verified_points") == len(native):
                 break
     heartbeat(directory, "archiving", wandb=receipt)
-    if sum(path.stat().st_size for path in trace_paths(directory)) >= 64 * 2**20:
-        archived = archive_chunks(directory)
-        write_json(
-            directory / "last-incremental-archive.json",
-            {
-                "at_utc": datetime.datetime.now(datetime.UTC).isoformat(),
-                "receipt": archived,
-                "archived_trace_files": len(read_index(directory)),
-            },
-        )
+    if not bounded:
+        archive_ready(directory)
     terminal = scheduler["state"] not in ACTIVE and scheduler["state"] != "UNKNOWN"
     ready = terminal and receipt.get("verified_points") == len(native)
     result = heartbeat(directory, "terminal_observed" if ready else "waiting", scheduler=scheduler, last_error_type=None, archived_trace_files=len(read_index(directory)))
