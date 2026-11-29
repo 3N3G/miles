@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-gsm-fp32head-qualification-v1: 4 updates and every source trace verified Jobs: hpcfund/576071 COMPLETED; hpcfund/575975 COMPLETED
-  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived zero-update CISPO overfit failure and prepared fresh compiler-cache repair Jobs: hpcfund/575932 FAILED; hpcfund/576071 COMPLETED
+  Next: Submit the unchanged-science retry and verify its compiled optimizer updates through completion.
 
 ## Next / blocked
 
