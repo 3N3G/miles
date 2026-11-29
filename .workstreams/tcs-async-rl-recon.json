@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "576988",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "576976",
       "cluster": "hpcfund",
       "status": "CANCELLED"
@@ -1044,11 +1049,6 @@
       "id": "577012",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
-    },
-    {
-      "id": "576988",
-      "cluster": "hpcfund",
-      "status": "CANCELLED"
     },
     {
       "id": "576544",
@@ -6079,15 +6079,22 @@
       "actor": "codex",
       "summary": "Archived zero-work cancellation576976 before replacing the standardization control",
       "revision": 635
+    },
+    {
+      "id": "2c07ac4e-c277-43c5-97e0-8947b19be9c1",
+      "at": "2026-11-29T15:56:22.628794Z",
+      "actor": "codex",
+      "summary": "Archived zero-work cancellation576988 before replacing the standardization control",
+      "revision": 636
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived zero-work cancellation576976 before replacing the standardization control",
+  "summary": "Archived zero-work cancellation576988 before replacing the standardization control",
   "nextAction": "Qualify common inference and supervise the primary Countdown matrix.",
   "owner": "Codex",
-  "revision": 635,
-  "updatedAt": "2026-11-29T15:56:21.352816Z"
+  "revision": 636,
+  "updatedAt": "2026-11-29T15:56:22.628794Z"
 }

@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived zero-work cancellation576976 before replacing the standardization control Jobs: hpcfund/576976 CANCELLED; hpcfund/577015 SUBMITTED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived zero-work cancellation576988 before replacing the standardization control Jobs: hpcfund/576988 CANCELLED; hpcfund/576976 CANCELLED
   Next: Qualify common inference and supervise the primary Countdown matrix.
 
 ## Next / blocked
