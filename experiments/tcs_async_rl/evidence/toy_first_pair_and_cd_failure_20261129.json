@@ -1,0 +1,145 @@
+{
+  "toy-gsm-grpo-s1701-v1": {
+    "job_id": "574249",
+    "scheduler_state": "COMPLETED",
+    "allocated_seconds": 1668,
+    "optimizer_updates": 149,
+    "checkpoint": {
+      "latest_iteration": 148,
+      "distcp_bytes": 6917813032,
+      "metadata_bytes": 114986,
+      "metadata_json_bytes": 63,
+      "reload_test_performed": false
+    },
+    "wandb": {
+      "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/gsm8k-reference-261129-092122-802-native",
+      "state": "finished",
+      "history_rows": 158,
+      "native_training_points": 149,
+      "wandb_training_rows": 149,
+      "native_scalars_checked": 12245,
+      "evaluation_rows": 9,
+      "evaluation_scalars_checked": 36,
+      "conflicting_coordinates": [],
+      "missing_native_scalars": [],
+      "differing_native_scalars": [],
+      "evaluation_errors": [],
+      "curated_scalars_checked": 894,
+      "curated_errors": [],
+      "unexpected_training_steps": [],
+      "passed": true
+    },
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/5bece44c306729bdf3c232159b1196518c62077e",
+      "verified_files": 198,
+      "verified_bytes": 24232956,
+      "verified": true
+    },
+    "paired": {
+      "questions": 256,
+      "before_accuracy": 0.6484375,
+      "after_accuracy": 0.71875,
+      "change": 0.0703125,
+      "wrong_to_right": 40,
+      "right_to_wrong": 22,
+      "mcnemar_two_sided_exact_p": 0.030015864349067292,
+      "paired_problem_bootstrap_95_interval": [
+        0.01171875,
+        0.12890625
+      ],
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 20261129,
+      "uncertainty_unit": "Validation questions. One training seed. Not training-seed uncertainty."
+    }
+  },
+  "toy-gsm-cispo-s1701-v1": {
+    "job_id": "574250",
+    "scheduler_state": "COMPLETED",
+    "allocated_seconds": 1663,
+    "optimizer_updates": 149,
+    "checkpoint": {
+      "latest_iteration": 148,
+      "distcp_bytes": 6917813032,
+      "metadata_bytes": 114987,
+      "metadata_json_bytes": 63,
+      "reload_test_performed": false
+    },
+    "wandb": {
+      "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/gsm8k-cispo-261129-092342-018-native",
+      "state": "finished",
+      "history_rows": 158,
+      "native_training_points": 149,
+      "wandb_training_rows": 149,
+      "native_scalars_checked": 12241,
+      "evaluation_rows": 9,
+      "evaluation_scalars_checked": 36,
+      "conflicting_coordinates": [],
+      "missing_native_scalars": [],
+      "differing_native_scalars": [],
+      "evaluation_errors": [],
+      "curated_scalars_checked": 894,
+      "curated_errors": [],
+      "unexpected_training_steps": [],
+      "passed": true
+    },
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/7d4ecf7b116b57d87e16e13f170e5e5033284bfc",
+      "verified_files": 198,
+      "verified_bytes": 24129027,
+      "verified": true
+    },
+    "paired": {
+      "questions": 256,
+      "before_accuracy": 0.6484375,
+      "after_accuracy": 0.71484375,
+      "change": 0.06640625,
+      "wrong_to_right": 39,
+      "right_to_wrong": 22,
+      "mcnemar_two_sided_exact_p": 0.03961701489849968,
+      "paired_problem_bootstrap_95_interval": [
+        0.0078125,
+        0.125
+      ],
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 20261129,
+      "uncertainty_unit": "Validation questions. One training seed. Not training-seed uncertainty."
+    }
+  },
+  "toy-cd-qualification-v3": {
+    "job_id": "574543",
+    "scheduler_state": "COMPLETED",
+    "allocated_seconds": 479,
+    "optimizer_updates": 4,
+    "checkpoint": {
+      "latest_iteration": 3,
+      "distcp_bytes": 6917813160,
+      "metadata_bytes": 114988,
+      "metadata_json_bytes": 63,
+      "reload_test_performed": false
+    },
+    "wandb": {
+      "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/countdown-reference-261129-092843-946-native",
+      "state": "finished",
+      "history_rows": 6,
+      "native_training_points": 4,
+      "wandb_training_rows": 4,
+      "native_scalars_checked": 407,
+      "evaluation_rows": 2,
+      "evaluation_scalars_checked": 36,
+      "conflicting_coordinates": [],
+      "missing_native_scalars": [],
+      "differing_native_scalars": [],
+      "evaluation_errors": [],
+      "curated_scalars_checked": 44,
+      "curated_errors": [],
+      "unexpected_training_steps": [],
+      "passed": true
+    },
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/cb3ebb5e38af4b039a1f4df7ad2495bcec0d40e5",
+      "verified_files": 46,
+      "verified_bytes": 8715270,
+      "verified": true
+    }
+  }
+}
