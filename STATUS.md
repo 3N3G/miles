@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Temporarily held own queued trial575914 so short toy diagnostics start first Jobs: hpcfund/575914 PENDING; hpcfund/575890 PENDING
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Temporarily held own queued trial575932 so short toy diagnostics start first Jobs: hpcfund/575932 PENDING; hpcfund/575914 PENDING
   Next: Release575890,575914,575932 once575975 and576071 have both started. Keep watching both long controls.
 
 ## Next / blocked
