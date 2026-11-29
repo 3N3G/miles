@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Independently verified all39 Countdown4B solves and preserved all supplied evaluation files Jobs: hpcfund/576607 SUBMITTED; hpcfund/575914 COMPLETED
-  Next: Watch four-update4B training, finish overfit/CISPO, then stage matched Countdown main conditions after the budget screen.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-cispo-triton-long-s1701-v1 as576749 within the eight-GPU window Jobs: hpcfund/576749 SUBMITTED; hpcfund/576607 SUBMITTED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
