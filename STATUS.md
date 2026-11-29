@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Cancelled unstarted toy reservation576607 to prioritize Countdown within the original window Jobs: hpcfund/576607 CANCELLED; hpcfund/576749 SUBMITTED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Cancelled unstarted toy reservation576749 to prioritize Countdown within the original window Jobs: hpcfund/576749 CANCELLED; hpcfund/576607 CANCELLED
   Next: Queue gated Countdown main conditions after their frozen prerequisite, with8k turns while the optional budget probe waits.
 
 ## Next / blocked
