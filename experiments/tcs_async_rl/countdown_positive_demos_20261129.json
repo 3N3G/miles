@@ -1,0 +1,56 @@
+{
+  "source": "Unused fresh seed100/104/108 training candidates. Both pairs excluded from optimization, fresh development and supplied protected eval sets.",
+  "overlap_with_optimized_train_dev_or_protected": false,
+  "demonstrations": [
+    {
+      "task": {
+        "id": "cd_fresh_100_74",
+        "kind": "countdown",
+        "target": "1168",
+        "n": 4,
+        "numbers": [
+          6,
+          31,
+          34,
+          51,
+          52,
+          63,
+          72,
+          80,
+          87,
+          92
+        ],
+        "band": "b0_easy",
+        "subsets": 8
+      },
+      "expression": "31 * (6 + 34) - 72",
+      "reasoning": "I choose 31, 6, 34, and 72. First, 6 + 34 = 40. Then, 31 * 40 = 1240. Finally, 1240 - 72 = 1168. These are exactly four available cards. Each intermediate value is a positive integer.",
+      "feedback": "Correct: 31 * (6 + 34) - 72 = 1168."
+    },
+    {
+      "task": {
+        "id": "cd_fresh_100_24312",
+        "kind": "countdown",
+        "target": "1232",
+        "n": 4,
+        "numbers": [
+          13,
+          15,
+          16,
+          18,
+          35,
+          49,
+          72,
+          82,
+          85,
+          96
+        ],
+        "band": "b0_easy",
+        "subsets": 10
+      },
+      "expression": "(35 - 13) * (72 - 16)",
+      "reasoning": "I choose 35, 13, 72, and 16. The differences are 35 - 13 = 22 and 72 - 16 = 56. Their product is 22 * 56 = 1232. These are exactly four available cards. Each intermediate value is a positive integer.",
+      "feedback": "Correct: (35 - 13) * (72 - 16) = 1232."
+    }
+  ]
+}

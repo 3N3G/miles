@@ -6,6 +6,7 @@ import statistics
 from pathlib import Path
 
 from experiments.tcs_async_rl.countdown_env import REWARD_SETTINGS, CountdownEpisode
+from experiments.tcs_async_rl.countdown_math import evaluate
 from experiments.tcs_async_rl.gsm8k_artifacts import duplicate_fraction, write_json, write_rows
 from experiments.tcs_async_rl.rl_artifacts import file_sha256, portable_sample
 
@@ -52,6 +53,20 @@ def summarize_rows(rows):
         "budget_exhausted_fraction": statistics.mean(r["budget_exhausted"] for r in results),
         "mean_assistant_tokens": statistics.mean(sum(row["loss_mask"]) for row in rows),
     }
+    searches = []
+    for row in rows:
+        checks, valid = [], []
+        for turn in row["metadata"]["countdown_transcript"]:
+            expression = turn["arguments"].get("expression")
+            if turn["name"] != "check" or not isinstance(expression, str) or len(expression) > 512:
+                continue
+            _, error, normalized = evaluate(expression, row["metadata"]["countdown_task"]["numbers"])
+            checks.append(normalized)
+            if error is None:
+                valid.append(normalized)
+        searches.append({"unique_checks": len(set(checks)), "unique_valid_expressions": len(set(valid)),
+                         "exact_repeated_check_fraction": (len(checks)-len(set(checks)))/len(checks) if checks else 0.0})
+    metrics.update({"mean_"+key: statistics.mean(search[key] for search in searches) for key in searches[0]})
     for band in ("b0_easy", "b1_4-7", "b2_2-3", "b3_1"):
         band_rows = [row for row in rows if row["metadata"]["countdown_task"]["band"] == band]
         if band_rows:

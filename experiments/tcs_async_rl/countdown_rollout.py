@@ -5,6 +5,8 @@ from copy import deepcopy
 
 from experiments.tcs_async_rl.countdown_env import MAX_CALLS, REWARD_SETTINGS, CountdownEpisode, parse_call
 
+MAX_TURN_TOKENS = 256
+
 
 def assistant_separator(tokenizer):
     messages = [{"role": "user", "content": "dummy"}, {"role": "assistant", "content": "dummy"}]
@@ -112,7 +114,7 @@ async def generate(input):
         if remaining <= 0:
             sample.status = Sample.Status.TRUNCATED
             break
-        sampling = {**input.sampling_params, "max_new_tokens": min(256, remaining)}
+        sampling = {**input.sampling_params, "max_new_tokens": min(MAX_TURN_TOKENS, remaining)}
         payload, halted = compute_request_payload(
             args, sample.tokens, sampling, evaluation=input.evaluation,
             kv_cache_namespace=sample.kv_cache_namespace)

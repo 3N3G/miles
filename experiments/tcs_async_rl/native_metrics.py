@@ -57,6 +57,8 @@ CURATED_METRICS = {
     "countdown/false_give_up_rate": "rollout/countdown/false_give_up_rate",
     "countdown/terminal_varied_groups": "rollout/countdown/terminal_varied_group_fraction",
     "countdown/mean_calls": "rollout/countdown/mean_tool_calls",
+    "countdown/unique_valid_expressions": "rollout/countdown/mean_unique_valid_expressions",
+    "countdown/repeated_check_fraction": "rollout/countdown/mean_exact_repeated_check_fraction",
 }
 
 
@@ -113,7 +115,8 @@ def training_log_config(directory, resolved):
             benchmark=resolved["benchmark"], arm=resolved["arm"], model=approved["model"], data=approved["data"],
             reward_definition=approved.get("reward_definition", "Native math checker: boxed numeric answer equivalence, reward0 or1. No API judge."),
             reward_settings=approved.get("reward"),
-            benchmark_settings={key: approved[key] for key in ("shared", "arms", "partitions")},
+            benchmark_settings={key: approved[key] for key in ("shared", "arms", "partitions", "generation_limits")
+                                if key in approved},
         )
     return result
 

@@ -6,8 +6,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from experiments.tcs_async_rl.countdown_env import DEMONSTRATION, CountdownEpisode, format_input, parse_call
+from experiments.tcs_async_rl.countdown_env import DEMONSTRATIONS, CountdownEpisode, format_input, parse_call
 from experiments.tcs_async_rl.countdown_math import evaluate, reach, solving_subsets
+from experiments.tcs_async_rl.countdown_artifacts import summarize_rows
 from experiments.tcs_async_rl.countdown_prepare import task_key
 from experiments.tcs_async_rl.gsm8k_artifacts import duplicate_fraction
 from experiments.tcs_async_rl.countdown_rollout import missing_separator
@@ -69,6 +70,16 @@ class CountdownTests(unittest.TestCase):
               for group,tokens in [(0,[5,20]),(0,[5,21]),(1,[5,20]),(1,[6,20])]]
         self.assertEqual(duplicate_fraction(rows),.25)
 
+    def test_repeated_search_counts_normalized_expressions_within_a_trajectory(self):
+        episode=CountdownEpisode(self.task,allow_give_up=False)
+        for expression in ['5+23+34+53','5 + 23 + 34 + 53']:
+            episode.step('check',{'expression':expression})
+        row={'reward':episode.finish(capped=True),'status':'truncated','loss_mask':[1],
+             'response_length':1,'metadata':{'countdown_task':self.task,'countdown_transcript':episode.transcript}}
+        metrics=summarize_rows([row])['metrics']
+        self.assertEqual(metrics['mean_unique_valid_expressions'],1)
+        self.assertEqual(metrics['mean_exact_repeated_check_fraction'],.5)
+
     def test_chat_boundary_is_added_once_and_native_bookkeeping_masks_it(self):
         self.assertEqual(missing_separator([7,2],eos_token_id=2,separator=[8]),[8])
         self.assertEqual(missing_separator([7,2,8],eos_token_id=2,separator=[8]),[])
@@ -111,14 +122,16 @@ class CountdownTests(unittest.TestCase):
             self.assertEqual([t['function']['name'] for t in first['tools']],
                              ['check','give_up'] if allow else ['check'])
 
-    def test_training_only_demo_teaches_recovery_and_four_number_selection(self):
-        demo=DEMONSTRATION
-        self.assertIsNotNone(evaluate(demo['invalid_expression'],demo['task']['numbers'])[1])
-        self.assertEqual(evaluate(demo['correct_expression'],demo['task']['numbers'])[:2],
-                         (int(demo['task']['target']),None))
+    def test_positive_demos_have_valid_four_card_solutions_and_brief_planning(self):
+        for demo in DEMONSTRATIONS:
+            self.assertEqual(evaluate(demo['expression'],demo['task']['numbers'])[:2],
+                             (int(demo['task']['target']),None))
+            self.assertTrue(demo['reasoning'])
+            self.assertLess(len(demo['reasoning'].split()),100)
         formatted=format_input(self.task,allow_give_up=True,split='train')
-        self.assertEqual([m['role'] for m in formatted['messages']],
-                         ['system','user','assistant','tool','assistant','tool','user'])
+        calls=[m for m in formatted['messages'] if m['role']=='assistant']
+        self.assertEqual(len(calls),len(DEMONSTRATIONS))
+        self.assertTrue(all(m['content'] and len(m['tool_calls'])==1 for m in calls))
         self.assertIn(str(self.task['target']),formatted['messages'][-1]['content'])
 
     def test_parser_canonical_dedup_and_exact_impossibility(self):

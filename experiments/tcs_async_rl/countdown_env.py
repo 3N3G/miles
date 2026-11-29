@@ -12,23 +12,23 @@ INVALID_COST = 0.01
 REWARD_SETTINGS = {"protocol": "countdown_v3_cap_cost", "success": 1.0,
                    "impossible_give_up": 0.25, "false_give_up": -1.0, "budget": -0.25,
                    "call_cost": TURN_COST, "invalid_cost": INVALID_COST, "cap_cost": 0.1}
-PROMPT_PROTOCOL = "countdown_fresh_demo_v1"
-DEMONSTRATION = json.loads(Path(__file__).with_name("countdown_demo_20261129.json").read_text())
+PROMPT_PROTOCOL = "countdown_positive_reasoning_v1"
+DEMONSTRATION_PATH = Path(__file__).with_name("countdown_positive_demos_20261129.json")
+DEMONSTRATIONS = json.loads(DEMONSTRATION_PATH.read_text())["demonstrations"]
 
 
 def demonstration_messages():
-    demo = DEMONSTRATION
-    messages = [{"role": "user", "content": (
-        "Worked example. Choose exactly FOUR of these TEN numbers. Every intermediate value must be a positive integer."
-        f"\nNumbers: {demo['task']['numbers']}\nTarget: {demo['task']['target']}")}]
-    for tag, expression, feedback in (
-        ("bad", demo["invalid_expression"], demo["invalid_feedback"]),
-        ("good", demo["correct_expression"], demo["correct_feedback"]),
-    ):
+    messages = []
+    for index, demo in enumerate(DEMONSTRATIONS):
+        identity = f"call_example_{index}"
         messages.extend([
-            {"role": "assistant", "content": "", "tool_calls": [{"id": "call_example_" + tag,
-             "type": "function", "function": {"name": "check", "arguments": {"expression": expression}}}]},
-            {"role": "tool", "name": "check", "tool_call_id": "call_example_" + tag, "content": feedback},
+            {"role": "user", "content": (
+                "Worked example. Choose exactly FOUR of these TEN numbers. "
+                "Every intermediate value must be a positive integer."
+                f"\nNumbers: {demo['task']['numbers']}\nTarget: {demo['task']['target']}")},
+            {"role": "assistant", "content": demo["reasoning"], "tool_calls": [{"id": identity,
+             "type": "function", "function": {"name": "check", "arguments": {"expression": demo["expression"]}}}]},
+            {"role": "tool", "name": "check", "tool_call_id": identity, "content": demo["feedback"]},
         ])
     return messages
 
@@ -53,14 +53,16 @@ def format_input(task, *, allow_give_up, split):
         "Use +, -, *, / and parentheses. Every intermediate result must be a positive whole number. "
         "Call check with your expression to test it. You have at most 40 tool calls. "
         "After an incorrect check, change your expression and call check again. Stop after a correct check. "
-        "Respond with exactly one tool call per turn. Do not narrate or repeat the checker's feedback. "
+        "Plan briefly in at most 100 words, then end with exactly one tool call per turn. "
+        "Name your four chosen cards and calculate the candidate before calling check. "
+        "Use the checker's reported value to plan a different expression after a failed check. "
     )
     if allow_give_up:
         instruction += "You may call give_up to end without a solution. "
     return {
         "messages": [{"role": "system", "content": (
                          "You solve arithmetic puzzles using the available tools. Checker feedback describes YOUR "
-                         "previous expression. Correct it instead of explaining the error. Use tool calls only.")},
+                         "previous expression. Choose four cards, plan briefly, then call a tool.")},
                      *demonstration_messages(),
                      {"role": "user", "content": instruction + f"\nNumbers: {task['numbers']}\nTarget: {task['target']}"}],
         "tools": tool_specs(allow_give_up), "label": str(task["target"]),

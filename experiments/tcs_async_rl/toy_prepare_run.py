@@ -8,7 +8,8 @@ import random
 import subprocess
 from pathlib import Path
 
-from experiments.tcs_async_rl.countdown_env import PROMPT_PROTOCOL, REWARD_SETTINGS, format_input
+from experiments.tcs_async_rl.countdown_env import DEMONSTRATION_PATH, MAX_CALLS, PROMPT_PROTOCOL, REWARD_SETTINGS, format_input
+from experiments.tcs_async_rl.countdown_rollout import MAX_TURN_TOKENS
 from experiments.tcs_async_rl.gsm8k_control import render_job
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
@@ -45,10 +46,12 @@ def stage(cli):
         mixed = condition != "solvable"
         allow = condition == "mixed-giveup"
         config["condition"] = condition
+        config["generation_limits"] = {"max_tool_calls": MAX_CALLS, "max_output_tokens_per_turn": MAX_TURN_TOKENS,
+                                       "trajectory_budget_counts_tool_observations": True}
         config["data"] = {"kind": "fresh_countdown", "preparation_sha256": file_sha256(source / "preparation.json"),
                           "protected_eval_used_for_training": False, "condition": condition,
                           "prompt_protocol": PROMPT_PROTOCOL,
-                          "demonstration_sha256": file_sha256(CONFIG_ROOT / "countdown_demo_20261129.json")}
+                          "demonstration_sha256": file_sha256(DEMONSTRATION_PATH)}
         config["partitions"] = {"development_source": "fresh seeds101/105", "supplied_eval_uses_before_selection": 0}
         config["reward_definition"] = (
             "Exact four-number positive-integer arithmetic verifier. " + json.dumps(REWARD_SETTINGS, sort_keys=True)
