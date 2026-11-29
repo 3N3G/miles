@@ -1,0 +1,23 @@
+{
+  "at_utc": "2026-11-29T08:55:16.952481+00:00",
+  "job_id": "574325",
+  "run": "toy-gsm-mi300-qualification-v1",
+  "source_commit": "e6153453db65b64798a12812ffa15e932e24d391",
+  "stage": "Megatron parameter initialization, torch.Tensor.normal_",
+  "exception": "torch.AcceleratorError: device kernel image is invalid (hipErrorInvalidImage)",
+  "optimizer_updates": 0,
+  "rollouts": 0,
+  "inference": 0,
+  "proposed_repair": "Compare a tiny Torch normal/matmul/backward probe under host-injected versus container-owned ROCm libraries. Do not rerun full training unless a basic kernel configuration passes.",
+  "probe_limit_seconds": 180,
+  "matched_followups_to_cancel": [
+    "574343",
+    "574344"
+  ],
+  "mi350_jobs_unchanged": [
+    "574147",
+    "574249",
+    "574250",
+    "574269"
+  ]
+}
