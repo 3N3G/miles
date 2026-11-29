@@ -242,7 +242,7 @@ def run_gpu(cli, config):
         os.environ["CUDA_VISIBLE_DEVICES"] = os.environ["HIP_VISIBLE_DEVICES"]
     forwarded = forwarded_runtime_environment(os.environ)
     backend.execute_train(train_args=shlex.join(native_argv(args)), num_gpus_per_node=physical_gpus,
-                          megatron_model_type=MODEL_TYPE,
+                          megatron_model_type=config["model"].get("megatron_model_type", MODEL_TYPE),
                           train_script=config.get("train_script", "experiments/tcs_async_rl/gsm8k_driver.py"),
                           extra_env_vars=forwarded, job_lifetime="launcher")
     write_json(cli.run_dir / "training-finished.json", {"launcher_completed": True, "run_id": run_id})

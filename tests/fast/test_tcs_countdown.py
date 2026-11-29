@@ -72,6 +72,7 @@ class CountdownTests(unittest.TestCase):
     def test_chat_boundary_is_added_once_and_native_bookkeeping_masks_it(self):
         self.assertEqual(missing_separator([7,2],eos_token_id=2,separator=[8]),[8])
         self.assertEqual(missing_separator([7,2,8],eos_token_id=2,separator=[8]),[])
+        self.assertEqual(missing_separator([7,3],eos_token_id=2,separator=[8],alternate_eos_token_ids=(3,)),[2,8])
         with self.assertRaises(ValueError):missing_separator([7],eos_token_id=2,separator=[8])
         source=Path(__file__).resolve().parents[2]/'miles/rollout/generate_utils/tool_call_utils.py'
         function=next(n for n in ast.parse(source.read_text()).body

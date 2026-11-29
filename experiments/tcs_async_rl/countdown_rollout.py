@@ -16,12 +16,17 @@ def assistant_separator(tokenizer):
     return separator
 
 
-def missing_separator(tokens, *, eos_token_id, separator):
+def missing_separator(tokens, *, eos_token_id, separator, alternate_eos_token_ids=()):
     if tokens[-1] == eos_token_id:
         return separator
     if tokens[-len(separator)-1:] == [eos_token_id, *separator]:
         return []
-    raise ValueError("Assistant stop differs from its canonical chat boundary")
+    if tokens[-1] in alternate_eos_token_ids:
+        # Preserve the emitted alternate EOS and its real log probability.
+        # The forced canonical turn boundary belongs to the masked observation.
+        return [eos_token_id, *separator]
+    raise ValueError(f"Assistant stop differs from its canonical chat boundary: suffix={tokens[-8:]}, "
+                     f"eos={eos_token_id}, alternate_eos={alternate_eos_token_ids}")
 
 
 def validate_tool_tokenization(tokenizer, example):
@@ -55,9 +60,25 @@ def validate_tool_tokenization(tokenizer, example):
         raise ValueError("Tool observations have nonzero training loss")
     if len(sample.rollout_log_probs) != sample.response_length or len(sample.loss_mask) != sample.response_length:
         raise ValueError("Tool response token bookkeeping differs")
+    alternate = tokenizer.pad_token_id
+    content = "dummy" + tokenizer.decode([alternate])
+    alternate_messages = messages + [{"role": "assistant", "content": content}]
+    canonical = encode(alternate_messages, False)
+    emitted = canonical[:-len(separator)-1]
+    if emitted[-1] != alternate:
+        raise ValueError("Alternate Qwen EOS was not preserved as assistant content")
+    n_alternate = len(emitted) - len(prompt)
+    other = Sample(tokens=emitted, response_length=n_alternate, response=tokenizer.decode(emitted[len(prompt):]),
+                   rollout_log_probs=[-1.0]*n_alternate, loss_mask=[1]*n_alternate)
+    forced = missing_separator(other.tokens, eos_token_id=tokenizer.eos_token_id, separator=separator,
+                               alternate_eos_token_ids=(alternate,))
+    update_sample_with_tool_responses(other, [reply], tokenizer=tokenizer, prefix_token_ids=forced)
+    if other.tokens != encode(alternate_messages + [reply], True) or any(other.loss_mask[n_alternate:]):
+        raise ValueError("Alternate EOS tool append differs from canonical masked tokenization")
     return {"passed": True, "assistant_tokens": n, "observation_tokens": sample.response_length - n,
             "canonical_full_conversation_equal": True, "observation_loss_mask_zero": True,
-            "real_eos_stop_simulated": True, "forced_separator_tokens": prefix}
+            "real_eos_stop_simulated": True, "forced_separator_tokens": prefix,
+            "alternate_eos_preserved_and_masked_boundary_validated": True}
 
 
 async def generate(input):
@@ -115,7 +136,8 @@ async def generate(input):
             sample.status = Sample.Status.COMPLETED
             break
         message = {"role": "tool", "name": name, "tool_call_id": f"turn{turn}", "content": feedback}
-        prefix = missing_separator(sample.tokens, eos_token_id=tokenizer.eos_token_id, separator=separator)
+        prefix = missing_separator(sample.tokens, eos_token_id=tokenizer.eos_token_id, separator=separator,
+                                   alternate_eos_token_ids=(tokenizer.pad_token_id,))
         observation = tokenize_tool_responses([message], tokenizer=input.state.tokenizer)
         appended = len(prefix) + len(observation)
         if (sample.response_length + appended > response_budget
