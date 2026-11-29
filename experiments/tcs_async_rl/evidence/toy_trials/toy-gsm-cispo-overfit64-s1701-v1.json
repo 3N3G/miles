@@ -1,0 +1,26 @@
+{
+  "run": "toy-gsm-cispo-overfit64-s1701-v1",
+  "job_id": "575932",
+  "scheduler": {
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "elapsed": "00:04:40",
+    "start_cluster_time": "2026-11-29T06:28:34",
+    "end_cluster_time": "2026-11-29T06:33:14"
+  },
+  "optimizer_updates": 0,
+  "failure_phase": "first compiled actor training step",
+  "exception": "\u001b[36m(MegatronTrainRayActor pid=3185)\u001b[0m FileNotFoundError: [Errno 2] No such file or directory: '/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x/E2VEIIAQBUD6XG65XZAZAIE5ZJY7TAYMB4RPXILL6OM6XGOQY5UQ/triton_poi_fused_log_split_sub_0.source'",
+  "baseline_correct": 40,
+  "baseline_questions": 64,
+  "source_trace_files": 2,
+  "source_traces_fully_archived": true,
+  "repair_plan": "PLAN_TOY_CISPO_CACHE_REPAIR_20261129.md",
+  "existing_shared_cache_deleted": false,
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/eff1a86b3e3f80c351eb959e0c414f3efa812525",
+    "verified_files": 34,
+    "verified_bytes": 2571443,
+    "verified": true
+  }
+}
