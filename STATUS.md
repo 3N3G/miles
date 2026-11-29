@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): All111 reservations terminal and archived. GSM optimization worked, with no established loss/reducer winner. Countdown numerical comparison remains unqualified. Actual use45.19 GPU-hours, peak7. Jobs: hpcfund/574437 CANCELLED; hpcfund/574344 CANCELLED
-  Next: Publish the final overview, sync the AMD code checkout, and finish this bounded exploration record.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -17,5 +16,6 @@
 
 ## Finished
 
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Finished toy RL: GSM8K learned, no established loss/reducer winner, Countdown inference gate failed. Used45.19 GPU-hours. All archives verified. Jobs: hpcfund/574437 CANCELLED; hpcfund/574344 CANCELLED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.
+- 1 more records in `.workstreams/`.

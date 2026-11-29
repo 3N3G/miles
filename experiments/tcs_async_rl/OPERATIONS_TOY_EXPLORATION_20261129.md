@@ -14,7 +14,7 @@ All12 reducer cold checks finalized. Fixed initial reference173/256; response GR
 
 Countdown main/std runs, numerical qualifications, checkpoint restore and audits are fully finalized. Exact4B parameter restoration passed. Original native replay changed17/64 solve verdicts. Final separate numerical qualifier failed with92/96 exact responses and one changed solve verdict. No common sampled or protected Countdown inference ran. All146 protected pairs and the official GSM test remain free of model inference. No paid judge was used.
 
-VM free space remains near1.1GiB. Source traces and duplicate logs were evicted only after immutable checksum verification. Original AMD files and HF copies remain. Checkpoints remain on AMD and were not uploaded or deleted. Used configs/plans and failed results were preserved. Final report publication and workstate completion are the only remaining administrative steps. No GPU work remains.
+VM free space remains near1.1GiB. Source traces and duplicate logs were evicted only after immutable checksum verification. Original AMD files and HF copies remain. Checkpoints remain on AMD and were not uploaded or deleted. Used configs/plans and failed results were preserved. Final reports are published and the AMD source checkout is synchronized. The bounded workstream is finished. No GPU work remains.
 
 ## Authorization and ownership
 

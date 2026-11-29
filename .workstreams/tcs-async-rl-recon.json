@@ -3,6 +3,14 @@
   "id": "tcs-async-rl-recon",
   "sources": [
     {
+      "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/c8dc5bc4b6d5e7d1845e85ff6745183621d065cd/miles/toy-exploration-result-index-v1",
+      "label": "Complete verified toy result index:111 reservations and50 auxiliary archives"
+    },
+    {
+      "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl",
+      "label": "Verified optimizer-coordinate training and evaluation metrics"
+    },
+    {
       "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/251fc8b060b2c7ada56e54492773e1724f6ebebd/miles/gsm8k-time-comparison-v1",
       "label": "Verified time-normalized curves and raw examples;9 artifacts, no new GPU jobs."
     },
@@ -340,6 +348,30 @@
     }
   ],
   "evidence": [
+    {
+      "path": "experiments/tcs_async_rl/RESULTS_TOY_EXPLORATION_20261129.md",
+      "label": "Completed toy RL exploration: short overview and all standalone results"
+    },
+    {
+      "path": "experiments/tcs_async_rl/RESULTS_TOY_GSM_REDUCERS_20261129.md",
+      "label": "Twelve-policy, three-seed reducer comparison with audited raw answers"
+    },
+    {
+      "path": "experiments/tcs_async_rl/RESULTS_TOY_GSM_DURATION_20261129.md",
+      "label": "Paired short/long saved-policy comparison and uncertainty"
+    },
+    {
+      "path": "experiments/tcs_async_rl/RESULTS_TOY_COUNTDOWN_20261129.md",
+      "label": "Eight completed Countdown runs and unresolved inference measurement"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/toy_compute_final_20261129.json",
+      "label": "Final live scheduler accounting and resource-limit verification"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/toy_result_index_20261129.json",
+      "label": "All111 submitted reservations have verified immutable readbacks"
+    },
     {
       "path": "experiments/tcs_async_rl/RESULTS_TOY_GSM_FIRST_SEEDS_20261129.md",
       "label": "Six completed matched toy trials: every seed improves, uncertainty and inference variation retained"
@@ -7099,15 +7131,22 @@
       "actor": "codex",
       "summary": "Completed every GPU job and verified all111 immutable archives; final overview ready",
       "revision": 750
+    },
+    {
+      "id": "0ecccfac-e01b-4304-b505-42d519c71de6",
+      "at": "2026-11-29T19:22:02.504912Z",
+      "actor": "codex",
+      "summary": "Finished bounded exploration after full scheduler, checkpoint, W&B and immutable-artifact verification",
+      "revision": 751
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
-  "state": "running",
-  "summary": "All111 reservations terminal and archived. GSM optimization worked, with no established loss/reducer winner. Countdown numerical comparison remains unqualified. Actual use45.19 GPU-hours, peak7.",
-  "nextAction": "Publish the final overview, sync the AMD code checkout, and finish this bounded exploration record.",
+  "state": "finished",
+  "summary": "Finished toy RL: GSM8K learned, no established loss/reducer winner, Countdown inference gate failed. Used45.19 GPU-hours. All archives verified.",
+  "nextAction": "Review the linked findings. No GPU jobs or watchers remain.",
   "owner": "Codex",
-  "revision": 750,
-  "updatedAt": "2026-11-29T19:20:39.050206Z"
+  "revision": 751,
+  "updatedAt": "2026-11-29T19:22:02.504912Z"
 }
