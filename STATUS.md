@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-4b-solvable-grpo-s1701-v2 as576795 within the eight-GPU window Jobs: hpcfund/576795 SUBMITTED; hpcfund/576749 CANCELLED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-4b-solvable-cispo-s1701-v2 as576796 within the eight-GPU window Jobs: hpcfund/576796 SUBMITTED; hpcfund/576795 SUBMITTED
   Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
