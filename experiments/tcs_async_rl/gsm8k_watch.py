@@ -2,6 +2,7 @@
 
 import argparse
 import datetime
+import fcntl
 import json
 import os
 import shutil
@@ -29,12 +30,24 @@ def heartbeat(directory, phase, **values):
 
 
 def cycle(directory):
+    config_path = directory / "approved-config.json"
+    toy = config_path.exists() and json.loads(config_path.read_text()).get("status") == "approved_toy_exploration_20261129"
+    if toy:
+        # Concurrent toy trials share this small VM. Stage, publish and evict
+        # one bounded trace batch at a time instead of multiplying peak usage.
+        with (directory.parent / ".toy-monitor.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            return _cycle(directory, bounded=True)
+    return _cycle(directory, bounded=False)
+
+
+def _cycle(directory, *, bounded):
     submission = json.loads((directory / "submission.json").read_text())
     scheduler = remote_state(submission["job_id"])
     heartbeat(directory, "syncing", job_id=submission["job_id"], scheduler=scheduler)
     if shutil.disk_usage(directory).free < 2 * 2**30:
         raise RuntimeError("VM reserve below2 GiB. Foreground storage diagnosis required before syncing.")
-    sync_outputs(submission["remote_run"], directory, bounded=False)
+    sync_outputs(submission["remote_run"], directory, bounded=bounded)
     native = read_native_metrics(directory, allow_pending=True, require_publication=True)
     evaluations = [json.loads(p.read_text()) for p in (directory / "evaluations").glob("*.json")]
     latest = max(evaluations, key=lambda point: point["optimizer_updates"]) if evaluations else None

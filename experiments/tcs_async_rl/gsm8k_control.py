@@ -60,7 +60,7 @@ def resolved_args(config, *, arm, work_dir, run_dir, run_id):
         no_load_optim=True, no_load_rng=True, save=str(run_dir / "checkpoints"), save_interval=20,
         ckpt_format="torch_dist", megatron_to_hf_mode="bridge", bf16=True,
         prompt_data=str(run_dir / "train.jsonl"),
-        eval_prompt_data=["gsm8k", str(run_dir / "validation.jsonl")],
+        eval_prompt_data=[config.get("benchmark", "gsm8k"), str(run_dir / "validation.jsonl")],
         actor_num_nodes=1, num_gpus_per_node=allocation["physical_gpus"],
         actor_num_gpus_per_node=allocation["actor_gpus"], rollout_num_gpus=allocation["rollout_gpus"],
         rollout_num_gpus_per_engine=allocation["rollout_gpus_per_engine"],
@@ -121,7 +121,7 @@ def render_job(*, repo, work_dir, run_dir, config, config_path, arm, expected_co
             "--config", str(config_path), "--arm", arm, "--work-dir", str(work_dir),
             "--run-dir", str(run_dir), "--expected-commit", expected_commit]
     return "\n".join([
-        "#!/usr/bin/python3.12", f"#SBATCH --job-name=gsm8k-{arm}",
+        "#!/usr/bin/python3.12", f"#SBATCH --job-name={config.get('benchmark', 'gsm8k')}-{arm}",
         f"#SBATCH --partition={allocation['partition']}", f"#SBATCH --account={allocation['account']}",
         f"#SBATCH --qos={allocation['qos']}", "#SBATCH --nodes=1", "#SBATCH --ntasks=1",
         f"#SBATCH --cpus-per-task={cpus_per_task}", "#SBATCH --exclusive", "#SBATCH --no-requeue",
@@ -172,7 +172,7 @@ def run_host(cli, config):
     timer.daemon = True
     timer.start()
     try:
-        _run("gsm8k-training", prefix + ["python3", "-m", "experiments.tcs_async_rl.gsm8k_control",
+        _run(config.get("benchmark", "gsm8k") + "-training", prefix + ["python3", "-m", "experiments.tcs_async_rl.gsm8k_control",
              "--phase", "gpu", "--config", str(cli.config), "--arm", cli.arm,
              "--work-dir", str(cli.work_dir), "--run-dir", str(cli.run_dir)],
              run_dir=cli.run_dir, env=_public_environment())
@@ -196,7 +196,7 @@ def run_gpu(cli, config):
         raise RuntimeError(f"Requires exactly {physical_gpus} allocated ROCm GPUs")
     if os.readlink("/proc/self/ns/pid") == namespace:
         raise RuntimeError("Ray cleanup requires our private PID namespace")
-    run_id = f"gsm8k-{cli.arm}-" + U.create_run_id()
+    run_id = f"{config.get('benchmark', 'gsm8k')}-{cli.arm}-" + U.create_run_id()
     args = resolved_args(config, arm=cli.arm, work_dir=cli.work_dir, run_dir=cli.run_dir, run_id=run_id)
     backend = U.ExecuteTrainConfig(output_dir=str(cli.run_dir), run_id=run_id).create_backend()
     backend.exec_command_cpu(shlex.join(["hf", "download", config["model"]["repo_id"], "--revision",
