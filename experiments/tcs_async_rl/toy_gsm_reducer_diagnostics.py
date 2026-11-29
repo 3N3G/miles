@@ -55,10 +55,14 @@ def health(row):
                 'rollout/fully_async/token_weighted_staleness', 'train/update_direction/surrogate_gain')
     ranges = {key: [min(point[key] for point in native if key in point),
                     max(point[key] for point in native if key in point)] for key in selected}
+    group_variation = lambda point: 1-point['rollout/zero_std/all_zero_percentage']-point['rollout/zero_std/all_one_percentage']
     return {'trial': row['trial'], 'reducer': row['reducer'], 'arm': row['arm'], 'seed': row['seed'],
             'updates': row['optimizer_updates'], 'allocated_seconds': row['allocated_seconds'],
             'window_updates': window, 'first_window': means(native[:window]),
             'last_window': means(native[-window:]), 'ranges': ranges,
+            'accepted_answers': sum(point['rollout/num_training_samples'] for point in native),
+            'first_window_varied_group_fraction': statistics.mean(map(group_variation, native[:window])),
+            'last_window_varied_group_fraction': statistics.mean(map(group_variation, native[-window:])),
             'baseline_native_accuracy': row['curve'][0]['accuracy'],
             'final_native_accuracy': row['curve'][-1]['accuracy']}
 
