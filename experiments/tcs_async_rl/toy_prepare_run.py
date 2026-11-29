@@ -31,6 +31,7 @@ def stage(cli):
         raise ValueError("Trials are immutable. Choose a new name.")
     config = copy.deepcopy(json.loads((CONFIG_ROOT / "toy_gsm8k_qualification_20261129.json").read_text()))
     config.update(benchmark=cli.benchmark, trial=cli.name, seed=cli.seed)
+    config["allocation"]["partition"] = cli.partition
     config["shared"].update(maximum_optimizer_updates=cli.updates, seeds=[cli.seed],
                             rollout_seed=cli.seed, eval_interval=cli.eval_interval, lr=cli.lr)
     config["runtime_overrides"]["save_interval"] = cli.eval_interval
@@ -107,6 +108,7 @@ if __name__ == "__main__":
     parser.add_argument("--name", required=True)
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--benchmark", choices=("gsm8k", "countdown"), default="gsm8k")
+    parser.add_argument("--partition", choices=("mi3501x", "mi3001x"), default="mi3501x")
     parser.add_argument("--condition", choices=("solvable", "mixed", "mixed-giveup"), default="solvable")
     parser.add_argument("--data-dir", type=Path)
     parser.add_argument("--tokenizer-config", type=Path)

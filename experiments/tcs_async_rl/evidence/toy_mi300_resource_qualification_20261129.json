@@ -1,0 +1,9 @@
+{
+  "at_utc": "2026-11-29T08:48:01.816759+00:00",
+  "observation": "MI350 one-GPU qualification is queued. MI3001x has one idle and one completing virtual node.",
+  "change": "Add one bounded MI300 runtime qualification with identical model/data/loss/batch settings. Keep matched scientific comparisons within a GPU type. Do not compare elapsed times across GPU types as a loss effect.",
+  "maximum_added_simultaneous_gpus": 1,
+  "maximum_added_walltime_seconds": 1800,
+  "authority": "The authorized twelve-hour exploration plan permits recorded resource repairs within eight simultaneous GPUs.",
+  "cancel_other_sessions_jobs": false
+}
