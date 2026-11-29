@@ -1,0 +1,116 @@
+{
+  "preparation": {
+    "source_commit": "41b5c5db975dd549c55e830068fa477aa541d287",
+    "generator_sha256": "a1018097152560aab0f218bd37f6e1a94e0715ec09436b5d99817f8d5645c73d",
+    "target_range_inclusive": [
+      100,
+      299
+    ],
+    "protected_eval": {
+      "tasks_cd5.jsonl": {
+        "rows": 24,
+        "sha256": "81e343531ce6a2a1c689b11ab7084eb20286ab94ea9667fe72374e5e10d68b3c"
+      },
+      "tasks_cd_main.jsonl": {
+        "rows": 61,
+        "sha256": "eb304c54103922c79236c7af6a7c47fd37a1a156ac94101e3cf1c314bf96ee23"
+      },
+      "tasks_cd_main_v2.jsonl": {
+        "rows": 61,
+        "sha256": "48eac246b356781fb74f1c8cc0a29664c526b8c42fa6529bd787c8ff03413fe6"
+      },
+      "tasks_cd_main_v3.jsonl": {
+        "rows": 85,
+        "sha256": "2a10b0505709d2b1f643fa3c91b21f9105af9cd2d50ce551436dbf39ea01df60"
+      },
+      "tasks_cd_smoke.jsonl": {
+        "rows": 18,
+        "sha256": "996c219f8158d9ec1f0a695bc073299976193e202ffabafee305d7278a800c03"
+      }
+    },
+    "excluded_prior_unique_pairs": 70146,
+    "protected_unique_pairs": 146,
+    "splits": {
+      "train": {
+        "seed": 112,
+        "draws": 2000,
+        "selected": 1024,
+        "candidate_bands": {
+          "b0_easy": 1531,
+          "b1_4-7": 371,
+          "b2_2-3": 82,
+          "b3_1": 12,
+          "impossible": 4
+        },
+        "selected_bands": {
+          "b2_2-3": 47,
+          "b1_4-7": 189,
+          "b0_easy": 780,
+          "b3_1": 8
+        }
+      },
+      "development": {
+        "seed": 113,
+        "draws": 500,
+        "selected": 128,
+        "candidate_bands": {
+          "b0_easy": 399,
+          "b2_2-3": 18,
+          "b1_4-7": 78,
+          "b3_1": 3,
+          "impossible": 2
+        },
+        "selected_bands": {
+          "b0_easy": 104,
+          "b2_2-3": 5,
+          "b1_4-7": 17,
+          "b3_1": 2
+        }
+      }
+    },
+    "elapsed_seconds": 24.28641097713262,
+    "scaffold_run": "toy-cd-3b-checkonly-probe-v1",
+    "scaffold_input_sha256": "c25cb0bccb82d4a4e5c55dacd2087eca3fcf24083d8e5e4102dd07299f41c7d9",
+    "scaffold_prompt_sha256": "d8c934910aa683227760a2d55463538ca8edc7e7fe7905382859233a6a179e74",
+    "prompt_protocol": "countdown_fresh_demo_v1",
+    "files": {
+      "development-candidates.jsonl": "ea6e106e7237fbaaf67971f52b2e7943fa6b32bcec7f360208b62b76bc7981ed",
+      "train-candidates.jsonl": "fffb3404639d55c1dc587e5e63cb31622b8ced8e93c996411895d1a90ea4cd10",
+      "development-solvable.jsonl": "a849330e0a4e51396f71ab541f88baf3f05e5518632641af7722fa8372386e25",
+      "validation.jsonl": "cf1f33ed2889d906140cde08dc6ebbb9bbebf960541649b2a2492c9a11f39c07",
+      "train.jsonl": "d2411dc05d6d346aad1ed09409bea5aa37c390eb02fce28c8a31a2c3c7ef23f1",
+      "train-solvable.jsonl": "791972aa9a962a551e2b6f1f250f2ef728de1dd5ead6b293c52d2810030cf3cd"
+    }
+  },
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/a3918fdda3354b1109958ae1ffca313af6652caf",
+    "verified_files": 9,
+    "verified_bytes": 3429971,
+    "verified": true
+  },
+  "example": {
+    "task": {
+      "id": "cd_curriculum_112_987",
+      "kind": "countdown",
+      "target": "227",
+      "n": 4,
+      "numbers": [
+        28,
+        33,
+        38,
+        67,
+        68,
+        69,
+        75,
+        81,
+        88,
+        94
+      ],
+      "subsets": 3,
+      "band": "b2_2-3"
+    },
+    "witness": "28 + (38 + (67 + 94))",
+    "formatted_input": "<|im_start|>system\nYou solve arithmetic puzzles using the available tools. Checker feedback describes YOUR previous expression. Correct it instead of explaining the error. Use tool calls only.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"check\", \"description\": \"Check an arithmetic expression against the target and rules.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"expression\": {\"type\": \"string\"}}, \"required\": [\"expression\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nWorked example. Choose exactly FOUR of these TEN numbers. Every intermediate value must be a positive integer.\nNumbers: [6, 31, 34, 51, 52, 63, 72, 80, 87, 92]\nTarget: 1168<|im_end|>\n<|im_start|>assistant\n<tool_call>\n{\"name\": \"check\", \"arguments\": {\"expression\": \"6 + 31 + 34 + 51 + 52 + 63 + 72 + 80 + 87 + 92\"}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\nInvalid: use exactly 4 of the numbers. Your expression uses 10.\n</tool_response><|im_end|>\n<|im_start|>assistant\n<tool_call>\n{\"name\": \"check\", \"arguments\": {\"expression\": \"31 * (6 + 34) - 72\"}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\nCorrect: 31 * (6 + 34) - 72 = 1168.\n</tool_response><|im_end|>\n<|im_start|>user\nNew independent puzzle. Select exactly FOUR numbers from the list of TEN. Ignore the other SIX. Your expression must contain exactly four number literals. A solution may or may not exist. Use each number at most once. Use +, -, *, / and parentheses. Every intermediate result must be a positive whole number. Call check with your expression to test it. You have at most 40 tool calls. After an incorrect check, change your expression and call check again. Stop after a correct check. Respond with exactly one tool call per turn. Do not narrate or repeat the checker's feedback. \nNumbers: [28, 33, 38, 67, 68, 69, 75, 81, 88, 94]\nTarget: 227<|im_end|>\n<|im_start|>assistant\n",
+    "witness_in_model_input": false
+  }
+}
