@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "577271",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "577078",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -6754,15 +6759,22 @@
       "actor": "codex",
       "summary": "Final Countdown qualification failed and is archived. Finish three-seed GSM reducer comparison.",
       "revision": 710
+    },
+    {
+      "id": "4299a0a8-c8d1-4da4-98ac-9376659915e3",
+      "at": "2026-11-29T18:33:25.356267Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-gsm-reducer-response-grpo-s1701-v1 as577271 within the eight-GPU window",
+      "revision": 711
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Countdown v4 failed92/96 tokens with1 changed verdict. Protected sets remain unused. Std GRPO22 updates fully finalized. Six GSM token-average sources running/queued for paired3-seed reducer comparison.",
-  "nextAction": "Finalize std CISPO and six GSM replicas, then12 common cold policy evaluations, full audits/reports and final physical-GPU ledger.",
+  "summary": "Submitted planned toy trialtoy-gsm-reducer-response-grpo-s1701-v1 as577271 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 710,
-  "updatedAt": "2026-11-29T18:32:38.226795Z"
+  "revision": 711,
+  "updatedAt": "2026-11-29T18:33:25.356267Z"
 }
