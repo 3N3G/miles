@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "577181",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "577161",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -6529,15 +6534,22 @@
       "actor": "codex",
       "summary": "Common GSM numerical reference passed256/256 token sequences and every correctness verdict",
       "revision": 685
+    },
+    {
+      "id": "922d60fe-4614-484e-8ac6-c45844702489",
+      "at": "2026-11-29T17:48:00.895149Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-gsm-reference2-grpo-s1703-v1 as577181 within the eight-GPU window",
+      "revision": 686
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Common GSM numerical reference passed256/256 token sequences and every correctness verdict",
-  "nextAction": "Finish learned-policy common reference checks and4B numerical qualification. Protected Countdown remains unused.",
+  "summary": "Submitted planned toy trialtoy-gsm-reference2-grpo-s1703-v1 as577181 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 685,
-  "updatedAt": "2026-11-29T17:45:30.807923Z"
+  "revision": 686,
+  "updatedAt": "2026-11-29T17:48:00.895149Z"
 }
