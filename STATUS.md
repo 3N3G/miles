@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Reclaimed251449690 VM bytes from25 verified completed log copies; AMD and HF originals retained Jobs: hpcfund/576544 SUBMITTED; hpcfund/576543 SUBMITTED
-  Next: Continue bounded monitoring of the replicated toy runs.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-gsm-cispo-kl1e2-s1701-v1: 126 updates and every source trace verified Jobs: hpcfund/575890 COMPLETED; hpcfund/576544 SUBMITTED
+  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
 
 ## Next / blocked
 
