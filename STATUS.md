@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived zero-work cancellation576988 before replacing the standardization control Jobs: hpcfund/576988 CANCELLED; hpcfund/576976 CANCELLED
-  Next: Qualify common inference and supervise the primary Countdown matrix.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified768 Countdown training trajectories and451 real model solves; common evaluation probes remain queued Jobs: hpcfund/576988 CANCELLED; hpcfund/576976 CANCELLED
+  Next: Watch the six main jobs, then qualify repeatable measurement and cold-check saved policies.
 
 ## Next / blocked
 

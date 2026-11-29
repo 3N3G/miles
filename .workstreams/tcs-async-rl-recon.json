@@ -6086,15 +6086,22 @@
       "actor": "codex",
       "summary": "Archived zero-work cancellation576988 before replacing the standardization control",
       "revision": 636
+    },
+    {
+      "id": "39229b6f-8112-436f-bccc-4fa4d6d4e36a",
+      "at": "2026-11-29T16:03:21.494737Z",
+      "actor": "codex",
+      "summary": "Verified768 Countdown training trajectories and451 real model solves; common evaluation probes remain queued",
+      "revision": 637
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived zero-work cancellation576988 before replacing the standardization control",
-  "nextAction": "Qualify common inference and supervise the primary Countdown matrix.",
+  "summary": "Verified768 Countdown training trajectories and451 real model solves; common evaluation probes remain queued",
+  "nextAction": "Watch the six main jobs, then qualify repeatable measurement and cold-check saved policies.",
   "owner": "Codex",
-  "revision": 636,
-  "updatedAt": "2026-11-29T15:56:22.628794Z"
+  "revision": 637,
+  "updatedAt": "2026-11-29T16:03:21.494737Z"
 }
