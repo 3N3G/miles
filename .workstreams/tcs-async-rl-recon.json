@@ -1027,6 +1027,11 @@
   ],
   "jobs": [
     {
+      "id": "574325",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "574269",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -4691,15 +4696,22 @@
       "actor": "codex",
       "summary": "Countdown GPU qualification574269 queued; fresh3200/512 splits pass exact reward and overlap audits",
       "revision": 483
+    },
+    {
+      "id": "13049105-9633-490e-9642-1dc04ca99cc8",
+      "at": "2026-11-29T08:49:20.612204Z",
+      "actor": "codex",
+      "summary": "MI300 qualification574325 submitted; fresh Countdown data archived with all15 files verified",
+      "revision": 484
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Countdown GPU qualification574269 queued; fresh3200/512 splits pass exact reward and overlap audits",
-  "nextAction": "Qualify an available MI300 GPU to reduce queue delay, preserving matched comparisons within each GPU type.",
+  "summary": "MI300 qualification574325 submitted; fresh Countdown data archived with all15 files verified",
+  "nextAction": "Inspect MI300 startup and one-GPU weight publication, then launch matched training on qualified resources.",
   "owner": "Codex",
-  "revision": 483,
-  "updatedAt": "2026-11-29T08:47:27.849164Z"
+  "revision": 484,
+  "updatedAt": "2026-11-29T08:49:20.612204Z"
 }

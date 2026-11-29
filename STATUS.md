@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Countdown GPU qualification574269 queued; fresh3200/512 splits pass exact reward and overlap audits Jobs: hpcfund/574269 SUBMITTED; hpcfund/574250 SUBMITTED
-  Next: Qualify an available MI300 GPU to reduce queue delay, preserving matched comparisons within each GPU type.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): MI300 qualification574325 submitted; fresh Countdown data archived with all15 files verified Jobs: hpcfund/574325 SUBMITTED; hpcfund/574269 SUBMITTED
+  Next: Inspect MI300 startup and one-GPU weight publication, then launch matched training on qualified resources.
 
 ## Next / blocked
 
