@@ -24,7 +24,7 @@ def paired_change(before, after, *, seed=20261129, resamples=10000):
             'after_mean': statistics.mean(after.values()), 'change': statistics.mean(gains),
             'paired_question_bootstrap_95_interval': [boot[int(.025*resamples)], boot[int(.975*resamples)]],
             'bootstrap_seed': seed, 'resamples': resamples,
-            'uncertainty_unit': 'Original questions, each with four sampled answers. No training-seed uncertainty.'}
+            'uncertainty_unit': 'Original questions with averaged sampled answers. No training-seed uncertainty.'}
 
 
 def summarize(directory):
@@ -52,8 +52,9 @@ def summarize(directory):
         grouped[meta['evaluation_question_id']].append((meta, outcomes[str(meta['source_row'])]))
     questions = {}
     for question, values in grouped.items():
-        if (len(values) != protocol['replicas'] or {meta['stochastic_replica'] for meta, _ in values} != set(range(4))
-                or len({meta['evaluation_sampling_seed'] for meta, _ in values}) != 4):
+        if (len(values) != protocol['replicas']
+                or {meta['stochastic_replica'] for meta, _ in values} != set(range(protocol['replicas']))
+                or len({meta['evaluation_sampling_seed'] for meta, _ in values}) != protocol['replicas']):
             raise ValueError('Missing, duplicated or identically seeded replicas')
         task = values[0][0]['countdown_task']
         if any(meta['countdown_task'] != task for meta, _ in values):
@@ -81,7 +82,7 @@ def summarize(directory):
         training_seconds = allocation_clock(frozen['scheduler'], 'America/Chicago')[2]
     cohort = protocol.get('evaluation_set', 'development')
     return {'run': directory.name, 'source_policy': protocol['source_policy'], 'evaluation_set': cohort,
-            'baseline_key': f"set={cohort};profile={profile};giveup={next(iter(allow))};fp32={fp32};backend={backend};det={deterministic}",
+            'baseline_key': f"set={cohort};replicas={protocol['replicas']};profile={profile};giveup={next(iter(allow))};fp32={fp32};backend={backend};det={deterministic}",
             'source_training_seconds': training_seconds, 'questions': questions,
             'answers': len(inputs), 'unique_questions': len(questions), 'replicas': protocol['replicas'],
             'screen_allocated_seconds': allocation_clock(final['scheduler'], 'America/Chicago')[2],

@@ -32,7 +32,7 @@ def replicated_validation(rows, replicas=4):
 
 
 def prepare(name, source_run, *, initial=False, profile='native', qualification=DEFAULT_QUALIFICATION,
-            protected_selection=None):
+            protected_selection=None, replicas=2):
     source = RUNS / source_run
     config = json.loads((source / 'approved-config.json').read_text())
     assert config['benchmark'] == 'countdown'
@@ -61,7 +61,7 @@ def prepare(name, source_run, *, initial=False, profile='native', qualification=
         config['evaluation_source'] = {
             'run': source_run, 'checkpoint_iteration': final['optimizer_updates']-1,
             'expected_new_optimizer_updates': 0, 'comparison': 'weights_only',
-            'reason': 'Predeclared stochastic validation uses128 unique questions with four independent answers each.'}
+            'reason': 'Predeclared stochastic validation uses fixed original questions and independently seeded replicas.'}
         config['runtime_overrides'].update(load=submission['remote_run']+'/checkpoints',
                                             finetune=False, reset_rollout_state=True)
         config['model']['fresh_initialization_per_arm'] = False
@@ -75,25 +75,27 @@ def prepare(name, source_run, *, initial=False, profile='native', qualification=
                             eval_temperature=1.0, eval_top_k=-1, eval_top_p=1.0, n_samples_per_eval_prompt=1)
     config['runtime_overrides']['save_interval']=1
     solvable = sum(row['metadata']['countdown_task']['subsets'] > 0 for row in rows)
-    config['partitions'].update(development_rows=4*len(rows), unique_development_questions=len(rows),
+    if replicas not in (2, 4):
+        raise ValueError('Use the recorded two-answer protocol or its preserved four-answer version')
+    config['partitions'].update(development_rows=replicas*len(rows), unique_development_questions=len(rows),
                                 unique_solvable_questions=solvable, unique_impossible_questions=len(rows)-solvable,
-                                independent_answers_per_question=4)
+                                independent_answers_per_question=replicas)
     config['stochastic_validation']={'source_policy': 'initial_hf' if initial else source_run,
-                                     'input_source': common.name if protected is None else 'original_protected_union', 'replicas': 4,
+                                     'input_source': common.name if protected is None else 'original_protected_union', 'replicas': replicas,
                                      'profile': profile, 'qualification': proof,
                                      'evaluation_set': 'development' if protected is None else 'protected',
                                      'bootstrap_unit': 'Original question IDs, restricted to solvable questions for solve rate'}
     if protected is not None:
         config['stochastic_validation']['protected_provenance'] = protected
         config['partitions'].pop('development_rows_per_band', None)
-        config['partitions'].update(evaluation_split='protected', impossible_development_rows=4*(len(rows)-solvable))
+        config['partitions'].update(evaluation_split='protected', impossible_development_rows=replicas*(len(rows)-solvable))
     if profile == 'det-fp32':
         apply_profile(config, COUNTDOWN_COMMON_PROFILE)
     directory.mkdir()
     os.link(source/'train.jsonl', directory/'train.jsonl')
     # GPU preflight formats the first training row, even in an evaluation-only job.
     os.link(source/'expected-prompt.txt', directory/'expected-prompt.txt')
-    (directory/'validation.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in replicated_validation(rows)))
+    (directory/'validation.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in replicated_validation(rows, replicas)))
     write_json(config_path,config)
     (directory/'approved-config.json').write_bytes(config_path.read_bytes())
     write_json(directory/'input-provenance.json',{
@@ -112,6 +114,7 @@ if __name__=='__main__':
     parser.add_argument('--profile',choices=('native','det-fp32'),default='det-fp32')
     parser.add_argument('--qualification',default=DEFAULT_QUALIFICATION)
     parser.add_argument('--protected-selection',type=Path)
+    parser.add_argument('--replicas',type=int,choices=(2,4),default=2)
     args=parser.parse_args()
     prepare(args.name,args.source_run,initial=args.initial,profile=args.profile,qualification=args.qualification,
-            protected_selection=args.protected_selection)
+            protected_selection=args.protected_selection,replicas=args.replicas)
