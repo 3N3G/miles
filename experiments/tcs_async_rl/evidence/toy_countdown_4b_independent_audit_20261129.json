@@ -1,0 +1,13 @@
+{
+  "status": "INDEPENDENT_AUDIT_VERIFIED",
+  "run": "toy-countdown-4b-validation-audit-v1",
+  "answers": 64,
+  "solves": 39,
+  "independent_arithmetic_and_model_action_passed": true,
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/b7ec94af9174554cfd38f2cf5030663f549564ac",
+    "verified_files": 3,
+    "verified_bytes": 444936,
+    "verified": true
+  }
+}
