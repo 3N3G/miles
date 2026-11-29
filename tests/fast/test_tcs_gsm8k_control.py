@@ -15,7 +15,7 @@ from experiments.tcs_async_rl.gsm8k_control import (
     CONFIG, configure_bridge_cache, forwarded_runtime_environment, render_job, resolved_args,
     validate_derived_arguments,
 )
-from experiments.tcs_async_rl.rl_smoke import native_argv
+from experiments.tcs_async_rl.rl_smoke import initial_optimizer_updates, native_argv
 from experiments.tcs_async_rl.gsm8k_wandb import acknowledge_evaluations, publish_evaluations
 from experiments.tcs_async_rl.native_metrics import read_native_metrics
 from experiments.tcs_async_rl.gsm8k_results import analyze, paired_accuracy
@@ -35,6 +35,23 @@ class GsmControlTests(unittest.TestCase):
                 (root/'events/actor.jsonl').write_text(json.dumps(
                     {'type':'metric','rollout_id':0,'metrics':{'train/pg_loss':.1}})+'\n')
                 with self.assertRaisesRegex(ValueError,'optimizer metric'):
+                    verify_zero_updates(root)
+
+    def test_reload_probe_excludes_only_events_predating_submission_and_source_boundary(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);(root/'events').mkdir()
+            config={'evaluation_only':True,'evaluation_source':{'checkpoint_iteration':3}}
+            self.assertEqual(initial_optimizer_updates(config),4)
+            (root/'approved-config.json').write_text(json.dumps(config))
+            (root/'submission.json').write_text(json.dumps({'submitted_at_utc':'2026-11-29T11:00:00+00:00'}))
+            (root/'control-complete.json').write_text(json.dumps(
+                {'completed':True,'evaluation_only':True,'optimizer_updates':0,'uninformative':False}))
+            event={'type':'metric','rollout_id':3,'timestamp':'2026-11-29T10:00:00Z','metrics':{'train/pg_loss':.1}}
+            path=root/'events/actor.jsonl';path.write_text(json.dumps(event)+'\n')
+            with patch('experiments.tcs_async_rl.toy_finalize_inference.read_native_metrics',return_value=[]):
+                verify_zero_updates(root)
+                event['timestamp']='2026-11-29T11:01:00Z';path.write_text(json.dumps(event)+'\n')
+                with self.assertRaisesRegex(ValueError,'new native optimizer'):
                     verify_zero_updates(root)
 
     def test_toy_finalization_requires_checkpoint_boundary_and_all_source_traces(self):

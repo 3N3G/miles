@@ -1,6 +1,7 @@
 """Verify zero-update toy probes, including actual checkpoint reload comparisons."""
 
 import argparse
+import datetime
 import gzip
 import hashlib
 import json
@@ -14,6 +15,7 @@ from experiments.tcs_async_rl.native_metrics import read_native_metrics
 from experiments.tcs_async_rl.rl_archive import archive_snapshot, read_index
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
 from experiments.tcs_async_rl.rl_job_state import record
+from experiments.tcs_async_rl.rl_smoke import initial_optimizer_updates
 from experiments.tcs_async_rl.watch_group import remote_state
 
 
@@ -22,12 +24,21 @@ def verify_zero_updates(directory):
     if (not complete.get("completed") or not complete.get("evaluation_only")
             or complete["optimizer_updates"] != 0 or complete["uninformative"]):
         raise ValueError("Require an explicitly completed zero-update evaluation")
+    config_path = directory / "approved-config.json"
+    config = json.loads(config_path.read_text()) if config_path.exists() else {}
+    initial = initial_optimizer_updates(config)
+    submission = json.loads((directory / "submission.json").read_text()) if initial else None
+    submitted = datetime.datetime.fromisoformat(submission["submitted_at_utc"]) if submission else None
     for path in (directory / "events").glob("*.jsonl"):
         with path.open() as stream:
             for line in stream:
                 row = json.loads(line)
                 if row.get("type") == "metric" and "train/pg_loss" in row.get("metrics", {}):
-                    raise ValueError("Inference-only job contains a native optimizer metric")
+                    stamp = datetime.datetime.fromisoformat(row["timestamp"]) if row.get("timestamp") else None
+                    inherited = (initial and isinstance(row.get("rollout_id"), int)
+                                 and row["rollout_id"] < initial and stamp is not None and stamp < submitted)
+                    if not inherited:
+                        raise ValueError("Inference-only job contains a new native optimizer metric")
     if read_native_metrics(directory, allow_pending=True, require_publication=True):
         raise ValueError("Inference-only job contains published optimizer updates")
 
@@ -62,7 +73,10 @@ def read_trace(directory, name):
 def checksum_events(directory):
     with (directory / "events/main.jsonl").open() as stream:
         rows = [json.loads(line) for line in stream]
-    return [row for row in rows if row["type"] == "inference_engine_weight_checksum"]
+    submission = json.loads((directory / "submission.json").read_text())
+    submitted = datetime.datetime.fromisoformat(submission["submitted_at_utc"])
+    return [row for row in rows if row["type"] == "inference_engine_weight_checksum"
+            and datetime.datetime.fromisoformat(row["timestamp"]) >= submitted]
 
 
 def audit_countdown(directory):

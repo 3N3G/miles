@@ -67,6 +67,8 @@ def validate_group_gate(grades, expected_samples, *, expected_sampling=None, pol
 
 
 def initial_optimizer_updates(config):
+    if config.get("evaluation_only") and config.get("evaluation_source"):
+        return config["evaluation_source"]["checkpoint_iteration"] + 1
     return config["resume"]["iteration"] + 1 if config.get("resume") else 0
 
 
