@@ -5,7 +5,7 @@
   "verified_files": 5726,
   "bytes": 142189540,
   "free_bytes_before": 2245189632,
-  "free_bytes_after": 2507083776,
+  "free_bytes_after": 2634313728,
   "open_selected_files": 0,
   "full_manifest_sha256": "457af1e930cf03cd73cb32c5c79eac2f0f4548109276c3684d50f200ec36a4af",
   "gsm_trace_copies": [
@@ -21,5 +21,16 @@
       "files": 250,
       "bytes": 64853716
     }
-  ]
+  ],
+  "additional_completed_cache": {
+    "at_utc": "2026-11-29T09:24:52.118981+00:00",
+    "repo": "3N3G/internalization-runs",
+    "revision": "73e62addad995d29a06cf83f857df95fcc358285",
+    "verified_files": 8384,
+    "unverified_preserved": 4,
+    "bytes": 248868331,
+    "free_bytes_before": 2367799296,
+    "free_bytes_after": 2634313728,
+    "preserved": "All score ledgers and summaries. Selected only completed-run raw provider orders and old GSM8K events/evaluation traces."
+  }
 }

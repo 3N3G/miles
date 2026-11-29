@@ -1,0 +1,70 @@
+{
+  "purpose": "Software qualification, not a learning comparison",
+  "runtime_qualified": true,
+  "learning_established": false,
+  "optimizer_updates": 4,
+  "consumed_answers": 1024,
+  "varied_groups": 97,
+  "groups": 128,
+  "direction_checks": [
+    0.0004106426923478068,
+    0.00019678024363045665
+  ],
+  "max_observed_weight_age": 2,
+  "baseline_correct": 169,
+  "final_correct": 167,
+  "paired_descriptive_only": {
+    "questions": 256,
+    "before_accuracy": 0.66015625,
+    "after_accuracy": 0.65234375,
+    "change": -0.0078125,
+    "wrong_to_right": 9,
+    "right_to_wrong": 11,
+    "mcnemar_two_sided_exact_p": 0.8238029479980469,
+    "paired_problem_bootstrap_95_interval": [
+      -0.04296875,
+      0.02734375
+    ],
+    "bootstrap_samples": 10000,
+    "bootstrap_seed": 20261129,
+    "uncertainty_unit": "Validation questions. One training seed. Not training-seed uncertainty."
+  },
+  "legacy_control_results_note": "Its gate requires a positive accuracy gain. It is not the software qualification gate. No hypothesis test is claimed from four updates.",
+  "hf_archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/93901cf2a8f8074b4606ac1868c2c91f27c973f6",
+    "files": 48,
+    "bytes": 14994069,
+    "verified": true
+  },
+  "wandb": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/gsm8k-reference-261129-090507-732-native",
+    "state": "finished",
+    "history_rows": 6,
+    "native_training_points": 4,
+    "wandb_training_rows": 4,
+    "native_scalars_checked": 343,
+    "evaluation_rows": 2,
+    "evaluation_scalars_checked": 8,
+    "conflicting_coordinates": [],
+    "missing_native_scalars": [],
+    "differing_native_scalars": [],
+    "evaluation_errors": [],
+    "curated_scalars_checked": 24,
+    "curated_errors": [],
+    "unexpected_training_steps": [],
+    "passed": true
+  },
+  "checkpoint": {
+    "scheduler_state": "COMPLETED",
+    "allocated_seconds": 619,
+    "optimizer_updates": 4,
+    "latest_checkpoint_iteration": 3,
+    "checkpoint_root_bytes": 6920651404,
+    "distcp_file_bytes": 6917813096,
+    "metadata_bytes": 114989,
+    "metadata_json_bytes": 63,
+    "checkpoint_reload_test_performed": false,
+    "weight_publications_verified": 4,
+    "source": "One live scheduler query, native events, completed driver marker and filesystem metadata inspection."
+  }
+}
