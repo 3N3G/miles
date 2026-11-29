@@ -1,14 +1,17 @@
 import ast
 import json
 import types
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from experiments.tcs_async_rl.countdown_env import CountdownEpisode, format_input, parse_call
 from experiments.tcs_async_rl.countdown_math import evaluate, reach, solving_subsets
 from experiments.tcs_async_rl.countdown_prepare import task_key
 from experiments.tcs_async_rl.gsm8k_artifacts import duplicate_fraction
 from experiments.tcs_async_rl.countdown_rollout import missing_separator
+from experiments.tcs_async_rl import toy_submit
 
 
 class CountdownTests(unittest.TestCase):
@@ -87,6 +90,15 @@ class CountdownTests(unittest.TestCase):
         self.assertEqual(sample.loss_mask,[1,0,0])
         self.assertEqual(sample.rollout_log_probs,[-.2,0,0])
         self.assertEqual(observed,[('forced',[8,9]),('padding',2)])
+
+    def test_gpu_reservations_count_live_own_trials_and_exclude_other_sessions(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name)
+            for trial,session,job in [('toy-a','ours','1'),('toy-b','ours','2'),('toy-c','other','3')]:
+                p=root/trial;p.mkdir();(p/'submission.json').write_text(json.dumps(
+                    {'session_uuid':session,'job_id':job,'physical_gpus':1}))
+            with patch.object(toy_submit,'RUNS',root),patch.object(toy_submit,'remote',return_value='1|RUNNING\n2|PENDING\n3|RUNNING\n999|RUNNING\n'):
+                self.assertEqual(toy_submit.reserved_gpus('ours'),2)
 
     def test_tools_and_labels_do_not_leak_hidden_solvability(self):
         for allow in (False,True):

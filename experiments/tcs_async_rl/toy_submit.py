@@ -13,7 +13,6 @@ from types import SimpleNamespace
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.rl_job_state import record
 from experiments.tcs_async_rl.toy_prepare_run import finalize
-from experiments.tcs_async_rl.watch_group import ACTIVE
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = Path('/home/ubuntu/.cache/miles/tcs-async-rl/runs')
@@ -35,19 +34,20 @@ def reserved_gpus(session_uuid):
             jobs[value['job_id']] = gpus
     if not jobs:
         return 0
-    output = remote(['sacct', '-X', '-j', ','.join(jobs), '--noheader', '--parsable2',
-                     '--format=JobID,State'])
-    return sum(jobs[parts[0]] for line in output.splitlines() if (parts := line.split('|'))[0] in jobs
-               and parts[1].split()[0] in ACTIVE)
+    # Query the live controller, because accounting can lag a fresh submission.
+    output = remote(['squeue', '-u', 'geney', '--noheader', '--format=%i|%T'])
+    return sum(jobs[parts[0]] for line in output.splitlines() if (parts := line.split('|'))[0] in jobs)
 
 
 def submit(name, *, arm, seconds, dependency):
     if not re.fullmatch(r'toy-[a-z0-9-]+', name):
         raise ValueError('Use a declared toy trial name')
     authorization = json.loads((ROOT/'experiments/tcs_async_rl/toy_exploration_20261129.authorization.json').read_text())
+    config=json.loads((RUNS/name/'approved-config.json').read_text())
     remaining = (datetime.datetime.fromisoformat(authorization['deadline_utc'])
                  - datetime.datetime.now(datetime.UTC)).total_seconds()
-    if seconds > remaining or reserved_gpus(authorization['agent_session_uuid']) >= authorization['maximum_simultaneous_gpus']:
+    if (seconds > remaining or reserved_gpus(authorization['agent_session_uuid'])
+            + config['allocation']['physical_gpus'] > authorization['maximum_simultaneous_gpus']):
         raise RuntimeError('Trial exceeds the remaining wall-clock window or reserved GPU cap')
     directory = RUNS/name
     if (directory/'submission.json').exists() and json.loads((directory/'submission.json').read_text()).get('job_id'):
@@ -60,7 +60,7 @@ def submit(name, *, arm, seconds, dependency):
             str(checkout),submission['source_commit']])
     remote(['mkdir',str(target)])
     subprocess.run(['rsync','-a',str(directory)+'/',f'amd:{target}/'],check=True,timeout=60)
-    command = ['sbatch','--parsable']
+    command = ['sbatch','--parsable',f"--comment=toy:{name}:{authorization['agent_session_uuid']}"]
     if dependency:
         if not re.fullmatch(r'afterok:\d+(?::\d+)*',dependency):
             raise ValueError('Only recorded successful-parent dependencies are supported')
@@ -72,7 +72,6 @@ def submit(name, *, arm, seconds, dependency):
         raise RuntimeError('Submission did not return one numeric Slurm job ID')
     submission.update(job_id=job[1],submitted_at_utc=datetime.datetime.now(datetime.UTC).isoformat(),dependency=dependency)
     write_json(directory/'submission.json',submission)
-    config=json.loads((directory/'approved-config.json').read_text())
     record(ROOT,{'job_id':job[1],'status':'SUBMITTED','run':name,'source_commit':submission['source_commit'],
                  'physical_gpus':config['allocation']['physical_gpus'],'walltime_seconds':seconds,
                  'seed':config['seed'],'benchmark':config['benchmark'],'arm':arm,'dependency':dependency},
