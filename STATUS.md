@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fully finalized toy-gsm-cispo-tokenmean-s1702-v1: 139 updates and every source trace verified Jobs: hpcfund/577245 COMPLETED; hpcfund/577294 SUBMITTED
-  Next: Continue the authorized toy comparisons within the original deadline and GPU cap.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-gsm-reducer-response-grpo-s1703-v1 as577295 within the eight-GPU window Jobs: hpcfund/577295 SUBMITTED; hpcfund/577245 COMPLETED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
