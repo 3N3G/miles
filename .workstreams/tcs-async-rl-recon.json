@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "577158",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
       "id": "577159",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1124,11 +1129,6 @@
       "id": "576957",
       "cluster": "hpcfund",
       "status": "COMPLETED"
-    },
-    {
-      "id": "577158",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
     },
     {
       "id": "577103",
@@ -6574,15 +6574,22 @@
       "actor": "codex",
       "summary": "Archived toy-cd-4b-det-fp32-probe-s1702-v3: zero new updates. Every source inference trace archived",
       "revision": 690
+    },
+    {
+      "id": "7ec64839-6a5e-4e12-ab7b-8e8031b16c34",
+      "at": "2026-11-29T17:52:38.778096Z",
+      "actor": "codex",
+      "summary": "Archived toy-cd-4b-det-fp32-probe-s1701-v3: zero new updates. Every source inference trace archived",
+      "revision": 691
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived toy-cd-4b-det-fp32-probe-s1702-v3: zero new updates. Every source inference trace archived",
+  "summary": "Archived toy-cd-4b-det-fp32-probe-s1701-v3: zero new updates. Every source inference trace archived",
   "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
   "owner": "Codex",
-  "revision": 690,
-  "updatedAt": "2026-11-29T17:51:31.894598Z"
+  "revision": 691,
+  "updatedAt": "2026-11-29T17:52:38.778096Z"
 }

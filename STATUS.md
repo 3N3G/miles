@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-4b-det-fp32-probe-s1702-v3: zero new updates. Every source inference trace archived Jobs: hpcfund/577159 COMPLETED; hpcfund/577163 COMPLETED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-4b-det-fp32-probe-s1701-v3: zero new updates. Every source inference trace archived Jobs: hpcfund/577158 COMPLETED; hpcfund/577159 COMPLETED
   Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
