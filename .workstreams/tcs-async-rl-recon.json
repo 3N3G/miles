@@ -1031,14 +1031,14 @@
   ],
   "jobs": [
     {
-      "id": "576795",
+      "id": "576796",
       "cluster": "hpcfund",
       "status": "CANCELLED"
     },
     {
-      "id": "576796",
+      "id": "576795",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "CANCELLED"
     },
     {
       "id": "576749",
@@ -5823,15 +5823,22 @@
       "actor": "codex",
       "summary": "Cancelled unstarted dependent main576795 after qualifier576772 failed",
       "revision": 607
+    },
+    {
+      "id": "5566cf56-4006-4b0a-82dc-3cab1f85930b",
+      "at": "2026-11-29T14:13:13.531206Z",
+      "actor": "codex",
+      "summary": "Cancelled unstarted dependent main576796 after qualifier576772 failed",
+      "revision": 608
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Cancelled unstarted dependent main576795 after qualifier576772 failed",
+  "summary": "Cancelled unstarted dependent main576796 after qualifier576772 failed",
   "nextAction": "Diagnose the failed fused-head qualifier, preserve its evidence and stage a new repair.",
   "owner": "Codex",
-  "revision": 607,
-  "updatedAt": "2026-11-29T14:13:10.790308Z"
+  "revision": 608,
+  "updatedAt": "2026-11-29T14:13:13.531206Z"
 }

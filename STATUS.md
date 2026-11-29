@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Cancelled unstarted dependent main576795 after qualifier576772 failed Jobs: hpcfund/576795 CANCELLED; hpcfund/576796 SUBMITTED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Cancelled unstarted dependent main576796 after qualifier576772 failed Jobs: hpcfund/576796 CANCELLED; hpcfund/576795 CANCELLED
   Next: Diagnose the failed fused-head qualifier, preserve its evidence and stage a new repair.
 
 ## Next / blocked
