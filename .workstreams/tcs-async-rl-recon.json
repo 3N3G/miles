@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "574269",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "577313",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1562,11 +1567,6 @@
     },
     {
       "id": "574437",
-      "cluster": "hpcfund",
-      "status": "CANCELLED"
-    },
-    {
-      "id": "574269",
       "cluster": "hpcfund",
       "status": "CANCELLED"
     },
@@ -7064,15 +7064,22 @@
       "actor": "codex",
       "summary": "Archived toy-gsm-reducer-token-grpo-s1703-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
       "revision": 745
+    },
+    {
+      "id": "84babd1c-efa6-489c-9f36-b42fc7f2f086",
+      "at": "2026-11-29T19:16:16.348457Z",
+      "actor": "codex",
+      "summary": "Verified metadata archive for unstarted reservation toy-cd-qualification-v1",
+      "revision": 746
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Archived toy-gsm-reducer-token-grpo-s1703-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
-  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
+  "summary": "Verified metadata archive for unstarted reservation toy-cd-qualification-v1",
+  "nextAction": "Finish the complete result index and final report. All GPU jobs are terminal.",
   "owner": "Codex",
-  "revision": 745,
-  "updatedAt": "2026-11-29T19:11:48.168311Z"
+  "revision": 746,
+  "updatedAt": "2026-11-29T19:16:16.348457Z"
 }
