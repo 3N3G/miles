@@ -1027,6 +1027,11 @@
   ],
   "jobs": [
     {
+      "id": "574728",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "574147",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -4819,15 +4824,22 @@
       "actor": "codex",
       "summary": "Runtime qualification fully finalized:4 updates, checkpoint metadata,375 W&B scalars and48 HF artifacts verified",
       "revision": 497
+    },
+    {
+      "id": "9db20949-ffd1-4b6c-b9f4-b5d6b3b1679a",
+      "at": "2026-11-29T09:34:01.278635Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-gsm-grpo-s1702-v1 as574728 within the eight-GPU window",
+      "revision": 498
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Runtime qualification fully finalized:4 updates, checkpoint metadata,375 W&B scalars and48 HF artifacts verified",
-  "nextAction": "Supervise both matched GSM8K runs and the running Countdown qualifier. Keep success rates separate from shaped rewards.",
+  "summary": "Submitted planned toy trialtoy-gsm-grpo-s1702-v1 as574728 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 497,
-  "updatedAt": "2026-11-29T09:29:11.021841Z"
+  "revision": 498,
+  "updatedAt": "2026-11-29T09:34:01.278635Z"
 }
