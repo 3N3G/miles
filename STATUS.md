@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fresh Countdown generation started; one-GPU matched-loss qualification submitted as574147 Jobs: hpcfund/574147 SUBMITTED; hpcfund/563768 COMPLETED
-  Next: Supervise qualification and implement exact multi-turn Countdown rewards and diagnostics.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Queued matched GSM8K GRPO trial574249 behind one-GPU qualification Jobs: hpcfund/574249 SUBMITTED; hpcfund/574147 SUBMITTED
+  Next: Queue matched CISPO, finish fresh Countdown data checks, and supervise qualification574147.
 
 ## Next / blocked
 
