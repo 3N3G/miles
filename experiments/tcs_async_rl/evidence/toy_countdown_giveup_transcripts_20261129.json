@@ -1,0 +1,14 @@
+{
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/481fbe583a27f28c629ca8da1f33465bbfd4b358",
+    "verified_files": 2,
+    "verified_bytes": 4700975,
+    "verified": true
+  },
+  "selection": "Every accepted training give-up in both completed give-up policies.",
+  "cases": 6,
+  "correct": 1,
+  "false": 5,
+  "verification": "Replayed all six exact tool sequences and rewards. Read the tool sequences and final assistant excerpts. Full model messages are archived.",
+  "no_new_model_inference": true
+}
