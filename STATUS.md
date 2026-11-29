@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified metadata archive for unstarted reservation toy-gsm-mi300-cispo-s1701-v1 Jobs: hpcfund/574344 CANCELLED; hpcfund/574343 CANCELLED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified metadata archive for unstarted reservation toy-cd-qualification-v2 Jobs: hpcfund/574437 CANCELLED; hpcfund/574344 CANCELLED
   Next: Finish the complete result index and final report. All GPU jobs are terminal.
 
 ## Next / blocked

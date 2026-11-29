@@ -1031,6 +1031,11 @@
   ],
   "jobs": [
     {
+      "id": "574437",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "574344",
       "cluster": "hpcfund",
       "status": "CANCELLED"
@@ -1574,11 +1579,6 @@
       "id": "574347",
       "cluster": "hpcfund",
       "status": "COMPLETED"
-    },
-    {
-      "id": "574437",
-      "cluster": "hpcfund",
-      "status": "CANCELLED"
     },
     {
       "id": "574325",
@@ -7085,15 +7085,22 @@
       "actor": "codex",
       "summary": "Verified metadata archive for unstarted reservation toy-gsm-mi300-cispo-s1701-v1",
       "revision": 748
+    },
+    {
+      "id": "dca815a6-ce6c-4adb-8456-dba0d31f6584",
+      "at": "2026-11-29T19:16:20.498465Z",
+      "actor": "codex",
+      "summary": "Verified metadata archive for unstarted reservation toy-cd-qualification-v2",
+      "revision": 749
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
   "state": "running",
-  "summary": "Verified metadata archive for unstarted reservation toy-gsm-mi300-cispo-s1701-v1",
+  "summary": "Verified metadata archive for unstarted reservation toy-cd-qualification-v2",
   "nextAction": "Finish the complete result index and final report. All GPU jobs are terminal.",
   "owner": "Codex",
-  "revision": 748,
-  "updatedAt": "2026-11-29T19:16:19.094815Z"
+  "revision": 749,
+  "updatedAt": "2026-11-29T19:16:20.498465Z"
 }
