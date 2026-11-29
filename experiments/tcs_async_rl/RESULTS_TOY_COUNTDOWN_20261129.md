@@ -21,4 +21,6 @@ The final changed question had target 4295. One engine repeated calculations unt
 
 All source traces, optimizer coordinates, final saved boundaries, W&B scalars and successful arithmetic checks were verified. [The training audit](RESULTS_TOY_COUNTDOWN_TRAINING_AUDIT_20261129.md) records actual question exposure and rare give-up behavior. These results verify functioning rewards and updates. They leave the relative learning value of the Countdown setups unresolved.
 
+A separate checkpoint test restored every parameter exactly and performed zero new updates. Under the original native inference setup, 17/64 solve verdicts changed. The same saved policy scored 19/64 before reloading and 22/64 afterward. [The integrity evidence](evidence/toy_countdown_checkpoint_reload_20261129.json) separates successful weight restoration from failed output replay.
+
 [Full failure transcripts and proofs](https://huggingface.co/datasets/3N3G/internalization-runs/tree/b2f4d53614f1f42feb61330498009c2417d54adf/miles/toy-cd-qualification-failure-audit-v1) · [All eight native curves and health metrics](https://huggingface.co/datasets/3N3G/internalization-runs/tree/e0609b4dbc2ef4e6f279e3d8ee67502c6434bfb6/miles/toy-cd-eight-source-native-analysis-v1) · [Source audit](evidence/toy_countdown_final_audit_20261129.json)

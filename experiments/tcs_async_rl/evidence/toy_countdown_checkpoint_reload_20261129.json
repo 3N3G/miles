@@ -1,0 +1,35 @@
+{
+  "source_correct": 19,
+  "reload_correct": 22,
+  "questions": 64,
+  "changed_binary_solve_ids": [
+    "cd_fresh_101_4710",
+    "cd_fresh_101_6931",
+    "cd_fresh_101_2622",
+    "cd_fresh_101_3467",
+    "cd_fresh_101_5269",
+    "cd_fresh_101_1135",
+    "cd_fresh_101_29",
+    "cd_fresh_101_3010",
+    "cd_fresh_101_8298",
+    "cd_fresh_101_5633",
+    "cd_fresh_101_1834",
+    "cd_fresh_101_4909",
+    "cd_fresh_101_730",
+    "cd_fresh_101_3663",
+    "cd_fresh_101_1959",
+    "cd_fresh_101_8782",
+    "cd_fresh_101_849"
+  ],
+  "published_weights_exactly_equal": true,
+  "new_optimizer_updates": 0,
+  "strict_text_matches": 4,
+  "source_run": "toy-cd-qwen35-4b-qualification-v3",
+  "reload_run": "toy-cd-4b-checkpoint-reload-v2",
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/2278429106727fc4c36d945074fbb16bdb8a37c3",
+    "verified_files": 40,
+    "verified_bytes": 11073000,
+    "verified": true
+  }
+}
