@@ -1,0 +1,36 @@
+{
+  "input_groups_sha256": "c7bc33f1b2626618791609fe6305a82ceba2cfd7ae3cb2fcc5c5ad67fb670ac8",
+  "input_archive": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/bf3e7bb6e84dd31521c938f274615fd7e0f04b4f/miles/training-reward-variance-20261130-v1",
+  "method": "Use original raw score units, subtract each question group mean, and optionally divide by sample standard deviation plus 1e-6. Reconstructed in Python float64, not exact runtime float32.",
+  "checks": [
+    "Centered second moment equals population variance",
+    "Sample-standardization variance identity for each nonconstant TCS group"
+  ],
+  "limits": "Excludes likelihood ratios, clipping, token reduction, KL penalties and parameter gradients. Not gradient variance. No new training or judging.",
+  "results": {
+    "tcs": {
+      "groups": 112,
+      "answers": 3584,
+      "group_standardization": true,
+      "mean_within_group_population_variance_of_advantage": 0.8736030747207619,
+      "resolved_config_sha256": "4485984b425329c2be5e3c77b5d099813fba6d79d1ad26034a408a13563e3a75",
+      "recorded_disable_grpo_std_normalization": false
+    },
+    "toy-cd-4b-solvable-grpo-s1701-v3": {
+      "groups": 200,
+      "answers": 1600,
+      "group_standardization": false,
+      "mean_within_group_population_variance_of_advantage": 0.32388283093750003,
+      "resolved_config_sha256": "5e4532db8f7497201874dd51323ea0238b19f03b600dfbca81cd5053362481d2",
+      "recorded_disable_grpo_std_normalization": true
+    },
+    "toy-cd-4b-solvable-cispo-s1701-v3": {
+      "groups": 200,
+      "answers": 1600,
+      "group_standardization": false,
+      "mean_within_group_population_variance_of_advantage": 0.3188597365625,
+      "resolved_config_sha256": "6acad5075e2f517732471d35adda50c45c30e8940f1552a63333bb59d6233383",
+      "recorded_disable_grpo_std_normalization": true
+    }
+  }
+}

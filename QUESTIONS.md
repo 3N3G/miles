@@ -1,14 +1,5 @@
 # Open questions
 
-## 2026-11-30: Mild TCS length or cap cost
-
-- Question: which cost and normalization should the next TCS experiment use?
-- Evidence: [saved training-group audit](experiments/tcs_async_rl/REWARD_VARIANCE_AUDIT_20261130.md). A raw 0.05 cap cost activates six tied-quality groups, but existing group standardization can turn it into an advantage of 5.48.
-- Options: a bounded cap contribution after quality standardization, a continuous token cost, or a combined reward with explicitly revised normalization.
-- Recommendation: cap-only first. Consider a centered cap contribution bounded by 0.05 after existing quality standardization. Log score, caps and cost separately. This differs from a raw five-percent reward deduction.
-- Blocks: selecting a new reward objective and launching a new TCS run. It does not block the completed variance audit.
-- User request: “we can maybe add a mild length penalty or cap penalty if possible”. No numeric weight or normalization rule has been selected.
-
 ## 2026-11-24: Implicit monotonicity in an auction proof
 
 - Question: does the auction payment item require an explicit single-bidder monotonicity argument when the candidate states the correct formula?
@@ -126,6 +117,15 @@
   No broader screening job was submitted.
 
 # Answered questions
+
+## 2026-11-30: Mild TCS length or cap cost
+
+- Question: which cost and normalization should the next TCS experiment use?
+- Original request: “we can maybe add a mild length penalty or cap penalty if possible”.
+- Answer: “Yep I agree” to the proposed centered cap contribution after quality standardization, bounded by 0.05.
+- The [decision record](experiments/tcs_async_rl/CAP_PENALTY_DECISION_20261130.md) owns the exact formula and scope. This is an advantage contribution, not a raw five-percent judge-score deduction.
+- The user also asked whether lower reward variance warrants hyperparameter changes. Recorded normalization shows that the relative learning weights do not have half the variance. Keep the optimizer recommendation separate from this approval.
+- No new compute allocation was requested or submitted. The objective still requires implementation and a concrete run plan.
 
 - 2026-11-21: user approved option 1: actual Luna grades for recorded 90,000-token empty finals.
   Eight actual calls gave all four empty finals zero in both orders. Qualification now has 15 positive and 17 zero rewards.
