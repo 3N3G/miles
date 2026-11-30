@@ -158,6 +158,11 @@ def finalize(directory):
               "wandb": {"training_rows_expected": 0, "reason": "No optimizer update occurred"}}
     if config.get("evaluation_source"):
         result["reload"] = compare_reload(directory, config["evaluation_source"])
+        from experiments.tcs_async_rl.countdown_sampled_protocol import PROFILE
+
+        if (config.get('stochastic_validation', {}).get('profile') == PROFILE
+                and not result['reload']['published_weight_checksums_equal']):
+            raise ValueError('Sampled comparison did not restore the declared fixed policy parameters')
         repair = directory / "inherited-history-annotation.json"
         if repair.exists():
             result["wandb"]["inherited_history_annotation"] = json.loads(repair.read_text())

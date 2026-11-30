@@ -37,6 +37,14 @@ def load(directory):
         raise ValueError('Require fully finalized zero-update inference with independently checked actions')
     if protocol['source_policy'] != 'initial_hf' and not final['reload']['published_weight_checksums_equal']:
         raise ValueError('Source policy parameter checksums changed')
+    weights = checksum_events(directory)[0]['engine_checksums']
+    if protocol['source_policy'] == 'initial_hf':
+        from experiments.tcs_async_rl.countdown_sampled_prepare import SOURCES
+
+        original = next(row['engine_checksums'] for row in checksum_events(directory.parent/SOURCES[0])
+                        if row['rollout_id'] == -1)
+        if weights != original:
+            raise ValueError('Fresh initial evaluation differs from the original training initialization')
     parsed = validate_observed_profile(directory, COUNTDOWN_COMMON_PROFILE, COUNTDOWN_COMMON_RUNTIME)
     if any(parsed[key] != config['shared'][key] for key in ('eval_temperature', 'eval_top_p', 'eval_top_k',
                                                          'eval_max_response_len', 'n_samples_per_eval_prompt')):
@@ -86,7 +94,7 @@ def load(directory):
             'condition': config['condition'], 'allow_give_up': config['condition'] == 'mixed-giveup',
             'evaluation_set': protocol['evaluation_set'], 'metrics': metrics, 'primary': primary, 'replay': replay,
             'input_signatures': signatures, 'tasks': tasks, 'examples': examples,
-            'weight_digest': digest(checksum_events(directory)[0]['engine_checksums']),
+            'weight_digest': digest(weights),
             'hf': json.loads((directory/'final-publication.json').read_text())}
 
 
