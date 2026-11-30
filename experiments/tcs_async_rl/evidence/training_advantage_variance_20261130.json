@@ -32,5 +32,11 @@
       "resolved_config_sha256": "6acad5075e2f517732471d35adda50c45c30e8940f1552a63333bb59d6233383",
       "recorded_disable_grpo_std_normalization": true
     }
+  },
+  "publication": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/0a184c20b348ceb2c414ce5570f908863bc357ec",
+    "verified_files": 3,
+    "verified_bytes": 3869,
+    "verified": true
   }
 }

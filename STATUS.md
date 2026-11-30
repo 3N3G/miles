@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified advantage-scaling audit: TCS 0.8736 versus Countdown 0.3239/0.3189; all 3 archive files verified. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
-  Next: Finish recording cap-objective approval and retain existing optimizer recommendation for the first test.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -17,5 +16,6 @@
 
 ## Finished
 
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Cap contribution approved: centered weight 0.05 after quality standardization. Scaling audit verified: raw variance does not justify an automatic learning-rate change. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.
+- 1 more records in `.workstreams/`.
