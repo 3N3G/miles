@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-sampled-mixed-giveup-cispo-e0-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim Jobs: hpcfund/578437 COMPLETED; hpcfund/578435 COMPLETED
-  Next: Continue the authorized toy exploration and inspect actual solves.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Recorded failed sampled reservationtoy-cd-sampled-reference-probe-v1 for metadata repair Jobs: hpcfund/578512 FAILED; hpcfund/578437 COMPLETED
+  Next: Archive the three retired reservations, submit their validated immutable replacements and continue the same sampled comparison.
 
 ## Next / blocked
 
