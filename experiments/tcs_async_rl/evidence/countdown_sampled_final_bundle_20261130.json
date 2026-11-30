@@ -1,0 +1,56 @@
+{
+  "run": "countdown-sampled-comparison-final-20261130-v1",
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/1937bd96cae9ffefd188b8c0a4e0974aaa6a66c7",
+    "verified_files": 53,
+    "verified_bytes": 11533143,
+    "verified": true
+  },
+  "report": "experiments/tcs_async_rl/RESULTS_COUNTDOWN_SAMPLED_20261130.md",
+  "report_sha256": "bf2bd8608fdf4c9f0345b83b1e5c66afb5f6c062108da70177cf8e949daf26b1",
+  "resources": {
+    "sampled_comparison": {
+      "jobs": 51,
+      "physical_gpu_hours": 28.944444444444443,
+      "maximum_simultaneous_physical_gpus_observed": 7,
+      "all_terminal": true
+    },
+    "all_session": {
+      "jobs": 162,
+      "physical_gpu_hours": 74.13222222222223,
+      "maximum_simultaneous_physical_gpus_observed": 7,
+      "all_terminal": true
+    },
+    "shared_budget_gpu_hours": 40.0,
+    "remaining_shared_budget_gpu_hours": 11.055555555555557,
+    "prior_exploration_gpu_hours": 45.187777777777775,
+    "combined_gpu_hours": 74.13222222222223,
+    "all_resource_checks_passed": true
+  },
+  "terminal_checks": {
+    "checked_at_utc": "2026-11-30T17:09:45.163882+00:00",
+    "live_study_slurm_jobs": [],
+    "live_owned_observers": [],
+    "controller_exited": true,
+    "study_jobs_checked": 51,
+    "all_162_session_jobs_terminal": true
+  },
+  "development_wandb": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/countdown-sampled-development-20261130",
+    "verified": true,
+    "evaluation_blocks": 3,
+    "new_optimizer_updates": 0,
+    "verified_scalars": 563,
+    "verified_files": 9,
+    "analysis_sha256": "e8e23b06f502f6b472aa0f91801f184dca3a4866e747e516e2149e3e1ce28df7"
+  },
+  "protected_wandb": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/countdown-sampled-protected-20261130",
+    "verified": true,
+    "evaluation_blocks": 3,
+    "new_optimizer_updates": 0,
+    "verified_scalars": 91,
+    "verified_files": 8,
+    "analysis_sha256": "6a390439f94b7de8d26c11aecb9fd74bf302f4fb6afcf015638e1028dde7545f"
+  }
+}
