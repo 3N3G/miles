@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Completed all30 sampled development jobs and froze solvable-only GRPO selection:76.7% versus69.8%; protected evaluation prepared Jobs: hpcfund/579010 COMPLETED; hpcfund/578560 COMPLETED
-  Next: Submit and supervise all six frozen protected comparisons through terminal audits, exact HF/W&B readback and the final report. Do not tune after protected inference.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-sampled-protected-initial-e0-v1 as579217 within the eight-GPU window Jobs: hpcfund/579217 SUBMITTED; hpcfund/579010 COMPLETED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
