@@ -7788,15 +7788,22 @@
       "actor": "codex",
       "summary": "Audited five sampled measurements and checked queue alternatives without changing the protocol",
       "revision": 816
+    },
+    {
+      "id": "34da8c16-4d74-4617-9870-4170b0d504ef",
+      "at": "2026-11-30T09:18:13.451623Z",
+      "actor": "codex",
+      "summary": "Published verified interim uncertainty and recovered W&B without duplicate measurement rows",
+      "revision": 817
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Five of30 fixed-policy development measurements are fully audited and archived. First primary block: baseline136/192, solvable GRPO144/192, solvable CISPO143/192, mixed GRPO140/192. These are not the three-start final comparisons. All remaining development/diagnostic jobs are submitted, currently waiting for GPUs.",
-  "nextAction": "Monitor queued evaluations, inspect each completed block and failures, then compute paired uncertainty and freeze selection before protected inference.",
+  "summary": "Five development measurements fully audited. Published an explicitly interim first-start comparison with conditional paired-question95% intervals, all including zero. W&B161 scalars/four files and private HF14 artifacts verified. Remaining26 development/diagnostic jobs are queued, with healthy monitors.",
+  "nextAction": "Continue supervising all sampled jobs, compute the complete three-start uncertainty, freeze development selection, and finish the protected comparison.",
   "owner": "Codex",
-  "revision": 816,
-  "updatedAt": "2026-11-30T08:35:40.265830Z"
+  "revision": 817,
+  "updatedAt": "2026-11-30T09:18:13.451623Z"
 }

@@ -1,0 +1,23 @@
+{
+  "stage": "interim_first_engine_snapshot",
+  "completed_development_blocks": 5,
+  "planned_development_blocks": 30,
+  "selection_made": false,
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/e341fdaeab5d451a0a8bd0bc9e3bb28063c9838e",
+    "verified_files": 14,
+    "verified_bytes": 3407561,
+    "verified": true
+  },
+  "wandb": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/countdown-sampled-interim-20261130",
+    "verified": true,
+    "evaluation_blocks": 1,
+    "new_optimizer_updates": 0,
+    "verified_scalars": 161,
+    "verified_files": 4,
+    "analysis_sha256": "d514e4ecfff2badd1c3082ab7b24952cb71f88eafdd05a29cef1b55745b04f15"
+  },
+  "report": "experiments/tcs_async_rl/RESULTS_COUNTDOWN_SAMPLED_INTERIM_20261130.md",
+  "logging_repair": "Pillow13.0.0 added, original run resumed after checking existing row. Exactly one evaluation history coordinate verified."
+}

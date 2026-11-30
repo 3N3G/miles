@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Five of30 fixed-policy development measurements are fully audited and archived. First primary block: baseline136/192, solvable GRPO144/192, solvable CISPO143/192, mixed GRPO140/192. These are not the  Jobs: hpcfund/578434 COMPLETED; hpcfund/578433 COMPLETED
-  Next: Monitor queued evaluations, inspect each completed block and failures, then compute paired uncertainty and freeze selection before protected inference.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Five development measurements fully audited. Published an explicitly interim first-start comparison with conditional paired-question95% intervals, all including zero. W&B161 scalars/four files and pri Jobs: hpcfund/578434 COMPLETED; hpcfund/578433 COMPLETED
+  Next: Continue supervising all sampled jobs, compute the complete three-start uncertainty, freeze development selection, and finish the protected comparison.
 
 ## Next / blocked
 
