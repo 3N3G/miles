@@ -1063,6 +1063,11 @@
   ],
   "jobs": [
     {
+      "id": "578545",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "578512",
       "cluster": "hpcfund",
       "status": "FAILED"
@@ -1169,11 +1174,6 @@
     },
     {
       "id": "578546",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "578545",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -7830,15 +7830,22 @@
       "actor": "codex",
       "summary": "Recorded failed sampled reservationtoy-cd-sampled-reference-probe-v1 for metadata repair",
       "revision": 822
+    },
+    {
+      "id": "302115d3-12ed-4e1d-9f21-90281c676740",
+      "at": "2026-11-30T10:23:11.429029Z",
+      "actor": "codex",
+      "summary": "Recorded cancelled sampled reservationtoy-cd-sampled-mixed-cispo-e1-v2 for metadata repair",
+      "revision": 823
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Recorded failed sampled reservationtoy-cd-sampled-reference-probe-v1 for metadata repair",
+  "summary": "Recorded cancelled sampled reservationtoy-cd-sampled-mixed-cispo-e1-v2 for metadata repair",
   "nextAction": "Archive the three retired reservations, submit their validated immutable replacements and continue the same sampled comparison.",
   "owner": "Codex",
-  "revision": 822,
-  "updatedAt": "2026-11-30T10:23:09.006976Z"
+  "revision": 823,
+  "updatedAt": "2026-11-30T10:23:11.429029Z"
 }
