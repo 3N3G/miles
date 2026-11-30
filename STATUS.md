@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-sampled-solvable-cispo-e2-v4: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim Jobs: hpcfund/579010 COMPLETED; hpcfund/578560 COMPLETED
-  Next: Continue the authorized toy exploration and inspect actual solves.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Completed all30 sampled development jobs and froze solvable-only GRPO selection:76.7% versus69.8%; protected evaluation prepared Jobs: hpcfund/579010 COMPLETED; hpcfund/578560 COMPLETED
+  Next: Submit and supervise all six frozen protected comparisons through terminal audits, exact HF/W&B readback and the final report. Do not tune after protected inference.
 
 ## Next / blocked
 

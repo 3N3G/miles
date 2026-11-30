@@ -8191,15 +8191,22 @@
       "actor": "codex",
       "summary": "Archived toy-cd-sampled-solvable-cispo-e2-v4: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
       "revision": 867
+    },
+    {
+      "id": "cfb36623-c244-4757-b530-3f7c924624b8",
+      "at": "2026-11-30T15:37:47.040789Z",
+      "actor": "codex",
+      "summary": "Completed all30 sampled development jobs and froze solvable-only GRPO selection:76.7% versus69.8%; protected evaluation prepared",
+      "revision": 868
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Archived toy-cd-sampled-solvable-cispo-e2-v4: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
-  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
+  "summary": "Completed all30 sampled development jobs and froze solvable-only GRPO selection:76.7% versus69.8%; protected evaluation prepared",
+  "nextAction": "Submit and supervise all six frozen protected comparisons through terminal audits, exact HF/W&B readback and the final report. Do not tune after protected inference.",
   "owner": "Codex",
-  "revision": 867,
-  "updatedAt": "2026-11-30T15:28:37.016784Z"
+  "revision": 868,
+  "updatedAt": "2026-11-30T15:37:47.040789Z"
 }
