@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived saved-group variance audit: all 5 files/380064 bytes verified; no training or reward changes. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
-  Next: Finish the read-only audit and report the proposed bounded cap contribution.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -17,5 +16,6 @@
 
 ## Finished
 
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Countdown comparisons and reward-variance audit complete. TCS within-question sample variance 0.0492 versus Countdown 0.1186/0.1174. All audit artifacts verified. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.
+- 1 more records in `.workstreams/`.

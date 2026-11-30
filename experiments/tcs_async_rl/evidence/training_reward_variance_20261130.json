@@ -1,0 +1,119 @@
+{
+  "run": "training-reward-variance-20261130-v1",
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/bf3e7bb6e84dd31521c938f274615fd7e0f04b4f",
+    "verified_files": 5,
+    "verified_bytes": 380064,
+    "verified": true
+  },
+  "no_new_gpu_job": true,
+  "report": "experiments/tcs_async_rl/REWARD_VARIANCE_AUDIT_20261130.md",
+  "verification": {
+    "code_commit": "97e50f4d5c191355f5841668e76c4fd025ace726",
+    "checks": {
+      "independent_variance_arithmetic": true,
+      "countdown_summary_hashes_match_immutable_indexes": 50,
+      "arithmetic_fixtures_passed": [
+        "Bernoulli population/sample correction",
+        "pure question-mix variance",
+        "variance decomposition",
+        "tied-quality penalty amplification"
+      ]
+    },
+    "no_new_training": true,
+    "no_reward_changes": true
+  },
+  "results": {
+    "tcs": {
+      "quality": {
+        "groups": 112,
+        "answers_per_group": 32,
+        "answers": 3584,
+        "mean": 0.37599649234693877,
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "variance_all_answers": 0.16419674525008704,
+        "variance_between_group_means": 0.11656494490159942,
+        "mean_within_group_population_variance": 0.04763180034848761,
+        "mean_within_group_sample_variance": 0.0491683100371485,
+        "constant_groups": 11
+      },
+      "offline_cap_cost_005": {
+        "not_a_training_result": true,
+        "normalized_cap_cost": 0.05,
+        "summary": {
+          "groups": 112,
+          "answers_per_group": 32,
+          "answers": 3584,
+          "mean": 0.3577487244897959,
+          "minimum": -0.05,
+          "maximum": 1.0,
+          "variance_all_answers": 0.17584369041382497,
+          "variance_between_group_means": 0.12434232343985904,
+          "mean_within_group_population_variance": 0.05150136697396592,
+          "mean_within_group_sample_variance": 0.05316270139248096,
+          "constant_groups": 5
+        },
+        "constant_quality_groups_activated": 6,
+        "maximum_standardized_advantage_in_activated_groups": 5.4794576243328015,
+        "cap_reconstruction": "length equals 90000; per-question counts match recorded cap counts"
+      }
+    },
+    "toy-cd-4b-solvable-grpo-s1701-v3": {
+      "quality": {
+        "groups": 200,
+        "answers_per_group": 8,
+        "answers": 1600,
+        "mean": 0.7525,
+        "minimum": 0,
+        "maximum": 1,
+        "variance_all_answers": 0.18624375,
+        "variance_between_group_means": 0.08249375,
+        "mean_within_group_population_variance": 0.10375,
+        "mean_within_group_sample_variance": 0.11857142857142856,
+        "constant_groups": 92
+      },
+      "shaped_reward": {
+        "groups": 200,
+        "answers_per_group": 8,
+        "answers": 1600,
+        "mean": 0.55127125,
+        "minimum": -1.09,
+        "maximum": 0.998,
+        "variance_all_answers": 0.5831487914234375,
+        "variance_between_group_means": 0.25926596048593753,
+        "mean_within_group_population_variance": 0.3238828309375,
+        "mean_within_group_sample_variance": 0.3701518067857143,
+        "constant_groups": 4
+      }
+    },
+    "toy-cd-4b-solvable-cispo-s1701-v3": {
+      "quality": {
+        "groups": 200,
+        "answers_per_group": 8,
+        "answers": 1600,
+        "mean": 0.753125,
+        "minimum": 0,
+        "maximum": 1,
+        "variance_all_answers": 0.185927734375,
+        "variance_between_group_means": 0.083193359375,
+        "mean_within_group_population_variance": 0.102734375,
+        "mean_within_group_sample_variance": 0.11741071428571428,
+        "constant_groups": 82
+      },
+      "shaped_reward": {
+        "groups": 200,
+        "answers_per_group": 8,
+        "answers": 1600,
+        "mean": 0.54905625,
+        "minimum": -1.044,
+        "maximum": 0.998,
+        "variance_all_answers": 0.5800489518359375,
+        "variance_between_group_means": 0.2611892152734375,
+        "mean_within_group_population_variance": 0.3188597365625,
+        "mean_within_group_sample_variance": 0.3644111275,
+        "constant_groups": 1
+      }
+    }
+  }
+}
