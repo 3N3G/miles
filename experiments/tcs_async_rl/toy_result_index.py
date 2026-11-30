@@ -43,6 +43,7 @@ def collect(ledger_path, output):
         if submission['session_uuid'] != ledger['session_uuid'] or str(submission['job_id']) != item['job_id']:
             raise ValueError('Accounting and frozen session identity differ')
         finalizations = [name for name in ('toy-finalization.json', 'toy-inference-finalization.json',
+                                          'reference-finalization.json',
                                           'qualification-results.json', 'terminal-inspection.json',
                                           'probe-complete.json', 'canceled-before-start-verification.json')
                          if (directory/name).is_file()]
