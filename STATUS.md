@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-sampled-mixed-giveup-cispo-e0-v2 as578437 within the eight-GPU window Jobs: hpcfund/578437 SUBMITTED; hpcfund/578436 SUBMITTED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): First of eight queued sampled evaluations is running on AMD. Thirty development measurements and an independent prefix diagnostic are prepared. Jobs: hpcfund/578437 SUBMITTED; hpcfund/578436 SUBMITTED
+  Next: Complete all fixed-policy sampled jobs, verify restored weights and arithmetic, then freeze development selection before protected evaluation.
 
 ## Next / blocked
 

@@ -246,5 +246,13 @@
   "reference_probe_hours": 1,
   "repair_reserve_hours": 3,
   "replaces": "countdown_sampled_jobs_20261130.json",
-  "repair": "PLAN_COUNTDOWN_SAMPLED_DISK_REPAIR_20261130.md"
+  "repair": "PLAN_COUNTDOWN_SAMPLED_DISK_REPAIR_20261130.md",
+  "auxiliary": [
+    {
+      "name": "toy-cd-sampled-reference-probe-v1",
+      "arm": "reference",
+      "parent": "576957",
+      "reference_probe": true
+    }
+  ]
 }

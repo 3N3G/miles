@@ -213,6 +213,11 @@ def run_gpu(cli, config):
     if config.get('inference_runtime') and runtime != config['inference_runtime']:
         raise ValueError('Requested inference runtime differs from the actual container environment')
     write_json(cli.run_dir/'inference-runtime.json', runtime)
+    if config.get('inference_reference_probe'):
+        from experiments.tcs_async_rl.countdown_reference_probe import run_gpu
+
+        run_gpu(cli, config)
+        return
     bridge_cache = configure_bridge_cache(cli.work_dir)
     import torch
     from megatron.bridge import AutoBridge

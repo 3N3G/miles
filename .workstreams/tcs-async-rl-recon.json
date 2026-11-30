@@ -7393,15 +7393,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-cd-sampled-mixed-giveup-cispo-e0-v2 as578437 within the eight-GPU window",
       "revision": 776
+    },
+    {
+      "id": "be308066-edd4-49f2-bb4a-9e1c9bdc2bd8",
+      "at": "2026-11-30T06:39:24.300385Z",
+      "actor": "codex",
+      "summary": "First sampled Countdown policy is running; independent prefix diagnostic and serialized completion controller ready",
+      "revision": 777
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-cd-sampled-mixed-giveup-cispo-e0-v2 as578437 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "First of eight queued sampled evaluations is running on AMD. Thirty development measurements and an independent prefix diagnostic are prepared.",
+  "nextAction": "Complete all fixed-policy sampled jobs, verify restored weights and arithmetic, then freeze development selection before protected evaluation.",
   "owner": "Codex",
-  "revision": 776,
-  "updatedAt": "2026-11-30T06:26:18.408444Z"
+  "revision": 777,
+  "updatedAt": "2026-11-30T06:39:24.300385Z"
 }
