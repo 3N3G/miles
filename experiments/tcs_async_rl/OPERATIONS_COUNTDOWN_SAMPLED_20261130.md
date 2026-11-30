@@ -26,3 +26,5 @@ Protected inference has not run as of initial submission. Its tasks remain exclu
 
 Read the uniform examples, corrections, regressions and give-ups. Publish separate evaluation metrics to W&B.
 Finish with exact archive readback, compute ledger and standalone results report. One training seed limits conclusions.
+
+Scheduling correction: evidence/countdown_queue_priority_observation_20261130.json shows blocked descendants do not accrue age priority here. The chains enforce the cap and remove submission gaps. An earlier start is not guaranteed. Preserve the original scheduling plan as history.
