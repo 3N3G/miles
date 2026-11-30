@@ -10,6 +10,10 @@ from experiments.tcs_async_rl.countdown_sampled_prepare import RUNS
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
 
+SECTIONS = {'solvable_success': 'Success', 'shaped_return': 'Return', 'cap_fraction': 'Caps',
+            'response_tokens': 'Length', 'correct_give_up': 'Give-up/correct',
+            'false_give_up': 'Give-up/false', 'tool_calls': 'Tools/calls', 'invalid_calls': 'Tools/invalid'}
+
 
 def verify(directory, pending):
     import wandb
@@ -67,7 +71,8 @@ def publish(directory, name):
                      group='countdown-sampled-comparison', job_type='evaluation', config=kwargs,
                      dir=str(client), mode='online', resume='never')
     run.define_metric('evaluation/block')
-    run.define_metric('evaluation/*', step_metric='evaluation/block')
+    for section in sorted({value.split('/')[0] for value in SECTIONS.values()}):
+        run.define_metric(section+'/*', step_metric='evaluation/block')
     for block in range(3):
         row = {'evaluation/block': block}
         for policy in policies:
@@ -76,7 +81,7 @@ def publish(directory, name):
                 label += '-giveup' if policy['allow_give_up'] else '-check'
             for metric, by_block in policy['metrics'].items():
                 scores = by_block[str(block)]
-                row['evaluation/'+label+'/'+metric] = sum(scores.values())/len(scores)
+                row[SECTIONS[metric]+'/'+label] = sum(scores.values())/len(scores)
         run.log(row)
     run.summary.update(metrics)
     for path in directory.glob('*-gains.png'):
