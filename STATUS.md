@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-sampled-mixed-giveup-grpo-e1-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim Jobs: hpcfund/578546 COMPLETED; hpcfund/578547 COMPLETED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-sampled-solvable-std-grpo-e1-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim Jobs: hpcfund/578548 COMPLETED; hpcfund/578546 COMPLETED
   Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked

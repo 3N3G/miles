@@ -1079,6 +1079,11 @@
   ],
   "jobs": [
     {
+      "id": "578548",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
       "id": "578546",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1250,11 +1255,6 @@
     },
     {
       "id": "578549",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "578548",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -8093,15 +8093,22 @@
       "actor": "codex",
       "summary": "Archived toy-cd-sampled-mixed-giveup-grpo-e1-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
       "revision": 853
+    },
+    {
+      "id": "0305d1ec-4c44-45b1-8604-c4851eb4f59e",
+      "at": "2026-11-30T14:14:21.779438Z",
+      "actor": "codex",
+      "summary": "Archived toy-cd-sampled-solvable-std-grpo-e1-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
+      "revision": 854
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Archived toy-cd-sampled-mixed-giveup-grpo-e1-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
+  "summary": "Archived toy-cd-sampled-solvable-std-grpo-e1-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
   "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
   "owner": "Codex",
-  "revision": 853,
-  "updatedAt": "2026-11-30T14:02:22.615428Z"
+  "revision": 854,
+  "updatedAt": "2026-11-30T14:14:21.779438Z"
 }
