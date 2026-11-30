@@ -1063,6 +1063,11 @@
   ],
   "jobs": [
     {
+      "id": "578414",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "578404",
       "cluster": "hpcfund",
       "status": "CANCELLED"
@@ -1126,11 +1131,6 @@
       "id": "578430",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
-    },
-    {
-      "id": "578414",
-      "cluster": "hpcfund",
-      "status": "CANCELLED"
     },
     {
       "id": "578396",
@@ -7435,15 +7435,22 @@
       "actor": "codex",
       "summary": "Verified unstarted reservation archive toy-cd-sampled-initial-giveup-e1-v1",
       "revision": 782
+    },
+    {
+      "id": "e2bb8840-a9be-42d3-b2bd-c0cf8ebb3e9f",
+      "at": "2026-11-30T06:47:49.110584Z",
+      "actor": "codex",
+      "summary": "Verified unstarted reservation archive toy-cd-sampled-initial-giveup-e2-v1",
+      "revision": 783
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Verified unstarted reservation archive toy-cd-sampled-initial-giveup-e1-v1",
+  "summary": "Verified unstarted reservation archive toy-cd-sampled-initial-giveup-e2-v1",
   "nextAction": "Finish repeated sampled Countdown inference and paired uncertainty analysis.",
   "owner": "Codex",
-  "revision": 782,
-  "updatedAt": "2026-11-30T06:47:47.707457Z"
+  "revision": 783,
+  "updatedAt": "2026-11-30T06:47:49.110584Z"
 }

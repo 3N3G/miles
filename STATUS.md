@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified unstarted reservation archive toy-cd-sampled-initial-giveup-e1-v1 Jobs: hpcfund/578404 CANCELLED; hpcfund/578402 CANCELLED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified unstarted reservation archive toy-cd-sampled-initial-giveup-e2-v1 Jobs: hpcfund/578414 CANCELLED; hpcfund/578404 CANCELLED
   Next: Finish repeated sampled Countdown inference and paired uncertainty analysis.
 
 ## Next / blocked
