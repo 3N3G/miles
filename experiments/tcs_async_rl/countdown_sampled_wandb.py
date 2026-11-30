@@ -102,6 +102,10 @@ def publish(directory, name, *, interim=False, recover=False):
         return verify(directory, json.loads(pending_path.read_text()))
     # Validate the optional image dependency before creating or changing a run.
     import PIL.Image
+
+    for path in directory.glob('*-gains.png'):
+        with PIL.Image.open(path) as rendered:
+            rendered.verify()
     analysis = json.loads((directory/'analysis.json').read_text())
     policies = analysis['policies']
     if bool(analysis.get('interim_first_engine_block')) != interim:

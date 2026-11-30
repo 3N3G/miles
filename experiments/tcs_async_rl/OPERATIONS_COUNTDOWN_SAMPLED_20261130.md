@@ -28,3 +28,5 @@ Read the uniform examples, corrections, regressions and give-ups. Publish separa
 Finish with exact archive readback, compute ledger and standalone results report. One training seed limits conclusions.
 
 Scheduling correction: evidence/countdown_queue_priority_observation_20261130.json shows blocked descendants do not accrue age priority here. The chains enforce the cap and remove submission gaps. An earlier start is not guaranteed. Preserve the original scheduling plan as history.
+
+W&B publication must include Pillow: uv run --no-project --with wandb==0.31.0 --with pillow==13.0.0 python -m experiments.tcs_async_rl.countdown_sampled_wandb --directory RUN_DIR --name RUN_ID. Add --interim only for a labeled first-start snapshot. If publication was interrupted after rows were sent, use --recover-publication. The publisher validates the saved analysis hash and existing history, skips delivered blocks, attaches images/configs, finishes, then checks every history scalar and summary scalar. It rejects duplicate coordinates and inconsistent rows.

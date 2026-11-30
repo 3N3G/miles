@@ -4,7 +4,6 @@ import argparse
 import datetime
 import json
 import shutil
-import statistics
 import subprocess
 from pathlib import Path
 
