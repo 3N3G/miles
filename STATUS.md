@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified all three initial-policy starts: control solve outcomes stable, one impossible-control shaped return varies;23 development evaluations archived Jobs: hpcfund/579009 COMPLETED; hpcfund/578549 COMPLETED
-  Next: Monitor seven running development evaluations, freeze the full comparison and select one policy, then complete its six protected measurements and final report.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-sampled-mixed-grpo-e2-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim Jobs: hpcfund/578554 COMPLETED; hpcfund/579009 COMPLETED
+  Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
 

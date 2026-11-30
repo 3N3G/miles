@@ -1079,6 +1079,11 @@
   ],
   "jobs": [
     {
+      "id": "578554",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
       "id": "579009",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1250,11 +1255,6 @@
     },
     {
       "id": "578557",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "578554",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -8142,15 +8142,22 @@
       "actor": "codex",
       "summary": "Verified all three initial-policy starts: control solve outcomes stable, one impossible-control shaped return varies;23 development evaluations archived",
       "revision": 860
+    },
+    {
+      "id": "b153ca2e-93b7-4431-9ab0-f6a3e2d5a62f",
+      "at": "2026-11-30T14:57:34.200172Z",
+      "actor": "codex",
+      "summary": "Archived toy-cd-sampled-mixed-grpo-e2-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
+      "revision": 861
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Verified all three initial-policy starts: control solve outcomes stable, one impossible-control shaped return varies;23 development evaluations archived",
-  "nextAction": "Monitor seven running development evaluations, freeze the full comparison and select one policy, then complete its six protected measurements and final report.",
+  "summary": "Archived toy-cd-sampled-mixed-grpo-e2-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
+  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
   "owner": "Codex",
-  "revision": 860,
-  "updatedAt": "2026-11-30T14:41:30.344523Z"
+  "revision": 861,
+  "updatedAt": "2026-11-30T14:57:34.200172Z"
 }
