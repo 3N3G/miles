@@ -349,6 +349,10 @@
   ],
   "evidence": [
     {
+      "path": "experiments/tcs_async_rl/evidence/countdown_first_start_complete_20261130.json",
+      "label": "Complete first-start interim table, uncertainty and verified publication"
+    },
+    {
       "path": "experiments/tcs_async_rl/RESULTS_TOY_EXPLORATION_20261129.md",
       "label": "Completed toy RL exploration: short overview and all standalone results"
     },
@@ -7929,15 +7933,22 @@
       "actor": "codex",
       "summary": "Archived toy-cd-sampled-solvable-std-grpo-e0-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
       "revision": 834
+    },
+    {
+      "id": "913887e6-7bd4-43dd-982e-86ded43415de",
+      "at": "2026-11-30T11:52:50.064517Z",
+      "actor": "codex",
+      "summary": "Published every first-start condition with verified uncertainty while the full comparison continues",
+      "revision": 835
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Archived toy-cd-sampled-solvable-std-grpo-e0-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
-  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
+  "summary": "All ten first-start entries are complete and independently audited. All eight trained-minus-initial95% intervals include zero. Verified the explicitly interim W&B401 scalars/four files and private HF22 artifacts. Two initial-model starts match on32/32 same-seed control trajectories. Eleven development jobs finalized, two running,18 valid jobs queued. No selection or protected inference yet.",
+  "nextAction": "Continue all30 development measurements and repaired reference diagnostic. Compute three-start uncertainty, freeze selection, finish six protected jobs, and verify the final report and archives.",
   "owner": "Codex",
-  "revision": 834,
-  "updatedAt": "2026-11-30T11:46:11.711875Z"
+  "revision": 835,
+  "updatedAt": "2026-11-30T11:52:50.064517Z"
 }

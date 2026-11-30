@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-sampled-solvable-std-grpo-e0-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim Jobs: hpcfund/578535 COMPLETED; hpcfund/578537 COMPLETED
-  Next: Continue the authorized toy exploration and inspect actual solves.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): All ten first-start entries are complete and independently audited. All eight trained-minus-initial95% intervals include zero. Verified the explicitly interim W&B401 scalars/four files and private HF2 Jobs: hpcfund/578535 COMPLETED; hpcfund/578537 COMPLETED
+  Next: Continue all30 development measurements and repaired reference diagnostic. Compute three-start uncertainty, freeze selection, finish six protected jobs, and verify the final report
 
 ## Next / blocked
 

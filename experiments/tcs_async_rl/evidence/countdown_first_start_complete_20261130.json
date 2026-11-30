@@ -1,0 +1,33 @@
+{
+  "analysis_run": "countdown-sampled-first-start-complete-20261130-v1",
+  "analysis_sha256": "01c64d1ce81e976432f66d76642c9f2b8809050ba7a21ddf81a3919cb6925808",
+  "first_start_entries": 10,
+  "trained_policies": 8,
+  "total_first_start_trajectories": 2880,
+  "all_first_start_gain_intervals_include_zero": true,
+  "interval_scope": "Conditional paired original-question bootstrap. One evaluation block, one training seed.",
+  "selection_made": false,
+  "protected_model_inference_started": false,
+  "wandb": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/countdown-sampled-first-start-complete-20261130",
+    "verified": true,
+    "evaluation_blocks": 1,
+    "new_optimizer_updates": 0,
+    "verified_scalars": 401,
+    "verified_files": 4,
+    "analysis_sha256": "01c64d1ce81e976432f66d76642c9f2b8809050ba7a21ddf81a3919cb6925808"
+  },
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/cec72f4716a067a0565004e2294ea48679bf9ce6",
+    "verified_files": 22,
+    "verified_bytes": 4675008,
+    "verified": true
+  },
+  "report_url": "https://huggingface.co/datasets/3N3G/internalization-runs/blob/cec72f4716a067a0565004e2294ea48679bf9ce6/miles/countdown-sampled-first-start-complete-20261130-v1/README.md",
+  "initial_two_start_replay_audit": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/28957ae1a8459b7a694dd41689b243df290a696e",
+    "verified_files": 1,
+    "verified_bytes": 22287,
+    "verified": true
+  }
+}
