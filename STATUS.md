@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Recording the approved centered cap contribution after quality standardization. Checking effective advantage variance before recommending optimizer changes. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
-  Next: Preserve the approval and measured scaling comparison. Existing run configurations and compute limits stay unchanged.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified advantage-scaling audit: TCS 0.8736 versus Countdown 0.3239/0.3189; all 3 archive files verified. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
+  Next: Finish recording cap-objective approval and retain existing optimizer recommendation for the first test.
 
 ## Next / blocked
 

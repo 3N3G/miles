@@ -8425,15 +8425,22 @@
       "actor": "codex",
       "summary": "Record user approval of bounded cap contribution and audit effective advantage scaling",
       "revision": 891
+    },
+    {
+      "id": "d24eec19-7cd7-4bda-adbd-c3238687d3d2",
+      "at": "2026-11-30T23:24:14.235962Z",
+      "actor": "codex",
+      "summary": "Verified advantage-scaling audit: TCS 0.8736 versus Countdown 0.3239/0.3189; all 3 archive files verified.",
+      "revision": 892
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Recording the approved centered cap contribution after quality standardization. Checking effective advantage variance before recommending optimizer changes.",
-  "nextAction": "Preserve the approval and measured scaling comparison. Existing run configurations and compute limits stay unchanged.",
+  "summary": "Verified advantage-scaling audit: TCS 0.8736 versus Countdown 0.3239/0.3189; all 3 archive files verified.",
+  "nextAction": "Finish recording cap-objective approval and retain existing optimizer recommendation for the first test.",
   "owner": "Codex",
-  "revision": 891,
-  "updatedAt": "2026-11-30T23:22:02.849872Z"
+  "revision": 892,
+  "updatedAt": "2026-11-30T23:24:14.235962Z"
 }
