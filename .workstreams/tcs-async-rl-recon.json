@@ -1067,6 +1067,11 @@
   ],
   "jobs": [
     {
+      "id": "578539",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
       "id": "578535",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1223,11 +1228,6 @@
     },
     {
       "id": "578540",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "578539",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -7940,15 +7940,22 @@
       "actor": "codex",
       "summary": "Published every first-start condition with verified uncertainty while the full comparison continues",
       "revision": 835
+    },
+    {
+      "id": "d7d603e1-beae-4631-a0cc-290eecf014c1",
+      "at": "2026-11-30T12:26:07.208998Z",
+      "actor": "codex",
+      "summary": "Archived toy-cd-sampled-initial-giveup-e1-v2: zero new updates. Every source inference trace archived",
+      "revision": 836
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "All ten first-start entries are complete and independently audited. All eight trained-minus-initial95% intervals include zero. Verified the explicitly interim W&B401 scalars/four files and private HF22 artifacts. Two initial-model starts match on32/32 same-seed control trajectories. Eleven development jobs finalized, two running,18 valid jobs queued. No selection or protected inference yet.",
-  "nextAction": "Continue all30 development measurements and repaired reference diagnostic. Compute three-start uncertainty, freeze selection, finish six protected jobs, and verify the final report and archives.",
+  "summary": "Archived toy-cd-sampled-initial-giveup-e1-v2: zero new updates. Every source inference trace archived",
+  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
   "owner": "Codex",
-  "revision": 835,
-  "updatedAt": "2026-11-30T11:52:50.064517Z"
+  "revision": 836,
+  "updatedAt": "2026-11-30T12:26:07.208998Z"
 }

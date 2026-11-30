@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): All ten first-start entries are complete and independently audited. All eight trained-minus-initial95% intervals include zero. Verified the explicitly interim W&B401 scalars/four files and private HF2 Jobs: hpcfund/578535 COMPLETED; hpcfund/578537 COMPLETED
-  Next: Continue all30 development measurements and repaired reference diagnostic. Compute three-start uncertainty, freeze selection, finish six protected jobs, and verify the final report
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-sampled-initial-giveup-e1-v2: zero new updates. Every source inference trace archived Jobs: hpcfund/578539 COMPLETED; hpcfund/578535 COMPLETED
+  Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
 
