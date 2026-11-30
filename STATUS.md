@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fifteen development measurements and the independent reference diagnostic are audited and archived. The diagnostic is stable across repeats/request sizes, with two near-tie disagreements among seven u Jobs: hpcfund/578811 COMPLETED; hpcfund/578542 COMPLETED
-  Next: Verify and cancel the three affected PENDING reservations, archive them, then submit the validated replacements under the same shared compute pool. Finish the remaining measurement
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Recorded unstarted scheduler repair cancellationtoy-cd-sampled-mixed-cispo-e1-v3 Jobs: hpcfund/578812 CANCELLED; hpcfund/578811 COMPLETED
+  Next: Archive each retired reservation, submit the byte-matched replacements, and continue all fixed sampled comparisons.
 
 ## Next / blocked
 

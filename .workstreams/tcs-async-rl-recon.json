@@ -1075,6 +1075,11 @@
   ],
   "jobs": [
     {
+      "id": "578812",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "578811",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1116,11 +1121,6 @@
     },
     {
       "id": "578814",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "578812",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -7990,15 +7990,22 @@
       "actor": "codex",
       "summary": "Validated a queue-calendar repair that retains one shared compute budget",
       "revision": 841
+    },
+    {
+      "id": "b55987fb-5404-417c-b90a-0955523d86cb",
+      "at": "2026-11-30T13:03:33.920172Z",
+      "actor": "codex",
+      "summary": "Recorded unstarted scheduler repair cancellationtoy-cd-sampled-mixed-cispo-e1-v3",
+      "revision": 842
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Fifteen development measurements and the independent reference diagnostic are audited and archived. The diagnostic is stable across repeats/request sizes, with two near-tie disagreements among seven unique prefixes. Prepared a twelve-hour queue-calendar extension sharing the original40GPU-hour/eight-GPU limits. Eighteen tests pass. Three unstarted replacement configs preserve all scientific values and input hashes. No protected inference or policy selection yet.",
-  "nextAction": "Verify and cancel the three affected PENDING reservations, archive them, then submit the validated replacements under the same shared compute pool. Finish the remaining measurements and six two-hour protected evaluations.",
+  "summary": "Recorded unstarted scheduler repair cancellationtoy-cd-sampled-mixed-cispo-e1-v3",
+  "nextAction": "Archive each retired reservation, submit the byte-matched replacements, and continue all fixed sampled comparisons.",
   "owner": "Codex",
-  "revision": 841,
-  "updatedAt": "2026-11-30T13:03:04.720233Z"
+  "revision": 842,
+  "updatedAt": "2026-11-30T13:03:33.920172Z"
 }
