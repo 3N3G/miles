@@ -1063,6 +1063,11 @@
   ],
   "jobs": [
     {
+      "id": "578395",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "574437",
       "cluster": "hpcfund",
       "status": "CANCELLED"
@@ -7145,15 +7150,22 @@
       "actor": "codex",
       "summary": "Claimed user-approved Countdown sampled comparison repair",
       "revision": 752
+    },
+    {
+      "id": "63c45ffc-64e8-4082-b05a-96b832945239",
+      "at": "2026-11-30T06:15:09.064943Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-cd-sampled-initial-check-e0-v1 as578395 within the eight-GPU window",
+      "revision": 753
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "User approved the inference workaround and completion of Countdown comparisons. No AMD jobs are currently active. Preparing matched sampled evaluations and restoring VM monitor headroom.",
-  "nextAction": "Record the replacement measurement plan, validate the sampled protocol and frozen checkpoints, then submit bounded inference-only jobs.",
+  "summary": "Submitted planned toy trialtoy-cd-sampled-initial-check-e0-v1 as578395 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 752,
-  "updatedAt": "2026-11-30T06:01:29.122605Z"
+  "revision": 753,
+  "updatedAt": "2026-11-30T06:15:09.064943Z"
 }

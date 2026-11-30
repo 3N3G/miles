@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): User approved the inference workaround and completion of Countdown comparisons. No AMD jobs are currently active. Preparing matched sampled evaluations and restoring VM monitor headroom. Jobs: hpcfund/574437 CANCELLED; hpcfund/574344 CANCELLED
-  Next: Record the replacement measurement plan, validate the sampled protocol and frozen checkpoints, then submit bounded inference-only jobs.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-sampled-initial-check-e0-v1 as578395 within the eight-GPU window Jobs: hpcfund/578395 SUBMITTED; hpcfund/574437 CANCELLED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
