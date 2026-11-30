@@ -8439,15 +8439,22 @@
       "actor": "codex",
       "summary": "Finished cap-decision record and verified advantage-scaling explanation",
       "revision": 893
+    },
+    {
+      "id": "d56eb1e2-0e1a-4d29-a046-d8e2c426dc20",
+      "at": "2026-11-30T23:40:55.373856Z",
+      "actor": "codex",
+      "summary": "Implement approved bounded cap contribution with CPU integration checks",
+      "revision": 894
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
-  "state": "finished",
-  "summary": "Cap contribution approved: centered weight 0.05 after quality standardization. Scaling audit verified: raw variance does not justify an automatic learning-rate change.",
-  "nextAction": "Implement the approved cap contribution in a concrete future run plan. Recommend preserving learning rate 1e-6 and batch 128 for its first test. No new GPU job submitted.",
+  "state": "running",
+  "summary": "Implementing the approved centered cap contribution of 0.05 after quality standardization, with separate diagnostics and opt-in configuration.",
+  "nextAction": "Reuse existing Miles reward normalization, test constant and mixed-quality groups, and prepare a frozen configuration overlay. No GPU submission.",
   "owner": "Codex",
-  "revision": 893,
-  "updatedAt": "2026-11-30T23:24:23.054818Z"
+  "revision": 894,
+  "updatedAt": "2026-11-30T23:40:55.373856Z"
 }

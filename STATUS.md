@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Implementing the approved centered cap contribution of 0.05 after quality standardization, with separate diagnostics and opt-in configuration. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
+  Next: Reuse existing Miles reward normalization, test constant and mixed-quality groups, and prepare a frozen configuration overlay. No GPU submission.
 
 ## Next / blocked
 
@@ -16,6 +17,5 @@
 
 ## Finished
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Cap contribution approved: centered weight 0.05 after quality standardization. Scaling audit verified: raw variance does not justify an automatic learning-rate change. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- 1 more records in `.workstreams/`.
+- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.
