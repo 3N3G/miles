@@ -8390,15 +8390,22 @@
       "actor": "codex",
       "summary": "Finished the documentation correction; sampled comparisons remain complete",
       "revision": 886
+    },
+    {
+      "id": "5e2705d7-1f58-4e97-b599-1a7b301dac1b",
+      "at": "2026-11-30T22:49:51.114648Z",
+      "actor": "codex",
+      "summary": "Audit normalized training reward variance and offline cap-cost effects at user request",
+      "revision": 887
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
-  "state": "finished",
-  "summary": "Countdown complete: protected success 69.4% to 77.3%. All 51 archives verified. Methods links are corrected.",
-  "nextAction": "Review the results before choosing another experiment. No comparison jobs or observers remain.",
+  "state": "running",
+  "summary": "Comparing within-question reward variance in saved TCS and Countdown training groups. No new training or reward changes.",
+  "nextAction": "Verify all saved training groups, quantify a proposed cap cost, and preserve the audit with source checksums.",
   "owner": "Codex",
-  "revision": 886,
-  "updatedAt": "2026-11-30T17:39:09.614774Z"
+  "revision": 887,
+  "updatedAt": "2026-11-30T22:49:51.114648Z"
 }
