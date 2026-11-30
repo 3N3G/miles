@@ -8453,15 +8453,22 @@
       "actor": "codex",
       "summary": "Implemented paired hooks, passed 78 CPU tests, and replayed all 3584 saved TCS answers",
       "revision": 895
+    },
+    {
+      "id": "752b8c57-f2e1-4bc0-8ae1-4fe774b738d8",
+      "at": "2026-11-30T23:57:03.316596Z",
+      "actor": "codex",
+      "summary": "Verified cap hook on 3584 saved answers and 78 CPU tests; AMD copy matches; all 9 archive files verified.",
+      "revision": 896
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Bounded cap hook implemented. All 78 CPU tests pass. Replay of 3584 saved answers matches independent arithmetic within 4.13e-7; maximum cost contribution 0.0484375.",
-  "nextAction": "Commit and deploy the opt-in code to AMD, then archive and verify the CPU evidence. No GPU allocation or training config changes.",
+  "summary": "Verified cap hook on 3584 saved answers and 78 CPU tests; AMD copy matches; all 9 archive files verified.",
+  "nextAction": "Finish implementation record and preserve the opt-in profile for a separately planned GPU run.",
   "owner": "Codex",
-  "revision": 895,
-  "updatedAt": "2026-11-30T23:54:37.517960Z"
+  "revision": 896,
+  "updatedAt": "2026-11-30T23:57:03.316596Z"
 }

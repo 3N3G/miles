@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Bounded cap hook implemented. All 78 CPU tests pass. Replay of 3584 saved answers matches independent arithmetic within 4.13e-7; maximum cost contribution 0.0484375. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
-  Next: Commit and deploy the opt-in code to AMD, then archive and verify the CPU evidence. No GPU allocation or training config changes.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified cap hook on 3584 saved answers and 78 CPU tests; AMD copy matches; all 9 archive files verified. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
+  Next: Finish implementation record and preserve the opt-in profile for a separately planned GPU run.
 
 ## Next / blocked
 
