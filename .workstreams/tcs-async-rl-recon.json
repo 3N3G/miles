@@ -1063,6 +1063,11 @@
   ],
   "jobs": [
     {
+      "id": "578396",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "578403",
       "cluster": "hpcfund",
       "status": "CANCELLED"
@@ -1089,11 +1094,6 @@
     },
     {
       "id": "578405",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "578396",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -7269,15 +7269,22 @@
       "actor": "codex",
       "summary": "Canceled our unstarted toy-cd-sampled-initial-check-e1-v1 for the inference disk-reserve repair",
       "revision": 764
+    },
+    {
+      "id": "031e3bfa-1a9a-4631-9983-786dd2528055",
+      "at": "2026-11-30T06:22:46.965590Z",
+      "actor": "codex",
+      "summary": "Canceled our unstarted toy-cd-sampled-solvable-grpo-e0-v1 for the inference disk-reserve repair",
+      "revision": 765
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Canceled our unstarted toy-cd-sampled-initial-check-e1-v1 for the inference disk-reserve repair",
+  "summary": "Canceled our unstarted toy-cd-sampled-solvable-grpo-e0-v1 for the inference disk-reserve repair",
   "nextAction": "Submit the preserved-input v2 replacement and supervise sampled inference.",
   "owner": "Codex",
-  "revision": 764,
-  "updatedAt": "2026-11-30T06:22:45.596941Z"
+  "revision": 765,
+  "updatedAt": "2026-11-30T06:22:46.965590Z"
 }
