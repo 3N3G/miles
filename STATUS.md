@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-sampled-protected-initial-e0-v1: zero new updates. Every source inference trace archived Jobs: hpcfund/579217 COMPLETED; hpcfund/579222 SUBMITTED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-sampled-protected-selected-e0-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim Jobs: hpcfund/579218 COMPLETED; hpcfund/579217 COMPLETED
   Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
