@@ -1,0 +1,67 @@
+{
+  "source_analysis_run": "countdown-sampled-development-20261130-v1",
+  "raw_archive": "https://huggingface.co/datasets/3N3G/internalization-runs/blob/cb8af26a231e6a615895847db9549e795ce9c4ba/miles/countdown-sampled-development-20261130-v1/changed-outcome-examples.json",
+  "review_scope": "Read complete structured environment action/feedback transcripts for all35 raw trajectories in18 conditional pairs, all task/reward records, and selected reasoning excerpts. This does not assert a full manual read of every reasoning token.",
+  "selection": "The predeclared uniform-within-outcome-category selection in changed-outcome-examples.json. Conditional examples are not typical-output estimates.",
+  "policies_reviewed": 8,
+  "trajectories_reviewed": 35,
+  "selected_policy_correction": {
+    "question_id": "cd_fresh_101_4250",
+    "target": 5309,
+    "numbers": [
+      21,
+      44,
+      58,
+      65,
+      69,
+      72,
+      74,
+      80,
+      84,
+      99
+    ],
+    "before": {
+      "tokens": 16384,
+      "calls": 2,
+      "invalid": 2,
+      "solved": false,
+      "reward": -0.774
+    },
+    "after": {
+      "tokens": 3950,
+      "calls": 6,
+      "invalid": 5,
+      "solved": true,
+      "reward": 0.938,
+      "successful_expression": "74 * 72 - 84 + 65"
+    },
+    "arithmetic": "74*72=5328;5328-84=5244;5244+65=5309. Four distinct supplied cards and positive integer intermediates."
+  },
+  "selected_policy_regression": {
+    "question_id": "cd_fresh_101_6811",
+    "target": 3120,
+    "before": {
+      "tokens": 8974,
+      "solved": true,
+      "expression": "(76 + 4) * (51 - 12)",
+      "reward": 0.974
+    },
+    "after": {
+      "tokens": 16384,
+      "calls": 14,
+      "invalid": 14,
+      "solved": false,
+      "reward": -0.918
+    },
+    "parse_replay": "13 completed turns omitted </think>. The remaining parsed check used unavailable41. No valid successful action was discarded by the parser in this example.",
+    "interpretation_limit": "This is one conditional regression, not a measured whole-study frequency of formatting errors."
+  },
+  "other_reviewed_patterns": [
+    "Several regressions cap before issuing any check.",
+    "Several corrections eventually find a valid expression after wrong-card or wrong-count checks.",
+    "The one selected correct give-up uses the real give_up tool on a certified impossible task.",
+    "The selected false give-up occurs on a solvable task and receives negative terminal reward."
+  ],
+  "protocol_changed": false,
+  "protected_outputs_used_for_selection": false
+}

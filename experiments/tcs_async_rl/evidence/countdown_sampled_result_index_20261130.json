@@ -1,0 +1,20 @@
+{
+  "run": "countdown-sampled-result-index-20261130-v1",
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/c1b3b1ca38ec7191d5471809f0ec6cd846d378c5",
+    "verified_files": 3,
+    "verified_bytes": 80828,
+    "verified": true
+  },
+  "coverage": {
+    "submitted_job_archives": 51,
+    "evaluations": 36,
+    "independent_reference_diagnostics": 1,
+    "retired_or_failed_reservations": 14,
+    "evaluated_trajectories": 10584,
+    "sampled_study_auxiliary_archives": 12,
+    "sampled_gpu_hours": 28.944444444444443,
+    "new_optimizer_updates": 0
+  },
+  "result_index_sha256": "976143e4fc5d7bbf48fa4d101c2a2827f50493cd8d747e9b79ec2558b9b8ebc5"
+}

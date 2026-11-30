@@ -1,0 +1,19 @@
+{
+  "sampled_comparison": {
+    "jobs": 51,
+    "physical_gpu_hours": 28.944444444444443,
+    "maximum_simultaneous_physical_gpus_observed": 7,
+    "all_terminal": true
+  },
+  "all_session": {
+    "jobs": 162,
+    "physical_gpu_hours": 74.13222222222223,
+    "maximum_simultaneous_physical_gpus_observed": 7,
+    "all_terminal": true
+  },
+  "shared_budget_gpu_hours": 40.0,
+  "remaining_shared_budget_gpu_hours": 11.055555555555557,
+  "prior_exploration_gpu_hours": 45.187777777777775,
+  "combined_gpu_hours": 74.13222222222223,
+  "all_resource_checks_passed": true
+}
