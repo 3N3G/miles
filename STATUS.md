@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Completed protected Countdown comparison:69.4% to77.3%, gain7.9points[1.6,14.5]; all51 reservations terminal and archived Jobs: hpcfund/579222 COMPLETED; hpcfund/579221 COMPLETED
-  Next: Verify the final report bundle and terminal job/observer state, then mark the sampled-comparison workstream finished.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified final Countdown report:53 archived files;10,584 trajectories; protected gain7.9points[1.6,14.5];28.94GPU-hours Jobs: hpcfund/579222 COMPLETED; hpcfund/579221 COMPLETED
+  Next: Mark the sampled-comparison workstream finished. All jobs, raw audits, W&B readbacks and immutable uploads are complete.
 
 ## Next / blocked
 
