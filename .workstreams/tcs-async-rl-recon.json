@@ -8312,15 +8312,22 @@
       "actor": "codex",
       "summary": "Archived toy-cd-sampled-protected-selected-e2-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
       "revision": 880
+    },
+    {
+      "id": "c691b60e-9642-42b5-bd79-e1dea40d9341",
+      "at": "2026-11-30T17:08:37.598299Z",
+      "actor": "codex",
+      "summary": "Completed protected Countdown comparison:69.4% to77.3%, gain7.9points[1.6,14.5]; all51 reservations terminal and archived",
+      "revision": 881
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Archived toy-cd-sampled-protected-selected-e2-v1: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
-  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
+  "summary": "Completed protected Countdown comparison:69.4% to77.3%, gain7.9points[1.6,14.5]; all51 reservations terminal and archived",
+  "nextAction": "Verify the final report bundle and terminal job/observer state, then mark the sampled-comparison workstream finished.",
   "owner": "Codex",
-  "revision": 880,
-  "updatedAt": "2026-11-30T16:57:48.740930Z"
+  "revision": 881,
+  "updatedAt": "2026-11-30T17:08:37.598299Z"
 }
