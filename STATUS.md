@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-sampled-initial-check-e0-v2: zero new updates. Every source inference trace archived Jobs: hpcfund/578430 COMPLETED; hpcfund/578415 CANCELLED
-  Next: Continue the authorized toy exploration and inspect actual solves.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-sampled-reference-probe-v1 as578512 within the eight-GPU window Jobs: hpcfund/578512 SUBMITTED; hpcfund/578430 COMPLETED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
