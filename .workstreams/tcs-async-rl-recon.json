@@ -8418,15 +8418,22 @@
       "actor": "codex",
       "summary": "Finished verified saved-reward variance audit and recorded optional cap-cost decision",
       "revision": 890
+    },
+    {
+      "id": "cc410340-e3a1-4b2d-b423-0f180f99341b",
+      "at": "2026-11-30T23:22:02.849872Z",
+      "actor": "codex",
+      "summary": "Record user approval of bounded cap contribution and audit effective advantage scaling",
+      "revision": 891
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
-  "state": "finished",
-  "summary": "Countdown comparisons and reward-variance audit complete. TCS within-question sample variance 0.0492 versus Countdown 0.1186/0.1174. All audit artifacts verified.",
-  "nextAction": "Review the proposed cap-only contribution before choosing a new TCS reward objective or run. Existing training configurations are unchanged.",
+  "state": "running",
+  "summary": "Recording the approved centered cap contribution after quality standardization. Checking effective advantage variance before recommending optimizer changes.",
+  "nextAction": "Preserve the approval and measured scaling comparison. Existing run configurations and compute limits stay unchanged.",
   "owner": "Codex",
-  "revision": 890,
-  "updatedAt": "2026-11-30T22:55:27.220586Z"
+  "revision": 891,
+  "updatedAt": "2026-11-30T23:22:02.849872Z"
 }
