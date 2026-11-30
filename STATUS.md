@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived retired inference reservationtoy-cd-sampled-solvable-cispo-e2-v2 with verified HF bytes Jobs: hpcfund/578553 CANCELLED; hpcfund/578545 CANCELLED
-  Next: Submit the tested metadata repair and two byte-matched replacement development jobs, then resume supervision.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-sampled-reference-probe-v2 as578811 within the eight-GPU window Jobs: hpcfund/578811 SUBMITTED; hpcfund/578553 CANCELLED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
