@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Correcting methods-document identifiers and links. Completed experiment results remain unchanged. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
-  Next: Validate identifiers against frozen sources, preserve the old archive, and publish the documentation correction.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Corrected and verified model identifiers and all3 methods links; experiment results and old archives are unchanged Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
+  Next: Restore the completed workstream state and explain the measured lessons to the user.
 
 ## Next / blocked
 

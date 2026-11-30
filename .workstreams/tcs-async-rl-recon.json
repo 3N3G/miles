@@ -8368,15 +8368,22 @@
       "actor": "codex",
       "summary": "Repair formatting damage in the completed methods document while summarizing findings",
       "revision": 884
+    },
+    {
+      "id": "5d69570f-679b-4c35-be78-fca367214933",
+      "at": "2026-11-30T17:39:08.217367Z",
+      "actor": "codex",
+      "summary": "Corrected and verified model identifiers and all3 methods links; experiment results and old archives are unchanged",
+      "revision": 885
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Correcting methods-document identifiers and links. Completed experiment results remain unchanged.",
-  "nextAction": "Validate identifiers against frozen sources, preserve the old archive, and publish the documentation correction.",
+  "summary": "Corrected and verified model identifiers and all3 methods links; experiment results and old archives are unchanged",
+  "nextAction": "Restore the completed workstream state and explain the measured lessons to the user.",
   "owner": "Codex",
-  "revision": 884,
-  "updatedAt": "2026-11-30T17:37:26.005024Z"
+  "revision": 885,
+  "updatedAt": "2026-11-30T17:39:08.217367Z"
 }
