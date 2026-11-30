@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Correcting methods-document identifiers and links. Completed experiment results remain unchanged. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
+  Next: Validate identifiers against frozen sources, preserve the old archive, and publish the documentation correction.
 
 ## Next / blocked
 
@@ -16,6 +17,5 @@
 
 ## Finished
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Countdown complete. Protected solve rate:69.4% to77.3%. Gain7.9points[1.6,14.5]. All51 study reservations and archives verified. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- 1 more records in `.workstreams/`.
+- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.

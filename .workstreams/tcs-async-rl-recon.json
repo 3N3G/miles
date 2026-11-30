@@ -8361,15 +8361,22 @@
       "actor": "codex",
       "summary": "Finished the full sampled Countdown comparison and protected evaluation",
       "revision": 883
+    },
+    {
+      "id": "c9b8cabc-6bc2-41f3-8a7c-439c5a6978c5",
+      "at": "2026-11-30T17:37:26.005024Z",
+      "actor": "codex",
+      "summary": "Repair formatting damage in the completed methods document while summarizing findings",
+      "revision": 884
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
-  "state": "finished",
-  "summary": "Countdown complete. Protected solve rate:69.4% to77.3%. Gain7.9points[1.6,14.5]. All51 study reservations and archives verified.",
-  "nextAction": "Review the completed report before choosing another experiment. No comparison jobs or observers remain.",
+  "state": "running",
+  "summary": "Correcting methods-document identifiers and links. Completed experiment results remain unchanged.",
+  "nextAction": "Validate identifiers against frozen sources, preserve the old archive, and publish the documentation correction.",
   "owner": "Codex",
-  "revision": 883,
-  "updatedAt": "2026-11-30T17:11:47.013510Z"
+  "revision": 884,
+  "updatedAt": "2026-11-30T17:37:26.005024Z"
 }
