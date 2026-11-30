@@ -1,0 +1,11 @@
+# Give protected primary samples a separate random-seed range
+
+The original request helper assigned seeds by question index and replica. Calling it for different cohorts reused those pseudorandom streams. A CPU fixture with disjoint question identities demonstrated this before the repair. No protected model inference or policy selection had occurred.
+
+Assign protected primary sampling the fixed base 30,261,130. Keep development's base 20,261,130. Both add 1,000,000 per evaluation block and 40 per question/replica index. Each tool turn adds its index from 0 through 39. Protected primary seeds are therefore disjoint from every development primary seed. They still match between the selected policy and its initial baseline. The seed choice is fixed before any protected outputs are observed.
+
+Keep the same-seed replay controls unchanged. They intentionally repeat development questions and streams to measure runtime variation. Keep request order, formatted model messages, tasks, labels, token budgets, rewards, metrics, bootstrap seed, three engine starts, and two primary answers per question unchanged. This implements the planned fresh protected sampling without changing the research comparison or compute limits.
+
+The preparer chooses the protected range only after the frozen-selection validator accepts the complete development analysis. Its configuration records primary_sampling_seed_base. The protocol rejects a protected configuration that requests the development range. A regression test checks disjoint primary streams, identical paired replay controls, unchanged model messages, and the seed range. Rebuilding all 30 development inputs must reproduce their existing byte hashes.
+
+Preserve all earlier code, configurations, plans and results. The previous implementation is in Git history before this change. No submitted input file is rewritten. Future protected preparation uses this plan and countdown_sampled_queue_extension_20261130.authorization.json. Scheduler limits and the shared 40 GPU-hour/eight-GPU budget remain governed by PLAN_COUNTDOWN_QUEUE_WINDOW_REPAIR_20261130.md. Protected inference still starts only after all development measurements and selection are frozen.

@@ -13,6 +13,7 @@ AUTHORIZATION = COUNTDOWN_SAMPLED_AUTHORIZATIONS[0]
 RESTARTS = 3
 REPLICAS = 2
 PRIMARY_SEED = 20261130
+PROTECTED_PRIMARY_SEED = PRIMARY_SEED + 10_000_000
 CONTROL_SEED = 20231130
 
 
@@ -26,9 +27,11 @@ def controls(rows):
     return selected
 
 
-def requests(primary, control_rows, restart):
+def requests(primary, control_rows, restart, *, primary_seed_base=PRIMARY_SEED):
     if restart not in range(RESTARTS):
         raise ValueError('Require one of the three predeclared engine starts')
+    if primary_seed_base not in (PRIMARY_SEED, PROTECTED_PRIMARY_SEED):
+        raise ValueError('Use the declared development or protected primary seed range')
     result = []
     for component, rows in [('primary', primary), ('replay_control', control_rows)]:
         ordered = sorted(rows, key=lambda row: str(row['metadata']['source_row']))
@@ -36,7 +39,7 @@ def requests(primary, control_rows, restart):
             original = str(row['metadata']['source_row'])
             for replica in range(REPLICAS):
                 item = copy.deepcopy(row)
-                base = PRIMARY_SEED+restart*1_000_000 if component == 'primary' else CONTROL_SEED
+                base = primary_seed_base+restart*1_000_000 if component == 'primary' else CONTROL_SEED
                 item['metadata'].update(
                     source_row=f'{original}__{component}_e{restart}_r{replica}',
                     evaluation_question_id=original, evaluation_component=component,
@@ -52,6 +55,9 @@ def verify(config):
     from experiments.tcs_async_rl.toy_inference_profiles import COUNTDOWN_COMMON_PROFILE, COUNTDOWN_COMMON_RUNTIME
 
     protocol = config['stochastic_validation']
+    if (protocol.get('evaluation_set') == 'protected'
+            and protocol.get('primary_sampling_seed_base') != PROTECTED_PRIMARY_SEED):
+        raise ValueError('Protected primary sampling must use its separate declared seed range')
     if (config['status'] != STATUS or config['authorization_file'] not in COUNTDOWN_SAMPLED_AUTHORIZATIONS
             or not config['evaluation_only'] or config['benchmark'] != 'countdown'
             or protocol['profile'] != PROFILE or protocol['restart'] not in range(RESTARTS)

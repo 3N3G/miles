@@ -349,6 +349,10 @@
   ],
   "evidence": [
     {
+      "path": "experiments/tcs_async_rl/evidence/countdown_protected_seed_range_20261130.json",
+      "label": "Disjoint protected streams and byte-identical development inputs"
+    },
+    {
       "path": "experiments/tcs_async_rl/evidence/countdown_queue_window_repair_20261130.json",
       "label": "Bounded queue-delay repair, shared accounting and unchanged replacement inputs"
     },
@@ -8056,15 +8060,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-cd-sampled-solvable-cispo-e2-v4 as579010 within the eight-GPU window",
       "revision": 849
+    },
+    {
+      "id": "adbc7153-07ad-45d1-9793-fe78ffc5e76a",
+      "at": "2026-11-30T13:26:14.378648Z",
+      "actor": "codex",
+      "summary": "Assigned fresh protected sampling streams before any held-out inference",
+      "revision": 850
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-cd-sampled-solvable-cispo-e2-v4 as579010 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "Fifteen development evaluations and the reference diagnostic are audited and archived. Two evaluations are running. The bounded queue-calendar repair shares one40GPU-hour pool. Nineteen tests pass and all30 development input hashes remain unchanged. Protected primary streams now have a disjoint range chosen before selection or any protected model inference.",
+  "nextAction": "Continue all30 development jobs. At16:55UTC inspect original-calendar PENDING entries and replace only unstarted jobs before their window becomes too short. Freeze full development analysis/selection, then run six two-hour protected evaluations using the separate primary seed range.",
   "owner": "Codex",
-  "revision": 849,
-  "updatedAt": "2026-11-30T13:06:29.435045Z"
+  "revision": 850,
+  "updatedAt": "2026-11-30T13:26:14.378648Z"
 }

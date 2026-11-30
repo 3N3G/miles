@@ -57,6 +57,36 @@ class SampledCountdownTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             requests(rows, controls(rows), 3)
 
+    def test_protected_primary_draws_are_disjoint_while_replay_controls_stay_fixed(self):
+        from experiments.tcs_async_rl.countdown_sampled_protocol import PRIMARY_SEED, PROTECTED_PRIMARY_SEED
+
+        rows = self.rows()
+        primary, protected = set(), set()
+        for restart in range(3):
+            old = requests(rows, controls(rows), restart)
+            new = requests(rows, controls(rows), restart, primary_seed_base=PROTECTED_PRIMARY_SEED)
+            by_id = lambda items: {r['metadata']['source_row']: r for r in items}
+            before, after = by_id(old), by_id(new)
+            self.assertEqual(before.keys(), after.keys())
+            for identity, a in before.items():
+                b = after[identity]
+                self.assertEqual(a['messages'], b['messages'])
+                self.assertEqual(a['tools'], b['tools'])
+                if a['metadata']['evaluation_component'] == 'replay_control':
+                    self.assertEqual(a, b)
+                else:
+                    primary.add(a['metadata']['evaluation_sampling_seed'])
+                    protected.add(b['metadata']['evaluation_sampling_seed'])
+        self.assertFalse(primary & protected)
+        self.assertEqual(len(primary), len(protected))
+        self.assertTrue(all(0 <= seed < 2**31-40 for seed in protected))
+        config = self.config()
+        config['stochastic_validation'].update(evaluation_set='protected', primary_sampling_seed_base=PRIMARY_SEED)
+        with self.assertRaises(ValueError):
+            verify_stochastic_ready(config, Path('/unused'))
+        config['stochastic_validation']['primary_sampling_seed_base'] = PROTECTED_PRIMARY_SEED
+        verify_stochastic_ready(config, Path('/unused'))
+
     def config(self):
         path = Path(__file__).parents[2]/'experiments/tcs_async_rl/toy-cd-4b-solvable-grpo-s1701-v3.json'
         config = json.loads(path.read_text())

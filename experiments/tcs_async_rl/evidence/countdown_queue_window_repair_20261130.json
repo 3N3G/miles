@@ -213,5 +213,11 @@
         "verified": true
       }
     }
-  ]
+  ],
+  "resource_audit_publication": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/05929a5739d2d023590f6fd2049b1736d31596a0",
+    "verified_files": 8,
+    "verified_bytes": 33070,
+    "verified": true
+  }
 }

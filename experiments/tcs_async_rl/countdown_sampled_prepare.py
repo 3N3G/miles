@@ -7,7 +7,8 @@ import os
 from pathlib import Path
 
 from experiments.tcs_async_rl.countdown_sampled_protocol import (
-    AUTHORIZATION, PROFILE, REPLICAS, RESTARTS, STATUS, controls, requests, verify,
+    AUTHORIZATION, PRIMARY_SEED, PROFILE, PROTECTED_PRIMARY_SEED, REPLICAS, RESTARTS, STATUS,
+    controls, requests, verify,
 )
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
@@ -46,10 +47,12 @@ def prepare(name, source_run, restart, *, initial=False, selection=None,
         raise ValueError('Development pool must retain all128 original questions')
     control_rows = controls(rows)
     protected = None
+    primary_seed_base = PRIMARY_SEED
     if selection is not None:
         from experiments.tcs_async_rl.toy_countdown_protected import protected_validation
 
         rows, protected = protected_validation(RUNS, source_run, selection=selection)
+        primary_seed_base = PROTECTED_PRIMARY_SEED
     if not initial:
         submission = json.loads((source/'submission.json').read_text())
         config['evaluation_source'] = {
@@ -79,6 +82,8 @@ def prepare(name, source_run, restart, *, initial=False, selection=None,
         'evaluation_set': 'development' if selection is None else 'protected',
         'control_questions': len(control_rows), 'primary_questions': len(rows),
         'protected_provenance': protected}
+    if selection is not None:
+        config['stochastic_validation']['primary_sampling_seed_base'] = primary_seed_base
     config['partitions'].update(development_rows=REPLICAS*(len(rows)+len(control_rows)),
                                 unique_primary_questions=len(rows),
                                 unique_solvable_questions=sum(row['metadata']['countdown_task']['subsets']>0 for row in rows),
@@ -87,7 +92,8 @@ def prepare(name, source_run, restart, *, initial=False, selection=None,
     directory.mkdir()
     for filename in ('train.jsonl', 'expected-prompt.txt'):
         os.link(source/filename, directory/filename)
-    (directory/'validation.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in requests(rows, control_rows, restart)))
+    (directory/'validation.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in
+        requests(rows, control_rows, restart, primary_seed_base=primary_seed_base)))
     digest = file_sha256(directory/'validation.jsonl')
     # Identical frozen validation inputs share bytes across policy conditions.
     for other in sorted(RUNS.glob('toy-cd-sampled-*/validation.jsonl')):

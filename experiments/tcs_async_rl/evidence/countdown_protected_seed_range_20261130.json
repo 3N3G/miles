@@ -1,0 +1,144 @@
+{
+  "development_primary_seed_base": 20261130,
+  "protected_primary_seed_base": 30261130,
+  "replay_control_seed_base": 20231130,
+  "development_all_turn_seed_range": [
+    20261130,
+    22271369
+  ],
+  "protected_all_turn_seed_range": [
+    30261130,
+    32272809
+  ],
+  "control_all_turn_seed_range": [
+    20231130,
+    20232409
+  ],
+  "development_validation_inputs_rebuilt_byte_identically": 30,
+  "development_inputs": [
+    {
+      "run": "toy-cd-sampled-initial-check-e0-v2",
+      "unchanged_validation_sha256": "17cc3d5480e501954c2d31e509b8f7b4d592cd3b73537a376e108b152df1c1f6"
+    },
+    {
+      "run": "toy-cd-sampled-initial-check-e1-v2",
+      "unchanged_validation_sha256": "8d7a45bf6ab82f9f3438c57cacd7c943e855a58ed717e114fce75e5f91fb2dfe"
+    },
+    {
+      "run": "toy-cd-sampled-initial-check-e2-v2",
+      "unchanged_validation_sha256": "963a345c8881ccf11ba56befab29292476d6fb2383dafde88c0645356b5d7492"
+    },
+    {
+      "run": "toy-cd-sampled-initial-giveup-e0-v2",
+      "unchanged_validation_sha256": "6599107bad22a09aafbecd99ded25c2bc9f64cf07d0bc22d83eaca5ae6e40521"
+    },
+    {
+      "run": "toy-cd-sampled-initial-giveup-e1-v2",
+      "unchanged_validation_sha256": "f1f8baaa7151cde62032727e2f6475f5e9e656d7ad177938b7da40695c1e0661"
+    },
+    {
+      "run": "toy-cd-sampled-initial-giveup-e2-v2",
+      "unchanged_validation_sha256": "93681248b0588780e57c2e4a7cc4408438c74ae5ceb96a2606daaa8f878ce9b2"
+    },
+    {
+      "run": "toy-cd-sampled-solvable-grpo-e0-v2",
+      "unchanged_validation_sha256": "17cc3d5480e501954c2d31e509b8f7b4d592cd3b73537a376e108b152df1c1f6"
+    },
+    {
+      "run": "toy-cd-sampled-solvable-grpo-e1-v2",
+      "unchanged_validation_sha256": "8d7a45bf6ab82f9f3438c57cacd7c943e855a58ed717e114fce75e5f91fb2dfe"
+    },
+    {
+      "run": "toy-cd-sampled-solvable-grpo-e2-v2",
+      "unchanged_validation_sha256": "963a345c8881ccf11ba56befab29292476d6fb2383dafde88c0645356b5d7492"
+    },
+    {
+      "run": "toy-cd-sampled-solvable-cispo-e0-v2",
+      "unchanged_validation_sha256": "17cc3d5480e501954c2d31e509b8f7b4d592cd3b73537a376e108b152df1c1f6"
+    },
+    {
+      "run": "toy-cd-sampled-solvable-cispo-e1-v2",
+      "unchanged_validation_sha256": "8d7a45bf6ab82f9f3438c57cacd7c943e855a58ed717e114fce75e5f91fb2dfe"
+    },
+    {
+      "run": "toy-cd-sampled-solvable-cispo-e2-v4",
+      "unchanged_validation_sha256": "963a345c8881ccf11ba56befab29292476d6fb2383dafde88c0645356b5d7492"
+    },
+    {
+      "run": "toy-cd-sampled-mixed-grpo-e0-v2",
+      "unchanged_validation_sha256": "17cc3d5480e501954c2d31e509b8f7b4d592cd3b73537a376e108b152df1c1f6"
+    },
+    {
+      "run": "toy-cd-sampled-mixed-grpo-e1-v2",
+      "unchanged_validation_sha256": "8d7a45bf6ab82f9f3438c57cacd7c943e855a58ed717e114fce75e5f91fb2dfe"
+    },
+    {
+      "run": "toy-cd-sampled-mixed-grpo-e2-v2",
+      "unchanged_validation_sha256": "963a345c8881ccf11ba56befab29292476d6fb2383dafde88c0645356b5d7492"
+    },
+    {
+      "run": "toy-cd-sampled-mixed-cispo-e0-v2",
+      "unchanged_validation_sha256": "17cc3d5480e501954c2d31e509b8f7b4d592cd3b73537a376e108b152df1c1f6"
+    },
+    {
+      "run": "toy-cd-sampled-mixed-cispo-e1-v4",
+      "unchanged_validation_sha256": "8d7a45bf6ab82f9f3438c57cacd7c943e855a58ed717e114fce75e5f91fb2dfe"
+    },
+    {
+      "run": "toy-cd-sampled-mixed-cispo-e2-v3",
+      "unchanged_validation_sha256": "963a345c8881ccf11ba56befab29292476d6fb2383dafde88c0645356b5d7492"
+    },
+    {
+      "run": "toy-cd-sampled-mixed-giveup-grpo-e0-v2",
+      "unchanged_validation_sha256": "6599107bad22a09aafbecd99ded25c2bc9f64cf07d0bc22d83eaca5ae6e40521"
+    },
+    {
+      "run": "toy-cd-sampled-mixed-giveup-grpo-e1-v2",
+      "unchanged_validation_sha256": "f1f8baaa7151cde62032727e2f6475f5e9e656d7ad177938b7da40695c1e0661"
+    },
+    {
+      "run": "toy-cd-sampled-mixed-giveup-grpo-e2-v2",
+      "unchanged_validation_sha256": "93681248b0588780e57c2e4a7cc4408438c74ae5ceb96a2606daaa8f878ce9b2"
+    },
+    {
+      "run": "toy-cd-sampled-mixed-giveup-cispo-e0-v2",
+      "unchanged_validation_sha256": "6599107bad22a09aafbecd99ded25c2bc9f64cf07d0bc22d83eaca5ae6e40521"
+    },
+    {
+      "run": "toy-cd-sampled-mixed-giveup-cispo-e1-v2",
+      "unchanged_validation_sha256": "f1f8baaa7151cde62032727e2f6475f5e9e656d7ad177938b7da40695c1e0661"
+    },
+    {
+      "run": "toy-cd-sampled-mixed-giveup-cispo-e2-v2",
+      "unchanged_validation_sha256": "93681248b0588780e57c2e4a7cc4408438c74ae5ceb96a2606daaa8f878ce9b2"
+    },
+    {
+      "run": "toy-cd-sampled-solvable-std-grpo-e0-v2",
+      "unchanged_validation_sha256": "17cc3d5480e501954c2d31e509b8f7b4d592cd3b73537a376e108b152df1c1f6"
+    },
+    {
+      "run": "toy-cd-sampled-solvable-std-grpo-e1-v2",
+      "unchanged_validation_sha256": "8d7a45bf6ab82f9f3438c57cacd7c943e855a58ed717e114fce75e5f91fb2dfe"
+    },
+    {
+      "run": "toy-cd-sampled-solvable-std-grpo-e2-v2",
+      "unchanged_validation_sha256": "963a345c8881ccf11ba56befab29292476d6fb2383dafde88c0645356b5d7492"
+    },
+    {
+      "run": "toy-cd-sampled-solvable-std-cispo-e0-v2",
+      "unchanged_validation_sha256": "17cc3d5480e501954c2d31e509b8f7b4d592cd3b73537a376e108b152df1c1f6"
+    },
+    {
+      "run": "toy-cd-sampled-solvable-std-cispo-e1-v2",
+      "unchanged_validation_sha256": "8d7a45bf6ab82f9f3438c57cacd7c943e855a58ed717e114fce75e5f91fb2dfe"
+    },
+    {
+      "run": "toy-cd-sampled-solvable-std-cispo-e2-v2",
+      "unchanged_validation_sha256": "963a345c8881ccf11ba56befab29292476d6fb2383dafde88c0645356b5d7492"
+    }
+  ],
+  "validation": "19 CPU tests passed. Separate protected streams, fixed paired controls, unchanged messages, resource-pool accounting, and bootstrap invariants.",
+  "protected_inference_started": false,
+  "policy_selection_made": false,
+  "compute_budget_increase": false
+}

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-sampled-solvable-cispo-e2-v4 as579010 within the eight-GPU window Jobs: hpcfund/579010 SUBMITTED; hpcfund/579009 SUBMITTED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Fifteen development evaluations and the reference diagnostic are audited and archived. Two evaluations are running. The bounded queue-calendar repair shares one40GPU-hour pool. Nineteen tests pass and Jobs: hpcfund/579010 SUBMITTED; hpcfund/579009 SUBMITTED
+  Next: Continue all30 development jobs. At16:55UTC inspect original-calendar PENDING entries and replace only unstarted jobs before their window becomes too short. Freeze full development
 
 ## Next / blocked
 
