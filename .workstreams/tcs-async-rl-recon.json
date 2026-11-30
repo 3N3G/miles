@@ -7482,15 +7482,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-cd-sampled-reference-probe-v1 as578512 within the eight-GPU window",
       "revision": 788
+    },
+    {
+      "id": "10c962a0-2c24-4bb3-aeba-1c090bef425a",
+      "at": "2026-11-30T07:25:55.078666Z",
+      "actor": "codex",
+      "summary": "Validated first complete sampled baseline and repaired queue staging without changing the experiment",
+      "revision": 789
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-cd-sampled-reference-probe-v1 as578512 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "The first sampled baseline completed all288 trajectories, exact reward replay, independent arithmetic and immutable archive verification. Its192 primary solvable answers include136 successes. Queue remaining measurements in eight serial dependency chains to avoid repeated priority waits.",
+  "nextAction": "Submit the22 already planned development measurements with enforced serial dependencies. Complete all policy comparisons and freeze selection before protected inference.",
   "owner": "Codex",
-  "revision": 788,
-  "updatedAt": "2026-11-30T07:19:54.041117Z"
+  "revision": 789,
+  "updatedAt": "2026-11-30T07:25:55.078666Z"
 }

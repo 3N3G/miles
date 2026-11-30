@@ -11,7 +11,7 @@ from experiments.tcs_async_rl.countdown_sampled_protocol import (
 )
 from experiments.tcs_async_rl.toy_inference_profiles import COUNTDOWN_COMMON_PROFILE, apply_profile, verify_stochastic_ready
 from experiments.tcs_async_rl.gsm8k_control import resolved_args
-from experiments.tcs_async_rl.toy_submit import reserved_budget_seconds
+from experiments.tcs_async_rl.toy_submit import count_reservations, reservation_after_add, reserved_budget_seconds
 
 
 class SampledCountdownTests(unittest.TestCase):
@@ -148,6 +148,30 @@ class SampledCountdownTests(unittest.TestCase):
                 self.assertIn('/work/cache/triton/abc.sandbox/mi3501x-toy-private', code)
                 self.assertNotIn('/checkpoints', code)
                 self.assertNotIn('/cache/aiter', code)
+
+    def test_serial_dependencies_bound_peak_gpus_without_limiting_queue_depth(self):
+        jobs = {str(i): {'gpus': 1, 'parent': None, 'dependency': '', 'authorization': AUTHORIZATION}
+                for i in range(8)}
+        live = set(jobs)
+        self.assertEqual(count_reservations(jobs, live), 8)
+        self.assertEqual(reservation_after_add(jobs, live, gpus=1, parent='0',
+                         dependency='afterok:999:0', authorization=AUTHORIZATION), 8)
+        self.assertEqual(reservation_after_add(jobs, live, gpus=1, parent=None,
+                         dependency='afterok:999', authorization=AUTHORIZATION), 9)
+        jobs['8'] = {'gpus': 1, 'parent': '0', 'dependency': 'afterok:999:0', 'authorization': AUTHORIZATION}
+        jobs['9'] = {'gpus': 1, 'parent': '8', 'dependency': 'afterok:999:8', 'authorization': AUTHORIZATION}
+        live.update(('8', '9'))
+        self.assertEqual(count_reservations(jobs, live), 8)
+        self.assertEqual(count_reservations(jobs, live-{'0', '8'}), 8)
+        for parent, gpus, dependency, authorization in [
+                ('0', 1, 'afterok:0', AUTHORIZATION),  # Forking an existing lane.
+                ('missing', 1, 'afterok:999', AUTHORIZATION),
+                ('1', 2, 'afterok:1', AUTHORIZATION),
+                ('1', 1, 'afterok:999', AUTHORIZATION),
+                ('1', 1, 'afterok:1', 'other.json')]:
+            with self.assertRaises(ValueError):
+                reservation_after_add(jobs, live, gpus=gpus, parent=parent,
+                                      dependency=dependency, authorization=authorization)
 
 
 if __name__ == '__main__':

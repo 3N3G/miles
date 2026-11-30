@@ -117,9 +117,13 @@ def cycle(manifest):
             continue
         config = json.loads((RUNS/entry['name']/'approved-config.json').read_text())
         auth = json.loads((ROOT/'experiments/tcs_async_rl'/config['authorization_file']).read_text())
-        if reserved_gpus(auth['agent_session_uuid']) >= auth['maximum_simultaneous_gpus']:
+        parent_run = entry.get('serial_predecessor_run')
+        predecessor = json.loads((RUNS/parent_run/'submission.json').read_text())['job_id'] if parent_run else None
+        if not predecessor and reserved_gpus(auth['agent_session_uuid']) >= auth['maximum_simultaneous_gpus']:
             break
-        submit(entry['name'], arm=entry['arm'], seconds=3600, dependency='afterok:'+entry['parent'])
+        dependency = 'afterok:'+entry['parent']+(':'+predecessor if predecessor else '')
+        submit(entry['name'], arm=entry['arm'], seconds=3600, dependency=dependency,
+               serial_predecessor=predecessor)
     write_json(RUNS/'countdown-sampled-supervisor-heartbeat.json', {
         'checked_at_utc': datetime.datetime.now(datetime.UTC).isoformat(),
         'finalized': sorted(complete), 'planned': len(entries), 'manifest': str(manifest)})
