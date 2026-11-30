@@ -1,0 +1,858 @@
+{
+  "run": "toy-cd-sampled-protected-selected-e2-v1",
+  "job_id": "579222",
+  "scheduler": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:54:03",
+    "start_cluster_time": "2026-11-30T10:02:49",
+    "end_cluster_time": "2026-11-30T10:56:52"
+  },
+  "optimizer_updates": 0,
+  "evaluation_only": true,
+  "coverage": {
+    "all_source_traces_covered": true,
+    "remote_trace_files": 1,
+    "remote_trace_bytes": 45693321
+  },
+  "evaluation": {
+    "optimizer_updates": 0,
+    "rollout_id": 24,
+    "answers": 324,
+    "correct": 149,
+    "accuracy": 0.7602040816326531,
+    "capped_fraction": 0.5370370370370371,
+    "mean_response_tokens": 11061.268518518518,
+    "metrics": {
+      "solvable_questions": 196,
+      "impossible_questions": 128,
+      "solvable_solve_rate": 0.7602040816326531,
+      "impossible_give_up_rate": 0,
+      "false_give_up_rate": 0,
+      "mixed_terminal_accuracy": 0.45987654320987653,
+      "mean_shaped_return": 0.018753086419753068,
+      "mean_tool_calls": 4.604938271604938,
+      "mean_invalid_calls": 2.8364197530864197,
+      "budget_exhausted_fraction": 0.5401234567901234,
+      "mean_assistant_tokens": 10919.336419753086,
+      "mean_unique_checks": 3.6635802469135803,
+      "mean_unique_valid_expressions": 1.7530864197530864,
+      "mean_exact_repeated_check_fraction": 0.00409959251190188,
+      "solve_rate_b0_easy": 0.9347826086956522,
+      "solve_rate_b1_4-7": 0.8333333333333334,
+      "solve_rate_b2_2-3": 0.7142857142857143,
+      "solve_rate_b3_1": 0.5714285714285714,
+      "solve_rate_b4_5digit": 0.7083333333333334
+    },
+    "responses": "evaluations/baseline.jsonl.gz",
+    "sha256": "19fd49d9d69ae3081c0a7be5245e9eeaf270a536cd701f9b7fc8e48ac505acb6"
+  },
+  "wandb": {
+    "training_rows_expected": 0,
+    "reason": "No optimizer update occurred"
+  },
+  "reload": {
+    "source": {
+      "run": "toy-cd-4b-solvable-grpo-s1701-v3",
+      "checkpoint_iteration": 24,
+      "expected_new_optimizer_updates": 0,
+      "comparison": "weights_only",
+      "reason": "User-approved repeated sampled measurement of the same saved parameters."
+    },
+    "published_weight_checksums_equal": true,
+    "exact_replay_attempted": false,
+    "reason": "User-approved repeated sampled measurement of the same saved parameters."
+  },
+  "replay": {
+    "exact_replayed_trajectories": 324,
+    "recomputed": {
+      "answers": 324,
+      "correct": 149,
+      "accuracy": 0.7602040816326531,
+      "capped_fraction": 0.5370370370370371,
+      "mean_response_tokens": 11061.268518518518,
+      "metrics": {
+        "solvable_questions": 196,
+        "impossible_questions": 128,
+        "solvable_solve_rate": 0.7602040816326531,
+        "impossible_give_up_rate": 0,
+        "false_give_up_rate": 0,
+        "mixed_terminal_accuracy": 0.45987654320987653,
+        "mean_shaped_return": 0.018753086419753068,
+        "mean_tool_calls": 4.604938271604938,
+        "mean_invalid_calls": 2.8364197530864197,
+        "budget_exhausted_fraction": 0.5401234567901234,
+        "mean_assistant_tokens": 10919.336419753086,
+        "mean_unique_checks": 3.6635802469135803,
+        "mean_unique_valid_expressions": 1.7530864197530864,
+        "mean_exact_repeated_check_fraction": 0.00409959251190188,
+        "solve_rate_b0_easy": 0.9347826086956522,
+        "solve_rate_b1_4-7": 0.8333333333333334,
+        "solve_rate_b2_2-3": 0.7142857142857143,
+        "solve_rate_b3_1": 0.5714285714285714,
+        "solve_rate_b4_5digit": 0.7083333333333334
+      }
+    },
+    "raw_examples": "audited-raw-examples.json"
+  },
+  "independent_arithmetic": {
+    "trace": "evaluations/baseline.jsonl.gz",
+    "answers": 324,
+    "solves": 149,
+    "independent_arithmetic_and_model_action_passed": true,
+    "uses_original_evaluator": false,
+    "verified_solves": [
+      {
+        "id": "cd_protected_4c41f2b32068f90be794__primary_e2_r0",
+        "expression": "61 * (82 - 54) + 44",
+        "value": 1752
+      },
+      {
+        "id": "cd_protected_0a99294e530c9a282bb6__primary_e2_r0",
+        "expression": "73 * (86 * 12 + 44)",
+        "value": 78548
+      },
+      {
+        "id": "cd_protected_433d1d6f3b67e0282977__primary_e2_r0",
+        "expression": "85 * 62 - (28 + 31)",
+        "value": 5211
+      },
+      {
+        "id": "cd_protected_1ddb089d693eded47a5d__primary_e2_r0",
+        "expression": "40 * 32 - (87 - 65)",
+        "value": 1258
+      },
+      {
+        "id": "cd_protected_b9df047e48796b42ce3a__primary_e2_r1",
+        "expression": "25 * (71 * 39 + 7)",
+        "value": 69400
+      },
+      {
+        "id": "cd_fresh_101_8104__replay_control_e2_r0",
+        "expression": "78 * 59 - 7 * 11",
+        "value": 4525
+      },
+      {
+        "id": "cd_protected_ea2e13aed8405ed562a0__primary_e2_r0",
+        "expression": "37 * 29 - (75 - 72)",
+        "value": 1070
+      },
+      {
+        "id": "cd_protected_beb1bdaec09f068a68f1__primary_e2_r0",
+        "expression": "64 * 93 - (57 - 52)",
+        "value": 5947
+      },
+      {
+        "id": "cd_protected_b6095b0e40091b2f2429__primary_e2_r0",
+        "expression": "47 * 24 + 90 + 5",
+        "value": 1223
+      },
+      {
+        "id": "cd_protected_aa9faa71d0495a6b7a7d__primary_e2_r1",
+        "expression": "(96 - 3) * (87 - 69)",
+        "value": 1674
+      },
+      {
+        "id": "cd_protected_30d2fa79b003580eb9e4__primary_e2_r0",
+        "expression": "20 * 70 + 30 + 7",
+        "value": 1437
+      },
+      {
+        "id": "cd_protected_e7aa2ab74800df847c0b__primary_e2_r1",
+        "expression": "89 * 41 - 50 - 44",
+        "value": 3555
+      },
+      {
+        "id": "cd_protected_92e434733c55bb53c293__primary_e2_r0",
+        "expression": "98 * 29 + 80 + 26",
+        "value": 2948
+      },
+      {
+        "id": "cd_protected_bdfa0366097e6c4b5be3__primary_e2_r0",
+        "expression": "62 * 93 + 86 + 38",
+        "value": 5890
+      },
+      {
+        "id": "cd_protected_0a99294e530c9a282bb6__primary_e2_r1",
+        "expression": "73 * (86 * 12 + 44)",
+        "value": 78548
+      },
+      {
+        "id": "cd_protected_2d52c5f388e62b3312a4__primary_e2_r1",
+        "expression": "29 * (88 - 26) + 21",
+        "value": 1819
+      },
+      {
+        "id": "cd_protected_31e3d356ed09ef11f8f7__primary_e2_r0",
+        "expression": "92 * 85 + 30 * 44",
+        "value": 9140
+      },
+      {
+        "id": "cd_fresh_101_2233__replay_control_e2_r0",
+        "expression": "(86 + 50) * (37 - 29)",
+        "value": 1088
+      },
+      {
+        "id": "cd_protected_211a801494f426510baa__primary_e2_r1",
+        "expression": "15 * (42 + 38 + 60)",
+        "value": 2100
+      },
+      {
+        "id": "cd_protected_2d52c5f388e62b3312a4__primary_e2_r0",
+        "expression": "29 * (88 - 26) + 21",
+        "value": 1819
+      },
+      {
+        "id": "cd_protected_3081674b6e7508651ea6__primary_e2_r0",
+        "expression": "85 * 83 * 9 - 38",
+        "value": 63457
+      },
+      {
+        "id": "cd_protected_5b0ff853a18867689218__primary_e2_r1",
+        "expression": "81 * 35 + 55 - 52",
+        "value": 2838
+      },
+      {
+        "id": "cd_protected_2544e754ab5f7618c96a__primary_e2_r0",
+        "expression": "56 * (78 + 79) + 72",
+        "value": 8864
+      },
+      {
+        "id": "cd_protected_991f6e2d8be19e299433__primary_e2_r1",
+        "expression": "26 * (57 + 37 - 31)",
+        "value": 1638
+      },
+      {
+        "id": "cd_protected_31e3d356ed09ef11f8f7__primary_e2_r1",
+        "expression": "92 * 85 + 44 * 30",
+        "value": 9140
+      },
+      {
+        "id": "cd_protected_080da1f7af23df05a408__primary_e2_r0",
+        "expression": "(18 + 28) * 43 - 62",
+        "value": 1916
+      },
+      {
+        "id": "cd_protected_f3faa8ff6ff78b78e478__primary_e2_r0",
+        "expression": "75 * (58 + 11 - 7)",
+        "value": 4650
+      },
+      {
+        "id": "cd_protected_c08fad5daa1a9cd805c5__primary_e2_r0",
+        "expression": "66 * 59 + 54 + 98",
+        "value": 4046
+      },
+      {
+        "id": "cd_protected_74d42bffd62e8a688f53__primary_e2_r1",
+        "expression": "31 * (77 - 7) * 10",
+        "value": 21700
+      },
+      {
+        "id": "cd_protected_991f6e2d8be19e299433__primary_e2_r0",
+        "expression": "13 * (68 + 95 - 37)",
+        "value": 1638
+      },
+      {
+        "id": "cd_protected_d18b208652f7f5b689a1__primary_e2_r0",
+        "expression": "91 * (22 + 7 - 6)",
+        "value": 2093
+      },
+      {
+        "id": "cd_protected_f4caf5f4d033a573dff0__primary_e2_r1",
+        "expression": "55 * 42 + 77 - 17",
+        "value": 2370
+      },
+      {
+        "id": "cd_protected_9538e08afaff34db7fed__primary_e2_r0",
+        "expression": "39 * (25 + 73 + 10)",
+        "value": 4212
+      },
+      {
+        "id": "cd_fresh_101_8137__replay_control_e2_r0",
+        "expression": "69 * 88 + 18 + 43",
+        "value": 6133
+      },
+      {
+        "id": "cd_protected_441debd19e6cefece77a__primary_e2_r0",
+        "expression": "82 * (47 - 24) + 15",
+        "value": 1901
+      },
+      {
+        "id": "cd_fresh_101_6551__replay_control_e2_r0",
+        "expression": "74 * 51 - 54 + 9",
+        "value": 3729
+      },
+      {
+        "id": "cd_protected_aa9faa71d0495a6b7a7d__primary_e2_r0",
+        "expression": "52 * 96 / 3 + 10",
+        "value": 1674
+      },
+      {
+        "id": "cd_protected_e7aa2ab74800df847c0b__primary_e2_r0",
+        "expression": "50 * (81 - 10) + 5",
+        "value": 3555
+      },
+      {
+        "id": "cd_protected_f3faa8ff6ff78b78e478__primary_e2_r1",
+        "expression": "75 * (58 + 11 - 7)",
+        "value": 4650
+      },
+      {
+        "id": "cd_protected_1ddb089d693eded47a5d__primary_e2_r1",
+        "expression": "(88 - 2) * 15 - 32",
+        "value": 1258
+      },
+      {
+        "id": "cd_protected_f3f9ade7c8c5759adebd__primary_e2_r0",
+        "expression": "81 * 67 - (69 + 13)",
+        "value": 5345
+      },
+      {
+        "id": "cd_protected_0c2ef21182d927cbe68c__primary_e2_r0",
+        "expression": "41 * 27 + 90 - 51",
+        "value": 1146
+      },
+      {
+        "id": "cd_protected_42febefe7d91ad12d49e__primary_e2_r0",
+        "expression": "32 * (98 + 40 + 29)",
+        "value": 5344
+      },
+      {
+        "id": "cd_protected_3b7fc527fbee552d7717__primary_e2_r0",
+        "expression": "85 * (95 + 44 + 36)",
+        "value": 14875
+      },
+      {
+        "id": "cd_protected_b6c2c7fb1ca4bd4e9078__primary_e2_r0",
+        "expression": "76 * 47 + 36 - 17",
+        "value": 3591
+      },
+      {
+        "id": "cd_protected_420fe5b2effc6872d927__primary_e2_r0",
+        "expression": "8 * 37 * (93 - 65)",
+        "value": 8288
+      },
+      {
+        "id": "cd_protected_73de450dd97889733605__primary_e2_r1",
+        "expression": "(15 + 33) * (73 - 28)",
+        "value": 2160
+      },
+      {
+        "id": "cd_protected_30d2fa79b003580eb9e4__primary_e2_r1",
+        "expression": "75 * 20 - 70 + 7",
+        "value": 1437
+      },
+      {
+        "id": "cd_protected_f222687c9657b7243ce0__primary_e2_r1",
+        "expression": "96 * (75 - 21) - 16",
+        "value": 5168
+      },
+      {
+        "id": "cd_protected_211a801494f426510baa__primary_e2_r0",
+        "expression": "(38 + 42 - 45) * 60",
+        "value": 2100
+      },
+      {
+        "id": "cd_protected_6d232449500abb2c15d0__primary_e2_r0",
+        "expression": "84 * 19 - (60 - 59)",
+        "value": 1595
+      },
+      {
+        "id": "cd_protected_8d33c20b75faedf36c72__primary_e2_r0",
+        "expression": "29 * (95 + 42 - 11)",
+        "value": 3654
+      },
+      {
+        "id": "cd_protected_8abaf2699427a0e29fc4__primary_e2_r0",
+        "expression": "85 * 47 * (38 - 20)",
+        "value": 71910
+      },
+      {
+        "id": "cd_protected_5f8e6edda69784a390cc__primary_e2_r1",
+        "expression": "96 * 32 + 57 + 90",
+        "value": 3219
+      },
+      {
+        "id": "cd_protected_e8a7d5bd77e28556252b__primary_e2_r1",
+        "expression": "86 * (34 - 21) + 85",
+        "value": 1203
+      },
+      {
+        "id": "cd_protected_654c9e12351a74b63826__primary_e2_r0",
+        "expression": "27 * (81 * 18 - 67)",
+        "value": 37557
+      },
+      {
+        "id": "cd_protected_5f8e6edda69784a390cc__primary_e2_r0",
+        "expression": "96 * 32 + 57 + 90",
+        "value": 3219
+      },
+      {
+        "id": "cd_protected_92e434733c55bb53c293__primary_e2_r1",
+        "expression": "98 * 29 + 80 + 26",
+        "value": 2948
+      },
+      {
+        "id": "cd_protected_a6c1ab8d4c3d403b347e__primary_e2_r0",
+        "expression": "65 * (43 + 74) + 8",
+        "value": 7613
+      },
+      {
+        "id": "cd_protected_a6c1ab8d4c3d403b347e__primary_e2_r1",
+        "expression": "65 * (74 + 43) + 8",
+        "value": 7613
+      },
+      {
+        "id": "cd_protected_74d42bffd62e8a688f53__primary_e2_r0",
+        "expression": "(77 - 7) * 10 * 31",
+        "value": 21700
+      },
+      {
+        "id": "cd_protected_b9df047e48796b42ce3a__primary_e2_r0",
+        "expression": "(39 * 71 + 7) * 25",
+        "value": 69400
+      },
+      {
+        "id": "cd_protected_23991a825f276577b635__primary_e2_r0",
+        "expression": "85 * 13 - 84 - 3",
+        "value": 1018
+      },
+      {
+        "id": "cd_protected_23991a825f276577b635__primary_e2_r1",
+        "expression": "85 * 13 - 84 - 3",
+        "value": 1018
+      },
+      {
+        "id": "cd_protected_42febefe7d91ad12d49e__primary_e2_r1",
+        "expression": "(98 + 29 + 40) * 32",
+        "value": 5344
+      },
+      {
+        "id": "cd_protected_325d5e278d8ce78dffaa__primary_e2_r1",
+        "expression": "84 * 21 - (63 - 35)",
+        "value": 1736
+      },
+      {
+        "id": "cd_protected_2dad4c23cb4f728458a5__primary_e2_r1",
+        "expression": "61 * 98 - (28 + 59)",
+        "value": 5891
+      },
+      {
+        "id": "cd_fresh_101_4543__replay_control_e2_r0",
+        "expression": "93 * (78 + 22) - 60",
+        "value": 9240
+      },
+      {
+        "id": "cd_protected_cb8322ac0625a9938a06__primary_e2_r0",
+        "expression": "71 * (56 - 23) - 20",
+        "value": 2323
+      },
+      {
+        "id": "cd_fresh_101_2622__replay_control_e2_r1",
+        "expression": "55 * 30 - (72 - 22)",
+        "value": 1600
+      },
+      {
+        "id": "cd_protected_caf44b027eafd67d1acb__primary_e2_r0",
+        "expression": "95 * 12 - (43 - 36)",
+        "value": 1133
+      },
+      {
+        "id": "cd_fresh_101_8782__replay_control_e2_r0",
+        "expression": "37 * 58 + 92 - 23",
+        "value": 2215
+      },
+      {
+        "id": "cd_protected_0611dde16f10f76a291c__primary_e2_r0",
+        "expression": "54 * (62 + 61 + 28)",
+        "value": 8154
+      },
+      {
+        "id": "cd_protected_8abaf2699427a0e29fc4__primary_e2_r1",
+        "expression": "47 * 85 * (38 - 20)",
+        "value": 71910
+      },
+      {
+        "id": "cd_protected_2dad4c23cb4f728458a5__primary_e2_r0",
+        "expression": "98 * 61 - 59 - 28",
+        "value": 5891
+      },
+      {
+        "id": "cd_protected_6587029415acf7d9c48c__primary_e2_r0",
+        "expression": "54 * (59 + 5 - 23)",
+        "value": 2214
+      },
+      {
+        "id": "cd_protected_f3f9ade7c8c5759adebd__primary_e2_r1",
+        "expression": "67 * 81 - 13 - 69",
+        "value": 5345
+      },
+      {
+        "id": "cd_protected_310290230c56d805555b__primary_e2_r1",
+        "expression": "17 * 89 - 39 - 15",
+        "value": 1459
+      },
+      {
+        "id": "cd_fresh_101_2233__replay_control_e2_r1",
+        "expression": "34 * (50 - (29 - 11))",
+        "value": 1088
+      },
+      {
+        "id": "cd_protected_ea2e13aed8405ed562a0__primary_e2_r1",
+        "expression": "27 * 40 - (75 - 65)",
+        "value": 1070
+      },
+      {
+        "id": "cd_protected_3fb2a3c277bb873b6cd4__primary_e2_r0",
+        "expression": "82 * 55 + (50 - 21)",
+        "value": 4539
+      },
+      {
+        "id": "cd_protected_b5693dcea954f907635c__primary_e2_r1",
+        "expression": "49 * 30 - (73 - 26)",
+        "value": 1423
+      },
+      {
+        "id": "cd_protected_b03e5c2bb05fe61a7d7c__primary_e2_r1",
+        "expression": "71 * (21 + 16 + 2)",
+        "value": 2769
+      },
+      {
+        "id": "cd_fresh_101_2622__replay_control_e2_r0",
+        "expression": "55 * 30 - (72 - 22)",
+        "value": 1600
+      },
+      {
+        "id": "cd_protected_b6095b0e40091b2f2429__primary_e2_r1",
+        "expression": "80 * 17 - 47 - 90",
+        "value": 1223
+      },
+      {
+        "id": "cd_fresh_101_8137__replay_control_e2_r1",
+        "expression": "69 * 88 + 43 + 18",
+        "value": 6133
+      },
+      {
+        "id": "cd_protected_5e4267a6c477c1ae8627__primary_e2_r0",
+        "expression": "73 * (40 + 45) + 12",
+        "value": 6217
+      },
+      {
+        "id": "cd_protected_046c4794a7709f07e74d__primary_e2_r1",
+        "expression": "77 * 59 + 83 + 15",
+        "value": 4641
+      },
+      {
+        "id": "cd_protected_2be0e11612e66274778b__primary_e2_r1",
+        "expression": "57 * 28 - 89 + 85",
+        "value": 1592
+      },
+      {
+        "id": "cd_protected_917171357e4c5fede12a__primary_e2_r1",
+        "expression": "69 * 76 + 70 + 19",
+        "value": 5333
+      },
+      {
+        "id": "cd_protected_3c34fceb19c6cea3a295__primary_e2_r1",
+        "expression": "86 * 28 + 78 - 33",
+        "value": 2453
+      },
+      {
+        "id": "cd_fresh_101_963__replay_control_e2_r0",
+        "expression": "87 * (91 + 18) - 61",
+        "value": 9422
+      },
+      {
+        "id": "cd_protected_917171357e4c5fede12a__primary_e2_r0",
+        "expression": "70 * 76 + 69 - 56",
+        "value": 5333
+      },
+      {
+        "id": "cd_protected_3b7fc527fbee552d7717__primary_e2_r1",
+        "expression": "85 * (36 + 95 + 44)",
+        "value": 14875
+      },
+      {
+        "id": "cd_protected_6eb8f78dfa322fdbbfe9__primary_e2_r1",
+        "expression": "87 * (90 * 11) - 68",
+        "value": 86062
+      },
+      {
+        "id": "cd_protected_3c34fceb19c6cea3a295__primary_e2_r0",
+        "expression": "86 * 28 + 78 - 33",
+        "value": 2453
+      },
+      {
+        "id": "cd_protected_433d1d6f3b67e0282977__primary_e2_r1",
+        "expression": "85 * 62 - (28 + 31)",
+        "value": 5211
+      },
+      {
+        "id": "cd_protected_4d58f114395393603698__primary_e2_r0",
+        "expression": "28 * (92 - 47 + 12)",
+        "value": 1596
+      },
+      {
+        "id": "cd_protected_59d72b071966d1c7b94e__primary_e2_r1",
+        "expression": "60 * (79 + 84 + 70)",
+        "value": 13980
+      },
+      {
+        "id": "cd_protected_d0b3481ff9f8e7261c13__primary_e2_r0",
+        "expression": "3 * 29 * (53 - 34)",
+        "value": 1653
+      },
+      {
+        "id": "cd_protected_4bb7e4894de2830e2504__primary_e2_r0",
+        "expression": "39 * 45 - (88 + 15)",
+        "value": 1652
+      },
+      {
+        "id": "cd_protected_fba9fefd5060d6baff4a__primary_e2_r1",
+        "expression": "86 * 42 - 76 * 9",
+        "value": 2928
+      },
+      {
+        "id": "cd_protected_310290230c56d805555b__primary_e2_r0",
+        "expression": "29 * 52 - (39 + 10)",
+        "value": 1459
+      },
+      {
+        "id": "cd_fresh_101_4253__replay_control_e2_r0",
+        "expression": "84 * (67 - 5) + 34",
+        "value": 5242
+      },
+      {
+        "id": "cd_protected_420fe5b2effc6872d927__primary_e2_r1",
+        "expression": "(93 - 65) * 37 * 8",
+        "value": 8288
+      },
+      {
+        "id": "cd_protected_b6c2c7fb1ca4bd4e9078__primary_e2_r1",
+        "expression": "76 * 47 + 36 - 17",
+        "value": 3591
+      },
+      {
+        "id": "cd_protected_f222687c9657b7243ce0__primary_e2_r0",
+        "expression": "96 * (75 - 21) - 16",
+        "value": 5168
+      },
+      {
+        "id": "cd_protected_f1392905187f45d5eeaa__primary_e2_r0",
+        "expression": "92 * (56 + 37) - 38",
+        "value": 8518
+      },
+      {
+        "id": "cd_protected_d18b208652f7f5b689a1__primary_e2_r1",
+        "expression": "(22 + 7 - 6) * 91",
+        "value": 2093
+      },
+      {
+        "id": "cd_protected_441debd19e6cefece77a__primary_e2_r1",
+        "expression": "82 * (47 - 24) + 15",
+        "value": 1901
+      },
+      {
+        "id": "cd_protected_9b1ae63289cf90484053__primary_e2_r0",
+        "expression": "(68 - 22) * (71 + 13)",
+        "value": 3864
+      },
+      {
+        "id": "cd_protected_73de450dd97889733605__primary_e2_r0",
+        "expression": "80 * (73 - 61 + 15)",
+        "value": 2160
+      },
+      {
+        "id": "cd_protected_f4caf5f4d033a573dff0__primary_e2_r0",
+        "expression": "79 * (55 - 42 + 17)",
+        "value": 2370
+      },
+      {
+        "id": "cd_protected_6eb8f78dfa322fdbbfe9__primary_e2_r0",
+        "expression": "11 * 90 * 87 - 68",
+        "value": 86062
+      },
+      {
+        "id": "cd_protected_5d4c177fa1c6ed54590a__primary_e2_r1",
+        "expression": "18 * (23 + 26 + 37)",
+        "value": 1548
+      },
+      {
+        "id": "cd_protected_325d5e278d8ce78dffaa__primary_e2_r0",
+        "expression": "84 * 21 - (63 - 35)",
+        "value": 1736
+      },
+      {
+        "id": "cd_fresh_101_8782__replay_control_e2_r1",
+        "expression": "58 * 37 + 92 - 23",
+        "value": 2215
+      },
+      {
+        "id": "cd_protected_45b729e08e1f7856b223__primary_e2_r0",
+        "expression": "32 * (74 + 60 + 36)",
+        "value": 5440
+      },
+      {
+        "id": "cd_fresh_101_8104__replay_control_e2_r1",
+        "expression": "78 * 59 - 7 * 11",
+        "value": 4525
+      },
+      {
+        "id": "cd_protected_046c4794a7709f07e74d__primary_e2_r0",
+        "expression": "59 * 77 + 83 + 15",
+        "value": 4641
+      },
+      {
+        "id": "cd_protected_9b1ae63289cf90484053__primary_e2_r1",
+        "expression": "71 * 48 + 24 * 19",
+        "value": 3864
+      },
+      {
+        "id": "cd_protected_5d4c177fa1c6ed54590a__primary_e2_r0",
+        "expression": "37 * 40 + 73 - 5",
+        "value": 1548
+      },
+      {
+        "id": "cd_protected_f1392905187f45d5eeaa__primary_e2_r1",
+        "expression": "92 * (37 + 56) - 38",
+        "value": 8518
+      },
+      {
+        "id": "cd_protected_15ded15d4b6c195bd294__primary_e2_r1",
+        "expression": "36 * 55 - 69 - 47",
+        "value": 1864
+      },
+      {
+        "id": "cd_protected_bdfa0366097e6c4b5be3__primary_e2_r1",
+        "expression": "93 * 62 + 38 + 86",
+        "value": 5890
+      },
+      {
+        "id": "cd_fresh_101_4909__replay_control_e2_r1",
+        "expression": "79 * 43 - (74 - 54)",
+        "value": 3377
+      },
+      {
+        "id": "cd_protected_b5693dcea954f907635c__primary_e2_r0",
+        "expression": "45 * 30 + 49 + 24",
+        "value": 1423
+      },
+      {
+        "id": "cd_protected_d0b3481ff9f8e7261c13__primary_e2_r1",
+        "expression": "29 * (40 + 21 - 4)",
+        "value": 1653
+      },
+      {
+        "id": "cd_protected_caf44b027eafd67d1acb__primary_e2_r1",
+        "expression": "69 * 17 - 52 + 12",
+        "value": 1133
+      },
+      {
+        "id": "cd_protected_5b0ff853a18867689218__primary_e2_r0",
+        "expression": "55 * 52 - (45 - 23)",
+        "value": 2838
+      },
+      {
+        "id": "cd_protected_b0e551b9295c776738ae__primary_e2_r0",
+        "expression": "25 * 52 + 32 - 18",
+        "value": 1314
+      },
+      {
+        "id": "cd_protected_59d72b071966d1c7b94e__primary_e2_r0",
+        "expression": "60 * (3 * 73 + 14)",
+        "value": 13980
+      },
+      {
+        "id": "cd_protected_0611dde16f10f76a291c__primary_e2_r1",
+        "expression": "54 * (92 + 62 - 3)",
+        "value": 8154
+      },
+      {
+        "id": "cd_protected_cb8322ac0625a9938a06__primary_e2_r1",
+        "expression": "23 * (69 + 30) + 46",
+        "value": 2323
+      },
+      {
+        "id": "cd_protected_b03e5c2bb05fe61a7d7c__primary_e2_r0",
+        "expression": "35 * (71 + 8) + 4",
+        "value": 2769
+      },
+      {
+        "id": "cd_protected_b0e551b9295c776738ae__primary_e2_r1",
+        "expression": "18 * 77 - (81 - 9)",
+        "value": 1314
+      },
+      {
+        "id": "cd_protected_6d232449500abb2c15d0__primary_e2_r1",
+        "expression": "19 * 84 - (60 - 59)",
+        "value": 1595
+      },
+      {
+        "id": "cd_fresh_101_6551__replay_control_e2_r1",
+        "expression": "45 * (57 + 27) - 51",
+        "value": 3729
+      },
+      {
+        "id": "cd_protected_080da1f7af23df05a408__primary_e2_r1",
+        "expression": "28 * 72 - 62 - 38",
+        "value": 1916
+      },
+      {
+        "id": "cd_fresh_101_4909__replay_control_e2_r0",
+        "expression": "54 * 62 + 72 - 43",
+        "value": 3377
+      },
+      {
+        "id": "cd_protected_beb1bdaec09f068a68f1__primary_e2_r1",
+        "expression": "93 * 64 - (88 - 83)",
+        "value": 5947
+      },
+      {
+        "id": "cd_protected_5e4267a6c477c1ae8627__primary_e2_r1",
+        "expression": "73 * (40 + 45) + 12",
+        "value": 6217
+      },
+      {
+        "id": "cd_protected_3081674b6e7508651ea6__primary_e2_r1",
+        "expression": "85 * 83 * 9 - 38",
+        "value": 63457
+      },
+      {
+        "id": "cd_protected_77e6ab1916ec5bdfcb9a__primary_e2_r1",
+        "expression": "82 * (81 - 26) + 51",
+        "value": 4561
+      },
+      {
+        "id": "cd_protected_d2329f5b0d10253f0f61__primary_e2_r1",
+        "expression": "37 * (42 + 33) - 18",
+        "value": 2757
+      },
+      {
+        "id": "cd_protected_c08fad5daa1a9cd805c5__primary_e2_r1",
+        "expression": "66 * 59 + 54 + 98",
+        "value": 4046
+      },
+      {
+        "id": "cd_protected_77e6ab1916ec5bdfcb9a__primary_e2_r0",
+        "expression": "82 * (81 - 26) + 51",
+        "value": 4561
+      },
+      {
+        "id": "cd_protected_0c2ef21182d927cbe68c__primary_e2_r1",
+        "expression": "41 * 27 + 90 - 51",
+        "value": 1146
+      },
+      {
+        "id": "cd_protected_85c341f4fcce26cd5833__primary_e2_r0",
+        "expression": "99 * (70 + 38 - 26)",
+        "value": 8118
+      }
+    ]
+  },
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/ff19a92525571ebde759699e0deea8d00217f31a",
+    "verified_files": 40,
+    "verified_bytes": 18482552,
+    "verified": true
+  }
+}
