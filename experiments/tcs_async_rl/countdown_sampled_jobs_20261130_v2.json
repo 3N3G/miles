@@ -1,0 +1,250 @@
+{
+  "development": [
+    {
+      "name": "toy-cd-sampled-initial-check-e0-v2",
+      "arm": "reference",
+      "parent": "576957",
+      "source": "toy-cd-4b-mixed-grpo-s1701-v3",
+      "restart": 0,
+      "initial": true
+    },
+    {
+      "name": "toy-cd-sampled-initial-check-e1-v2",
+      "arm": "reference",
+      "parent": "576957",
+      "source": "toy-cd-4b-mixed-grpo-s1701-v3",
+      "restart": 1,
+      "initial": true
+    },
+    {
+      "name": "toy-cd-sampled-initial-check-e2-v2",
+      "arm": "reference",
+      "parent": "576957",
+      "source": "toy-cd-4b-mixed-grpo-s1701-v3",
+      "restart": 2,
+      "initial": true
+    },
+    {
+      "name": "toy-cd-sampled-initial-giveup-e0-v2",
+      "arm": "reference",
+      "parent": "576974",
+      "source": "toy-cd-4b-mixed-giveup-grpo-s1701-v3",
+      "restart": 0,
+      "initial": true
+    },
+    {
+      "name": "toy-cd-sampled-initial-giveup-e1-v2",
+      "arm": "reference",
+      "parent": "576974",
+      "source": "toy-cd-4b-mixed-giveup-grpo-s1701-v3",
+      "restart": 1,
+      "initial": true
+    },
+    {
+      "name": "toy-cd-sampled-initial-giveup-e2-v2",
+      "arm": "reference",
+      "parent": "576974",
+      "source": "toy-cd-4b-mixed-giveup-grpo-s1701-v3",
+      "restart": 2,
+      "initial": true
+    },
+    {
+      "name": "toy-cd-sampled-solvable-grpo-e0-v2",
+      "arm": "reference",
+      "parent": "576924",
+      "source": "toy-cd-4b-solvable-grpo-s1701-v3",
+      "restart": 0,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-solvable-grpo-e1-v2",
+      "arm": "reference",
+      "parent": "576924",
+      "source": "toy-cd-4b-solvable-grpo-s1701-v3",
+      "restart": 1,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-solvable-grpo-e2-v2",
+      "arm": "reference",
+      "parent": "576924",
+      "source": "toy-cd-4b-solvable-grpo-s1701-v3",
+      "restart": 2,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-solvable-cispo-e0-v2",
+      "arm": "cispo",
+      "parent": "576925",
+      "source": "toy-cd-4b-solvable-cispo-s1701-v3",
+      "restart": 0,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-solvable-cispo-e1-v2",
+      "arm": "cispo",
+      "parent": "576925",
+      "source": "toy-cd-4b-solvable-cispo-s1701-v3",
+      "restart": 1,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-solvable-cispo-e2-v2",
+      "arm": "cispo",
+      "parent": "576925",
+      "source": "toy-cd-4b-solvable-cispo-s1701-v3",
+      "restart": 2,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-mixed-grpo-e0-v2",
+      "arm": "reference",
+      "parent": "576957",
+      "source": "toy-cd-4b-mixed-grpo-s1701-v3",
+      "restart": 0,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-mixed-grpo-e1-v2",
+      "arm": "reference",
+      "parent": "576957",
+      "source": "toy-cd-4b-mixed-grpo-s1701-v3",
+      "restart": 1,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-mixed-grpo-e2-v2",
+      "arm": "reference",
+      "parent": "576957",
+      "source": "toy-cd-4b-mixed-grpo-s1701-v3",
+      "restart": 2,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-mixed-cispo-e0-v2",
+      "arm": "cispo",
+      "parent": "576965",
+      "source": "toy-cd-4b-mixed-cispo-s1701-v3",
+      "restart": 0,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-mixed-cispo-e1-v2",
+      "arm": "cispo",
+      "parent": "576965",
+      "source": "toy-cd-4b-mixed-cispo-s1701-v3",
+      "restart": 1,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-mixed-cispo-e2-v2",
+      "arm": "cispo",
+      "parent": "576965",
+      "source": "toy-cd-4b-mixed-cispo-s1701-v3",
+      "restart": 2,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-mixed-giveup-grpo-e0-v2",
+      "arm": "reference",
+      "parent": "576974",
+      "source": "toy-cd-4b-mixed-giveup-grpo-s1701-v3",
+      "restart": 0,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-mixed-giveup-grpo-e1-v2",
+      "arm": "reference",
+      "parent": "576974",
+      "source": "toy-cd-4b-mixed-giveup-grpo-s1701-v3",
+      "restart": 1,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-mixed-giveup-grpo-e2-v2",
+      "arm": "reference",
+      "parent": "576974",
+      "source": "toy-cd-4b-mixed-giveup-grpo-s1701-v3",
+      "restart": 2,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-mixed-giveup-cispo-e0-v2",
+      "arm": "cispo",
+      "parent": "576975",
+      "source": "toy-cd-4b-mixed-giveup-cispo-s1701-v3",
+      "restart": 0,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-mixed-giveup-cispo-e1-v2",
+      "arm": "cispo",
+      "parent": "576975",
+      "source": "toy-cd-4b-mixed-giveup-cispo-s1701-v3",
+      "restart": 1,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-mixed-giveup-cispo-e2-v2",
+      "arm": "cispo",
+      "parent": "576975",
+      "source": "toy-cd-4b-mixed-giveup-cispo-s1701-v3",
+      "restart": 2,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-solvable-std-grpo-e0-v2",
+      "arm": "reference",
+      "parent": "577078",
+      "source": "toy-cd-4b-solvable-std-grpo-s1701-v5",
+      "restart": 0,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-solvable-std-grpo-e1-v2",
+      "arm": "reference",
+      "parent": "577078",
+      "source": "toy-cd-4b-solvable-std-grpo-s1701-v5",
+      "restart": 1,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-solvable-std-grpo-e2-v2",
+      "arm": "reference",
+      "parent": "577078",
+      "source": "toy-cd-4b-solvable-std-grpo-s1701-v5",
+      "restart": 2,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-solvable-std-cispo-e0-v2",
+      "arm": "cispo",
+      "parent": "577091",
+      "source": "toy-cd-4b-solvable-std-cispo-s1701-v5",
+      "restart": 0,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-solvable-std-cispo-e1-v2",
+      "arm": "cispo",
+      "parent": "577091",
+      "source": "toy-cd-4b-solvable-std-cispo-s1701-v5",
+      "restart": 1,
+      "initial": false
+    },
+    {
+      "name": "toy-cd-sampled-solvable-std-cispo-e2-v2",
+      "arm": "cispo",
+      "parent": "577091",
+      "source": "toy-cd-4b-solvable-std-cispo-s1701-v5",
+      "restart": 2,
+      "initial": false
+    }
+  ],
+  "submitted_reserved_gpu_hours": 30,
+  "protected_stage_reserved_gpu_hours": 6,
+  "reference_probe_hours": 1,
+  "repair_reserve_hours": 3,
+  "replaces": "countdown_sampled_jobs_20261130.json",
+  "repair": "PLAN_COUNTDOWN_SAMPLED_DISK_REPAIR_20261130.md"
+}
