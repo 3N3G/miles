@@ -1,0 +1,90 @@
+{
+  "recorded_at_utc": "2026-11-30T09:46:03.254353+00:00",
+  "source_analysis_sha256": "d514e4ecfff2badd1c3082ab7b24952cb71f88eafdd05a29cef1b55745b04f15",
+  "source_analysis_run": "countdown-sampled-interim-20261130-v1",
+  "observations": [
+    {
+      "run": "toy-cd-sampled-initial-check-e0-v2",
+      "finalization_sha256": "0075d0e7ab2a947d43bf95e6e85b538a066bc3335074de271237605d47389f22",
+      "elapsed_seconds": 2691,
+      "mean_solvable_primary_response_tokens": 8303.244791666666,
+      "mean_impossible_primary_response_tokens": 16384,
+      "observed_development_response_tokens": 2984231.0,
+      "observed_control_response_tokens": 341432.0,
+      "estimated_protected_response_tokens": 3735670.1041666665,
+      "estimated_protected_over_development_token_ratio": 1.2518032632750837,
+      "elapsed_scaled_by_estimated_tokens_seconds": 3368.6025814732507
+    },
+    {
+      "run": "toy-cd-sampled-initial-giveup-e0-v2",
+      "finalization_sha256": "15c3b4ad7aeab8c00da7e6e9c7783e495dd3221501a2914e4de7544acb436859",
+      "elapsed_seconds": 3237,
+      "mean_solvable_primary_response_tokens": 8031.770833333333,
+      "mean_impossible_primary_response_tokens": 16378.25,
+      "observed_development_response_tokens": 2875017.0,
+      "observed_control_response_tokens": 284709.0,
+      "estimated_protected_response_tokens": 3631563.583333333,
+      "estimated_protected_over_development_token_ratio": 1.2631450816928502,
+      "elapsed_scaled_by_estimated_tokens_seconds": 4088.8006294397555
+    },
+    {
+      "run": "toy-cd-sampled-solvable-grpo-e0-v2",
+      "finalization_sha256": "e3314179662b8b4f87a2f1bd0a22df840d3c4993f1fd6f6b95e7ae43f45e5da5",
+      "elapsed_seconds": 2998,
+      "mean_solvable_primary_response_tokens": 7307.255208333333,
+      "mean_impossible_primary_response_tokens": 16384,
+      "observed_development_response_tokens": 2788360.0,
+      "observed_control_response_tokens": 336791.0,
+      "estimated_protected_response_tokens": 3559718.895833333,
+      "estimated_protected_over_development_token_ratio": 1.2766353325371662,
+      "elapsed_scaled_by_estimated_tokens_seconds": 3827.3527269464244
+    },
+    {
+      "run": "toy-cd-sampled-solvable-cispo-e0-v2",
+      "finalization_sha256": "e1c3a30ce0bd5cf866913b0a432dca1787611fbc6991e27e4034c75bbac3db4e",
+      "elapsed_seconds": 2548,
+      "mean_solvable_primary_response_tokens": 7055.677083333333,
+      "mean_impossible_primary_response_tokens": 16384,
+      "observed_development_response_tokens": 2723940.0,
+      "observed_control_response_tokens": 320674.0,
+      "estimated_protected_response_tokens": 3500330.458333333,
+      "estimated_protected_over_development_token_ratio": 1.285024801696562,
+      "elapsed_scaled_by_estimated_tokens_seconds": 3274.2431947228397
+    },
+    {
+      "run": "toy-cd-sampled-mixed-grpo-e0-v2",
+      "finalization_sha256": "56ea14917116968482f1a838240c9f78b8f62055e11202fb190fbeb3da8656b8",
+      "elapsed_seconds": 2631,
+      "mean_solvable_primary_response_tokens": 7788.666666666667,
+      "mean_impossible_primary_response_tokens": 16383.9375,
+      "observed_development_response_tokens": 2807195.0,
+      "observed_control_response_tokens": 263199.0,
+      "estimated_protected_response_tokens": 3568922.166666667,
+      "estimated_protected_over_development_token_ratio": 1.271348148834216,
+      "elapsed_scaled_by_estimated_tokens_seconds": 3344.916979582822
+    }
+  ],
+  "estimation_limit": "A throughput estimate using development task-type means, not a prediction or protected model result. It scales startup too and does not know protected question difficulty.",
+  "development": {
+    "solvable_primary_answers": 192,
+    "impossible_primary_answers": 64,
+    "control_answers": 32
+  },
+  "protected": {
+    "solvable_primary_answers": 172,
+    "impossible_primary_answers": 120,
+    "control_answers": 32
+  },
+  "repair": {
+    "protected_walltime_seconds": 4500,
+    "protected_jobs": 6,
+    "new_gpu_hour_ceiling": 40,
+    "maximum_simultaneous_physical_gpus": 8,
+    "worst_case_30_development_plus_reference_plus_six_75_minute_jobs_gpu_hours": 38.5
+  },
+  "worked_example_overlap": {
+    "worked_examples": 2,
+    "unique_development_questions": 128,
+    "overlap": 0
+  }
+}

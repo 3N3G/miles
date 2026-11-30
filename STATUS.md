@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Five development measurements fully audited. Published an explicitly interim first-start comparison with conditional paired-question95% intervals, all including zero. W&B161 scalars/four files and pri Jobs: hpcfund/578434 COMPLETED; hpcfund/578433 COMPLETED
-  Next: Continue supervising all sampled jobs, compute the complete three-start uncertainty, freeze development selection, and finish the protected comparison.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Five sampled measurements are fully audited and published as interim only. Three further AMD evaluations are running with healthy observers. Development token measurements imply25–29% more tokens for  Jobs: hpcfund/578434 COMPLETED; hpcfund/578433 COMPLETED
+  Next: Finish all30 development measurements and reference diagnostic, freeze selection, then submit six75-minute protected evaluations and verify the complete comparison.
 
 ## Next / blocked
 
