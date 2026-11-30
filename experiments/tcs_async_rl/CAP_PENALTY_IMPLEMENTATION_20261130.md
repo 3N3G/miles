@@ -25,6 +25,10 @@ Ruff and whitespace checks passed.
 The tests execute production pure normalization functions without loading Ray or an inference engine.
 No GPU optimizer update was tested or submitted.
 
+The [verified artifact archive](https://huggingface.co/datasets/3N3G/internalization-runs/tree/7500abe08b4e0d9dbef4059432c7e5280350f8d7/miles/cap-penalty-implementation-check-20261130-v1)
+contains all replayed components, the random example, source code, tests and AMD deployment checks.
+All nine files, totaling 1,459,475 bytes, passed immutable readback verification.
+
 ## Enable in a fresh run configuration
 
 Merge [cap_penalty.overrides.json](cap_penalty.overrides.json) into a new configuration's `overrides` dictionary.

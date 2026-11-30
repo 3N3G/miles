@@ -1,0 +1,89 @@
+{
+  "verification": {
+    "kind": "CPU replay of recorded numeric rewards; no new generation, judging or GPU allocation",
+    "optimizer_batches": 28,
+    "question_groups": 112,
+    "answers": 3584,
+    "recorded_caps": 1308,
+    "maximum_independent_formula_error": 4.12812849681643e-07,
+    "maximum_absolute_cap_contribution": 0.0484375,
+    "constant_quality_groups_activated": 6,
+    "full_credit_capped_answers_preserving_raw_grade": 33,
+    "raw_rewards_unchanged": true,
+    "launch_arguments_unchanged": true,
+    "settings": {
+      "protocol": "tcs_centered_cap_advantage_v1",
+      "coefficient": 0.05,
+      "coefficient_units": "advantage",
+      "formula": "existing_quality_advantage - coefficient * (capped - question_group_cap_fraction)",
+      "quality_reward_range": [
+        0,
+        7
+      ],
+      "cap_source": "Sample.status == truncated; not response length",
+      "post_process_path": "experiments.tcs_async_rl.cap_penalty.post_process",
+      "log_path": "experiments.tcs_async_rl.cap_penalty.log_rollout"
+    },
+    "inputs_sha256": "c7bc33f1b2626618791609fe6305a82ceba2cfd7ae3cb2fcc5c5ad67fb670ac8",
+    "source_archive": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/bf3e7bb6e84dd31521c938f274615fd7e0f04b4f/miles/training-reward-variance-20261130-v1",
+    "source_sha256": {
+      "experiments/tcs_async_rl/cap_penalty.py": "26d9bdca7fc1580ce0b183e50bf2a739b7afcc9966ad7243b48ce962d8d1ae17",
+      "miles/ray/rollout/train_data_conversion.py": "12531d78598da7cc186097ebdb1fc53220d58c1b6800c09cc8c805fa043edee0"
+    },
+    "limitation": "Uses actual production pure normalization functions without importing the Ray/engine runtime. Sample objects carry recorded rewards and finish classifications. This does not validate a GPU optimizer update."
+  },
+  "validation": {
+    "code_commit": "68f60ffbcc7adeb87ca45237e71aa183b3c480fe",
+    "tests": {
+      "runner": "CPU-only PyTorch 2.11.0+cpu, NumPy and aiohttp; Python unittest",
+      "modules": [
+        "tests.fast.test_tcs_cap_penalty",
+        "tests.fast.test_tcs_reward_service",
+        "tests.fast.test_tcs_rl_diagnostics",
+        "tests.fast.test_tcs_easy_training"
+      ],
+      "passed": 78,
+      "failed": 0,
+      "duration_seconds": 9.244
+    },
+    "checks": {
+      "ruff": "passed",
+      "git_diff_check": "passed"
+    },
+    "new_gpu_jobs": 0,
+    "historical_configs_modified": false,
+    "optimizer_hyperparameters_modified": false
+  },
+  "amd_deployment": {
+    "repository": "/work1/aviralkumar/geney/miles-ian",
+    "commit": "68f60ffbcc7adeb87ca45237e71aa183b3c480fe",
+    "file_sha256": {
+      "experiments/tcs_async_rl/cap_penalty.py": "26d9bdca7fc1580ce0b183e50bf2a739b7afcc9966ad7243b48ce962d8d1ae17",
+      "experiments/tcs_async_rl/cap_penalty.overrides.json": "2738544752bb960f706aeac7934281d75c20029dc8dd290c557e9465d450227e",
+      "experiments/tcs_async_rl/rl_smoke.py": "10d80764af17348881de3dd72ade133dd97cc0d6a10e8b016746dbdef527cbfa",
+      "experiments/tcs_async_rl/native_metrics.py": "1269b142ed4a3b031c398f1c714867107eeaea66211571f79907778cdcfa5bbe",
+      "experiments/tcs_async_rl/run_setup.py": "68bc21cb921baabc0d059ae2d77ca85a4f095c469761172270dfeae7afba0ae2"
+    },
+    "settings": {
+      "protocol": "tcs_centered_cap_advantage_v1",
+      "coefficient": 0.05,
+      "coefficient_units": "advantage",
+      "formula": "existing_quality_advantage - coefficient * (capped - question_group_cap_fraction)",
+      "quality_reward_range": [
+        0,
+        7
+      ],
+      "cap_source": "Sample.status == truncated; not response length",
+      "post_process_path": "experiments.tcs_async_rl.cap_penalty.post_process",
+      "log_path": "experiments.tcs_async_rl.cap_penalty.log_rollout"
+    },
+    "compile_checks_passed": true,
+    "new_gpu_jobs": 0
+  },
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/7500abe08b4e0d9dbef4059432c7e5280350f8d7",
+    "verified_files": 9,
+    "verified_bytes": 1459475,
+    "verified": true
+  }
+}
