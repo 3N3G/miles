@@ -25,7 +25,8 @@ from experiments.tcs_async_rl.rl_smoke import native_argv
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = Path(__file__).with_name("gsm8k_control.approved_20261126.json")
 MODEL_TYPE = "qwen2.5-0.5B"
-APPROVED_STATUSES = ("approved_20261126", "approved_toy_exploration_20261129")
+BOUNDED_STATUSES = ("approved_toy_exploration_20261129", "approved_countdown_sampled_20261130")
+APPROVED_STATUSES = ("approved_20261126", *BOUNDED_STATUSES)
 
 
 def configure_bridge_cache(work_dir):
@@ -183,7 +184,7 @@ def run_host(cli, config):
     seconds = json.loads((cli.run_dir / "submission.json").read_text())["walltime_seconds"]
     if not 60 <= seconds <= 7200:
         raise ValueError("Invalid allocation budget")
-    if config["status"] == "approved_toy_exploration_20261129":
+    if config["status"] in BOUNDED_STATUSES:
         authorization = json.loads((cli.config.parent / config["authorization_file"]).read_text())
         remaining = (datetime.datetime.fromisoformat(authorization["deadline_utc"])
                      - datetime.datetime.now(datetime.UTC)).total_seconds()

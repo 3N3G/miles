@@ -1,0 +1,10 @@
+{
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/5169bb6dea06bfa9694da16686ecbfacc3d37ca4",
+    "verified_files": 4,
+    "verified_bytes": 225346,
+    "verified": true
+  },
+  "evicted_bytes": 588911923,
+  "scope": "Only checksum-matched cache copies removed. All eight active Countdown source directories, original protected union and metadata/readback proofs retained. Some old GSM checksum events and superseded probe inputs require restoration from their immutable HF or AMD originals before future reuse. Transfer batch now16MiB with unchanged1GiB reserve."
+}

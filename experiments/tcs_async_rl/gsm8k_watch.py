@@ -12,6 +12,7 @@ from contextlib import nullcontext
 from pathlib import Path
 
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
+from experiments.tcs_async_rl.gsm8k_control import BOUNDED_STATUSES
 from experiments.tcs_async_rl.native_metrics import read_native_metrics
 from experiments.tcs_async_rl.rl_archive import (
     TRACE_BATCH_BYTES, VM_RESERVE_BYTES, archive_chunks, read_index, trace_paths,
@@ -35,13 +36,13 @@ def heartbeat(directory, phase, **values):
 
 def cycle(directory):
     config_path = directory / "approved-config.json"
-    toy = config_path.exists() and json.loads(config_path.read_text()).get("status") == "approved_toy_exploration_20261129"
+    toy = config_path.exists() and json.loads(config_path.read_text()).get("status") in BOUNDED_STATUSES
     return _cycle(directory, bounded=toy)
 
 
 def archive_ready(directory, *, force=False):
     paths = trace_paths(directory)
-    if paths and (force or sum(path.stat().st_size for path in paths) >= 64 * 2**20):
+    if paths and (force or sum(path.stat().st_size for path in paths) >= TRACE_BATCH_BYTES):
         archived = archive_chunks(directory)
         write_json(directory / "last-incremental-archive.json", {
             "at_utc": datetime.datetime.now(datetime.UTC).isoformat(),

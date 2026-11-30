@@ -1,0 +1,115 @@
+import copy
+import json
+import tempfile
+import unittest
+from collections import Counter
+from pathlib import Path
+from unittest.mock import patch
+
+from experiments.tcs_async_rl.countdown_sampled_protocol import (
+    AUTHORIZATION, PROFILE, STATUS, controls, requests,
+)
+from experiments.tcs_async_rl.toy_inference_profiles import COUNTDOWN_COMMON_PROFILE, apply_profile, verify_stochastic_ready
+from experiments.tcs_async_rl.gsm8k_control import resolved_args
+from experiments.tcs_async_rl.toy_submit import reserved_budget_seconds
+
+
+class SampledCountdownTests(unittest.TestCase):
+    def rows(self):
+        rows = []
+        for band in ['b0_easy', 'b1_4-7', 'b2_2-3', 'b3_1', 'impossible']:
+            for index in range(5):
+                rows.append({'messages': [{'role': 'user', 'content': f'{band}/{index}'}],
+                             'tools': [{'name': 'check'}], 'metadata': {
+                                 'source_row': f'{band}_{index}',
+                                 'countdown_task': {'band': band, 'subsets': int(band != 'impossible')}}})
+        return rows
+
+    def test_control_strata_and_frozen_model_messages(self):
+        rows = self.rows()
+        unchanged = copy.deepcopy(rows)
+        selected = controls(rows)
+        self.assertEqual(Counter(row['metadata']['countdown_task']['band'] for row in selected),
+                         {'b0_easy': 3, 'b1_4-7': 3, 'b2_2-3': 3, 'b3_1': 3, 'impossible': 4})
+        original = {row['metadata']['source_row']: row for row in rows}
+        for row in requests(rows, selected, 0):
+            source = original[row['metadata']['evaluation_question_id']]
+            self.assertEqual(row['messages'], source['messages'])
+            self.assertEqual(row['tools'], source['tools'])
+        self.assertEqual(rows, unchanged)
+
+    def test_primary_seeds_are_independent_and_replay_seeds_match_across_starts(self):
+        rows = self.rows()
+        primary, replay = [], []
+        for restart in range(3):
+            values = requests(rows, controls(rows), restart)
+            self.assertEqual(len({r['metadata']['source_row'] for r in values}), len(values))
+            primary.extend(r['metadata']['evaluation_sampling_seed'] for r in values
+                           if r['metadata']['evaluation_component'] == 'primary')
+            replay.append({(r['metadata']['evaluation_question_id'], r['metadata']['stochastic_replica']):
+                           r['metadata']['evaluation_sampling_seed'] for r in values
+                           if r['metadata']['evaluation_component'] == 'replay_control'})
+        self.assertEqual(len(primary), len(set(primary)))
+        self.assertEqual(replay[0], replay[1])
+        self.assertEqual(replay[1], replay[2])
+        self.assertFalse(set(primary) & set(replay[0].values()))
+        self.assertTrue(all(0 <= seed < 2**31-40 for seed in primary))
+        with self.assertRaises(ValueError):
+            requests(rows, controls(rows), 3)
+
+    def config(self):
+        path = Path(__file__).parents[2]/'experiments/tcs_async_rl/toy-cd-4b-solvable-grpo-s1701-v3.json'
+        config = json.loads(path.read_text())
+        config.update(status=STATUS, authorization_file=AUTHORIZATION, evaluation_only=True)
+        config['shared'].update(eval_temperature=1., eval_top_p=1., eval_top_k=-1,
+                                n_samples_per_eval_prompt=1, eval_max_response_len=16384)
+        apply_profile(config, COUNTDOWN_COMMON_PROFILE)
+        config['stochastic_validation'] = {'profile': PROFILE, 'restart': 0, 'restarts': 3,
+                                           'replicas': 2, 'exact_text_agreement_required': False,
+                                           'source_policy': 'initial_hf'}
+        return config
+
+    def test_new_protocol_accepts_variation_without_any_greedy_proof(self):
+        config = self.config()
+        verify_stochastic_ready(config, Path('/no-greedy-proof-needed'))
+        config['shared']['sglang_disable_radix_cache'] = False
+        with self.assertRaises(ValueError):
+            verify_stochastic_ready(config, Path('/no-greedy-proof-needed'))
+
+    def test_changed_weights_model_or_sampler_do_not_pass(self):
+        for section, key, value in [('model', 'revision', 'other'), ('shared', 'eval_top_k', 1)]:
+            config = self.config()
+            config[section][key] = value
+            with self.assertRaises(ValueError):
+                verify_stochastic_ready(config, Path('/unused'))
+        config = self.config()
+        config['stochastic_validation']['source_policy'] = 'trained'
+        config['evaluation_source'] = {'run': 'wrong', 'comparison': 'weights_only'}
+        with self.assertRaises(ValueError):
+            verify_stochastic_ready(config, Path('/unused'))
+
+    def test_native_wrapper_accepts_new_authorization_without_changing_sampling(self):
+        args = resolved_args(self.config(), arm='reference', work_dir=Path('/work'),
+                             run_dir=Path('/run'), run_id='sampled')
+        self.assertEqual(args['eval_top_k'], -1)
+        self.assertEqual(args['eval_max_response_len'], 16384)
+        self.assertTrue(args['no_load_optim'])
+        self.assertFalse(args['use_wandb'])
+
+    def test_worst_case_budget_counts_only_this_authorization_and_submitted_jobs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name, auth, submitted in [('one', AUTHORIZATION, True), ('old', 'old.json', True),
+                                          ('prepared', AUTHORIZATION, False)]:
+                d = root/f'toy-{name}'
+                d.mkdir()
+                (d/'submission.json').write_text(json.dumps({'job_id': '1' if submitted else None,
+                                                            'walltime_seconds': 3600}))
+                (d/'approved-config.json').write_text(json.dumps({'authorization_file': auth,
+                                                                  'allocation': {'physical_gpus': 1}}))
+            with patch('experiments.tcs_async_rl.toy_submit.RUNS', root):
+                self.assertEqual(reserved_budget_seconds(AUTHORIZATION), 3600)
+
+
+if __name__ == '__main__':
+    unittest.main()

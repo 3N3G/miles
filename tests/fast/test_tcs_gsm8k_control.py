@@ -43,7 +43,7 @@ class GsmControlTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             root=Path(name)/'run';folder=root/'rollout_data';folder.mkdir(parents=True)
             trace=folder/'rollout-0.jsonl.gz'
-            with trace.open('wb') as stream:stream.truncate(64*2**20-1024)
+            with trace.open('wb') as stream:stream.truncate(gsm8k_watch.TRACE_BATCH_BYTES-1024)
             order=[]
             def archive(directory):
                 order.append('archive');trace.unlink();return 'immutable-verified-receipt'

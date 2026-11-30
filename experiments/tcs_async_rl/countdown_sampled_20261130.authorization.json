@@ -1,0 +1,15 @@
+{
+  "started_at_utc": "2026-11-30T06:03:32.986337+00:00",
+  "deadline_utc": "2026-11-30T18:03:32.986337+00:00",
+  "maximum_simultaneous_gpus": 8,
+  "maximum_allocated_gpu_seconds": 144000,
+  "agent_session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "authorization": "User explicitly instructed: Work around the inference inconsistency and finish the Countdown comparisons with repeated sampled rollouts and error bars. This covers bounded zero-update diagnostic and replacement inference jobs.",
+  "prior_exploration_gpu_hours": 45.187777777777775,
+  "combined_gpu_hour_ceiling": 85.18777777777778,
+  "plan": "PLAN_COUNTDOWN_SAMPLED_COMPARISON_20261130.md",
+  "scope": "Existing eight fixed Qwen3.5-4B trained policies and initial baselines. No new training or paid judge. Three engine starts, two primary samples per question per start. Final selected-policy protected comparison after development analysis freezes.",
+  "machine": "home",
+  "original_directory": "/home/ubuntu/miles",
+  "maximum_reserved_gpu_seconds": 144000
+}

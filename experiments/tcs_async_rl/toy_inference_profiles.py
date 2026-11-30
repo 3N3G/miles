@@ -82,6 +82,11 @@ def verify_stochastic_ready(config, runs):
     validation = config.get('stochastic_validation')
     if validation is None:
         return
+    from experiments.tcs_async_rl.countdown_sampled_protocol import PROFILE, verify
+
+    if validation.get('profile') == PROFILE:
+        verify(config)
+        return
     if validation.get('profile') != 'det-fp32':
         raise ValueError('Legacy unqualified Countdown stochastic inputs were superseded. Stage the qualified common profile.')
     proof = require_qualification(runs, config['model'], validation['qualification']['run'])

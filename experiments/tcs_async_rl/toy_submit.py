@@ -39,11 +39,29 @@ def reserved_gpus(session_uuid):
     return sum(jobs[parts[0]] for line in output.splitlines() if (parts := line.split('|'))[0] in jobs)
 
 
+def reserved_budget_seconds(authorization_file):
+    total = 0
+    for path in RUNS.glob('toy-*/submission.json'):
+        submission = json.loads(path.read_text())
+        if not submission.get('job_id'):
+            continue
+        config_path = path.parent/'approved-config.json'
+        if not config_path.exists():
+            continue
+        config = json.loads(config_path.read_text())
+        if config.get('authorization_file') == authorization_file:
+            total += submission['walltime_seconds']*config['allocation']['physical_gpus']
+    return total
+
+
 def submit(name, *, arm, seconds, dependency):
     if not re.fullmatch(r'toy-[a-z0-9-]+', name):
         raise ValueError('Use a declared toy trial name')
-    authorization = json.loads((ROOT/'experiments/tcs_async_rl/toy_exploration_20261129.authorization.json').read_text())
     config=json.loads((RUNS/name/'approved-config.json').read_text())
+    authorization_file = config['authorization_file']
+    if Path(authorization_file).name != authorization_file:
+        raise ValueError('Authorization must name one repository file')
+    authorization = json.loads((ROOT/'experiments/tcs_async_rl'/authorization_file).read_text())
     from experiments.tcs_async_rl.toy_inference_profiles import verify_stochastic_ready
 
     verify_stochastic_ready(config, RUNS)
@@ -52,6 +70,10 @@ def submit(name, *, arm, seconds, dependency):
     if (seconds > remaining or reserved_gpus(authorization['agent_session_uuid'])
             + config['allocation']['physical_gpus'] > authorization['maximum_simultaneous_gpus']):
         raise RuntimeError('Trial exceeds the remaining wall-clock window or reserved GPU cap')
+    if authorization.get('maximum_reserved_gpu_seconds') is not None and (
+            reserved_budget_seconds(authorization_file)+seconds*config['allocation']['physical_gpus']
+            > authorization['maximum_reserved_gpu_seconds']):
+        raise RuntimeError('Trial exceeds its frozen worst-case inference allocation budget')
     directory = RUNS/name
     if (directory/'submission.json').exists() and json.loads((directory/'submission.json').read_text()).get('job_id'):
         raise ValueError('Trial was already submitted')
@@ -73,7 +95,8 @@ def submit(name, *, arm, seconds, dependency):
     if job is None:
         (directory/'submission-output.txt').write_text(output)
         raise RuntimeError('Submission did not return one numeric Slurm job ID')
-    submission.update(job_id=job[1],submitted_at_utc=datetime.datetime.now(datetime.UTC).isoformat(),dependency=dependency)
+    submission.update(job_id=job[1],submitted_at_utc=datetime.datetime.now(datetime.UTC).isoformat(),
+                      dependency=dependency,authorization_file=authorization_file)
     write_json(directory/'submission.json',submission)
     record(ROOT,{'job_id':job[1],'status':'SUBMITTED','run':name,'source_commit':submission['source_commit'],
                  'physical_gpus':config['allocation']['physical_gpus'],'walltime_seconds':seconds,

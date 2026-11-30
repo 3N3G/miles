@@ -15,7 +15,7 @@ from pathlib import Path
 
 from experiments.tcs_async_rl.rl_artifacts import _atomic_bytes, file_sha256
 
-TRACE_BATCH_BYTES = 64 * 2**20
+TRACE_BATCH_BYTES = 16 * 2**20
 TRACE_DIRECTORIES = ("rollout_data", "evaluations")
 VM_RESERVE_BYTES = 2**30
 VM_STARTUP_RESERVE_BYTES = 5 * 2**30
