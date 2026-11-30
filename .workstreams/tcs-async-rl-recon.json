@@ -1063,17 +1063,17 @@
   ],
   "jobs": [
     {
+      "id": "578545",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "578512",
       "cluster": "hpcfund",
       "status": "FAILED"
     },
     {
       "id": "578553",
-      "cluster": "hpcfund",
-      "status": "CANCELLED"
-    },
-    {
-      "id": "578545",
       "cluster": "hpcfund",
       "status": "CANCELLED"
     },
@@ -7851,15 +7851,22 @@
       "actor": "codex",
       "summary": "Archived retired inference reservationtoy-cd-sampled-reference-probe-v1 with verified HF bytes",
       "revision": 825
+    },
+    {
+      "id": "5fd884cd-613b-4202-ba53-c9e6d2eb1e0a",
+      "at": "2026-11-30T10:24:20.506488Z",
+      "actor": "codex",
+      "summary": "Archived retired inference reservationtoy-cd-sampled-mixed-cispo-e1-v2 with verified HF bytes",
+      "revision": 826
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Archived retired inference reservationtoy-cd-sampled-reference-probe-v1 with verified HF bytes",
+  "summary": "Archived retired inference reservationtoy-cd-sampled-mixed-cispo-e1-v2 with verified HF bytes",
   "nextAction": "Submit the tested metadata repair and two byte-matched replacement development jobs, then resume supervision.",
   "owner": "Codex",
-  "revision": 825,
-  "updatedAt": "2026-11-30T10:24:19.061401Z"
+  "revision": 826,
+  "updatedAt": "2026-11-30T10:24:20.506488Z"
 }
