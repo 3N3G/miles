@@ -1,0 +1,103 @@
+{
+  "selection": {
+    "source_policy": "toy-cd-4b-solvable-grpo-s1701-v3",
+    "criterion": "highest_mean_solvable_development_success",
+    "new_training_after_selection": false,
+    "analysis_run": "countdown-sampled-development-20261130-v1",
+    "analysis_sha256": "e8e23b06f502f6b472aa0f91801f184dca3a4866e747e516e2149e3e1ce28df7",
+    "frozen_at_utc": "2026-11-30T15:33:59.938400+00:00",
+    "development_manifest": "countdown_sampled_jobs_20261130_v5.json"
+  },
+  "checks": [
+    {
+      "name": "toy-cd-sampled-protected-initial-e0-v1",
+      "primary_questions": 146,
+      "primary_solvable_questions": 86,
+      "primary_impossible_questions": 60,
+      "primary_trajectories": 292,
+      "replay_control_trajectories": 32,
+      "protected_primary_seed_base": 30261130,
+      "validation_sha256": "203c8310f43422f134d6a10fb50d2a6f58f6fed7323fc838a2a3570d748cd455",
+      "train_sha256": "7ec927ef42f22b0db5f72edced75475fa1727589bf1f7947ac22e4dd05c934b1",
+      "prompt_sha256": "f7b98cdb1d6e045a03ad90415897812b05f436a1a7db8dd3921eb8487174d8f9",
+      "source_originals_retained": true
+    },
+    {
+      "name": "toy-cd-sampled-protected-initial-e1-v1",
+      "primary_questions": 146,
+      "primary_solvable_questions": 86,
+      "primary_impossible_questions": 60,
+      "primary_trajectories": 292,
+      "replay_control_trajectories": 32,
+      "protected_primary_seed_base": 30261130,
+      "validation_sha256": "f57118306c9ff5c370bb4eb563bf03b58c17b5238b33dfbb52bbe6ea4b88e4ce",
+      "train_sha256": "7ec927ef42f22b0db5f72edced75475fa1727589bf1f7947ac22e4dd05c934b1",
+      "prompt_sha256": "f7b98cdb1d6e045a03ad90415897812b05f436a1a7db8dd3921eb8487174d8f9",
+      "source_originals_retained": true
+    },
+    {
+      "name": "toy-cd-sampled-protected-initial-e2-v1",
+      "primary_questions": 146,
+      "primary_solvable_questions": 86,
+      "primary_impossible_questions": 60,
+      "primary_trajectories": 292,
+      "replay_control_trajectories": 32,
+      "protected_primary_seed_base": 30261130,
+      "validation_sha256": "b64e2d92eba76672ad8d312bb647233236af515b05feb0f57463887892e9778f",
+      "train_sha256": "7ec927ef42f22b0db5f72edced75475fa1727589bf1f7947ac22e4dd05c934b1",
+      "prompt_sha256": "f7b98cdb1d6e045a03ad90415897812b05f436a1a7db8dd3921eb8487174d8f9",
+      "source_originals_retained": true
+    },
+    {
+      "name": "toy-cd-sampled-protected-selected-e0-v1",
+      "primary_questions": 146,
+      "primary_solvable_questions": 86,
+      "primary_impossible_questions": 60,
+      "primary_trajectories": 292,
+      "replay_control_trajectories": 32,
+      "protected_primary_seed_base": 30261130,
+      "validation_sha256": "203c8310f43422f134d6a10fb50d2a6f58f6fed7323fc838a2a3570d748cd455",
+      "train_sha256": "7ec927ef42f22b0db5f72edced75475fa1727589bf1f7947ac22e4dd05c934b1",
+      "prompt_sha256": "f7b98cdb1d6e045a03ad90415897812b05f436a1a7db8dd3921eb8487174d8f9",
+      "source_originals_retained": true
+    },
+    {
+      "name": "toy-cd-sampled-protected-selected-e1-v1",
+      "primary_questions": 146,
+      "primary_solvable_questions": 86,
+      "primary_impossible_questions": 60,
+      "primary_trajectories": 292,
+      "replay_control_trajectories": 32,
+      "protected_primary_seed_base": 30261130,
+      "validation_sha256": "f57118306c9ff5c370bb4eb563bf03b58c17b5238b33dfbb52bbe6ea4b88e4ce",
+      "train_sha256": "7ec927ef42f22b0db5f72edced75475fa1727589bf1f7947ac22e4dd05c934b1",
+      "prompt_sha256": "f7b98cdb1d6e045a03ad90415897812b05f436a1a7db8dd3921eb8487174d8f9",
+      "source_originals_retained": true
+    },
+    {
+      "name": "toy-cd-sampled-protected-selected-e2-v1",
+      "primary_questions": 146,
+      "primary_solvable_questions": 86,
+      "primary_impossible_questions": 60,
+      "primary_trajectories": 292,
+      "replay_control_trajectories": 32,
+      "protected_primary_seed_base": 30261130,
+      "validation_sha256": "b64e2d92eba76672ad8d312bb647233236af515b05feb0f57463887892e9778f",
+      "train_sha256": "7ec927ef42f22b0db5f72edced75475fa1727589bf1f7947ac22e4dd05c934b1",
+      "prompt_sha256": "f7b98cdb1d6e045a03ad90415897812b05f436a1a7db8dd3921eb8487174d8f9",
+      "source_originals_retained": true
+    }
+  ],
+  "primary_and_replay_seed_ranges_disjoint": true,
+  "all_six_configs_verified": true,
+  "model_inference_on_protected_tasks_started": false,
+  "pre_submission_budget": {
+    "existing_gpu_hours": 23.267222222222223,
+    "additional_reserved_gpu_hours": 12,
+    "total_worst_case_gpu_hours": 35.26722222222222,
+    "pool_gpu_hours": 40.0,
+    "active_reserved_physical_gpus": 0,
+    "proposed_reserved_physical_gpus": 6,
+    "maximum_simultaneous_gpus": 8
+  }
+}

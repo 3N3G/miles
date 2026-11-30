@@ -1,0 +1,9 @@
+{
+  "source_policy": "toy-cd-4b-solvable-grpo-s1701-v3",
+  "criterion": "highest_mean_solvable_development_success",
+  "new_training_after_selection": false,
+  "analysis_run": "countdown-sampled-development-20261130-v1",
+  "analysis_sha256": "e8e23b06f502f6b472aa0f91801f184dca3a4866e747e516e2149e3e1ce28df7",
+  "frozen_at_utc": "2026-11-30T15:33:59.938400+00:00",
+  "development_manifest": "countdown_sampled_jobs_20261130_v5.json"
+}

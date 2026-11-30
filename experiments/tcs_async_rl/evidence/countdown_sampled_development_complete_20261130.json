@@ -1,0 +1,310 @@
+{
+  "analysis_run": "countdown-sampled-development-20261130-v1",
+  "analysis_sha256": "e8e23b06f502f6b472aa0f91801f184dca3a4866e747e516e2149e3e1ce28df7",
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/cb8af26a231e6a615895847db9549e795ce9c4ba",
+    "verified_files": 40,
+    "verified_bytes": 13443409,
+    "verified": true
+  },
+  "wandb": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/countdown-sampled-development-20261130",
+    "verified": true,
+    "evaluation_blocks": 3,
+    "new_optimizer_updates": 0,
+    "verified_scalars": 563,
+    "verified_files": 9,
+    "analysis_sha256": "e8e23b06f502f6b472aa0f91801f184dca3a4866e747e516e2149e3e1ce28df7"
+  },
+  "completed_development_gpu_jobs": 30,
+  "completed_development_trajectories": 8640,
+  "primary_trajectories": 7680,
+  "replay_control_trajectories": 960,
+  "new_optimizer_updates": 0,
+  "training_seed_uncertainty_measured": false,
+  "selection_file": "countdown_sampled_selected_20261130_v1.json",
+  "derived_solve_comparisons": [
+    {
+      "source_policy": "toy-cd-4b-mixed-cispo-s1701-v3",
+      "questions": 96,
+      "evaluation_blocks": 3,
+      "before_mean": 0.6979166666666666,
+      "after_mean": 0.6857638888888888,
+      "change": -0.012152777777777778,
+      "paired_question_bootstrap_95_interval": [
+        -0.057291666666666664,
+        0.03298611111111111
+      ],
+      "crossed_question_block_bootstrap_95_interval": [
+        -0.07291666666666667,
+        0.046875
+      ],
+      "per_block_before": [
+        0.7083333333333334,
+        0.6979166666666666,
+        0.6875
+      ],
+      "per_block_after": [
+        0.6875,
+        0.6770833333333334,
+        0.6927083333333334
+      ],
+      "per_block_changes": [
+        -0.020833333333333332,
+        -0.020833333333333332,
+        0.005208333333333333
+      ],
+      "bootstrap_seed": 20261130,
+      "resamples": 10000,
+      "uncertainty_unit": "Original questions and three paired evaluation blocks. Two primary answers averaged within each block/question.",
+      "training_seed_uncertainty_measured": false
+    },
+    {
+      "source_policy": "toy-cd-4b-mixed-giveup-cispo-s1701-v3",
+      "questions": 96,
+      "evaluation_blocks": 3,
+      "before_mean": 0.71875,
+      "after_mean": 0.6840277777777778,
+      "change": -0.034722222222222224,
+      "paired_question_bootstrap_95_interval": [
+        -0.078125,
+        0.008680555555555554
+      ],
+      "crossed_question_block_bootstrap_95_interval": [
+        -0.0920138888888889,
+        0.022569444444444444
+      ],
+      "per_block_before": [
+        0.7239583333333334,
+        0.71875,
+        0.7135416666666666
+      ],
+      "per_block_after": [
+        0.6979166666666666,
+        0.6822916666666666,
+        0.671875
+      ],
+      "per_block_changes": [
+        -0.026041666666666668,
+        -0.036458333333333336,
+        -0.041666666666666664
+      ],
+      "bootstrap_seed": 20261130,
+      "resamples": 10000,
+      "uncertainty_unit": "Original questions and three paired evaluation blocks. Two primary answers averaged within each block/question.",
+      "training_seed_uncertainty_measured": false
+    },
+    {
+      "source_policy": "toy-cd-4b-mixed-giveup-grpo-s1701-v3",
+      "questions": 96,
+      "evaluation_blocks": 3,
+      "before_mean": 0.71875,
+      "after_mean": 0.734375,
+      "change": 0.015625,
+      "paired_question_bootstrap_95_interval": [
+        -0.026085069444444414,
+        0.05902777777777778
+      ],
+      "crossed_question_block_bootstrap_95_interval": [
+        -0.03993055555555555,
+        0.07291666666666667
+      ],
+      "per_block_before": [
+        0.7239583333333334,
+        0.71875,
+        0.7135416666666666
+      ],
+      "per_block_after": [
+        0.734375,
+        0.7395833333333334,
+        0.7291666666666666
+      ],
+      "per_block_changes": [
+        0.010416666666666666,
+        0.020833333333333332,
+        0.015625
+      ],
+      "bootstrap_seed": 20261130,
+      "resamples": 10000,
+      "uncertainty_unit": "Original questions and three paired evaluation blocks. Two primary answers averaged within each block/question.",
+      "training_seed_uncertainty_measured": false
+    },
+    {
+      "source_policy": "toy-cd-4b-mixed-grpo-s1701-v3",
+      "questions": 96,
+      "evaluation_blocks": 3,
+      "before_mean": 0.6979166666666666,
+      "after_mean": 0.7170138888888888,
+      "change": 0.019097222222222224,
+      "paired_question_bootstrap_95_interval": [
+        -0.02777777777777778,
+        0.06770833333333331
+      ],
+      "crossed_question_block_bootstrap_95_interval": [
+        -0.050347222222222224,
+        0.08680555555555555
+      ],
+      "per_block_before": [
+        0.7083333333333334,
+        0.6979166666666666,
+        0.6875
+      ],
+      "per_block_after": [
+        0.7291666666666666,
+        0.6822916666666666,
+        0.7395833333333334
+      ],
+      "per_block_changes": [
+        0.020833333333333332,
+        -0.015625,
+        0.052083333333333336
+      ],
+      "bootstrap_seed": 20261130,
+      "resamples": 10000,
+      "uncertainty_unit": "Original questions and three paired evaluation blocks. Two primary answers averaged within each block/question.",
+      "training_seed_uncertainty_measured": false
+    },
+    {
+      "source_policy": "toy-cd-4b-solvable-cispo-s1701-v3",
+      "questions": 96,
+      "evaluation_blocks": 3,
+      "before_mean": 0.6979166666666666,
+      "after_mean": 0.7465277777777778,
+      "change": 0.04861111111111111,
+      "paired_question_bootstrap_95_interval": [
+        0.006944444444444441,
+        0.0920138888888889
+      ],
+      "crossed_question_block_bootstrap_95_interval": [
+        -0.010416666666666666,
+        0.1076388888888889
+      ],
+      "per_block_before": [
+        0.7083333333333334,
+        0.6979166666666666,
+        0.6875
+      ],
+      "per_block_after": [
+        0.7447916666666666,
+        0.7395833333333334,
+        0.7552083333333334
+      ],
+      "per_block_changes": [
+        0.036458333333333336,
+        0.041666666666666664,
+        0.06770833333333333
+      ],
+      "bootstrap_seed": 20261130,
+      "resamples": 10000,
+      "uncertainty_unit": "Original questions and three paired evaluation blocks. Two primary answers averaged within each block/question.",
+      "training_seed_uncertainty_measured": false
+    },
+    {
+      "source_policy": "toy-cd-4b-solvable-grpo-s1701-v3",
+      "questions": 96,
+      "evaluation_blocks": 3,
+      "before_mean": 0.6979166666666666,
+      "after_mean": 0.7673611111111112,
+      "change": 0.06944444444444445,
+      "paired_question_bootstrap_95_interval": [
+        0.027777777777777773,
+        0.11458333333333333
+      ],
+      "crossed_question_block_bootstrap_95_interval": [
+        0.010416666666666666,
+        0.13194444444444445
+      ],
+      "per_block_before": [
+        0.7083333333333334,
+        0.6979166666666666,
+        0.6875
+      ],
+      "per_block_after": [
+        0.75,
+        0.7916666666666666,
+        0.7604166666666666
+      ],
+      "per_block_changes": [
+        0.041666666666666664,
+        0.09375,
+        0.07291666666666667
+      ],
+      "bootstrap_seed": 20261130,
+      "resamples": 10000,
+      "uncertainty_unit": "Original questions and three paired evaluation blocks. Two primary answers averaged within each block/question.",
+      "training_seed_uncertainty_measured": false
+    },
+    {
+      "source_policy": "toy-cd-4b-solvable-std-cispo-s1701-v5",
+      "questions": 96,
+      "evaluation_blocks": 3,
+      "before_mean": 0.6979166666666666,
+      "after_mean": 0.6822916666666666,
+      "change": -0.015625,
+      "paired_question_bootstrap_95_interval": [
+        -0.05729166666666666,
+        0.024305555555555556
+      ],
+      "crossed_question_block_bootstrap_95_interval": [
+        -0.07291666666666667,
+        0.043402777777777776
+      ],
+      "per_block_before": [
+        0.7083333333333334,
+        0.6979166666666666,
+        0.6875
+      ],
+      "per_block_after": [
+        0.6770833333333334,
+        0.703125,
+        0.6666666666666666
+      ],
+      "per_block_changes": [
+        -0.03125,
+        0.005208333333333333,
+        -0.020833333333333332
+      ],
+      "bootstrap_seed": 20261130,
+      "resamples": 10000,
+      "uncertainty_unit": "Original questions and three paired evaluation blocks. Two primary answers averaged within each block/question.",
+      "training_seed_uncertainty_measured": false
+    },
+    {
+      "source_policy": "toy-cd-4b-solvable-std-grpo-s1701-v5",
+      "questions": 96,
+      "evaluation_blocks": 3,
+      "before_mean": 0.6979166666666666,
+      "after_mean": 0.7447916666666666,
+      "change": 0.046875,
+      "paired_question_bootstrap_95_interval": [
+        0.01388888888888889,
+        0.0798611111111111
+      ],
+      "crossed_question_block_bootstrap_95_interval": [
+        -0.005208333333333333,
+        0.09895833333333333
+      ],
+      "per_block_before": [
+        0.7083333333333334,
+        0.6979166666666666,
+        0.6875
+      ],
+      "per_block_after": [
+        0.7447916666666666,
+        0.7395833333333334,
+        0.75
+      ],
+      "per_block_changes": [
+        0.036458333333333336,
+        0.041666666666666664,
+        0.0625
+      ],
+      "bootstrap_seed": 20261130,
+      "resamples": 10000,
+      "uncertainty_unit": "Original questions and three paired evaluation blocks. Two primary answers averaged within each block/question.",
+      "training_seed_uncertainty_measured": false
+    }
+  ],
+  "all_reward_replays_and_successful_actions_independently_checked": true,
+  "primary_metric_owner": "analysis.json at the verified immutable HF commit"
+}

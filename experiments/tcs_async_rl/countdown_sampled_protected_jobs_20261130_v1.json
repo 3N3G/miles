@@ -1,0 +1,68 @@
+{
+  "stage": "protected",
+  "selection": "countdown_sampled_selected_20261130_v1.json",
+  "development": [
+    {
+      "name": "toy-cd-sampled-protected-initial-e0-v1",
+      "arm": "reference",
+      "parent": "576924",
+      "source": "toy-cd-4b-solvable-grpo-s1701-v3",
+      "restart": 0,
+      "initial": true,
+      "walltime_seconds": 7200
+    },
+    {
+      "name": "toy-cd-sampled-protected-initial-e1-v1",
+      "arm": "reference",
+      "parent": "576924",
+      "source": "toy-cd-4b-solvable-grpo-s1701-v3",
+      "restart": 1,
+      "initial": true,
+      "walltime_seconds": 7200
+    },
+    {
+      "name": "toy-cd-sampled-protected-initial-e2-v1",
+      "arm": "reference",
+      "parent": "576924",
+      "source": "toy-cd-4b-solvable-grpo-s1701-v3",
+      "restart": 2,
+      "initial": true,
+      "walltime_seconds": 7200
+    },
+    {
+      "name": "toy-cd-sampled-protected-selected-e0-v1",
+      "arm": "reference",
+      "parent": "576924",
+      "source": "toy-cd-4b-solvable-grpo-s1701-v3",
+      "restart": 0,
+      "initial": false,
+      "walltime_seconds": 7200
+    },
+    {
+      "name": "toy-cd-sampled-protected-selected-e1-v1",
+      "arm": "reference",
+      "parent": "576924",
+      "source": "toy-cd-4b-solvable-grpo-s1701-v3",
+      "restart": 1,
+      "initial": false,
+      "walltime_seconds": 7200
+    },
+    {
+      "name": "toy-cd-sampled-protected-selected-e2-v1",
+      "arm": "reference",
+      "parent": "576924",
+      "source": "toy-cd-4b-solvable-grpo-s1701-v3",
+      "restart": 2,
+      "initial": false,
+      "walltime_seconds": 7200
+    }
+  ],
+  "auxiliary": [],
+  "note": "The supervisor legacy development key is its generic queue. Every contained configuration declares protected evaluation.",
+  "shared_budget_authorization_files": [
+    "countdown_sampled_20261130.authorization.json",
+    "countdown_sampled_queue_extension_20261130.authorization.json"
+  ],
+  "total_reserved_gpu_hours": 12,
+  "new_training": false
+}
