@@ -35,6 +35,14 @@ class SampledIntervalTests(unittest.TestCase):
         del after[2]
         with self.assertRaises(ValueError):
             paired_intervals(before, after)
+        after = self.blocks([[0, 0]]*3)
+        del after[0][1]
+        with self.assertRaises(ValueError):
+            paired_intervals(before, after)
+        after = self.blocks([[0, 0]]*3)
+        after[1][0] = float('nan')
+        with self.assertRaises(ValueError):
+            paired_intervals(before, after)
 
     def test_partial_development_suite_cannot_be_reported_as_complete(self):
         policies = [{'source_policy': source, 'evaluation_set': 'development'} for source in SOURCES]
@@ -50,14 +58,6 @@ class SampledIntervalTests(unittest.TestCase):
         policies.append({'source_policy': SOURCES[1], 'evaluation_set': 'protected'})
         with self.assertRaises(ValueError):
             verify_complete_suite(policies)
-        after = self.blocks([[0, 0]]*3)
-        del after[0][1]
-        with self.assertRaises(ValueError):
-            paired_intervals(before, after)
-        after = self.blocks([[0, 0]]*3)
-        after[1][0] = float('nan')
-        with self.assertRaises(ValueError):
-            paired_intervals(before, after)
 
 
 if __name__ == '__main__':
