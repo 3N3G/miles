@@ -47,14 +47,17 @@ def verify(directory, pending):
         history = [r for r in remote.scan_history(use_cache=False) if 'evaluation/block' in r]
         summary = dict(remote.summary)
         metrics = pending['metrics']
+        files = {f.name: f.size for f in remote.files()}
         expected_blocks = pending.get('expected_blocks', list(range(RESTARTS)))
         delivered = checked_history(history, pending['expected_history'])
         if (remote.state == 'finished' and delivered == expected_blocks
                 and all(k in summary and math.isclose(summary[k], v, abs_tol=1e-8) for k, v in metrics.items())
+                and all(files.get(k) == v for k, v in pending['expected_file_sizes'].items())
                 and remote.config['analysis_sha256'] == pending['analysis_sha256']):
             result = {'url': remote.url, 'verified': True, 'evaluation_blocks': len(expected_blocks),
                       'new_optimizer_updates': 0,
                       'verified_scalars': len(metrics)+sum(len(r) for r in pending['expected_history']),
+                      'verified_files': len(pending['expected_file_sizes']),
                       'analysis_sha256': pending['analysis_sha256']}
             write_json(directory/'wandb-evaluation-receipt.json', result)
             return result
@@ -142,7 +145,10 @@ def publish(directory, name, *, interim=False, recover=False):
     rows = evaluation_rows(policies, expected_blocks)
     pending = {'run_path': 'geney/tcs-async-rl/'+name, 'metrics': metrics,
                'analysis_sha256': kwargs['analysis_sha256'], 'expected_blocks': expected_blocks,
-               'expected_history': rows}
+               'expected_history': rows,
+               'expected_file_sizes': {p.name: p.stat().st_size for p in
+                    [directory/'exact-evaluation-configs.json', directory/'exact-original-training-configs.json',
+                     directory/'analysis.json', *directory.glob('*-gains.png')]}}
     delivered = []
     if recover:
         remote = wandb.Api().run(pending['run_path'])
@@ -164,6 +170,7 @@ def publish(directory, name, *, interim=False, recover=False):
     run.summary.update(metrics)
     for path in directory.glob('*-gains.png'):
         run.summary['plots/'+path.stem] = wandb.Image(str(path))
+        run.save(str(path), base_path=str(directory), policy='now')
     run.save(str(directory/'exact-evaluation-configs.json'), base_path=str(directory), policy='now')
     run.save(str(directory/'exact-original-training-configs.json'), base_path=str(directory), policy='now')
     run.save(str(directory/'analysis.json'), base_path=str(directory), policy='now')
