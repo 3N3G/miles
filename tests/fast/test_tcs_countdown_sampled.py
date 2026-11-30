@@ -117,6 +117,38 @@ class SampledCountdownTests(unittest.TestCase):
                 remote.return_value = ''
                 self.assertEqual(reserved_budget_seconds(AUTHORIZATION), 3600)
 
+    def test_cleanup_refuses_active_allocations_and_shared_caches(self):
+        from experiments.tcs_async_rl.countdown_sampled_supervise import cleanup_terminal_transients
+
+        with tempfile.TemporaryDirectory() as temporary:
+            d = Path(temporary)/'toy-private'
+            d.mkdir()
+            (d/'submission.json').write_text(json.dumps({
+                'session_uuid': '01a1ed24-1032-7731-910b-824f484f5f71', 'job_id': '123',
+                'work_dir': '/work', 'remote_run': '/work/runs/toy-private'}))
+            config = {'allocation': {'jit_cache_namespace': 'mi3501x'}}
+            (d/'approved-config.json').write_text(json.dumps(config))
+            (d/'manifest.json').write_text(json.dumps({'qualification': {'container': {'uri': 'docker://image@sha256:abc'}}}))
+            with patch('experiments.tcs_async_rl.countdown_sampled_supervise.remote_state',
+                       return_value={'state': 'RUNNING'}) as state, \
+                    patch('experiments.tcs_async_rl.countdown_sampled_supervise.remote',
+                          return_value='{"removed":[],"free_bytes":123}') as command:
+                with self.assertRaises(ValueError):
+                    cleanup_terminal_transients(d)
+                command.assert_not_called()
+                state.return_value = {'state': 'COMPLETED'}
+                with self.assertRaises(ValueError):
+                    cleanup_terminal_transients(d)
+                command.assert_not_called()
+                config['allocation']['jit_cache_namespace'] = 'mi3501x-toy-private'
+                (d/'approved-config.json').write_text(json.dumps(config))
+                cleanup_terminal_transients(d)
+                code = command.call_args.args[0][-1]
+                self.assertIn('/work/runs/toy-private/ray', code)
+                self.assertIn('/work/cache/triton/abc.sandbox/mi3501x-toy-private', code)
+                self.assertNotIn('/checkpoints', code)
+                self.assertNotIn('/cache/aiter', code)
+
 
 if __name__ == '__main__':
     unittest.main()
