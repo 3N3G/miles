@@ -7,12 +7,35 @@ import time
 from pathlib import Path
 
 from experiments.tcs_async_rl.countdown_sampled_prepare import RUNS
+from experiments.tcs_async_rl.countdown_sampled_protocol import REPLICAS, RESTARTS
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
 
 SECTIONS = {'solvable_success': 'Success', 'shaped_return': 'Return', 'cap_fraction': 'Caps',
             'response_tokens': 'Length', 'correct_give_up': 'Give-up/correct',
             'false_give_up': 'Give-up/false', 'tool_calls': 'Tools/calls', 'invalid_calls': 'Tools/invalid'}
+
+
+def training_setups(policies):
+    exact, summaries = {}, {}
+    sources = sorted({p['source_policy'] for p in policies if p['source_policy'] != 'initial_hf'})
+    for source in sources:
+        directory = RUNS/source
+        config = json.loads((directory/'approved-config.json').read_text())
+        submission = json.loads((directory/'submission.json').read_text())
+        final = json.loads((directory/'toy-finalization.json').read_text())
+        parsed = json.loads((directory/'validated-native-arguments.json').read_text())['validated']
+        exact[source] = config
+        summaries[source] = {'optimizer_updates': final['optimizer_updates'], 'seed': config['seed'],
+                              'source_commit': submission['source_commit'],
+                              'arm': next(arm for arm in config['arms'] if arm['id'] == submission['arm']),
+                              'shared_hyperparameters': config['shared'],
+                              'grpo_std_normalization': parsed['grpo_std_normalization'],
+                              'use_dynamic_batch_size': parsed['use_dynamic_batch_size'],
+                              'max_tokens_per_gpu': parsed['max_tokens_per_gpu'],
+                              'physical_gpus': config['allocation']['physical_gpus'],
+                              'allocated_gpu_elapsed': final['scheduler']['elapsed']}
+    return exact, summaries
 
 
 def verify(directory, pending):
@@ -23,7 +46,7 @@ def verify(directory, pending):
         history = list(remote.scan_history(keys=['evaluation/block'], use_cache=False))
         summary = dict(remote.summary)
         metrics = pending['metrics']
-        if (remote.state == 'finished' and [r['evaluation/block'] for r in history] == [0, 1, 2]
+        if (remote.state == 'finished' and [r['evaluation/block'] for r in history] == list(range(RESTARTS))
                 and all(k in summary and math.isclose(summary[k], v, abs_tol=1e-8) for k, v in metrics.items())
                 and remote.config['analysis_sha256'] == pending['analysis_sha256']):
             result = {'url': remote.url, 'verified': True, 'evaluation_blocks': 3,
@@ -60,8 +83,11 @@ def publish(directory, name):
     setup = {block['run']: json.loads((RUNS/block['run']/'approved-config.json').read_text())
              for policy in policies for block in policy['blocks']}
     write_json(directory/'exact-evaluation-configs.json', setup)
-    kwargs = {'stage': 'fixed_policy_sampled_evaluation', 'training_seeds': [1701],
-              'evaluation_starts': 3, 'primary_answers_per_question_per_start': 2,
+    exact, training = training_setups(policies)
+    write_json(directory/'exact-original-training-configs.json', exact)
+    kwargs = {'stage': 'fixed_policy_sampled_evaluation', 'training_seeds': sorted({v['seed'] for v in training.values()}),
+              'source_training_setups': training,
+              'evaluation_starts': RESTARTS, 'primary_answers_per_question_per_start': REPLICAS,
               'analysis_sha256': file_sha256(directory/'analysis.json'), 'new_optimizer_updates': 0,
               'confidence_interval': 'Crossed original-question and evaluation-block bootstrap, 10000 resamples',
               'training_seed_uncertainty_measured': False, 'paid_judge_usd': 0}
@@ -73,7 +99,7 @@ def publish(directory, name):
     run.define_metric('evaluation/block')
     for section in sorted({value.split('/')[0] for value in SECTIONS.values()}):
         run.define_metric(section+'/*', step_metric='evaluation/block')
-    for block in range(3):
+    for block in range(RESTARTS):
         row = {'evaluation/block': block}
         for policy in policies:
             label = policy['source_policy'].removeprefix('toy-cd-4b-').rsplit('-s1701-', 1)[0]
@@ -87,6 +113,7 @@ def publish(directory, name):
     for path in directory.glob('*-gains.png'):
         run.summary['plots/'+path.stem] = wandb.Image(str(path))
     run.save(str(directory/'exact-evaluation-configs.json'), base_path=str(directory), policy='now')
+    run.save(str(directory/'exact-original-training-configs.json'), base_path=str(directory), policy='now')
     run.save(str(directory/'analysis.json'), base_path=str(directory), policy='now')
     pending = {'run_path': 'geney/tcs-async-rl/'+name, 'metrics': metrics,
                'analysis_sha256': kwargs['analysis_sha256']}
