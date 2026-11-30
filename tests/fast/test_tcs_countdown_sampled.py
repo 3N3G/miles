@@ -185,6 +185,23 @@ class SampledCountdownTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             checked_history([{'evaluation/block': 0, 'Success/solve_rate': 1.}], expected)
 
+    def test_reference_loading_metadata_keeps_sets_and_rejects_unknown_objects(self):
+        from experiments.tcs_async_rl.countdown_reference_probe import loading_metadata_default
+        from experiments.tcs_async_rl.gsm8k_artifacts import write_json
+
+        loading = {'missing_keys': set(), 'unexpected_keys': {'vision.z', 'vision.a'},
+                   'nested': {'keys': frozenset({'second', 'first'})}, 'error_msgs': []}
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary)/'reference-forward.json'
+            write_json(path, {'loading': loading}, default=loading_metadata_default)
+            actual = json.loads(path.read_text())['loading']
+            self.assertEqual(actual['unexpected_keys'], ['vision.a', 'vision.z'])
+            self.assertEqual(actual['nested']['keys'], ['first', 'second'])
+            self.assertEqual(actual['missing_keys'], [])
+            self.assertIsInstance(loading['unexpected_keys'], set)
+            with self.assertRaises(TypeError):
+                write_json(path, {'unexpected': object()}, default=loading_metadata_default)
+
 
 if __name__ == '__main__':
     unittest.main()

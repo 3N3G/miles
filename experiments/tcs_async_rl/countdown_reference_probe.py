@@ -20,6 +20,13 @@ def fp32_projection(head, hidden):
     return F.linear(hidden.float(), head.weight.float(), bias)
 
 
+def loading_metadata_default(value):
+    """Preserve Transformers' key sets as deterministic JSON arrays."""
+    if isinstance(value, (set, frozenset)):
+        return sorted(value)
+    raise TypeError(f'Unsupported loading metadata type: {type(value).__name__}')
+
+
 def reference_forward(path, cases):
     import torch
     from transformers import Qwen3_5ForConditionalGeneration
@@ -103,7 +110,8 @@ def run_gpu(cli, config):
     write_json(cli.run_dir/'reference-forward.json', {'cases': reference, 'finite': True,
                'implementation': 'Transformers eager attention, no cache, use_kernels=False, FP32 projection',
                'loading': loading,
-               'versions': {k: importlib.metadata.version(k) for k in ('torch', 'transformers')}})
+               'versions': {k: importlib.metadata.version(k) for k in ('torch', 'transformers')}},
+               default=loading_metadata_default)
     actual, engine = engine_forward(path, cases, vectors, config['inference_reference_probe'])
     write_json(cli.run_dir/'reference-results.json', {'reference': reference, 'engine': engine,
                'actual_engine_profile': actual, 'prefixes_sha256': file_sha256(prefixes),
