@@ -1079,6 +1079,11 @@
   ],
   "jobs": [
     {
+      "id": "579055",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "579010",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -8067,15 +8072,22 @@
       "actor": "codex",
       "summary": "Assigned fresh protected sampling streams before any held-out inference",
       "revision": 850
+    },
+    {
+      "id": "44c678b1-0431-4fb8-83b4-eda79cd5f1b9",
+      "at": "2026-11-30T13:39:31.392438Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-cd-sampled-mixed-cispo-e2-v3 as579055 within the eight-GPU window",
+      "revision": 851
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Fifteen development evaluations and the reference diagnostic are audited and archived. Two evaluations are running. The bounded queue-calendar repair shares one40GPU-hour pool. Nineteen tests pass and all30 development input hashes remain unchanged. Protected primary streams now have a disjoint range chosen before selection or any protected model inference.",
-  "nextAction": "Continue all30 development jobs. At16:55UTC inspect original-calendar PENDING entries and replace only unstarted jobs before their window becomes too short. Freeze full development analysis/selection, then run six two-hour protected evaluations using the separate primary seed range.",
+  "summary": "Submitted planned toy trialtoy-cd-sampled-mixed-cispo-e2-v3 as579055 within the eight-GPU window",
+  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 850,
-  "updatedAt": "2026-11-30T13:26:14.378648Z"
+  "revision": 851,
+  "updatedAt": "2026-11-30T13:39:31.392438Z"
 }
