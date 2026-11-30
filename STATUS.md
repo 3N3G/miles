@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived unstarted scheduler repairtoy-cd-sampled-solvable-cispo-e2-v3 with verified HF bytes Jobs: hpcfund/578814 CANCELLED; hpcfund/578812 CANCELLED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived unstarted scheduler repairtoy-cd-sampled-mixed-cispo-e2-v2 with verified HF bytes Jobs: hpcfund/578555 CANCELLED; hpcfund/578814 CANCELLED
   Next: Submit the immutable replacements and finish the same three-start Countdown comparisons.
 
 ## Next / blocked
