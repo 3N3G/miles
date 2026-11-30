@@ -1,0 +1,18 @@
+{
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/d3ce7fa98ae1d15a73290c967d8b428c5d5a710e",
+    "verified_files": 3,
+    "verified_bytes": 12398,
+    "verified": true
+  },
+  "correction": {
+    "scope": "Documentation formatting only. Model, data, prompts, reward, measurements, selection and compute unchanged.",
+    "cause": "An overbroad prose-spacing replacement inserted spaces into hexadecimal identifiers and Markdown URL targets.",
+    "previous_final_bundle": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/1937bd96cae9ffefd188b8c0a4e0974aaa6a66c7",
+    "old_methods_sha256": "1ac7391dfeec4fd5f0283c0d56136fe66ce13f14a0761d6e473992cfc047a8fd",
+    "new_methods_sha256": "49477aaa618fd462d82292ec371d2a449b2645a1791e7b200691652c064cb689",
+    "validation": "Model revision matches the frozen evaluation configuration. All three URL targets match immutable publication receipts.",
+    "old_archive_preserved": true,
+    "new_inference_or_training": false
+  }
+}
