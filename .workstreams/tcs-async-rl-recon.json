@@ -7138,15 +7138,22 @@
       "actor": "codex",
       "summary": "Finished bounded exploration after full scheduler, checkpoint, W&B and immutable-artifact verification",
       "revision": 751
+    },
+    {
+      "id": "48bef226-dfc3-41ef-b040-249acfa26206",
+      "at": "2026-11-30T06:01:29.122605Z",
+      "actor": "codex",
+      "summary": "Claimed user-approved Countdown sampled comparison repair",
+      "revision": 752
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
-  "endpoint": "Use the user-authorized12-hour wall-clock window to run and audit bounded GSM8K and fresh-data Countdown comparisons, preserving all supplied Countdown eval sets.",
-  "state": "finished",
-  "summary": "Finished toy RL: GSM8K learned, no established loss/reducer winner, Countdown inference gate failed. Used45.19 GPU-hours. All archives verified.",
-  "nextAction": "Review the linked findings. No GPU jobs or watchers remain.",
+  "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
+  "state": "running",
+  "summary": "User approved the inference workaround and completion of Countdown comparisons. No AMD jobs are currently active. Preparing matched sampled evaluations and restoring VM monitor headroom.",
+  "nextAction": "Record the replacement measurement plan, validate the sampled protocol and frozen checkpoints, then submit bounded inference-only jobs.",
   "owner": "Codex",
-  "revision": 751,
-  "updatedAt": "2026-11-29T19:22:02.504912Z"
+  "revision": 752,
+  "updatedAt": "2026-11-30T06:01:29.122605Z"
 }
