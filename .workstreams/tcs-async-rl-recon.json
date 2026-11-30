@@ -7456,15 +7456,22 @@
       "actor": "codex",
       "summary": "Verified unstarted reservation archive toy-cd-sampled-solvable-cispo-e0-v1",
       "revision": 785
+    },
+    {
+      "id": "be2f360d-11be-4129-a660-a281b72a88c2",
+      "at": "2026-11-30T07:04:04.479934Z",
+      "actor": "codex",
+      "summary": "Verified actual common-runtime preflights for all four running sampled policies",
+      "revision": 786
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Verified unstarted reservation archive toy-cd-sampled-solvable-cispo-e0-v1",
-  "nextAction": "Finish repeated sampled Countdown inference and paired uncertainty analysis.",
+  "summary": "Four sampled policies are running. Actual parameter checksums, native sampler, engine flags and validation-file hashes match the frozen protocol. No full sampled evaluation has finished yet.",
+  "nextAction": "Supervise all sampled comparisons through arithmetic audits and immutable publication, then freeze development selection before protected inference.",
   "owner": "Codex",
-  "revision": 785,
-  "updatedAt": "2026-11-30T06:47:52.066901Z"
+  "revision": 786,
+  "updatedAt": "2026-11-30T07:04:04.479934Z"
 }

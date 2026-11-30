@@ -1,0 +1,64 @@
+{
+  "checked_at_utc": "2026-11-30T07:03:54.284462+00:00",
+  "original_training_initial_checksum_digest": "66c028c14393a76d1f2dd711cfc0cb6d911e6938f809811cc42b52c35775f4fc",
+  "jobs": [
+    {
+      "run": "toy-cd-sampled-initial-check-e0-v2",
+      "job_id": "578430",
+      "parameter_checksums_match_expected": true,
+      "actual_common_profile_verified": true,
+      "actual_sampling": {
+        "eval_temperature": 1.0,
+        "eval_top_p": 1.0,
+        "eval_top_k": -1,
+        "eval_max_response_len": 16384,
+        "n_samples_per_eval_prompt": 1
+      },
+      "validation_sha256": "17cc3d5480e501954c2d31e509b8f7b4d592cd3b73537a376e108b152df1c1f6"
+    },
+    {
+      "run": "toy-cd-sampled-solvable-grpo-e0-v2",
+      "job_id": "578431",
+      "parameter_checksums_match_expected": true,
+      "actual_common_profile_verified": true,
+      "actual_sampling": {
+        "eval_temperature": 1.0,
+        "eval_top_p": 1.0,
+        "eval_top_k": -1,
+        "eval_max_response_len": 16384,
+        "n_samples_per_eval_prompt": 1
+      },
+      "validation_sha256": "17cc3d5480e501954c2d31e509b8f7b4d592cd3b73537a376e108b152df1c1f6"
+    },
+    {
+      "run": "toy-cd-sampled-initial-giveup-e0-v2",
+      "job_id": "578432",
+      "parameter_checksums_match_expected": true,
+      "actual_common_profile_verified": true,
+      "actual_sampling": {
+        "eval_temperature": 1.0,
+        "eval_top_p": 1.0,
+        "eval_top_k": -1,
+        "eval_max_response_len": 16384,
+        "n_samples_per_eval_prompt": 1
+      },
+      "validation_sha256": "6599107bad22a09aafbecd99ded25c2bc9f64cf07d0bc22d83eaca5ae6e40521"
+    },
+    {
+      "run": "toy-cd-sampled-solvable-cispo-e0-v2",
+      "job_id": "578433",
+      "parameter_checksums_match_expected": true,
+      "actual_common_profile_verified": true,
+      "actual_sampling": {
+        "eval_temperature": 1.0,
+        "eval_top_p": 1.0,
+        "eval_top_k": -1,
+        "eval_max_response_len": 16384,
+        "n_samples_per_eval_prompt": 1
+      },
+      "validation_sha256": "17cc3d5480e501954c2d31e509b8f7b4d592cd3b73537a376e108b152df1c1f6"
+    }
+  ],
+  "evaluation_completed": false,
+  "protected_inference_started": false
+}
