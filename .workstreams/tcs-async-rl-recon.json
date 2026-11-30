@@ -8135,15 +8135,22 @@
       "actor": "codex",
       "summary": "Archived toy-cd-sampled-mixed-cispo-e1-v4: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
       "revision": 859
+    },
+    {
+      "id": "541c3d69-785c-40ed-9172-f894c0f1f170",
+      "at": "2026-11-30T14:41:30.344523Z",
+      "actor": "codex",
+      "summary": "Verified all three initial-policy starts: control solve outcomes stable, one impossible-control shaped return varies;23 development evaluations archived",
+      "revision": 860
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Archived toy-cd-sampled-mixed-cispo-e1-v4: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
-  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
+  "summary": "Verified all three initial-policy starts: control solve outcomes stable, one impossible-control shaped return varies;23 development evaluations archived",
+  "nextAction": "Monitor seven running development evaluations, freeze the full comparison and select one policy, then complete its six protected measurements and final report.",
   "owner": "Codex",
-  "revision": 859,
-  "updatedAt": "2026-11-30T14:39:09.651291Z"
+  "revision": 860,
+  "updatedAt": "2026-11-30T14:41:30.344523Z"
 }
