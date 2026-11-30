@@ -1063,6 +1063,11 @@
   ],
   "jobs": [
     {
+      "id": "578430",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
       "id": "578415",
       "cluster": "hpcfund",
       "status": "CANCELLED"
@@ -1134,11 +1139,6 @@
     },
     {
       "id": "578431",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "578430",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -7463,15 +7463,22 @@
       "actor": "codex",
       "summary": "Verified actual common-runtime preflights for all four running sampled policies",
       "revision": 786
+    },
+    {
+      "id": "18cd2c4e-b9e3-4f6b-bff5-8c57da41620a",
+      "at": "2026-11-30T07:19:32.586201Z",
+      "actor": "codex",
+      "summary": "Archived toy-cd-sampled-initial-check-e0-v2: zero new updates. Every source inference trace archived",
+      "revision": 787
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Four sampled policies are running. Actual parameter checksums, native sampler, engine flags and validation-file hashes match the frozen protocol. No full sampled evaluation has finished yet.",
-  "nextAction": "Supervise all sampled comparisons through arithmetic audits and immutable publication, then freeze development selection before protected inference.",
+  "summary": "Archived toy-cd-sampled-initial-check-e0-v2: zero new updates. Every source inference trace archived",
+  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
   "owner": "Codex",
-  "revision": 786,
-  "updatedAt": "2026-11-30T07:04:04.479934Z"
+  "revision": 787,
+  "updatedAt": "2026-11-30T07:19:32.586201Z"
 }

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Four sampled policies are running. Actual parameter checksums, native sampler, engine flags and validation-file hashes match the frozen protocol. No full sampled evaluation has finished yet. Jobs: hpcfund/578415 CANCELLED; hpcfund/578396 CANCELLED
-  Next: Supervise all sampled comparisons through arithmetic audits and immutable publication, then freeze development selection before protected inference.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-sampled-initial-check-e0-v2: zero new updates. Every source inference trace archived Jobs: hpcfund/578430 COMPLETED; hpcfund/578415 CANCELLED
+  Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
 
