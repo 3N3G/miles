@@ -40,7 +40,7 @@ def reserved_gpus(session_uuid):
 
 
 def reserved_budget_seconds(authorization_file):
-    total = 0
+    jobs = {}
     for path in RUNS.glob('toy-*/submission.json'):
         submission = json.loads(path.read_text())
         if not submission.get('job_id'):
@@ -50,8 +50,18 @@ def reserved_budget_seconds(authorization_file):
             continue
         config = json.loads(config_path.read_text())
         if config.get('authorization_file') == authorization_file:
-            total += submission['walltime_seconds']*config['allocation']['physical_gpus']
-    return total
+            jobs[str(submission['job_id'])] = (submission['walltime_seconds'], config['allocation']['physical_gpus'])
+    if not jobs:
+        return 0
+    output = remote(['sacct','-X','--noheader','--parsable2','--jobs',','.join(jobs),
+                     '--format=JobIDRaw,State,ElapsedRaw'])
+    terminal = {'COMPLETED','FAILED','CANCELLED','TIMEOUT','OUT_OF_MEMORY','NODE_FAIL','PREEMPTED'}
+    elapsed = {}
+    for line in output.splitlines():
+        job, state, seconds = line.split('|')
+        if job in jobs and state.split()[0] in terminal:
+            elapsed[job] = int(seconds)
+    return sum(elapsed.get(job, seconds)*gpus for job,(seconds,gpus) in jobs.items())
 
 
 def submit(name, *, arm, seconds, dependency):

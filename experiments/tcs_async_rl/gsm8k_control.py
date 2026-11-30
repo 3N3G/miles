@@ -159,7 +159,10 @@ def run_host(cli, config):
         raise ValueError("Use a fresh run directory")
     qualification = json.loads((cli.config.parent / config["allocation"]["container_recipe"]).read_text())
     image = cli.work_dir / "containers" / (qualification["container"]["uri"].split("sha256:")[1] + ".sandbox")
-    if not (image / ".miles-ready").is_file() or shutil.disk_usage(cli.work_dir).free < 40 * 2**30:
+    minimum_free_gib = config['allocation'].get('minimum_free_disk_gib', 40)
+    if not isinstance(minimum_free_gib, int) or minimum_free_gib < 1:
+        raise ValueError('The allocation requires a positive integer disk reserve')
+    if not (image / ".miles-ready").is_file() or shutil.disk_usage(cli.work_dir).free < minimum_free_gib * 2**30:
         raise RuntimeError("Container cache or storage preflight failed")
     cache_namespace = configured_cache_namespace(config)
     write_json(cli.run_dir / "manifest.json", {

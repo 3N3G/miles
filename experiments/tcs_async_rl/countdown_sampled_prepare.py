@@ -60,6 +60,8 @@ def prepare(name, source_run, restart, *, initial=False, selection=None):
                   plan=PLAN, evaluation_only=True, finalization_margin_seconds=180,
                   purpose='Repeated sampled fixed-policy evaluation; greedy text agreement is diagnostic only.')
     config['allocation']['jit_cache_namespace'] = 'mi3501x-'+name
+    config['allocation']['minimum_free_disk_gib'] = 16
+    config['plan'] = 'PLAN_COUNTDOWN_SAMPLED_DISK_REPAIR_20261130.md'
     config['shared'].update(maximum_optimizer_updates=1, seeds=[20261130+restart],
                             rollout_seed=20261130+restart, eval_interval=1, eval_temperature=1.,
                             eval_top_p=1., eval_top_k=-1, eval_max_response_len=16384,

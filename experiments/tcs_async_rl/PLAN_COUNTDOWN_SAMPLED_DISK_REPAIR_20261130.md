@@ -1,0 +1,7 @@
+# Use an inference-only storage preflight for sampled Countdown evaluation
+
+The first eight queued configurations inherited a40GiB shared-filesystem preflight intended for training/checkpoint creation. The shared filesystem fell to39,793,860,608 free bytes despite recovering6.3GiB of our inactive isolated compiler/Ray caches. Unrelated jobs are active. The queued evaluations would fail the old check even though they create no checkpoints and reuse existing model weights.
+
+Preserve all v1 inputs and configs. Before any starts, cancel only our eight PENDING v1 reservations, record and archive their zero-work outcomes, then prepare v2 replacements. Add allocation.minimum_free_disk_gib=16. Keep the generic wrapper's40GiB default for old configurations. Bound raw output by288 trajectories times16384 tokens. The evaluation family writes no optimizer/model checkpoint. Keep the same model, source checkpoint, prompts, seeds, controls, rewards, sampler, outputs and all statistics in PLAN_COUNTDOWN_SAMPLED_COMPARISON_20261130.md.
+
+The submission budget counts actual elapsed time for terminal jobs and full requested time for queued/running jobs. Canceled unstarted jobs therefore consume zero GPU time. Missing or lagging accounting remains charged at full requested time. Keep the40GPU-hour/eight-reservation limits. This prevents accounting canceled queue entries as spent compute. New runs retain one-hour limits. Observe shared free space and all reporting through completion.

@@ -1,0 +1,916 @@
+{
+  "scope": "Only isolated compiler caches and Ray temporary directories of the111 completed original toy jobs. Shared caches, model files, checkpoints, native events and raw portable traces remain.",
+  "old_jobs_checked_inactive": 111,
+  "removed": [
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-qualification-v1/ray",
+      "KiB": 5700
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-s1701-v1/ray",
+      "KiB": 27740
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-s1701-v1/ray",
+      "KiB": 27708
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-mi300-qualification-v1/ray",
+      "KiB": 2908
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-mi300-torch-probe-v1/ray",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-qualification-v3/ray",
+      "KiB": 7552
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-s1702-v1/ray",
+      "KiB": 23304
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-s1702-v1/ray",
+      "KiB": 26092
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-s1703-v1/ray",
+      "KiB": 27836
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-s1703-v1/ray",
+      "KiB": 27568
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-qualification-v4/ray",
+      "KiB": 5680
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-lr1e5-s1701-v1/ray",
+      "KiB": 14108
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-lr1e5-s1701-v1/ray",
+      "KiB": 12476
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-qualification-v5/ray",
+      "KiB": 8728
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-3b-qualification-v1/ray",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-deterministic-s1701-v1/ray",
+      "KiB": 5132
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-deterministic-s1702-v1/ray",
+      "KiB": 5008
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-long-s1701-v1/ray",
+      "KiB": 117948
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-long-s1701-v1/ray",
+      "KiB": 111664
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-3b-qualification-v2/ray",
+      "KiB": 7076
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-b512-s1701-v1/ray",
+      "KiB": 21792
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-b512-s1701-v1/ray",
+      "KiB": 25432
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-det-s1701-v1/ray",
+      "KiB": 21372
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-det-s1701-v1/ray",
+      "KiB": 25656
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-checkpoint-reload-v1/ray",
+      "KiB": 3700
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-3b-checkonly-probe-v1/ray",
+      "KiB": 10084
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-3b-checkonly-probe-v2/ray",
+      "KiB": 5836
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-ent1e3-s1701-v1/ray",
+      "KiB": 25252
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-ent1e3-s1701-v1/ray",
+      "KiB": 21600
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-kl1e2-s1701-v1/ray",
+      "KiB": 20804
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-checkpoint-reload-v2/ray",
+      "KiB": 3480
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-3b-checkonly-probe-v3/ray",
+      "KiB": 6868
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-kl1e2-s1701-v1/ray",
+      "KiB": 25824
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-overfit64-s1701-v1/ray",
+      "KiB": 34720
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-overfit64-s1701-v1/ray",
+      "KiB": 3740
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-3b-small-target-probe-v1/ray",
+      "KiB": 6180
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-fp32head-qualification-v1/ray",
+      "KiB": 4716
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-fp32head-reload-v1/ray",
+      "KiB": 3552
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-overfit64-s1701-v2/ray",
+      "KiB": 34080
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-cispo-overfit64-s1701-v2",
+      "KiB": 56480
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-cispo-overfit64-s1701-v2",
+      "KiB": 68388
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-qwen35-4b-probe-v1/ray",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-qwen35-4b-probe-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-qwen35-4b-probe-v1",
+      "KiB": 44
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-qwen35-4b-probe-v2/ray",
+      "KiB": 4796
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-qwen35-4b-probe-v2",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-qwen35-4b-probe-v2",
+      "KiB": 20380
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-long-s1702-v1/ray",
+      "KiB": 116428
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-grpo-long-s1702-v1",
+      "KiB": 31864
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-grpo-long-s1702-v1",
+      "KiB": 42492
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-long-s1702-v1/ray",
+      "KiB": 98360
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-cispo-long-s1702-v1",
+      "KiB": 22148
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-cispo-long-s1702-v1",
+      "KiB": 32044
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-long-s1703-v1/ray",
+      "KiB": 94192
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-grpo-long-s1703-v1",
+      "KiB": 23112
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-grpo-long-s1703-v1",
+      "KiB": 32928
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-long-s1703-v1/ray",
+      "KiB": 109816
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-cispo-long-s1703-v1",
+      "KiB": 22152
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-cispo-long-s1703-v1",
+      "KiB": 31924
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-qwen35-4b-qualification-v1/ray",
+      "KiB": 7708
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-qwen35-4b-qualification-v1",
+      "KiB": 63716
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-qwen35-4b-qualification-v1",
+      "KiB": 183352
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-qwen35-4b-turn16k-probe-v1/ray",
+      "KiB": 4628
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-qwen35-4b-turn16k-probe-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-qwen35-4b-turn16k-probe-v1",
+      "KiB": 19396
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-qwen35-4b-qualification-v2/ray",
+      "KiB": 2868
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-qwen35-4b-qualification-v2",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-qwen35-4b-qualification-v2",
+      "KiB": 88
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-qwen35-4b-qualification-v3/ray",
+      "KiB": 10444
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-qwen35-4b-qualification-v3",
+      "KiB": 57760
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-qwen35-4b-qualification-v3",
+      "KiB": 232468
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-qwen35-4b-fp32head-qualification-v2/ray",
+      "KiB": 10420
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-qwen35-4b-fp32head-qualification-v2",
+      "KiB": 37084
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-qwen35-4b-fp32head-qualification-v2",
+      "KiB": 207960
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-solvable-grpo-s1701-v3/ray",
+      "KiB": 39280
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-solvable-grpo-s1701-v3",
+      "KiB": 54628
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-solvable-grpo-s1701-v3",
+      "KiB": 330752
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-solvable-cispo-s1701-v3/ray",
+      "KiB": 39004
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-solvable-cispo-s1701-v3",
+      "KiB": 53652
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-solvable-cispo-s1701-v3",
+      "KiB": 290912
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-mixed-grpo-s1701-v3/ray",
+      "KiB": 40440
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-mixed-grpo-s1701-v3",
+      "KiB": 54532
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-mixed-grpo-s1701-v3",
+      "KiB": 270088
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-mixed-cispo-s1701-v3/ray",
+      "KiB": 38416
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-mixed-cispo-s1701-v3",
+      "KiB": 53576
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-mixed-cispo-s1701-v3",
+      "KiB": 286464
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-mixed-giveup-grpo-s1701-v3/ray",
+      "KiB": 39080
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-mixed-giveup-grpo-s1701-v3",
+      "KiB": 54744
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-mixed-giveup-grpo-s1701-v3",
+      "KiB": 270268
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-mixed-giveup-cispo-s1701-v3/ray",
+      "KiB": 40416
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-mixed-giveup-cispo-s1701-v3",
+      "KiB": 53780
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-mixed-giveup-cispo-s1701-v3",
+      "KiB": 291072
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-det-fp32-probe-s1701-v1/ray",
+      "KiB": 5304
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1701-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1701-v1",
+      "KiB": 21832
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-det-fp32-probe-s1702-v1/ray",
+      "KiB": 5448
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1702-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1702-v1",
+      "KiB": 21560
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-overfit64-cispo-cold-reload-v1/ray",
+      "KiB": 3628
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-overfit64-cispo-cold-reload-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-overfit64-cispo-cold-reload-v1",
+      "KiB": 12460
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-solvable-std-grpo-s1701-v5/ray",
+      "KiB": 37968
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-solvable-std-grpo-s1701-v5",
+      "KiB": 54744
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-solvable-std-grpo-s1701-v5",
+      "KiB": 320016
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-solvable-std-cispo-s1701-v5/ray",
+      "KiB": 37752
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-solvable-std-cispo-s1701-v5",
+      "KiB": 53780
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-solvable-std-cispo-s1701-v5",
+      "KiB": 262924
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-common-initial-greedy-v1/ray",
+      "KiB": 3532
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-common-initial-greedy-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-common-initial-greedy-v1",
+      "KiB": 12496
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-det-fp32-probe-s1701-v2/ray",
+      "KiB": 6464
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1701-v2",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1701-v2",
+      "KiB": 20572
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-det-fp32-probe-s1702-v2/ray",
+      "KiB": 6264
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1702-v2",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1702-v2",
+      "KiB": 21104
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-common-grpo-s1701-v1/ray",
+      "KiB": 3676
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-common-grpo-s1701-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-common-grpo-s1701-v1",
+      "KiB": 12496
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-common-cispo-s1701-v1/ray",
+      "KiB": 3688
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-common-cispo-s1701-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-common-cispo-s1701-v1",
+      "KiB": 12604
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-common-grpo-s1702-v1/ray",
+      "KiB": 3908
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-common-grpo-s1702-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-common-grpo-s1702-v1",
+      "KiB": 12604
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-common-cispo-s1702-v1/ray",
+      "KiB": 3588
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-common-cispo-s1702-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-common-cispo-s1702-v1",
+      "KiB": 12496
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-common-grpo-s1703-v1/ray",
+      "KiB": 3684
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-common-grpo-s1703-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-common-grpo-s1703-v1",
+      "KiB": 12604
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-common-cispo-s1703-v1/ray",
+      "KiB": 3688
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-common-cispo-s1703-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-common-cispo-s1703-v1",
+      "KiB": 12368
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-det-fp32-probe-s1701-v3/ray",
+      "KiB": 6320
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1701-v3",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1701-v3",
+      "KiB": 21172
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-det-fp32-probe-s1702-v3/ray",
+      "KiB": 6280
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1702-v3",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1702-v3",
+      "KiB": 21172
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reference2-initial-s1701-v1/ray",
+      "KiB": 3540
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-initial-s1701-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-initial-s1701-v1",
+      "KiB": 9240
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reference2-initial-s1702-v1/ray",
+      "KiB": 3760
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-initial-s1702-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-initial-s1702-v1",
+      "KiB": 9028
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reference2-grpo-s1701-v1/ray",
+      "KiB": 3636
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-grpo-s1701-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-grpo-s1701-v1",
+      "KiB": 9172
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reference2-cispo-s1701-v1/ray",
+      "KiB": 3776
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-cispo-s1701-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-cispo-s1701-v1",
+      "KiB": 9172
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reference2-grpo-s1702-v1/ray",
+      "KiB": 3648
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-grpo-s1702-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-grpo-s1702-v1",
+      "KiB": 9120
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reference2-cispo-s1702-v1/ray",
+      "KiB": 3824
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-cispo-s1702-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-cispo-s1702-v1",
+      "KiB": 9156
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reference2-grpo-s1703-v1/ray",
+      "KiB": 3552
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-grpo-s1703-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-grpo-s1703-v1",
+      "KiB": 9172
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reference2-cispo-s1703-v1/ray",
+      "KiB": 3556
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-cispo-s1703-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reference2-cispo-s1703-v1",
+      "KiB": 9064
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-det-fp32-probe-s1701-v4/ray",
+      "KiB": 6980
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1701-v4",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1701-v4",
+      "KiB": 21172
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-det-fp32-probe-s1702-v4/ray",
+      "KiB": 6712
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1702-v4",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-det-fp32-probe-s1702-v4",
+      "KiB": 20640
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-tokenmean-s1701-v1/ray",
+      "KiB": 22888
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-grpo-tokenmean-s1701-v1",
+      "KiB": 23196
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-grpo-tokenmean-s1701-v1",
+      "KiB": 32944
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-tokenmean-s1701-v1/ray",
+      "KiB": 21912
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-cispo-tokenmean-s1701-v1",
+      "KiB": 22204
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-cispo-tokenmean-s1701-v1",
+      "KiB": 31944
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-tokenmean-s1702-v1/ray",
+      "KiB": 27484
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-grpo-tokenmean-s1702-v1",
+      "KiB": 23192
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-grpo-tokenmean-s1702-v1",
+      "KiB": 32836
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-tokenmean-s1702-v1/ray",
+      "KiB": 26716
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-cispo-tokenmean-s1702-v1",
+      "KiB": 21944
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-cispo-tokenmean-s1702-v1",
+      "KiB": 31672
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-grpo-tokenmean-s1703-v1/ray",
+      "KiB": 22228
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-grpo-tokenmean-s1703-v1",
+      "KiB": 23448
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-grpo-tokenmean-s1703-v1",
+      "KiB": 33236
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-cispo-tokenmean-s1703-v1/ray",
+      "KiB": 21544
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-cispo-tokenmean-s1703-v1",
+      "KiB": 22220
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-cispo-tokenmean-s1703-v1",
+      "KiB": 31956
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reducer-response-grpo-s1701-v1/ray",
+      "KiB": 3536
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-response-grpo-s1701-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-response-grpo-s1701-v1",
+      "KiB": 9172
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reducer-response-cispo-s1701-v1/ray",
+      "KiB": 3552
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-response-cispo-s1701-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-response-cispo-s1701-v1",
+      "KiB": 9064
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reducer-token-grpo-s1701-v1/ray",
+      "KiB": 3548
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-token-grpo-s1701-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-token-grpo-s1701-v1",
+      "KiB": 9100
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reducer-token-cispo-s1701-v1/ray",
+      "KiB": 3548
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-token-cispo-s1701-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-token-cispo-s1701-v1",
+      "KiB": 9156
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-cd-4b-checkpoint-reload-v2/ray",
+      "KiB": 4032
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-checkpoint-reload-v2",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-cd-4b-checkpoint-reload-v2",
+      "KiB": 18352
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reducer-response-grpo-s1702-v1/ray",
+      "KiB": 3528
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-response-grpo-s1702-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-response-grpo-s1702-v1",
+      "KiB": 9136
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reducer-response-cispo-s1702-v1/ray",
+      "KiB": 3524
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-response-cispo-s1702-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-response-cispo-s1702-v1",
+      "KiB": 9036
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reducer-response-grpo-s1703-v1/ray",
+      "KiB": 3548
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-response-grpo-s1703-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-response-grpo-s1703-v1",
+      "KiB": 9264
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reducer-response-cispo-s1703-v1/ray",
+      "KiB": 3528
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-response-cispo-s1703-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-response-cispo-s1703-v1",
+      "KiB": 9264
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reducer-token-grpo-s1702-v1/ray",
+      "KiB": 3420
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-token-grpo-s1702-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-token-grpo-s1702-v1",
+      "KiB": 8908
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reducer-token-cispo-s1702-v1/ray",
+      "KiB": 3420
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-token-cispo-s1702-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-token-cispo-s1702-v1",
+      "KiB": 9028
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reducer-token-grpo-s1703-v1/ray",
+      "KiB": 3504
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-token-grpo-s1703-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-token-grpo-s1703-v1",
+      "KiB": 9156
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/toy-gsm-reducer-token-cispo-s1703-v1/ray",
+      "KiB": 3388
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/torch_inductor/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-token-cispo-s1703-v1",
+      "KiB": 0
+    },
+    {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/cache/triton/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/mi3501x-toy-gsm-reducer-token-cispo-s1703-v1",
+      "KiB": 9028
+    }
+  ],
+  "KiB_recovered": 6580880,
+  "free_amd_bytes": 39793860608
+}

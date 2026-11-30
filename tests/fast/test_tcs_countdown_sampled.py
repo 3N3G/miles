@@ -107,7 +107,14 @@ class SampledCountdownTests(unittest.TestCase):
                                                             'walltime_seconds': 3600}))
                 (d/'approved-config.json').write_text(json.dumps({'authorization_file': auth,
                                                                   'allocation': {'physical_gpus': 1}}))
-            with patch('experiments.tcs_async_rl.toy_submit.RUNS', root):
+            with patch('experiments.tcs_async_rl.toy_submit.RUNS', root), \
+                    patch('experiments.tcs_async_rl.toy_submit.remote', return_value='1|PENDING|0\n') as remote:
+                self.assertEqual(reserved_budget_seconds(AUTHORIZATION), 3600)
+                remote.return_value = '1|CANCELLED by 3414|0\n'
+                self.assertEqual(reserved_budget_seconds(AUTHORIZATION), 0)
+                remote.return_value = '1|COMPLETED|123\n'
+                self.assertEqual(reserved_budget_seconds(AUTHORIZATION), 123)
+                remote.return_value = ''
                 self.assertEqual(reserved_budget_seconds(AUTHORIZATION), 3600)
 
 
