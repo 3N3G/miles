@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Eight development measurements passed zero-update, exact-parameter, reward-replay, independent-arithmetic and immutable-archive checks. Three more evaluations are running. Repaired a54-second referenc Jobs: hpcfund/578814 SUBMITTED; hpcfund/578812 SUBMITTED
-  Next: Finish30 sampled development measurements plus the repaired reference diagnostic. Compute three-start intervals, freeze selection, then complete six75-minute protected evaluations 
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-sampled-solvable-std-cispo-e0-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim Jobs: hpcfund/578536 COMPLETED; hpcfund/578814 SUBMITTED
+  Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
 
