@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Recorded cancelled sampled reservationtoy-cd-sampled-mixed-cispo-e1-v2 for metadata repair Jobs: hpcfund/578545 CANCELLED; hpcfund/578512 FAILED
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Recorded cancelled sampled reservationtoy-cd-sampled-solvable-cispo-e2-v2 for metadata repair Jobs: hpcfund/578553 CANCELLED; hpcfund/578545 CANCELLED
   Next: Archive the three retired reservations, submit their validated immutable replacements and continue the same sampled comparison.
 
 ## Next / blocked
