@@ -2,7 +2,7 @@
 
 ## Fixed policies and training
 
-Qwen/Qwen3.5-4B was pinned to revision 851bf 6e 806efd 8d 0a 36b 00ddf 55e 13ccb 7b 8cd 0a.
+Qwen/Qwen3.5-4B was pinned to revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a.
 We measured the final saved parameters of eight completed runs.
 All eight parameter maps differed from their common initialization.
 The selected solvable-only GRPO checkpoint had 25 optimizer updates.
@@ -11,7 +11,7 @@ GRPO here means clipped PPO with group-centered advantages.
 The two marked standardization arms additionally divide by the group standard deviation.
 Both losses used fully asynchronous training.
 Each update used eight prompts and eight answers per prompt, giving 64 answers.
-Actor and rollout workers shared one physical MI 350-class GPU through offload/retract.
+Actor and rollout workers shared one physical MI350-class GPU through offload/retract.
 Dynamic microbatches used a maximum of 18,432 tokens per GPU.
 The number of gradient accumulation microbatches varied with sequence lengths.
 
@@ -33,7 +33,7 @@ The model must submit the expression through the check tool.
 The give-up condition adds a real give_up tool.
 
 Development used the same 96 solvable questions and 32 certified impossible questions for every policy.
-The supplied evaluation-file union contained 146 distinct protected pairs:86 solvable and 60 impossible.
+The supplied evaluation-file union contained 146 distinct protected pairs: 86 solvable and 60 impossible.
 All protected pairs were excluded from training and development.
 Solvability witnesses, subset counts and difficulty labels were absent from model messages.
 Reward version 4 remained unchanged. No LLM judge or paid API was used.
@@ -42,11 +42,11 @@ Reward version 4 remained unchanged. No LLM judge or paid API was used.
 
 Every fixed policy received three fresh engine starts.
 Each start generated two primary answers per original question.
-Temperature was 1, top_p 1 and top_k−1.
-Thinking was enabled, with 16,384 trajectory tokens,32,768 context tokens and 40 tool calls.
+Temperature was 1, top_p=1 and top_k=-1.
+Thinking was enabled, with 16,384 trajectory tokens, 32,768 context tokens and 40 tool calls.
 The trajectory limit includes tool observations.
 
-Every job used the same deterministic Triton full/linear attention profile and FP 32 inference projection.
+Every job used the same deterministic Triton full/linear attention profile and FP32 inference projection.
 Radix caching, graph replay, scheduler overlap and SGLang AITER were disabled.
 The engine used Torch sampling, maximum 64 running requests and static memory fraction 0.65.
 Actual reports for all 36 evaluation engines matched the frozen settings.
@@ -124,5 +124,5 @@ A missing configuration hash during initial metadata propagation now triggers re
 The publisher still rejects a mismatched analysis hash and duplicated evaluation coordinates.
 The relevant CPU suite passed 20 tests. The final index verified all 51 job archives.
 
-[Development analysis](https://huggingface.co/datasets/3N 3G/internalization-runs/blob/cb 8af 26a 231e 6a 615895847db 9549e 795ce 9c 4ba/miles/countdown-sampled-development-20261130-v 1/analysis.json), [protected analysis](https://huggingface.co/datasets/3N 3G/internalization-runs/blob/b 4b 898af 0e 952980c 08333214f 835017020bdfac/miles/countdown-sampled-protected-20261130-v 1/analysis.json), and [complete job archive index](https://huggingface.co/datasets/3N 3G/internalization-runs/blob/c 1b 3b 1ca 38ec 7191d 5471809f 0ec 6cd 846d 378c 5/miles/countdown-sampled-result-index-20261130-v 1/result-index.json) own the full measurements and provenance.
+[Development analysis](https://huggingface.co/datasets/3N3G/internalization-runs/blob/cb8af26a231e6a615895847db9549e795ce9c4ba/miles/countdown-sampled-development-20261130-v1/analysis.json), [protected analysis](https://huggingface.co/datasets/3N3G/internalization-runs/blob/b4b898af0e952980c08333214f835017020bdfac/miles/countdown-sampled-protected-20261130-v1/analysis.json), and [complete job archive index](https://huggingface.co/datasets/3N3G/internalization-runs/blob/c1b3b1ca38ec7191d5471809f0ec6cd846d378c5/miles/countdown-sampled-result-index-20261130-v1/result-index.json) own the full measurements and provenance.
 Checkpoints remain on AMD and were excluded from result uploads.
