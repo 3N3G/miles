@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Five sampled measurements are fully audited and published as interim only. Three further AMD evaluations are running with healthy observers. Development token measurements imply25–29% more tokens for  Jobs: hpcfund/578434 COMPLETED; hpcfund/578433 COMPLETED
-  Next: Finish all30 development measurements and reference diagnostic, freeze selection, then submit six75-minute protected evaluations and verify the complete comparison.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived toy-cd-sampled-mixed-giveup-grpo-e0-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim Jobs: hpcfund/578436 COMPLETED; hpcfund/578434 COMPLETED
+  Next: Continue the authorized toy exploration and inspect actual solves.
 
 ## Next / blocked
 
