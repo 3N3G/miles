@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-sampled-solvable-cispo-e2-v3 as578814 within the eight-GPU window Jobs: hpcfund/578814 SUBMITTED; hpcfund/578812 SUBMITTED
-  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Eight development measurements passed zero-update, exact-parameter, reward-replay, independent-arithmetic and immutable-archive checks. Three more evaluations are running. Repaired a54-second referenc Jobs: hpcfund/578814 SUBMITTED; hpcfund/578812 SUBMITTED
+  Next: Finish30 sampled development measurements plus the repaired reference diagnostic. Compute three-start intervals, freeze selection, then complete six75-minute protected evaluations 
 
 ## Next / blocked
 

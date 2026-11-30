@@ -7901,15 +7901,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-cd-sampled-solvable-cispo-e2-v3 as578814 within the eight-GPU window",
       "revision": 830
+    },
+    {
+      "id": "54e584c3-fff4-4e22-879d-d853c5be0c0e",
+      "at": "2026-11-30T11:12:52.689964Z",
+      "actor": "codex",
+      "summary": "Completed hourly monitoring and archived the actual request-seed path audit",
+      "revision": 831
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-cd-sampled-solvable-cispo-e2-v3 as578814 within the eight-GPU window",
-  "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
+  "summary": "Eight development measurements passed zero-update, exact-parameter, reward-replay, independent-arithmetic and immutable-archive checks. Three more evaluations are running. Repaired a54-second reference-diagnostic metadata failure, preserved its evidence, and queued a tested replacement chain. Current engine flags and source inspection confirm per-request seeds reach the PyTorch sampler. No protected model inference or policy selection yet.",
+  "nextAction": "Finish30 sampled development measurements plus the repaired reference diagnostic. Compute three-start intervals, freeze selection, then complete six75-minute protected evaluations within the compute budget.",
   "owner": "Codex",
-  "revision": 830,
-  "updatedAt": "2026-11-30T10:25:36.560832Z"
+  "revision": 831,
+  "updatedAt": "2026-11-30T11:12:52.689964Z"
 }

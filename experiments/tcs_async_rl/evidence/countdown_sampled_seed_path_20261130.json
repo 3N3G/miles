@@ -1,0 +1,31 @@
+{
+  "audit": {
+    "recorded_at_utc": "2026-11-30T11:11:47.371231+00:00",
+    "scope": "Read-only request-seed code-path audit, not a new model experiment.",
+    "adapter_sha256": "a611e640d2834d0b8597e7d7c50d4c14016cf3b82084540f5636a29d81f8116b",
+    "payload_builder_sha256": "111b2045b636c3e55bd57e785b38935fd3f09cdb19c76688cb74311dbdf27019",
+    "container_source_sha256_lines": [
+      "e633de54fa79d5c0f2e83b85e79d9a5c37cacf659d54026f712632c6c1b49a84  /work1/aviralkumar/geney/tcs-async-rl/containers/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/sgl-workspace/sglang/python/sglang/srt/sampling/sampling_params.py",
+      "5ddd691c5a3bd5e7f78fb4700012e00da75baecfa5c2dde2adf3766ca3fdfb90  /work1/aviralkumar/geney/tcs-async-rl/containers/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/sgl-workspace/sglang/python/sglang/srt/sampling/sampling_batch_info.py",
+      "6ee9685ddae51d5b419590da54f3ca73b72709483f9aa2a25f1552ed122542cd  /work1/aviralkumar/geney/tcs-async-rl/containers/25597c01ab3fc8e77bfeb48434262c535080dc6857c8d591165b4b9304425019.sandbox/sgl-workspace/sglang/python/sglang/srt/layers/sampler.py"
+    ],
+    "checked_adapter_path": "countdown_rollout.generate overrides sampling_seed with evaluation_sampling_seed+turn before compute_request_payload and post.",
+    "checked_payload_path": "compute_request_payload preserves sampling_seed inside sampling_params.",
+    "checked_engine_path": "SamplingParams accepts sampling_seed. SamplingBatchInfo copies it when deterministic inference is enabled. Both full-support and filtered PyTorch samplers pass per-request seeds into multinomial_with_seed.",
+    "actual_engine_reports_after_this_submission": [
+      {
+        "timestamp": "2026-11-30T10:58:08.542837Z",
+        "sampling_backend": "pytorch",
+        "enable_deterministic_inference": true
+      }
+    ],
+    "historical_engine_reports_excluded": true,
+    "limit": "Code inspection and actual engine configuration. No extra payload instrumentation or claim of exact output reproducibility."
+  },
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/df4163811e9cdc8afe97ef5e95347f72b8a8378f",
+    "verified_files": 1,
+    "verified_bytes": 2022,
+    "verified": true
+  }
+}
