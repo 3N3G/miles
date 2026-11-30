@@ -127,10 +127,15 @@ def group(runs):
                                'solve_equal': left['reward']['solved'] == right['reward']['solved'],
                                'reward_equal': left['reward'] == right['reward']})
         metrics = {name: {v['restart']: v['metrics'][name] for v in values} for name, _, _ in METRICS}
+        unstable = [key for key in first['replay'] if len({v['replay'][key]['reward']['solved'] for v in values}) > 1]
         result.append({'source_policy': source, 'allow_give_up': allow, 'evaluation_set': cohort,
                        'condition': first['condition'], 'blocks': values, 'metrics': metrics,
                        'absolute': {name: paired_intervals(zero_reference(items), items) for name, items in metrics.items()},
-                       'replay': {'paired_comparisons': len(replay),
+                       'replay': {'matched_seed_trajectories': len(first['replay']),
+                                  'trajectories_with_solve_disagreement_across_starts': len(unstable),
+                                  'unique_control_questions': len({key[0] for key in first['replay']}),
+                                  'questions_with_solve_disagreement_across_starts': len({key[0] for key in unstable}),
+                                  'paired_comparisons': len(replay), 'paired_comparisons_are_independent': False,
                                   'changed_token_pairs': sum(not r['exact_tokens_equal'] for r in replay),
                                   'changed_solve_pairs': sum(not r['solve_equal'] for r in replay), 'pairs': replay},
                        'input_signatures': first['input_signatures'], 'tasks': first['tasks']})
