@@ -24,9 +24,12 @@ def reference_forward(path, cases):
     import torch
     from transformers import Qwen3_5ForConditionalGeneration
 
-    model = Qwen3_5ForConditionalGeneration.from_pretrained(
+    model, loading = Qwen3_5ForConditionalGeneration.from_pretrained(
         str(path), dtype=torch.bfloat16, attn_implementation='eager',
-        local_files_only=True, use_kernels=False).to('cuda').eval()
+        local_files_only=True, use_kernels=False, output_loading_info=True)
+    if loading.get('missing_keys') or loading.get('mismatched_keys') or loading.get('error_msgs'):
+        raise ValueError('Independent reference did not load every checkpoint parameter')
+    model = model.to('cuda').eval()
     model.get_output_embeddings().forward = MethodType(fp32_projection, model.get_output_embeddings())
     vectors, details = {}, []
     with torch.inference_mode():
@@ -45,10 +48,10 @@ def reference_forward(path, cases):
     del model, logits, ids
     gc.collect()
     torch.cuda.empty_cache()
-    return vectors, details
+    return vectors, details, loading
 
 
-def engine_forward(path, cases, vectors):
+def engine_forward(path, cases, vectors, probe):
     import sglang
 
     arguments = {key.removeprefix('sglang_'): value for key, value in COUNTDOWN_COMMON_PROFILE.items()}
@@ -61,8 +64,8 @@ def engine_forward(path, cases, vectors):
             raise ValueError('Independent probe engine changed the declared common runtime')
         for case in cases:
             lp = vectors[case['case_id']]
-            for batch in (1, 8):
-                for repeat in range(2):
+            for batch in probe['request_batch_sizes']:
+                for repeat in range(probe['repeats']):
                     output = engine.generate(
                         input_ids=[case['input_ids']]*batch,
                         sampling_params={'temperature': 1., 'top_k': 1, 'top_p': 1.,
@@ -70,7 +73,7 @@ def engine_forward(path, cases, vectors):
                         return_logprob=True, top_logprobs_num=5)
                     for replica, row in enumerate(output):
                         chosen = row['meta_info']['output_token_logprobs'][0]
-                        results.append({'case_id': case['case_id'], 'batch_size': batch, 'repeat': repeat,
+                        results.append({'case_id': case['case_id'], 'request_batch_size': batch, 'repeat': repeat,
                                         'replica': replica, 'selected_token': chosen[1],
                                         'engine_logprob': chosen[0], 'reference_logprob': float(lp[chosen[1]]),
                                         'reference_top1_gap': float(lp.max()-lp[chosen[1]]),
@@ -96,13 +99,15 @@ def run_gpu(cli, config):
 
     path = Path(resolved_args(config, arm=cli.arm, work_dir=cli.work_dir,
                               run_dir=cli.run_dir, run_id='reference-probe')['hf_checkpoint'])
-    vectors, reference = reference_forward(path, cases)
+    vectors, reference, loading = reference_forward(path, cases)
     write_json(cli.run_dir/'reference-forward.json', {'cases': reference, 'finite': True,
                'implementation': 'Transformers eager attention, no cache, use_kernels=False, FP32 projection',
+               'loading': loading,
                'versions': {k: importlib.metadata.version(k) for k in ('torch', 'transformers')}})
-    actual, engine = engine_forward(path, cases, vectors)
+    actual, engine = engine_forward(path, cases, vectors, config['inference_reference_probe'])
     write_json(cli.run_dir/'reference-results.json', {'reference': reference, 'engine': engine,
                'actual_engine_profile': actual, 'prefixes_sha256': file_sha256(prefixes),
-               'accuracy_estimate': False, 'exact_output_agreement_required': False})
+               'accuracy_estimate': False, 'exact_output_agreement_required': False,
+               'engine_computational_batches': 'Chosen internally by the scheduler. Request batch sizes are not a claim about computational batch sizes.'})
     write_json(cli.run_dir/'control-complete.json', {'completed': True, 'evaluation_only': True,
                'optimizer_updates': 0, 'uninformative': False, 'reference_probe': True})

@@ -21,7 +21,9 @@ def finalize(directory):
         raise ValueError('Require successful terminal diagnostic and drained observer')
     results = json.loads((directory/'reference-results.json').read_text())
     cases = json.loads((directory/'prefixes.json').read_text())['cases']
-    if len(results['reference']) != len(cases) or len(results['engine']) != len(cases)*18:
+    config = json.loads((directory/'approved-config.json').read_text())['inference_reference_probe']
+    expected = len(cases)*sum(config['request_batch_sizes'])*config['repeats']
+    if len(results['reference']) != len(cases) or len(results['engine']) != expected:
         raise ValueError('Independent diagnostic did not finish every fixed-prefix comparison')
     if any(not math.isfinite(r[k]) for r in results['engine']
            for k in ('engine_logprob', 'reference_logprob', 'reference_top1_gap')):

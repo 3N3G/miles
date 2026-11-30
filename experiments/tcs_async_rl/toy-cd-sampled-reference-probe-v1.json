@@ -197,11 +197,11 @@
     "selected_development_cases": 8,
     "protected_data": false,
     "reference_batch_size": 1,
-    "engine_batch_sizes": [
+    "repeats": 2,
+    "fp32_projection": true,
+    "request_batch_sizes": [
       1,
       8
-    ],
-    "repeats": 2,
-    "fp32_projection": true
+    ]
   }
 }
