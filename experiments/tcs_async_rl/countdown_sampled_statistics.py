@@ -2,8 +2,31 @@
 
 import math
 
+BOOTSTRAP_SEED = 20261130
+BOOTSTRAP_RESAMPLES = 10000
 
-def paired_intervals(before, after, *, seed=20261130, resamples=10000):
+
+def paired_question_interval(before, after, *, seed=BOOTSTRAP_SEED, resamples=BOOTSTRAP_RESAMPLES):
+    """Conditional question uncertainty for an explicitly incomplete engine snapshot."""
+    import numpy as np
+
+    questions = sorted(before)
+    if not questions or set(before) != set(after):
+        raise ValueError('Require the same nonempty original questions')
+    a = np.array([before[q] for q in questions], dtype=float)
+    b = np.array([after[q] for q in questions], dtype=float)
+    if not np.isfinite(a).all() or not np.isfinite(b).all():
+        raise ValueError('Nonfinite sampled outcomes')
+    draws = np.random.default_rng(seed).integers(len(questions), size=(resamples, len(questions)))
+    values = (b-a)[draws].mean(axis=1)
+    return {'questions': len(questions), 'before_mean': float(a.mean()), 'after_mean': float(b.mean()),
+            'change': float((b-a).mean()), 'paired_question_bootstrap_95_interval': np.quantile(values, [.025,.975]).tolist(),
+            'bootstrap_seed': seed, 'resamples': resamples, 'evaluation_blocks': 1,
+            'restart_uncertainty_measured': False, 'training_seed_uncertainty_measured': False,
+            'interim_conditional_on_first_engine_block': True}
+
+
+def paired_intervals(before, after, *, seed=BOOTSTRAP_SEED, resamples=BOOTSTRAP_RESAMPLES):
     import numpy as np
 
     if set(before) != {0, 1, 2} or before.keys() != after.keys():

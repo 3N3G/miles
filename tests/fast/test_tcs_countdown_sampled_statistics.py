@@ -1,11 +1,22 @@
 import unittest
 
-from experiments.tcs_async_rl.countdown_sampled_statistics import paired_intervals
+from experiments.tcs_async_rl.countdown_sampled_statistics import paired_intervals, paired_question_interval
 from experiments.tcs_async_rl.countdown_sampled_analysis import verify_complete_suite
 from experiments.tcs_async_rl.countdown_sampled_prepare import SOURCES
 
 
 class SampledIntervalTests(unittest.TestCase):
+    def test_interim_question_interval_keeps_pairing_and_is_labeled_incomplete(self):
+        value = paired_question_interval({'a': 0., 'b': .5}, {'a': .5, 'b': 1.}, resamples=1000)
+        self.assertEqual(value['paired_question_bootstrap_95_interval'], [.5, .5])
+        self.assertEqual(value['evaluation_blocks'], 1)
+        self.assertFalse(value['restart_uncertainty_measured'])
+        self.assertTrue(value['interim_conditional_on_first_engine_block'])
+        with self.assertRaises(ValueError):
+            paired_question_interval({'a': 0.}, {'b': 1.})
+        with self.assertRaises(ValueError):
+            paired_question_interval({'a': float('nan')}, {'a': 1.})
+
     def blocks(self, values):
         return {r: dict(enumerate(row)) for r, row in enumerate(values)}
 
