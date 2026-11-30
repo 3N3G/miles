@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from experiments.tcs_async_rl.countdown_sampled_protocol import (
     AUTHORIZATION, PROFILE, STATUS, controls, requests,
@@ -276,6 +276,30 @@ class SampledCountdownTests(unittest.TestCase):
             self.assertIsInstance(loading['unexpected_keys'], set)
             with self.assertRaises(TypeError):
                 write_json(path, {'unexpected': object()}, default=loading_metadata_default)
+
+    def test_publication_waits_for_eventually_visible_config_without_accepting_wrong_hash(self):
+        from experiments.tcs_async_rl.countdown_sampled_wandb import verify
+
+        pending = {'run_path': 'entity/project/run', 'metrics': {'gain': .25},
+                   'expected_blocks': [0], 'expected_history': [{'evaluation/block': 0}],
+                   'expected_file_sizes': {}, 'analysis_sha256': 'frozen-sha'}
+        remote = Mock(state='finished', summary={'gain': .25}, config={}, url='https://example.com/run')
+        remote.scan_history.return_value = [{'evaluation/block': 0}]
+        remote.files.return_value = []
+        api = Mock()
+        api.run.return_value = remote
+        with tempfile.TemporaryDirectory() as temporary, \
+                patch.dict('sys.modules', {'wandb': Mock(Api=Mock(return_value=api))}), \
+                patch('experiments.tcs_async_rl.countdown_sampled_wandb.time.sleep') as sleep:
+            directory = Path(temporary)
+            sleep.side_effect = lambda _: remote.config.update(analysis_sha256='frozen-sha')
+            self.assertTrue(verify(directory, pending)['verified'])
+            self.assertEqual(api.run.call_count, 2)
+            sleep.assert_called_once()
+            remote.config = {'analysis_sha256': 'different-analysis'}
+            sleep.side_effect = None
+            with self.assertRaises(RuntimeError):
+                verify(directory, pending)
 
 
 if __name__ == '__main__':

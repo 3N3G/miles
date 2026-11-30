@@ -53,7 +53,7 @@ def verify(directory, pending):
         if (remote.state == 'finished' and delivered == expected_blocks
                 and all(k in summary and math.isclose(summary[k], v, abs_tol=1e-8) for k, v in metrics.items())
                 and all(files.get(k) == v for k, v in pending['expected_file_sizes'].items())
-                and remote.config['analysis_sha256'] == pending['analysis_sha256']):
+                and remote.config.get('analysis_sha256') == pending['analysis_sha256']):
             result = {'url': remote.url, 'verified': True, 'evaluation_blocks': len(expected_blocks),
                       'new_optimizer_updates': 0,
                       'verified_scalars': len(metrics)+sum(len(r) for r in pending['expected_history']),
