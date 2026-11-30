@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Canceled our unstarted toy-cd-sampled-initial-giveup-e2-v1 for the inference disk-reserve repair Jobs: hpcfund/578414 CANCELLED; hpcfund/578405 CANCELLED
-  Next: Submit the preserved-input v2 replacement and supervise sampled inference.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-sampled-initial-check-e0-v2 as578430 within the eight-GPU window Jobs: hpcfund/578430 SUBMITTED; hpcfund/578414 CANCELLED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
