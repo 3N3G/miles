@@ -10,7 +10,7 @@ from experiments.tcs_async_rl.countdown_sampled_prepare import RUNS
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
 from experiments.tcs_async_rl.toy_finalize_inference import finalize
-from experiments.tcs_async_rl.toy_submit import reserved_gpus, submit
+from experiments.tcs_async_rl.toy_submit import remote, reserved_gpus, submit
 from experiments.tcs_async_rl.watch_group import ACTIVE, remote_state
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -32,6 +32,40 @@ def evict_finalized_duplicates(directory):
             removed[name] = expected
     write_json(directory/'terminal-cache-eviction.json', {'hf': proof, 'evicted': removed,
                'bytes': sum(r['bytes'] for r in removed.values()), 'originals_retained_on_amd': True})
+
+
+def cleanup_terminal_transients(directory):
+    submission = json.loads((directory/'submission.json').read_text())
+    config = json.loads((directory/'approved-config.json').read_text())
+    if submission['session_uuid'] != '01a1ed24-1032-7731-910b-824f484f5f71':
+        raise ValueError('Only clean this session\'s terminal inference transients')
+    if remote_state(submission['job_id'])['state'] != 'COMPLETED':
+        raise ValueError('Retain transients while any allocation work remains')
+    manifest = json.loads((directory/'manifest.json').read_text())
+    image = manifest['qualification']['container']['uri'].split('sha256:')[1]+'.sandbox'
+    namespace = config['allocation']['jit_cache_namespace']
+    if namespace != 'mi3501x-'+directory.name:
+        raise ValueError('Refuse to remove shared compiler caches')
+    work = Path(submission['work_dir'])
+    run = Path(submission['remote_run'])
+    if run != work/'runs'/directory.name:
+        raise ValueError('Unexpected terminal run path')
+    paths = [str(run/'ray'), *(str(work/'cache'/kind/image/namespace) for kind in ('triton', 'torch_inductor'))]
+    code = '''import json,os,shutil
+from pathlib import Path
+paths=PATHS
+removed=[]
+for value in paths:
+ p=Path(value)
+ if p.is_symlink():raise ValueError('Refuse symlinked transient roots')
+ if not p.exists():continue
+ size=sum((Path(root)/name).lstat().st_size for root,dirs,files in os.walk(p) for name in files)
+ shutil.rmtree(p)
+ removed.append({'path':value,'bytes':size})
+print(json.dumps({'removed':removed,'free_bytes':shutil.disk_usage(WORK).free}))
+'''.replace('PATHS', repr(paths)).replace('WORK', repr(str(work)))
+    result = json.loads(remote(['python3', '-c', code]))
+    write_json(directory/'terminal-transient-cleanup.json', result)
 
 
 def observe(entry):
@@ -56,6 +90,7 @@ def observe(entry):
             else:
                 finalize(directory)
                 evict_finalized_duplicates(directory)
+            cleanup_terminal_transients(directory)
             return True
     heartbeat = directory/'monitor-heartbeat.json'
     if heartbeat.exists():
