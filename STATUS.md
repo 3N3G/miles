@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Comparing within-question reward variance in saved TCS and Countdown training groups. No new training or reward changes. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
-  Next: Verify all saved training groups, quantify a proposed cap cost, and preserve the audit with source checksums.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Saved-group audit complete: within-question sample variance TCS 0.0492, Countdown GRPO 0.1186 and CISPO 0.1174. A raw cap cost can be amplified by group normalization. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
+  Next: Archive the score arrays and verified source hashes, then report the proposed bounded cap contribution. No training configuration changed.
 
 ## Next / blocked
 
