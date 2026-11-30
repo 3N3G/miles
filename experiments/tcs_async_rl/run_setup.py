@@ -3,6 +3,7 @@
 import hashlib
 import json
 
+from experiments.tcs_async_rl.cap_penalty import POST_PROCESS_PATH, settings as cap_penalty_settings
 from experiments.tcs_async_rl.rl_artifacts import _atomic_bytes
 from experiments.tcs_async_rl.rubric_judge import messages, rubric_output_contract
 
@@ -56,6 +57,8 @@ def provenance_config(directory, resolved, approved):
         "metric_axis": "audit/optimizer_step; _step counts publisher rows, not optimizer updates.",
         "artifact_policy": "Full generation, final-answer extraction and judge receipts in private HF; no checkpoints uploaded.",
     }
+    if resolved.get("args", {}).get("custom_reward_post_process_path") == POST_PROCESS_PATH:
+        result["advantage_definition"] = cap_penalty_settings()
     prompt_path = directory / "judge-system-prompt.txt"
     if approved.get("inference_repair"):
         result["inference_repair"] = {

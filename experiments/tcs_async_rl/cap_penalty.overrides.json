@@ -1,0 +1,4 @@
+{
+  "custom_reward_post_process_path": "experiments.tcs_async_rl.cap_penalty.post_process",
+  "custom_rollout_log_function_path": "experiments.tcs_async_rl.cap_penalty.log_rollout"
+}

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Implementing the approved centered cap contribution of 0.05 after quality standardization, with separate diagnostics and opt-in configuration. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
-  Next: Reuse existing Miles reward normalization, test constant and mixed-quality groups, and prepare a frozen configuration overlay. No GPU submission.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Bounded cap hook implemented. All 78 CPU tests pass. Replay of 3584 saved answers matches independent arithmetic within 4.13e-7; maximum cost contribution 0.0484375. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
+  Next: Commit and deploy the opt-in code to AMD, then archive and verify the CPU evidence. No GPU allocation or training config changes.
 
 ## Next / blocked
 

@@ -24,7 +24,7 @@ PUBLIC_TRAINING_ARGUMENTS = frozenset("""
     adam_beta1 adam_beta2 advantage_estimator apply_chat_template apply_chat_template_kwargs
     async_data_buffer_capacity_factor async_max_concurrent_samples async_unused_samples_handler
     attention_backend attention_dropout attention_softmax_in_fp32 balance_data bf16 calculate_per_token_loss ckpt_format clip_grad colocate context_parallel_size
-    custom_generate_function_path custom_rollout_log_function_path dynamic_sampling_filter_path
+    custom_generate_function_path custom_reward_post_process_path custom_rollout_log_function_path dynamic_sampling_filter_path
     enable_mtp_training entropy_coef eps_clip eps_clip_high fully_async global_batch_size group_rm grpo_std_normalization
     hidden_dropout kl_coef kl_loss_coef kl_loss_type linear_attention_backend lm_head_logits_dtype log_probs_backend
     log_probs_chunk_size lr lr_decay_style max_position_embeddings max_tokens_per_gpu
@@ -48,6 +48,12 @@ PUBLIC_TRAINING_ARGUMENTS = frozenset("""
 
 CURATED_METRICS = {
     "return/train": "rollout/episode_raw_reward",
+    "return/quality_normalized": "rollout/cap_penalty/quality_normalized",
+    "return/cap_fraction": "rollout/cap_penalty/cap_fraction",
+    "return/cap_cost": "rollout/cap_penalty/cap_cost_mean",
+    "policy/cap_advantage_abs_mean": "rollout/cap_penalty/cap_advantage_abs_mean",
+    "policy/cap_advantage_abs_max": "rollout/cap_penalty/cap_advantage_abs_max",
+    "policy/combined_advantage_std": "rollout/cap_penalty/combined_advantage_std",
     "policy/entropy": "train/full_policy_entropy",
     "policy/reference_kl": "train/kl_loss",
     "policy/rollout_mismatch": "train/train_rollout_kl",

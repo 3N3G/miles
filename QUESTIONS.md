@@ -125,7 +125,7 @@
 - Answer: “Yep I agree” to the proposed centered cap contribution after quality standardization, bounded by 0.05.
 - The [decision record](experiments/tcs_async_rl/CAP_PENALTY_DECISION_20261130.md) owns the exact formula and scope. This is an advantage contribution, not a raw five-percent judge-score deduction.
 - The user also asked whether lower reward variance warrants hyperparameter changes. Recorded normalization shows that the relative learning weights do not have half the variance. Keep the optimizer recommendation separate from this approval.
-- No new compute allocation was requested or submitted. The objective still requires implementation and a concrete run plan.
+- No new compute allocation was requested or submitted. The [opt-in implementation](experiments/tcs_async_rl/CAP_PENALTY_IMPLEMENTATION_20261130.md) passed CPU checks. A new GPU run still needs a concrete allocation plan.
 
 - 2026-11-21: user approved option 1: actual Luna grades for recorded 90,000-token empty finals.
   Eight actual calls gave all four empty finals zero in both orders. Qualification now has 15 positive and 17 zero rewards.

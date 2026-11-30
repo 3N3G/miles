@@ -18,6 +18,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from experiments.tcs_async_rl.amd_preflight import load_configs
+from experiments.tcs_async_rl.cap_penalty import validate_launch_args
 from experiments.tcs_async_rl.checkpoint_policy import check_storage
 from experiments.tcs_async_rl.group_inference import load_input, sampling_parameters
 from experiments.tcs_async_rl.judge_comparison import judge_settings
@@ -74,6 +75,7 @@ def initial_optimizer_updates(config):
 
 def resolved_args(config, training, *, work_dir, run_dir, run_id):
     args = {**training["miles_args"], **config["overrides"]}
+    validate_launch_args(args)
     model = training["model"]
     model_name = model["repo_id"].split("/")[-1] + "-" + model["revision"]
     hf = work_dir / "models" / model_name

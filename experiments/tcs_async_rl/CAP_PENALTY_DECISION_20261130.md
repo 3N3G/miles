@@ -9,8 +9,8 @@ For each question group, let `C_i` equal one for a capped answer and zero otherw
 Each added term has magnitude at most 0.05 and group mean zero.
 Preserve the existing quality normalization. Do not standardize the cap term afterward.
 Log quality scores, cap fraction, quality advantage, cap contribution and total advantage separately.
-This is an approved objective specification. It is not yet an implemented or submitted training run.
-Historical configs, scores and reward implementations remain unchanged.
+The [implementation record](CAP_PENALTY_IMPLEMENTATION_20261130.md) describes the opt-in hooks and CPU verification.
+Historical configs and scores remain unchanged. No new training run has been submitted.
 
 The lower raw TCS reward variance does not justify a learning-rate increase.
 TCS standardizes each question group's rewards. Both main Countdown runs disable that standardization.
