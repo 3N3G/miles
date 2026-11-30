@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): The first sampled baseline completed all288 trajectories, exact reward replay, independent arithmetic and immutable archive verification. Its192 primary solvable answers include136 successes. Queue re Jobs: hpcfund/578512 SUBMITTED; hpcfund/578430 COMPLETED
-  Next: Submit the22 already planned development measurements with enforced serial dependencies. Complete all policy comparisons and freeze selection before protected inference.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted planned toy trialtoy-cd-sampled-solvable-std-grpo-e0-v2 as578535 within the eight-GPU window Jobs: hpcfund/578535 SUBMITTED; hpcfund/578512 SUBMITTED
+  Next: Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.
 
 ## Next / blocked
 
