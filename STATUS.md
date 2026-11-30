@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Saved-group audit complete: within-question sample variance TCS 0.0492, Countdown GRPO 0.1186 and CISPO 0.1174. A raw cap cost can be amplified by group normalization. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
-  Next: Archive the score arrays and verified source hashes, then report the proposed bounded cap contribution. No training configuration changed.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived saved-group variance audit: all 5 files/380064 bytes verified; no training or reward changes. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
+  Next: Finish the read-only audit and report the proposed bounded cap contribution.
 
 ## Next / blocked
 

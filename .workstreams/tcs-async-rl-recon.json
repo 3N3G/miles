@@ -8404,15 +8404,22 @@
       "actor": "codex",
       "summary": "Verified normalized variance across 3584 TCS and 3200 Countdown training answers; audited offline cap cost and standardization",
       "revision": 888
+    },
+    {
+      "id": "191b12f8-9434-4e00-95ca-585859beb336",
+      "at": "2026-11-30T22:55:03.487874Z",
+      "actor": "codex",
+      "summary": "Archived saved-group variance audit: all 5 files/380064 bytes verified; no training or reward changes.",
+      "revision": 889
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Saved-group audit complete: within-question sample variance TCS 0.0492, Countdown GRPO 0.1186 and CISPO 0.1174. A raw cap cost can be amplified by group normalization.",
-  "nextAction": "Archive the score arrays and verified source hashes, then report the proposed bounded cap contribution. No training configuration changed.",
+  "summary": "Archived saved-group variance audit: all 5 files/380064 bytes verified; no training or reward changes.",
+  "nextAction": "Finish the read-only audit and report the proposed bounded cap contribution.",
   "owner": "Codex",
-  "revision": 888,
-  "updatedAt": "2026-11-30T22:53:53.494506Z"
+  "revision": 889,
+  "updatedAt": "2026-11-30T22:55:03.487874Z"
 }
