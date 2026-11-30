@@ -1,0 +1,77 @@
+{
+  "audit_run": "countdown-initial-three-start-replay-audit-20261130-v1",
+  "audit_sha256": "191524d76cb28dbef012b612cc7cb09a2316f2123646f3386754feb25c4e0de4",
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/67e130397c03c5a86e1effcd6925cc7196234c40",
+    "verified_files": 2,
+    "verified_bytes": 1957977,
+    "verified": true
+  },
+  "policies": [
+    {
+      "allow_give_up": false,
+      "source_runs": [
+        "toy-cd-sampled-initial-check-e0-v2",
+        "toy-cd-sampled-initial-check-e1-v2",
+        "toy-cd-sampled-initial-check-e2-v2"
+      ],
+      "primary_solvable_success_per_block": [
+        0.7083333333333334,
+        0.6979166666666666,
+        0.6875
+      ],
+      "matched_seed_trajectories": 32,
+      "unique_questions": 16,
+      "trajectories_with_token_disagreement": 0,
+      "trajectories_with_solve_disagreement": 0,
+      "trajectories_with_any_reward_disagreement": 0,
+      "paired_comparisons_are_independent": false
+    },
+    {
+      "allow_give_up": true,
+      "source_runs": [
+        "toy-cd-sampled-initial-giveup-e0-v2",
+        "toy-cd-sampled-initial-giveup-e1-v2",
+        "toy-cd-sampled-initial-giveup-e2-v2"
+      ],
+      "primary_solvable_success_per_block": [
+        0.7239583333333334,
+        0.71875,
+        0.7135416666666666
+      ],
+      "matched_seed_trajectories": 32,
+      "unique_questions": 16,
+      "trajectories_with_token_disagreement": 1,
+      "trajectories_with_solve_disagreement": 0,
+      "trajectories_with_any_reward_disagreement": 1,
+      "paired_comparisons_are_independent": false
+    }
+  ],
+  "changed_control": {
+    "question_id": "cd_fresh_101_489",
+    "replica": 1,
+    "certified_impossible": true,
+    "response_tokens_per_block": [
+      16384,
+      16384,
+      16384
+    ],
+    "solved_per_block": [
+      0,
+      0,
+      0
+    ],
+    "shaped_return_per_block": [
+      -0.8,
+      -0.8,
+      -0.776
+    ],
+    "invalid_calls_per_block": [
+      4,
+      4,
+      2
+    ],
+    "first_differing_response_token_zero_based": 485
+  },
+  "limits": "Only two initial baselines. All trained-policy controls remain pending until the full analysis. Same-seed controls are separate from six fresh primary samples per question."
+}
