@@ -34,16 +34,18 @@ def summarize(rows, captured_at):
                                 for row in rows)}
 
 
-def collect(output):
-    authorization = json.loads((ROOT/'toy_exploration_20261129.authorization.json').read_text())
+def collect(output, *, authorization_file=None):
+    authorization = json.loads((ROOT/(authorization_file or 'toy_exploration_20261129.authorization.json')).read_text())
     submissions = {}
     for path in RUNS.glob('toy-*/submission.json'):
         item = json.loads(path.read_text())
         if item.get('session_uuid') == authorization['agent_session_uuid'] and item.get('job_id'):
             config_path = path.parent/'approved-config.json'
+            config = json.loads(config_path.read_text()) if config_path.exists() else None
+            if authorization_file is not None and (config is None or config.get('authorization_file') != authorization_file):
+                continue
             # Torch-only compatibility probes declare their allocation in submission.json.
-            physical = (json.loads(config_path.read_text())['allocation']['physical_gpus']
-                        if config_path.exists() else item['physical_gpus'])
+            physical = config['allocation']['physical_gpus'] if config is not None else item['physical_gpus']
             if 'physical_gpus' in item and item['physical_gpus'] != physical:
                 raise ValueError('Conflicting frozen physical allocation')
             submissions[str(item['job_id'])] = {'run': path.parent.name,
@@ -67,6 +69,11 @@ def collect(output):
              'gpu_count_source': 'Frozen per-job physical allocation. Slurm does not expose GPU TRES on these partitions.',
              'includes': 'Initialization, generation, optimization, evaluation, failures and final saving. No queued time.',
              'raw_scheduler_command': command}
+    if authorization_file is not None:
+        value['authorization_file'] = authorization_file
+        value['budget_gpu_hours'] = authorization['maximum_allocated_gpu_seconds']/3600
+        value['prior_exploration_gpu_hours'] = authorization['prior_exploration_gpu_hours']
+        value['combined_gpu_hours'] = value['summary']['physical_gpu_hours']+authorization['prior_exploration_gpu_hours']
     output.parent.mkdir(parents=True, exist_ok=True)
     write_json(output, value)
     print(json.dumps(value['summary']))
@@ -75,4 +82,6 @@ def collect(output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
-    collect(parser.parse_args().output)
+    parser.add_argument('--authorization-file', choices=('countdown_sampled_20261130.authorization.json',))
+    args = parser.parse_args()
+    collect(args.output, authorization_file=args.authorization_file)
