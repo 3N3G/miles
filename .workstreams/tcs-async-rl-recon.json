@@ -1079,6 +1079,11 @@
   ],
   "jobs": [
     {
+      "id": "579220",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "579219",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -8234,15 +8239,22 @@
       "actor": "codex",
       "summary": "Submitted planned toy trialtoy-cd-sampled-protected-initial-e1-v1 as579219 within the eight-GPU window",
       "revision": 871
+    },
+    {
+      "id": "2364207a-90eb-4f94-9a15-56cfbf7ec38b",
+      "at": "2026-11-30T15:39:02.532575Z",
+      "actor": "codex",
+      "summary": "Submitted planned toy trialtoy-cd-sampled-protected-selected-e1-v1 as579220 within the eight-GPU window",
+      "revision": 872
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Submitted planned toy trialtoy-cd-sampled-protected-initial-e1-v1 as579219 within the eight-GPU window",
+  "summary": "Submitted planned toy trialtoy-cd-sampled-protected-selected-e1-v1 as579220 within the eight-GPU window",
   "nextAction": "Supervise native progress, evaluation accuracy, entropy, divergence and terminal publication.",
   "owner": "Codex",
-  "revision": 871,
-  "updatedAt": "2026-11-30T15:38:49.197375Z"
+  "revision": 872,
+  "updatedAt": "2026-11-30T15:39:02.532575Z"
 }
