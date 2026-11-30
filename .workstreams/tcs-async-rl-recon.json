@@ -7781,15 +7781,22 @@
       "actor": "codex",
       "summary": "Archived toy-cd-sampled-mixed-grpo-e0-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
       "revision": 815
+    },
+    {
+      "id": "a2411bd1-eb20-4e99-99ad-d11368ef9a65",
+      "at": "2026-11-30T08:35:40.265830Z",
+      "actor": "codex",
+      "summary": "Audited five sampled measurements and checked queue alternatives without changing the protocol",
+      "revision": 816
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Archived toy-cd-sampled-mixed-grpo-e0-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
-  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
+  "summary": "Five of30 fixed-policy development measurements are fully audited and archived. First primary block: baseline136/192, solvable GRPO144/192, solvable CISPO143/192, mixed GRPO140/192. These are not the three-start final comparisons. All remaining development/diagnostic jobs are submitted, currently waiting for GPUs.",
+  "nextAction": "Monitor queued evaluations, inspect each completed block and failures, then compute paired uncertainty and freeze selection before protected inference.",
   "owner": "Codex",
-  "revision": 815,
-  "updatedAt": "2026-11-30T08:23:56.859545Z"
+  "revision": 816,
+  "updatedAt": "2026-11-30T08:35:40.265830Z"
 }
