@@ -1,6 +1,7 @@
 """Publish fixed-policy sampled measurements with evaluation-block coordinates."""
 
 import argparse
+import importlib.metadata
 import json
 import math
 import time
@@ -43,15 +44,17 @@ def verify(directory, pending):
 
     for attempt in range(30):
         remote = wandb.Api().run(pending['run_path'])
-        history = list(remote.scan_history(keys=['evaluation/block'], use_cache=False))
+        history = [r for r in remote.scan_history(use_cache=False) if 'evaluation/block' in r]
         summary = dict(remote.summary)
         metrics = pending['metrics']
         expected_blocks = pending.get('expected_blocks', list(range(RESTARTS)))
-        if (remote.state == 'finished' and [r['evaluation/block'] for r in history] == expected_blocks
+        delivered = checked_history(history, pending['expected_history'])
+        if (remote.state == 'finished' and delivered == expected_blocks
                 and all(k in summary and math.isclose(summary[k], v, abs_tol=1e-8) for k, v in metrics.items())
                 and remote.config['analysis_sha256'] == pending['analysis_sha256']):
             result = {'url': remote.url, 'verified': True, 'evaluation_blocks': len(expected_blocks),
-                      'new_optimizer_updates': 0, 'verified_scalars': len(metrics),
+                      'new_optimizer_updates': 0,
+                      'verified_scalars': len(metrics)+sum(len(r) for r in pending['expected_history']),
                       'analysis_sha256': pending['analysis_sha256']}
             write_json(directory/'wandb-evaluation-receipt.json', result)
             return result
@@ -60,15 +63,45 @@ def verify(directory, pending):
     raise RuntimeError('Fixed-policy W&B publication has not passed exact numeric readback')
 
 
-def publish(directory, name, *, interim=False):
+def evaluation_rows(policies, blocks):
+    rows = []
+    for block in blocks:
+        row = {'evaluation/block': block}
+        for policy in policies:
+            label = policy['source_policy'].removeprefix('toy-cd-4b-').rsplit('-s1701-', 1)[0]
+            if label == 'initial_hf':
+                label += '-giveup' if policy['allow_give_up'] else '-check'
+            for metric, by_block in policy['metrics'].items():
+                scores = by_block[str(block)]
+                row[SECTIONS[metric]+'/'+label] = sum(scores.values())/len(scores)
+        rows.append(row)
+    return rows
+
+
+def checked_history(history, expected):
+    planned = {row['evaluation/block']: row for row in expected}
+    delivered = []
+    for row in history:
+        block = row['evaluation/block']
+        if block in delivered or block not in planned:
+            raise ValueError('Duplicated or unexpected evaluation coordinate in W&B')
+        if any(k not in row or not math.isclose(row[k], v, abs_tol=1e-8) for k, v in planned[block].items()):
+            raise ValueError('Existing evaluation row differs from the saved verified measurement')
+        delivered.append(block)
+    return delivered
+
+
+def publish(directory, name, *, interim=False, recover=False):
     import wandb
 
     receipt = directory/'wandb-evaluation-receipt.json'
     if receipt.exists():
         return json.loads(receipt.read_text())
     pending_path = directory/'wandb-evaluation-pending.json'
-    if pending_path.exists():
+    if pending_path.exists() and not recover:
         return verify(directory, json.loads(pending_path.read_text()))
+    # Validate the optional image dependency before creating or changing a run.
+    import PIL.Image
     analysis = json.loads((directory/'analysis.json').read_text())
     policies = analysis['policies']
     if bool(analysis.get('interim_first_engine_block')) != interim:
@@ -100,34 +133,36 @@ def publish(directory, name, *, interim=False):
               'confidence_interval': ('Paired original-question bootstrap conditional on the first engine start, 10000 resamples'
                                       if interim else 'Crossed original-question and evaluation-block bootstrap, 10000 resamples'),
               'restart_uncertainty_measured': not interim, 'interim': interim,
+              'publisher_versions': {k: importlib.metadata.version(k) for k in ('wandb', 'pillow')},
               'training_seed_uncertainty_measured': False, 'paid_judge_usd': 0}
+    rows = evaluation_rows(policies, expected_blocks)
+    pending = {'run_path': 'geney/tcs-async-rl/'+name, 'metrics': metrics,
+               'analysis_sha256': kwargs['analysis_sha256'], 'expected_blocks': expected_blocks,
+               'expected_history': rows}
+    delivered = []
+    if recover:
+        remote = wandb.Api().run(pending['run_path'])
+        if remote.config['analysis_sha256'] != pending['analysis_sha256']:
+            raise ValueError('Cannot resume a different saved analysis')
+        delivered = checked_history([r for r in remote.scan_history(use_cache=False) if 'evaluation/block' in r], rows)
+    write_json(pending_path, pending)
     client = RUNS/'.wandb-clients'/name
     client.mkdir(parents=True, exist_ok=True)
     run = wandb.init(entity='geney', project='tcs-async-rl', id=name, name=name,
                      group='countdown-sampled-comparison', job_type='evaluation', config=kwargs,
-                     dir=str(client), mode='online', resume='never')
+                     dir=str(client), mode='online', resume='must' if recover else 'never')
     run.define_metric('evaluation/block')
     for section in sorted({value.split('/')[0] for value in SECTIONS.values()}):
         run.define_metric(section+'/*', step_metric='evaluation/block')
-    for block in expected_blocks:
-        row = {'evaluation/block': block}
-        for policy in policies:
-            label = policy['source_policy'].removeprefix('toy-cd-4b-').rsplit('-s1701-', 1)[0]
-            if label == 'initial_hf':
-                label += '-giveup' if policy['allow_give_up'] else '-check'
-            for metric, by_block in policy['metrics'].items():
-                scores = by_block[str(block)]
-                row[SECTIONS[metric]+'/'+label] = sum(scores.values())/len(scores)
-        run.log(row)
+    for row in rows:
+        if row['evaluation/block'] not in delivered:
+            run.log(row)
     run.summary.update(metrics)
     for path in directory.glob('*-gains.png'):
         run.summary['plots/'+path.stem] = wandb.Image(str(path))
     run.save(str(directory/'exact-evaluation-configs.json'), base_path=str(directory), policy='now')
     run.save(str(directory/'exact-original-training-configs.json'), base_path=str(directory), policy='now')
     run.save(str(directory/'analysis.json'), base_path=str(directory), policy='now')
-    pending = {'run_path': 'geney/tcs-async-rl/'+name, 'metrics': metrics,
-               'analysis_sha256': kwargs['analysis_sha256'], 'expected_blocks': expected_blocks}
-    write_json(pending_path, pending)
     run.finish()
     return verify(directory, pending)
 
@@ -137,5 +172,6 @@ if __name__ == '__main__':
     parser.add_argument('--directory', type=Path, required=True)
     parser.add_argument('--name', required=True)
     parser.add_argument('--interim', action='store_true')
+    parser.add_argument('--recover-publication', action='store_true')
     args = parser.parse_args()
-    print(json.dumps(publish(args.directory, args.name, interim=args.interim)))
+    print(json.dumps(publish(args.directory, args.name, interim=args.interim, recover=args.recover_publication)))

@@ -173,6 +173,18 @@ class SampledCountdownTests(unittest.TestCase):
                 reservation_after_add(jobs, live, gpus=gpus, parent=parent,
                                       dependency=dependency, authorization=authorization)
 
+    def test_publication_recovery_checks_existing_points_before_skipping_them(self):
+        from experiments.tcs_async_rl.countdown_sampled_wandb import checked_history
+
+        expected = [{'evaluation/block': 0, 'Success/solve_rate': .5},
+                    {'evaluation/block': 1, 'Success/solve_rate': .75}]
+        self.assertEqual(checked_history(expected[:1], expected), [0])
+        self.assertEqual(checked_history(expected, expected), [0, 1])
+        with self.assertRaises(ValueError):
+            checked_history([expected[0], expected[0]], expected)
+        with self.assertRaises(ValueError):
+            checked_history([{'evaluation/block': 0, 'Success/solve_rate': 1.}], expected)
+
 
 if __name__ == '__main__':
     unittest.main()
