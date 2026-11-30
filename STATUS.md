@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): First of eight queued sampled evaluations is running on AMD. Thirty development measurements and an independent prefix diagnostic are prepared. Jobs: hpcfund/578437 SUBMITTED; hpcfund/578436 SUBMITTED
-  Next: Complete all fixed-policy sampled jobs, verify restored weights and arithmetic, then freeze development selection before protected evaluation.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified unstarted reservation archive toy-cd-sampled-initial-check-e0-v1 Jobs: hpcfund/578395 CANCELLED; hpcfund/578437 SUBMITTED
+  Next: Finish repeated sampled Countdown inference and paired uncertainty analysis.
 
 ## Next / blocked
 

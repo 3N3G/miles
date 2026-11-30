@@ -1063,6 +1063,11 @@
   ],
   "jobs": [
     {
+      "id": "578395",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "578437",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -1109,11 +1114,6 @@
     },
     {
       "id": "578405",
-      "cluster": "hpcfund",
-      "status": "CANCELLED"
-    },
-    {
-      "id": "578395",
       "cluster": "hpcfund",
       "status": "CANCELLED"
     },
@@ -7400,15 +7400,22 @@
       "actor": "codex",
       "summary": "First sampled Countdown policy is running; independent prefix diagnostic and serialized completion controller ready",
       "revision": 777
+    },
+    {
+      "id": "c83a8f74-62c7-4fcf-9410-76e9d77a1080",
+      "at": "2026-11-30T06:47:42.014697Z",
+      "actor": "codex",
+      "summary": "Verified unstarted reservation archive toy-cd-sampled-initial-check-e0-v1",
+      "revision": 778
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "First of eight queued sampled evaluations is running on AMD. Thirty development measurements and an independent prefix diagnostic are prepared.",
-  "nextAction": "Complete all fixed-policy sampled jobs, verify restored weights and arithmetic, then freeze development selection before protected evaluation.",
+  "summary": "Verified unstarted reservation archive toy-cd-sampled-initial-check-e0-v1",
+  "nextAction": "Finish repeated sampled Countdown inference and paired uncertainty analysis.",
   "owner": "Codex",
-  "revision": 777,
-  "updatedAt": "2026-11-30T06:39:24.300385Z"
+  "revision": 778,
+  "updatedAt": "2026-11-30T06:47:42.014697Z"
 }
