@@ -1,0 +1,98 @@
+[
+  {
+    "run": "toy-cd-sampled-initial-check-e0-v1",
+    "job_id": "578395",
+    "status": "CANCELLED",
+    "elapsed_seconds": 0,
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/e25b04a2ad2ecf3c49102a710b97989738853805",
+      "verified_files": 13,
+      "verified_bytes": 9347399,
+      "verified": true
+    }
+  },
+  {
+    "run": "toy-cd-sampled-initial-check-e1-v1",
+    "job_id": "578403",
+    "status": "CANCELLED",
+    "elapsed_seconds": 0,
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/894d05e7d8796eb701c4dd35dcfcd46b36082783",
+      "verified_files": 13,
+      "verified_bytes": 9347399,
+      "verified": true
+    }
+  },
+  {
+    "run": "toy-cd-sampled-initial-check-e2-v1",
+    "job_id": "578405",
+    "status": "CANCELLED",
+    "elapsed_seconds": 0,
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/91a857e2714bc81dcf0806a5149ec91cc311b2ca",
+      "verified_files": 13,
+      "verified_bytes": 9347399,
+      "verified": true
+    }
+  },
+  {
+    "run": "toy-cd-sampled-initial-giveup-e0-v1",
+    "job_id": "578402",
+    "status": "CANCELLED",
+    "elapsed_seconds": 0,
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/e493d22718b35ac7cd2995bf54b8f39ae1c4f089",
+      "verified_files": 13,
+      "verified_bytes": 10184783,
+      "verified": true
+    }
+  },
+  {
+    "run": "toy-cd-sampled-initial-giveup-e1-v1",
+    "job_id": "578404",
+    "status": "CANCELLED",
+    "elapsed_seconds": 0,
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/cf21420b141a22da32fcdb24fb1edd81aebeb5ae",
+      "verified_files": 13,
+      "verified_bytes": 10184783,
+      "verified": true
+    }
+  },
+  {
+    "run": "toy-cd-sampled-initial-giveup-e2-v1",
+    "job_id": "578414",
+    "status": "CANCELLED",
+    "elapsed_seconds": 0,
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/4c44cdf61a9e6fcd10ab93bf8d9507d3bffcff76",
+      "verified_files": 13,
+      "verified_bytes": 10184783,
+      "verified": true
+    }
+  },
+  {
+    "run": "toy-cd-sampled-solvable-grpo-e0-v1",
+    "job_id": "578396",
+    "status": "CANCELLED",
+    "elapsed_seconds": 0,
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/cfe21b33d03e7aacf2c0366d06891997f5e6d5b3",
+      "verified_files": 13,
+      "verified_bytes": 7217044,
+      "verified": true
+    }
+  },
+  {
+    "run": "toy-cd-sampled-solvable-cispo-e0-v1",
+    "job_id": "578415",
+    "status": "CANCELLED",
+    "elapsed_seconds": 0,
+    "hf": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/cd7ebfe8c65bc5395dc423878e1501433cd7228c",
+      "verified_files": 13,
+      "verified_bytes": 7217046,
+      "verified": true
+    }
+  }
+]
