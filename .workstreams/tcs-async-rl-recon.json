@@ -1075,17 +1075,17 @@
   ],
   "jobs": [
     {
+      "id": "578812",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
       "id": "578555",
       "cluster": "hpcfund",
       "status": "CANCELLED"
     },
     {
       "id": "578814",
-      "cluster": "hpcfund",
-      "status": "CANCELLED"
-    },
-    {
-      "id": "578812",
       "cluster": "hpcfund",
       "status": "CANCELLED"
     },
@@ -8011,15 +8011,22 @@
       "actor": "codex",
       "summary": "Recorded unstarted scheduler repair cancellationtoy-cd-sampled-mixed-cispo-e2-v2",
       "revision": 844
+    },
+    {
+      "id": "9cfb2423-eedf-40ac-993a-bfffaf0a0920",
+      "at": "2026-11-30T13:05:48.823631Z",
+      "actor": "codex",
+      "summary": "Archived unstarted scheduler repairtoy-cd-sampled-mixed-cispo-e1-v3 with verified HF bytes",
+      "revision": 845
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Recorded unstarted scheduler repair cancellationtoy-cd-sampled-mixed-cispo-e2-v2",
-  "nextAction": "Archive each retired reservation, submit the byte-matched replacements, and continue all fixed sampled comparisons.",
+  "summary": "Archived unstarted scheduler repairtoy-cd-sampled-mixed-cispo-e1-v3 with verified HF bytes",
+  "nextAction": "Submit the immutable replacements and finish the same three-start Countdown comparisons.",
   "owner": "Codex",
-  "revision": 844,
-  "updatedAt": "2026-11-30T13:03:41.879156Z"
+  "revision": 845,
+  "updatedAt": "2026-11-30T13:05:48.823631Z"
 }

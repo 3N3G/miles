@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Recorded unstarted scheduler repair cancellationtoy-cd-sampled-mixed-cispo-e2-v2 Jobs: hpcfund/578555 CANCELLED; hpcfund/578814 CANCELLED
-  Next: Archive each retired reservation, submit the byte-matched replacements, and continue all fixed sampled comparisons.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived unstarted scheduler repairtoy-cd-sampled-mixed-cispo-e1-v3 with verified HF bytes Jobs: hpcfund/578812 CANCELLED; hpcfund/578555 CANCELLED
+  Next: Submit the immutable replacements and finish the same three-start Countdown comparisons.
 
 ## Next / blocked
 
