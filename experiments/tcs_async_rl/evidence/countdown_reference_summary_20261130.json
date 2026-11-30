@@ -1,0 +1,105 @@
+{
+  "case_labels": 8,
+  "unique_token_prefixes": 7,
+  "original_development_questions": 4,
+  "unique_prefixes_with_reference_top1_disagreement": 2,
+  "maximum_reference_top1_gap": 0.0267791748046875,
+  "selected_diagnostic_cases_not_an_accuracy_sample": true,
+  "request_batch_size_is_not_computational_batch_size": true,
+  "cases": [
+    {
+      "case_id": "cd_fresh_101_209_initial",
+      "prefix_sha256": "8cc7a9eb5a60de72588a5c6ce0dc3b5a2d9e659d4e507d31bcb6b81676f27e73",
+      "prefix_tokens": 792,
+      "reference_top1_token": 760,
+      "engine_selected_tokens": [
+        760
+      ],
+      "one_identical_choice_and_logprob_across_repeats_and_request_sizes": true,
+      "maximum_reference_top1_gap": 0.0
+    },
+    {
+      "case_id": "cd_fresh_101_209_first_divergence",
+      "prefix_sha256": "69014271d82f7c0c096fd7f610ed7ca6ae471a86cacfc344f05627c43475c5d4",
+      "prefix_tokens": 1327,
+      "reference_top1_token": 318,
+      "engine_selected_tokens": [
+        220
+      ],
+      "one_identical_choice_and_logprob_across_repeats_and_request_sizes": true,
+      "maximum_reference_top1_gap": 0.009180068969726562
+    },
+    {
+      "case_id": "cd_fresh_101_2957_initial",
+      "prefix_sha256": "1fde4752a92281a99d0160b6a4a8a394c47a4ca98a8bd5c20afb5c9d56ff537b",
+      "prefix_tokens": 792,
+      "reference_top1_token": 760,
+      "engine_selected_tokens": [
+        760
+      ],
+      "one_identical_choice_and_logprob_across_repeats_and_request_sizes": true,
+      "maximum_reference_top1_gap": 0.0
+    },
+    {
+      "case_id": "cd_fresh_101_2957_first_divergence",
+      "prefix_sha256": "fff371ce619279d1495f3c1b2717d044099ccfc69f2dbeb540b90c6577455f95",
+      "prefix_tokens": 1090,
+      "reference_top1_token": 310,
+      "engine_selected_tokens": [
+        220
+      ],
+      "one_identical_choice_and_logprob_across_repeats_and_request_sizes": true,
+      "maximum_reference_top1_gap": 0.0267791748046875
+    },
+    {
+      "case_id": "cd_fresh_101_5600_initial",
+      "prefix_sha256": "427aa3a8c47f1428c62a655d641a4fb35dfd0781247bd9e368d66aed8e12b9cf",
+      "prefix_tokens": 791,
+      "reference_top1_token": 40,
+      "engine_selected_tokens": [
+        40
+      ],
+      "one_identical_choice_and_logprob_across_repeats_and_request_sizes": true,
+      "maximum_reference_top1_gap": 0.0
+    },
+    {
+      "case_id": "cd_fresh_101_5600_first_divergence",
+      "prefix_sha256": "427aa3a8c47f1428c62a655d641a4fb35dfd0781247bd9e368d66aed8e12b9cf",
+      "prefix_tokens": 791,
+      "reference_top1_token": 40,
+      "engine_selected_tokens": [
+        40
+      ],
+      "one_identical_choice_and_logprob_across_repeats_and_request_sizes": true,
+      "maximum_reference_top1_gap": 0.0
+    },
+    {
+      "case_id": "cd_fresh_101_6388_initial",
+      "prefix_sha256": "e6d981045b85083a93cf7bd8360379c34c64e4c44ebb7f3fb0bb6e39d4ac40f1",
+      "prefix_tokens": 792,
+      "reference_top1_token": 760,
+      "engine_selected_tokens": [
+        760
+      ],
+      "one_identical_choice_and_logprob_across_repeats_and_request_sizes": true,
+      "maximum_reference_top1_gap": 0.0
+    },
+    {
+      "case_id": "cd_fresh_101_6388_first_divergence",
+      "prefix_sha256": "33730ff1710783174e92956812bf323c8af511cf164d45fcef2427ada4927ee1",
+      "prefix_tokens": 801,
+      "reference_top1_token": 1332,
+      "engine_selected_tokens": [
+        1332
+      ],
+      "one_identical_choice_and_logprob_across_repeats_and_request_sizes": true,
+      "maximum_reference_top1_gap": 0.0
+    }
+  ],
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/483cb6bfa0081a0909f7993a2beae846c5317ca3",
+    "verified_files": 24,
+    "verified_bytes": 9601739,
+    "verified": true
+  }
+}

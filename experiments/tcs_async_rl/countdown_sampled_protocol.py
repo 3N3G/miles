@@ -4,11 +4,12 @@ import copy
 import random
 
 from experiments.tcs_async_rl.countdown_env import MAX_CALLS
+from experiments.tcs_async_rl.toy_authorization import COUNTDOWN_SAMPLED_AUTHORIZATIONS
 
 STATUS = 'approved_countdown_sampled_20261130'
 PROFILE = 'sampled-restarts-v1'
 PLAN = 'PLAN_COUNTDOWN_SAMPLED_COMPARISON_20261130.md'
-AUTHORIZATION = 'countdown_sampled_20261130.authorization.json'
+AUTHORIZATION = COUNTDOWN_SAMPLED_AUTHORIZATIONS[0]
 RESTARTS = 3
 REPLICAS = 2
 PRIMARY_SEED = 20261130
@@ -51,7 +52,7 @@ def verify(config):
     from experiments.tcs_async_rl.toy_inference_profiles import COUNTDOWN_COMMON_PROFILE, COUNTDOWN_COMMON_RUNTIME
 
     protocol = config['stochastic_validation']
-    if (config['status'] != STATUS or config['authorization_file'] != AUTHORIZATION
+    if (config['status'] != STATUS or config['authorization_file'] not in COUNTDOWN_SAMPLED_AUTHORIZATIONS
             or not config['evaluation_only'] or config['benchmark'] != 'countdown'
             or protocol['profile'] != PROFILE or protocol['restart'] not in range(RESTARTS)
             or protocol['replicas'] != REPLICAS or protocol['restarts'] != RESTARTS

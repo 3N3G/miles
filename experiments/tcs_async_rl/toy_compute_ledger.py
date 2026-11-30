@@ -8,6 +8,9 @@ import subprocess
 from pathlib import Path
 
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
+from experiments.tcs_async_rl.toy_authorization import (
+    COUNTDOWN_SAMPLED_AUTHORIZATIONS, budget_authorizations, load_authorization,
+)
 
 ROOT = Path(__file__).parent
 RUNS = Path('/home/ubuntu/.cache/miles/tcs-async-rl/runs')
@@ -35,14 +38,15 @@ def summarize(rows, captured_at):
 
 
 def collect(output, *, authorization_file=None):
-    authorization = json.loads((ROOT/(authorization_file or 'toy_exploration_20261129.authorization.json')).read_text())
+    authorization = load_authorization(ROOT, authorization_file or 'toy_exploration_20261129.authorization.json')
+    family = budget_authorizations(authorization_file) if authorization_file is not None else None
     submissions = {}
     for path in RUNS.glob('toy-*/submission.json'):
         item = json.loads(path.read_text())
         if item.get('session_uuid') == authorization['agent_session_uuid'] and item.get('job_id'):
             config_path = path.parent/'approved-config.json'
             config = json.loads(config_path.read_text()) if config_path.exists() else None
-            if authorization_file is not None and (config is None or config.get('authorization_file') != authorization_file):
+            if family is not None and (config is None or config.get('authorization_file') not in family):
                 continue
             # Torch-only compatibility probes declare their allocation in submission.json.
             physical = config['allocation']['physical_gpus'] if config is not None else item['physical_gpus']
@@ -71,6 +75,7 @@ def collect(output, *, authorization_file=None):
              'raw_scheduler_command': command}
     if authorization_file is not None:
         value['authorization_file'] = authorization_file
+        value['shared_budget_authorization_files'] = sorted(family)
         value['budget_gpu_hours'] = authorization['maximum_allocated_gpu_seconds']/3600
         value['prior_exploration_gpu_hours'] = authorization['prior_exploration_gpu_hours']
         value['combined_gpu_hours'] = value['summary']['physical_gpu_hours']+authorization['prior_exploration_gpu_hours']
@@ -82,6 +87,6 @@ def collect(output, *, authorization_file=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--authorization-file', choices=('countdown_sampled_20261130.authorization.json',))
+    parser.add_argument('--authorization-file', choices=COUNTDOWN_SAMPLED_AUTHORIZATIONS)
     args = parser.parse_args()
     collect(args.output, authorization_file=args.authorization_file)

@@ -7,14 +7,16 @@ import os
 from pathlib import Path
 
 from experiments.tcs_async_rl.countdown_sampled_protocol import (
-    AUTHORIZATION, PLAN, PROFILE, REPLICAS, RESTARTS, STATUS, controls, requests, verify,
+    AUTHORIZATION, PROFILE, REPLICAS, RESTARTS, STATUS, controls, requests, verify,
 )
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
 from experiments.tcs_async_rl.toy_inference_profiles import COUNTDOWN_COMMON_PROFILE, apply_profile
+from experiments.tcs_async_rl.toy_authorization import COUNTDOWN_SAMPLED_AUTHORIZATIONS
 
 ROOT = Path(__file__).parent
 RUNS = Path('/home/ubuntu/.cache/miles/tcs-async-rl/runs')
+EVALUATION_PLAN = 'PLAN_COUNTDOWN_SAMPLED_DISK_REPAIR_20261130.md'
 SOURCES = (
     'toy-cd-4b-solvable-grpo-s1701-v3', 'toy-cd-4b-solvable-cispo-s1701-v3',
     'toy-cd-4b-mixed-grpo-s1701-v3', 'toy-cd-4b-mixed-cispo-s1701-v3',
@@ -23,9 +25,12 @@ SOURCES = (
 )
 
 
-def prepare(name, source_run, restart, *, initial=False, selection=None):
+def prepare(name, source_run, restart, *, initial=False, selection=None,
+            authorization_file=AUTHORIZATION, plan=EVALUATION_PLAN):
     if source_run not in SOURCES:
         raise ValueError('Use one of the eight frozen completed training policies')
+    if Path(plan).name != plan or not (ROOT/plan).is_file():
+        raise ValueError('Require a recorded repository plan before preparing inference')
     directory, path = RUNS/name, ROOT/f'{name}.json'
     if directory.exists() or path.exists():
         raise ValueError('Never overwrite submitted or prepared evaluation inputs')
@@ -56,12 +61,11 @@ def prepare(name, source_run, restart, *, initial=False, selection=None):
         config['model']['fresh_initialization_per_arm'] = False
     elif config['runtime_overrides'].get('load') or config.get('evaluation_source'):
         raise ValueError('Initial baseline must load the pinned original policy')
-    config.update(trial=name, seed=20261130+restart, status=STATUS, authorization_file=AUTHORIZATION,
-                  plan=PLAN, evaluation_only=True, finalization_margin_seconds=180,
+    config.update(trial=name, seed=20261130+restart, status=STATUS, authorization_file=authorization_file,
+                  plan=plan, evaluation_only=True, finalization_margin_seconds=180,
                   purpose='Repeated sampled fixed-policy evaluation; greedy text agreement is diagnostic only.')
     config['allocation']['jit_cache_namespace'] = 'mi3501x-'+name
     config['allocation']['minimum_free_disk_gib'] = 16
-    config['plan'] = 'PLAN_COUNTDOWN_SAMPLED_DISK_REPAIR_20261130.md'
     config['shared'].update(maximum_optimizer_updates=1, seeds=[20261130+restart],
                             rollout_seed=20261130+restart, eval_interval=1, eval_temperature=1.,
                             eval_top_p=1., eval_top_k=-1, eval_max_response_len=16384,
@@ -108,5 +112,8 @@ if __name__ == '__main__':
     parser.add_argument('--restart', type=int, choices=range(RESTARTS), required=True)
     parser.add_argument('--initial', action='store_true')
     parser.add_argument('--selection', type=Path)
+    parser.add_argument('--authorization-file', choices=COUNTDOWN_SAMPLED_AUTHORIZATIONS, default=AUTHORIZATION)
+    parser.add_argument('--plan', default=EVALUATION_PLAN)
     args = parser.parse_args()
-    prepare(args.name, args.source_run, args.restart, initial=args.initial, selection=args.selection)
+    prepare(args.name, args.source_run, args.restart, initial=args.initial, selection=args.selection,
+            authorization_file=args.authorization_file, plan=args.plan)

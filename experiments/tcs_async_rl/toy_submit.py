@@ -12,6 +12,7 @@ from types import SimpleNamespace
 
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
 from experiments.tcs_async_rl.rl_job_state import record
+from experiments.tcs_async_rl.toy_authorization import budget_authorizations, load_authorization
 from experiments.tcs_async_rl.toy_prepare_run import finalize
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -81,6 +82,7 @@ def reservation_after_add(jobs, live, *, gpus, parent, dependency, authorization
 
 def reserved_budget_seconds(authorization_file):
     jobs = {}
+    family = budget_authorizations(authorization_file)
     for path in RUNS.glob('toy-*/submission.json'):
         submission = json.loads(path.read_text())
         if not submission.get('job_id'):
@@ -89,7 +91,7 @@ def reserved_budget_seconds(authorization_file):
         if not config_path.exists():
             continue
         config = json.loads(config_path.read_text())
-        if config.get('authorization_file') == authorization_file:
+        if config.get('authorization_file') in family:
             jobs[str(submission['job_id'])] = (submission['walltime_seconds'], config['allocation']['physical_gpus'])
     if not jobs:
         return 0
@@ -109,9 +111,7 @@ def submit(name, *, arm, seconds, dependency, serial_predecessor=None):
         raise ValueError('Use a declared toy trial name')
     config=json.loads((RUNS/name/'approved-config.json').read_text())
     authorization_file = config['authorization_file']
-    if Path(authorization_file).name != authorization_file:
-        raise ValueError('Authorization must name one repository file')
-    authorization = json.loads((ROOT/'experiments/tcs_async_rl'/authorization_file).read_text())
+    authorization = load_authorization(ROOT/'experiments/tcs_async_rl', authorization_file)
     from experiments.tcs_async_rl.toy_inference_profiles import verify_stochastic_ready
 
     verify_stochastic_ready(config, RUNS)

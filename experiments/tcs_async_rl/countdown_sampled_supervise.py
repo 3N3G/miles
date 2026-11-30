@@ -122,7 +122,7 @@ def cycle(manifest):
         if not predecessor and reserved_gpus(auth['agent_session_uuid']) >= auth['maximum_simultaneous_gpus']:
             break
         dependency = 'afterok:'+entry['parent']+(':'+predecessor if predecessor else '')
-        submit(entry['name'], arm=entry['arm'], seconds=3600, dependency=dependency,
+        submit(entry['name'], arm=entry['arm'], seconds=entry.get('walltime_seconds', 3600), dependency=dependency,
                serial_predecessor=predecessor)
     write_json(RUNS/'countdown-sampled-supervisor-heartbeat.json', {
         'checked_at_utc': datetime.datetime.now(datetime.UTC).isoformat(),

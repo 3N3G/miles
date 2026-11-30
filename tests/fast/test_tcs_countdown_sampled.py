@@ -70,11 +70,15 @@ class SampledCountdownTests(unittest.TestCase):
         return config
 
     def test_new_protocol_accepts_variation_without_any_greedy_proof(self):
-        config = self.config()
-        verify_stochastic_ready(config, Path('/no-greedy-proof-needed'))
-        config['shared']['sglang_disable_radix_cache'] = False
-        with self.assertRaises(ValueError):
+        from experiments.tcs_async_rl.toy_authorization import COUNTDOWN_SAMPLED_AUTHORIZATIONS
+
+        for authorization in COUNTDOWN_SAMPLED_AUTHORIZATIONS:
+            config = self.config()
+            config['authorization_file'] = authorization
             verify_stochastic_ready(config, Path('/no-greedy-proof-needed'))
+            config['shared']['sglang_disable_radix_cache'] = False
+            with self.assertRaises(ValueError):
+                verify_stochastic_ready(config, Path('/no-greedy-proof-needed'))
 
     def test_changed_weights_model_or_sampler_do_not_pass(self):
         for section, key, value in [('model', 'revision', 'other'), ('shared', 'eval_top_k', 1)]:
@@ -116,6 +120,47 @@ class SampledCountdownTests(unittest.TestCase):
                 self.assertEqual(reserved_budget_seconds(AUTHORIZATION), 123)
                 remote.return_value = ''
                 self.assertEqual(reserved_budget_seconds(AUTHORIZATION), 3600)
+
+    def test_calendar_extension_charges_original_and_replacement_reservations_together(self):
+        from experiments.tcs_async_rl.toy_authorization import COUNTDOWN_SAMPLED_AUTHORIZATIONS
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for job, auth in zip(('1', '2'), COUNTDOWN_SAMPLED_AUTHORIZATIONS, strict=True):
+                d = root/f'toy-{job}'
+                d.mkdir()
+                (d/'submission.json').write_text(json.dumps({'job_id': job, 'walltime_seconds': 3600}))
+                (d/'approved-config.json').write_text(json.dumps({'authorization_file': auth,
+                                                                  'allocation': {'physical_gpus': 1}}))
+            with patch('experiments.tcs_async_rl.toy_submit.RUNS', root), \
+                    patch('experiments.tcs_async_rl.toy_submit.remote',
+                          return_value='1|COMPLETED|1200\n2|PENDING|0\n'):
+                for auth in COUNTDOWN_SAMPLED_AUTHORIZATIONS:
+                    self.assertEqual(reserved_budget_seconds(auth), 4800)
+
+    def test_calendar_extension_cannot_raise_compute_caps_or_open_an_unbounded_window(self):
+        from experiments.tcs_async_rl.toy_authorization import COUNTDOWN_SAMPLED_AUTHORIZATIONS, load_authorization
+
+        original = {'agent_session_uuid': 'same', 'started_at_utc': '2026-11-30T06:00:00+00:00',
+                    'deadline_utc': '2026-11-30T18:00:00+00:00', 'maximum_simultaneous_gpus': 8,
+                    'maximum_allocated_gpu_seconds': 144000, 'maximum_reserved_gpu_seconds': 144000,
+                    'prior_exploration_gpu_hours': 45., 'combined_gpu_hour_ceiling': 85.}
+        extension = {**original, 'deadline_utc': '2026-12-01T06:00:00+00:00',
+                     'shared_gpu_budget_authorization': COUNTDOWN_SAMPLED_AUTHORIZATIONS[0]}
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root/COUNTDOWN_SAMPLED_AUTHORIZATIONS[0]).write_text(json.dumps(original))
+            path = root/COUNTDOWN_SAMPLED_AUTHORIZATIONS[1]
+            path.write_text(json.dumps(extension))
+            self.assertEqual(load_authorization(root, path.name), extension)
+            for key, value in [('maximum_reserved_gpu_seconds', 144001),
+                               ('maximum_allocated_gpu_seconds', 144001),
+                               ('maximum_simultaneous_gpus', 9), ('agent_session_uuid', 'other'),
+                               ('deadline_utc', '2026-12-01T06:00:01+00:00'),
+                               ('shared_gpu_budget_authorization', 'other.json')]:
+                path.write_text(json.dumps({**extension, key: value}))
+                with self.assertRaises(ValueError):
+                    load_authorization(root, path.name)
 
     def test_cleanup_refuses_active_allocations_and_shared_caches(self):
         from experiments.tcs_async_rl.countdown_sampled_supervise import cleanup_terminal_transients

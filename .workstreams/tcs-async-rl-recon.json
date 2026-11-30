@@ -349,6 +349,14 @@
   ],
   "evidence": [
     {
+      "path": "experiments/tcs_async_rl/evidence/countdown_queue_window_repair_20261130.json",
+      "label": "Bounded queue-delay repair, shared accounting and unchanged replacement inputs"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/countdown_reference_summary_20261130.json",
+      "label": "Independent reference diagnostic on seven unique prefixes"
+    },
+    {
       "path": "experiments/tcs_async_rl/evidence/countdown_first_start_complete_20261130.json",
       "label": "Complete first-start interim table, uncertainty and verified publication"
     },
@@ -7975,15 +7983,22 @@
       "actor": "codex",
       "summary": "Finished independent fixed-prefix diagnostic without a text-agreement gate",
       "revision": 840
+    },
+    {
+      "id": "3cf85256-94cf-4a7c-b04a-b5ecab83ab07",
+      "at": "2026-11-30T13:03:04.720233Z",
+      "actor": "codex",
+      "summary": "Validated a queue-calendar repair that retains one shared compute budget",
+      "revision": 841
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Finished independent fixed-prefix diagnostic without a text-agreement gate",
-  "nextAction": "Finish all sampled policy comparisons and protected measurement.",
+  "summary": "Fifteen development measurements and the independent reference diagnostic are audited and archived. The diagnostic is stable across repeats/request sizes, with two near-tie disagreements among seven unique prefixes. Prepared a twelve-hour queue-calendar extension sharing the original40GPU-hour/eight-GPU limits. Eighteen tests pass. Three unstarted replacement configs preserve all scientific values and input hashes. No protected inference or policy selection yet.",
+  "nextAction": "Verify and cancel the three affected PENDING reservations, archive them, then submit the validated replacements under the same shared compute pool. Finish the remaining measurements and six two-hour protected evaluations.",
   "owner": "Codex",
-  "revision": 840,
-  "updatedAt": "2026-11-30T12:54:18.296296Z"
+  "revision": 841,
+  "updatedAt": "2026-11-30T13:03:04.720233Z"
 }

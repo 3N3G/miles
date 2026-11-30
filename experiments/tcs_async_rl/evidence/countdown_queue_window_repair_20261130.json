@@ -1,0 +1,164 @@
+{
+  "recorded_at_utc": "2026-11-30T13:00:05.987742+00:00",
+  "shared_authorizations": [
+    "countdown_sampled_20261130.authorization.json",
+    "countdown_sampled_queue_extension_20261130.authorization.json"
+  ],
+  "existing_actual_plus_full_outstanding_gpu_seconds": 96003,
+  "including_six_two_hour_protected_jobs_and_two_15_minute_headroom_increments_gpu_seconds": 141003,
+  "shared_gpu_second_ceiling": 144000,
+  "maximum_simultaneous_physical_gpus": 8,
+  "new_deadline_utc": "2026-12-01T06:03:32.986337+00:00",
+  "protected_maximum_response_tokens": 5308416,
+  "runtime_estimate_is_not_a_guarantee": true,
+  "observed_development_costs": [
+    {
+      "run": "toy-cd-sampled-initial-check-e0-v2",
+      "elapsed_seconds": 2691,
+      "observed_response_tokens": 2984231.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 4786.810222130927
+    },
+    {
+      "run": "toy-cd-sampled-initial-check-e1-v2",
+      "elapsed_seconds": 2623,
+      "observed_response_tokens": 2968777.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 4690.138453646064
+    },
+    {
+      "run": "toy-cd-sampled-initial-giveup-e0-v2",
+      "elapsed_seconds": 3237,
+      "observed_response_tokens": 2875017.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 5976.779473651808
+    },
+    {
+      "run": "toy-cd-sampled-initial-giveup-e1-v2",
+      "elapsed_seconds": 2500,
+      "observed_response_tokens": 2826111.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 4695.866510551072
+    },
+    {
+      "run": "toy-cd-sampled-solvable-grpo-e0-v2",
+      "elapsed_seconds": 2998,
+      "observed_response_tokens": 2788360.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 5707.52383766802
+    },
+    {
+      "run": "toy-cd-sampled-solvable-grpo-e1-v2",
+      "elapsed_seconds": 2513,
+      "observed_response_tokens": 2739411.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 4869.677973841822
+    },
+    {
+      "run": "toy-cd-sampled-solvable-cispo-e0-v2",
+      "elapsed_seconds": 2548,
+      "observed_response_tokens": 2723940.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 4965.544016388026
+    },
+    {
+      "run": "toy-cd-sampled-solvable-cispo-e1-v2",
+      "elapsed_seconds": 2749,
+      "observed_response_tokens": 2699094.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 5406.568123970488
+    },
+    {
+      "run": "toy-cd-sampled-mixed-grpo-e0-v2",
+      "elapsed_seconds": 2631,
+      "observed_response_tokens": 2807195.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 4975.230611339789
+    },
+    {
+      "run": "toy-cd-sampled-mixed-grpo-e1-v2",
+      "elapsed_seconds": 2715,
+      "observed_response_tokens": 2853235.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 5051.231125371727
+    },
+    {
+      "run": "toy-cd-sampled-mixed-cispo-e0-v2",
+      "elapsed_seconds": 3568,
+      "observed_response_tokens": 3224856.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 5873.263267569157
+    },
+    {
+      "run": "toy-cd-sampled-mixed-giveup-grpo-e0-v2",
+      "elapsed_seconds": 2559,
+      "observed_response_tokens": 2809881.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 4834.452613473667
+    },
+    {
+      "run": "toy-cd-sampled-mixed-giveup-cispo-e0-v2",
+      "elapsed_seconds": 2772,
+      "observed_response_tokens": 2867039.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 5132.448198995549
+    },
+    {
+      "run": "toy-cd-sampled-solvable-std-grpo-e0-v2",
+      "elapsed_seconds": 3132,
+      "observed_response_tokens": 2720648.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 6111.029031319009
+    },
+    {
+      "run": "toy-cd-sampled-solvable-std-cispo-e0-v2",
+      "elapsed_seconds": 2605,
+      "observed_response_tokens": 3040081.0,
+      "protected_maximum_token_scaled_elapsed_seconds": 4548.702379969481
+    }
+  ],
+  "validation": "18 CPU tests passed, including shared-pool accounting and rejection of raised compute limits or an excessive calendar extension.",
+  "protected_inference_started": false,
+  "new_training": false,
+  "replacement_validation": [
+    {
+      "original": "toy-cd-sampled-mixed-cispo-e1-v3",
+      "replacement": "toy-cd-sampled-mixed-cispo-e1-v4",
+      "walltime_seconds": 4500,
+      "all_scientific_config_values_equal": true,
+      "unchanged_input_sha256": {
+        "train.jsonl": "2ce6cac73a14fa23e7807c4e24eb3388345a1723267a40c910e769afaf23755b",
+        "validation.jsonl": "8d7a45bf6ab82f9f3438c57cacd7c943e855a58ed717e114fce75e5f91fb2dfe",
+        "expected-prompt.txt": "09205a625a1dff62b8230ef224427e2b761675d630d8baedd1006d744fc0ff69"
+      }
+    },
+    {
+      "original": "toy-cd-sampled-solvable-cispo-e2-v3",
+      "replacement": "toy-cd-sampled-solvable-cispo-e2-v4",
+      "walltime_seconds": 3600,
+      "all_scientific_config_values_equal": true,
+      "unchanged_input_sha256": {
+        "train.jsonl": "7ec927ef42f22b0db5f72edced75475fa1727589bf1f7947ac22e4dd05c934b1",
+        "validation.jsonl": "963a345c8881ccf11ba56befab29292476d6fb2383dafde88c0645356b5d7492",
+        "expected-prompt.txt": "f7b98cdb1d6e045a03ad90415897812b05f436a1a7db8dd3921eb8487174d8f9"
+      }
+    },
+    {
+      "original": "toy-cd-sampled-mixed-cispo-e2-v2",
+      "replacement": "toy-cd-sampled-mixed-cispo-e2-v3",
+      "walltime_seconds": 4500,
+      "all_scientific_config_values_equal": true,
+      "unchanged_input_sha256": {
+        "train.jsonl": "2ce6cac73a14fa23e7807c4e24eb3388345a1723267a40c910e769afaf23755b",
+        "validation.jsonl": "963a345c8881ccf11ba56befab29292476d6fb2383dafde88c0645356b5d7492",
+        "expected-prompt.txt": "09205a625a1dff62b8230ef224427e2b761675d630d8baedd1006d744fc0ff69"
+      }
+    }
+  ],
+  "checkpoint_change_audit": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/62ccc94fd254ac62b1cb0af3b51bb0f630b10a8b",
+    "verified_files": 1,
+    "verified_bytes": 3433,
+    "verified": true
+  },
+  "live_accounting_before_replacements": {
+    "summary": {
+      "jobs": 42,
+      "physical_gpu_hours": 11.813333333333333,
+      "maximum_simultaneous_physical_gpus_observed": 4,
+      "all_terminal": false
+    },
+    "shared_budget_authorization_files": [
+      "countdown_sampled_20261130.authorization.json",
+      "countdown_sampled_queue_extension_20261130.authorization.json"
+    ],
+    "budget_gpu_hours": 40.0,
+    "combined_gpu_hours": 57.00111111111111
+  }
+}
