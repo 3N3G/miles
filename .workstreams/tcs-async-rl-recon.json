@@ -3,6 +3,10 @@
   "id": "tcs-async-rl-recon",
   "sources": [
     {
+      "url": "https://huggingface.co/datasets/3N3G/internalization-runs/blob/d3ce7fa98ae1d15a73290c967d8b428c5d5a710e/miles/countdown-sampled-report-docs-20261130-v2/README.md",
+      "label": "Corrected report and methods; measurements unchanged"
+    },
+    {
       "url": "https://huggingface.co/datasets/3N3G/internalization-runs/blob/1937bd96cae9ffefd188b8c0a4e0974aaa6a66c7/miles/countdown-sampled-comparison-final-20261130-v1/README.md",
       "label": "Complete sampled Countdown report and53 verified artifacts"
     },
@@ -364,6 +368,10 @@
     }
   ],
   "evidence": [
+    {
+      "path": "experiments/tcs_async_rl/evidence/countdown_methods_doc_correction_20261130.json",
+      "label": "Validated documentation correction and preserved old archive"
+    },
     {
       "path": "experiments/tcs_async_rl/RESULTS_COUNTDOWN_SAMPLED_20261130.md",
       "label": "Complete Countdown results with protected error bars"
@@ -8375,15 +8383,22 @@
       "actor": "codex",
       "summary": "Corrected and verified model identifiers and all3 methods links; experiment results and old archives are unchanged",
       "revision": 885
+    },
+    {
+      "id": "70715a9e-c754-4286-84cd-9917cddd7269",
+      "at": "2026-11-30T17:39:09.614774Z",
+      "actor": "codex",
+      "summary": "Finished the documentation correction; sampled comparisons remain complete",
+      "revision": 886
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
-  "state": "running",
-  "summary": "Corrected and verified model identifiers and all3 methods links; experiment results and old archives are unchanged",
-  "nextAction": "Restore the completed workstream state and explain the measured lessons to the user.",
+  "state": "finished",
+  "summary": "Countdown complete: protected success 69.4% to 77.3%. All 51 archives verified. Methods links are corrected.",
+  "nextAction": "Review the results before choosing another experiment. No comparison jobs or observers remain.",
   "owner": "Codex",
-  "revision": 885,
-  "updatedAt": "2026-11-30T17:39:08.217367Z"
+  "revision": 886,
+  "updatedAt": "2026-11-30T17:39:09.614774Z"
 }
