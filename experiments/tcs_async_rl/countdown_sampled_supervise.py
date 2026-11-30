@@ -8,11 +8,30 @@ from pathlib import Path
 
 from experiments.tcs_async_rl.countdown_sampled_prepare import RUNS
 from experiments.tcs_async_rl.gsm8k_artifacts import write_json
+from experiments.tcs_async_rl.rl_artifacts import file_sha256
 from experiments.tcs_async_rl.toy_finalize_inference import finalize
 from experiments.tcs_async_rl.toy_submit import reserved_gpus, submit
 from experiments.tcs_async_rl.watch_group import ACTIVE, remote_state
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def evict_finalized_duplicates(directory):
+    proof = json.loads((directory/'final-publication.json').read_text())
+    if not proof['verified']:
+        raise ValueError('Retain terminal local copies until immutable readback succeeds')
+    manifest = json.loads((directory/'artifact-verification-request.json').read_text())
+    removed = {}
+    for name in ('audited-raw-examples.json', 'countdown-training.log'):
+        path = directory/name
+        if path.exists():
+            expected = manifest[name]
+            if path.stat().st_size != expected['bytes'] or file_sha256(path) != expected['sha256']:
+                raise ValueError('Terminal artifact changed after immutable archive verification')
+            path.unlink()
+            removed[name] = expected
+    write_json(directory/'terminal-cache-eviction.json', {'hf': proof, 'evicted': removed,
+               'bytes': sum(r['bytes'] for r in removed.values()), 'originals_retained_on_amd': True})
 
 
 def observe(entry):
@@ -36,6 +55,7 @@ def observe(entry):
                 finalize_reference(directory)
             else:
                 finalize(directory)
+                evict_finalized_duplicates(directory)
             return True
     heartbeat = directory/'monitor-heartbeat.json'
     if heartbeat.exists():

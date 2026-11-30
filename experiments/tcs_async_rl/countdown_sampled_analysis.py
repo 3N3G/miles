@@ -147,6 +147,46 @@ def compare(policies):
     return results
 
 
+def changed_examples(policies, runs):
+    """Choose uniformly within outcome-change categories, not as typical answers."""
+    initial = {(p['allow_give_up'], p['evaluation_set']): p for p in policies if p['source_policy'] == 'initial_hf'}
+    selections = []
+    rng = random.Random(20261130)
+    for policy in policies:
+        if policy['source_policy'] == 'initial_hf':
+            continue
+        baseline = initial[policy['allow_give_up'], policy['evaluation_set']]
+        candidates = {'correction': [], 'regression': [], 'correct_give_up': [], 'false_give_up': []}
+        for before, after in zip(baseline['blocks'], policy['blocks'], strict=True):
+            for key in sorted(after['primary']):
+                a, b = before['primary'][key], after['primary'][key]
+                solvable = policy['tasks'][key[0]]['subsets'] > 0
+                pair = {'before_run': before['run'], 'after_run': after['run'],
+                        'before_sample': a['sample_id'], 'after_sample': b['sample_id'],
+                        'question_id': key[0], 'restart': after['restart'], 'replica': key[1]}
+                if solvable and a['solved'] != b['solved']:
+                    candidates['correction' if b['solved'] else 'regression'].append(pair)
+                if b['gave_up']:
+                    candidates['false_give_up' if solvable else 'correct_give_up'].append(pair)
+        for category, values in candidates.items():
+            selections.append({'source_policy': policy['source_policy'], 'category': category,
+                               'eligible_pairs': len(values), 'pair': rng.choice(values) if values else None})
+    needed = collections.defaultdict(set)
+    for row in selections:
+        if row['pair']:
+            for side in ('before', 'after'):
+                needed[row['pair'][side+'_run']].add(row['pair'][side+'_sample'])
+    examples = {}
+    for run, sample_ids in needed.items():
+        for row in read_trace(runs/run, 'evaluations/baseline.jsonl.gz'):
+            sample = row['metadata']['source_row']
+            if sample in sample_ids:
+                examples[run+'::'+sample] = {k: row[k] for k in
+                    ('prompt', 'response', 'metadata', 'reward', 'status', 'response_length')}
+    return {'seed': 20261130, 'selection': 'Uniform within each named outcome category. Conditional examples are not typical performance estimates.',
+            'selections': selections, 'raw_examples': examples}
+
+
 def condition_contrasts(policies):
     from experiments.tcs_async_rl.countdown_sampled_prepare import SOURCES
 
@@ -219,6 +259,27 @@ def plots(comparisons, output):
         plt.close(fig)
 
 
+def contrast_plot(contrasts, output):
+    if not contrasts:
+        return
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots(figsize=(11, 7), layout='constrained')
+    for index, row in enumerate(contrasts):
+        value = row['comparisons']['solvable_success']
+        lo, hi = value['crossed_question_block_bootstrap_95_interval']
+        x = value['change']
+        ax.errorbar(100*x, index, xerr=[[100*(x-lo)], [100*(hi-x)]], marker='o', capsize=4, color='#0072B2')
+    ax.axvline(0, color='black', linewidth=.8)
+    ax.set(yticks=range(len(contrasts)), yticklabels=[row['name'] for row in contrasts],
+           xlabel='Sampled solve-rate contrast (percentage points)',
+           title='95% crossed question/evaluation-block intervals; one training seed')
+    ax.grid(axis='x', alpha=.2)
+    for extension in ('png', 'pdf'):
+        fig.savefig(output/f'condition-contrast-gains.{extension}', dpi=180)
+    plt.close(fig)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--directory', type=Path, action='append', required=True)
@@ -236,6 +297,8 @@ if __name__ == '__main__':
                                            'comparisons': comparisons, 'significance_claims': False,
                                            'condition_contrasts': condition_contrasts(policies),
                                            'training_seed_uncertainty_measured': False})
+    write_json(args.output/'changed-outcome-examples.json', changed_examples(policies, args.directory[0].parent))
     plots(comparisons, args.output)
+    contrast_plot(condition_contrasts(policies), args.output)
     print(json.dumps([{k: v for k, v in row.items() if k != 'comparisons'} |
                       {'solve': row['comparisons']['solvable_success']} for row in comparisons]))

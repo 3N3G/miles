@@ -1,0 +1,11 @@
+{
+  "hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/6d6f261c513e8df7ab3b87cd90d3d9f8a9aee9f2",
+    "verified_files": 2,
+    "verified_bytes": 23915204,
+    "verified": true
+  },
+  "removed_files": 4234,
+  "removed_bytes": 127248061,
+  "only_finalized_toy_writer_caches": true
+}
