@@ -1067,6 +1067,11 @@
   ],
   "jobs": [
     {
+      "id": "578811",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
       "id": "578542",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1108,11 +1113,6 @@
     },
     {
       "id": "578812",
-      "cluster": "hpcfund",
-      "status": "SUBMITTED"
-    },
-    {
-      "id": "578811",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -7968,15 +7968,22 @@
       "actor": "codex",
       "summary": "Archived toy-cd-sampled-mixed-grpo-e1-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
       "revision": 839
+    },
+    {
+      "id": "b1587fbd-5677-4d14-8335-538fbaf6a577",
+      "at": "2026-11-30T12:54:18.296296Z",
+      "actor": "codex",
+      "summary": "Finished independent fixed-prefix diagnostic without a text-agreement gate",
+      "revision": 840
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Archived toy-cd-sampled-mixed-grpo-e1-v2: zero new updates. Reload weights match=True; changed evaluation protocol, no exact-response claim",
-  "nextAction": "Continue the authorized toy exploration and inspect actual solves.",
+  "summary": "Finished independent fixed-prefix diagnostic without a text-agreement gate",
+  "nextAction": "Finish all sampled policy comparisons and protected measurement.",
   "owner": "Codex",
-  "revision": 839,
-  "updatedAt": "2026-11-30T12:52:02.689082Z"
+  "revision": 840,
+  "updatedAt": "2026-11-30T12:54:18.296296Z"
 }
