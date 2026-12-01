@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): GPU580308 remains PENDING and supervised. User approved deleting only old iteration24 without backup after the Hub quota failure. Box selected for future archives. Jobs: hpcfund/580617 FAILED; hpcfund/580308 PENDING
-  Next: Verify unchanged checkpoint files and remove only iteration24 in a CPU job. Prepare Box browser authentication and continue foreground GPU supervision.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): CPU580685 validates and removes only the explicitly approved old checkpoint24; GPU580308 stays supervised. Jobs: hpcfund/580685 SUBMITTED; hpcfund/580617 FAILED
+  Next: Verify the eviction receipt and protected checkpoints. Finish Box authentication setup while monitoring queued GPU580308.
 
 ## Next / blocked
 

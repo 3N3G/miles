@@ -1115,6 +1115,11 @@
   ],
   "jobs": [
     {
+      "id": "580685",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "580617",
       "cluster": "hpcfund",
       "status": "FAILED"
@@ -8547,15 +8552,22 @@
       "actor": "codex",
       "summary": "User waived the backup condition for iteration24 and selected Box for future storage; prepare exact scoped eviction and CLI access.",
       "revision": 907
+    },
+    {
+      "id": "ec08796d-6e0e-4721-9b83-d708aac3e1d8",
+      "at": "2026-12-01T03:44:04.612152Z",
+      "actor": "codex",
+      "summary": "CPU580685 validates and removes only the explicitly approved old checkpoint24; GPU580308 stays supervised.",
+      "revision": 908
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "GPU580308 remains PENDING and supervised. User approved deleting only old iteration24 without backup after the Hub quota failure. Box selected for future archives.",
-  "nextAction": "Verify unchanged checkpoint files and remove only iteration24 in a CPU job. Prepare Box browser authentication and continue foreground GPU supervision.",
+  "summary": "CPU580685 validates and removes only the explicitly approved old checkpoint24; GPU580308 stays supervised.",
+  "nextAction": "Verify the eviction receipt and protected checkpoints. Finish Box authentication setup while monitoring queued GPU580308.",
   "owner": "Codex",
-  "revision": 907,
-  "updatedAt": "2026-12-01T03:42:59.403223Z"
+  "revision": 908,
+  "updatedAt": "2026-12-01T03:44:04.612152Z"
 }
