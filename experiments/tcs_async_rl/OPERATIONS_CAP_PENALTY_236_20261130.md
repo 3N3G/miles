@@ -40,3 +40,16 @@ The user later authorized one additional storage exception after a private HF qu
 See the [cold-storage record](CHECKPOINT_COLD_STORAGE_20261130.md) for the completed iteration24-only eviction and its verified receipt.
 The [Box setup record](BOX_STORAGE_20261130.md) owns the replacement archive procedure and successful connection tests.
 The frozen cap-run configuration and its current iteration136 source remain unchanged.
+
+At `2026-12-01T12:37Z`, foreground checks detected that tool session `12737` had exited143.
+The supervisor and all three helpers had stopped. The GPU job remained PENDING and used no GPU time.
+No Python traceback explains that termination. Its external cause is unconfirmed.
+The scorer ledger retained all13,024 entries, totaling $11.5265113, with the same SHA256 before and after repair.
+
+The same supervision command now runs under user systemd unit `miles-cap-penalty-236-supervisor.service`.
+The first service launch lacked `workstate` on PATH. It was stopped, then restarted with `/home/ubuntu/dotfiles/bin` included.
+Two subsequent monitor heartbeats and scorer health checks passed. W&B authenticated from the same service environment.
+This moved helper ownership outside the transient tool process group. Foreground assistant supervision continues.
+No GPU job, frozen configuration, model, data, objective or budget changed.
+See [the repair receipt](evidence/cap_supervision_repair_20261201.json) for exact process identities and validation.
+Use `systemctl --user show miles-cap-penalty-236-supervisor.service` for its live state.

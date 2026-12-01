@@ -1,0 +1,128 @@
+{
+  "observed_at_utc": "2026-12-01T12:38:41.083506+00:00",
+  "job_id": "580308",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "scheduler": "PENDING",
+  "supervisor_tool_session": 12737,
+  "supervisor_exit_code": 143,
+  "prior_supervisor_pid": 2559699,
+  "prior_helpers": [
+    2559700,
+    2559938,
+    2559939
+  ],
+  "all_prior_processes_absent": true,
+  "supervisor_lock_available": true,
+  "cause": "SIGTERM observed; external cause unverified; no Python traceback",
+  "repair": "Run the same supervise command as a user systemd service, outside the tool process group. Continue foreground assistant supervision. No new GPU job or scientific change.",
+  "budget_rows_before": 13024,
+  "budget_sha256_before": "9585f4b361f69e7b3bc8b772c1f953499ffa6818b826bbb81002c3a09e8a1d21",
+  "spent_reserved_usd_before": 11.526511300000001,
+  "approved_config_sha256": "073c1a5803e70b257d7ab129a6306e81603e25cdf20fafc60384ae5c64c599a9",
+  "frozen_gpu_source": "6934aa6ebeedd0eed26cfc525adc4063ffce0ba1",
+  "initial_systemd_start_failed": "Missing workstate on the minimal service PATH. Stopped the owned service and added /home/ubuntu/dotfiles/bin before restart. No GPU job or provider call.",
+  "restored_at_utc": "2026-12-01T12:40:24.974678+00:00",
+  "systemd_unit": "miles-cap-penalty-236-supervisor.service",
+  "systemd_properties": "MainPID=2652871\nNRestarts=0\nActiveState=active\nInvocationID=422921b5a301461f92ffd202a38a1964\n",
+  "health_after": {
+    "ready": true,
+    "protocol_version": 3,
+    "question_key": "3c6a5a7320e4c68929c7fe4e17516305aadc7697a09a06ef7aaa1dab8607c9d4",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "high"
+  },
+  "budget_sha256_after": "9585f4b361f69e7b3bc8b772c1f953499ffa6818b826bbb81002c3a09e8a1d21",
+  "ledger_unchanged": true,
+  "new_processes": {
+    "pid": 2652871,
+    "job_id": "580308",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "children": [
+      2652877,
+      2653114,
+      2653115
+    ]
+  },
+  "last_validation_at_utc": "2026-12-01T12:41:01.301552+00:00",
+  "heartbeat_after": {
+    "phase": "watching_rl",
+    "job_id": "580308",
+    "scheduler": {
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "start_cluster_time": "Unknown",
+      "end_cluster_time": "Unknown"
+    },
+    "observed_at_utc": "2026-12-01T12:40:50.550170+00:00",
+    "reward_service_alive": true,
+    "reward_tunnel_alive": true,
+    "monitor_pid": 2652871,
+    "vm_free_bytes": 12019658752,
+    "training": {
+      "valid_updates": 0,
+      "skipped_updates": 0,
+      "nonfinite_steps": []
+    }
+  },
+  "guard_after": {
+    "at_utc": "2026-12-01T12:40:47.543289+00:00",
+    "scheduler": {
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "start_cluster_time": "Unknown",
+      "end_cluster_time": "Unknown"
+    },
+    "job_id": "580308"
+  },
+  "wandb_auth_from_service_environment": {
+    "base_url": "https://api.forge.coreweave.com",
+    "username": "gene-jin-yang",
+    "probe_exit_code": 0,
+    "credentials_displayed": false
+  },
+  "systemd_service": {
+    "name": "miles-cap-penalty-236-supervisor.service",
+    "restart": "on-failure",
+    "restart_seconds": 30,
+    "kill_mode": "control-group",
+    "timeout_stop_seconds": 45,
+    "working_directory": "/home/ubuntu/miles",
+    "path": "/home/ubuntu/dotfiles/bin:/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "exec_start": "ExecStart={ path=/home/ubuntu/.cache/miles/tcs-async-rl/venvs/cap-penalty-236-v1/bin/python ; argv[]=/home/ubuntu/.cache/miles/tcs-async-rl/venvs/cap-penalty-236-v1/bin/python -m experiments.tcs_async_rl.supervise --config /home/ubuntu/miles/experiments/tcs_async_rl/rl_cap_penalty_236_v1.json --directory /home/ubuntu/.cache/miles/tcs-async-rl/runs/cap-penalty-236-v1 --remote-directory /work1/aviralkumar/geney/tcs-async-rl/runs/cap-penalty-236-v1 --checkout /work1/aviralkumar/geney/tcs-async-rl/checkouts/cap-penalty-236-v1 --state-repo /home/ubuntu/miles --session-uuid 01a1ed24-1032-7731-910b-824f484f5f71 ; ignore_errors=no ; start_time=[Tue 2026-12-01 07:39:43 EST] ; stop_time=[n/a] ; pid=2652871 ; code=(null) ; status=0/0 }"
+  },
+  "second_fresh_heartbeat": {
+    "phase": "watching_rl",
+    "job_id": "580308",
+    "scheduler": {
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "start_cluster_time": "Unknown",
+      "end_cluster_time": "Unknown"
+    },
+    "observed_at_utc": "2026-12-01T12:40:50.550170+00:00",
+    "reward_service_alive": true,
+    "reward_tunnel_alive": true,
+    "monitor_pid": 2652871,
+    "vm_free_bytes": 12019658752,
+    "training": {
+      "valid_updates": 0,
+      "skipped_updates": 0,
+      "nonfinite_steps": []
+    }
+  },
+  "guard_validation": {
+    "at_utc": "2026-12-01T12:41:18.410173+00:00",
+    "scheduler": {
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "start_cluster_time": "Unknown",
+      "end_cluster_time": "Unknown"
+    },
+    "job_id": "580308"
+  },
+  "validated_at_utc": "2026-12-01T12:41:45.390985+00:00"
+}

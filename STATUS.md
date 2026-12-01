@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): RL job 580308 is PENDING Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU580308 remains PENDING. Foreground checks detected and repaired a terminated supervisor. Its managed VM service, scorer, tunnel controller and resource guard are healthy. The $11.5265/$25 ledger is Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
+  Next: Keep foreground supervision of the existing GPU job and managed helpers. Validate the first cap-weighted update, then verify terminal checkpoint, archives and W&B.
 
 ## Next / blocked
 

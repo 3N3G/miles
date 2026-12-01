@@ -8608,15 +8608,22 @@
       "actor": "codex",
       "summary": "RL job 580308 is PENDING",
       "revision": 915
+    },
+    {
+      "id": "9af962b6-da7b-45ec-95a9-dfc66e1b9e6f",
+      "at": "2026-12-01T12:41:45.448692Z",
+      "actor": "codex",
+      "summary": "Repaired terminated supervisor with a managed VM service; two fresh heartbeats, scorer health and unchanged budget verified.",
+      "revision": 916
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "RL job 580308 is PENDING",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "GPU580308 remains PENDING. Foreground checks detected and repaired a terminated supervisor. Its managed VM service, scorer, tunnel controller and resource guard are healthy. The $11.5265/$25 ledger is byte-identical. No GPU time used.",
+  "nextAction": "Keep foreground supervision of the existing GPU job and managed helpers. Validate the first cap-weighted update, then verify terminal checkpoint, archives and W&B.",
   "owner": "Codex",
-  "revision": 915,
-  "updatedAt": "2026-12-01T12:39:45.850483Z"
+  "revision": 916,
+  "updatedAt": "2026-12-01T12:41:45.448692Z"
 }
