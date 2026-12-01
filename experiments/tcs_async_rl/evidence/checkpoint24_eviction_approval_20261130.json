@@ -1,0 +1,10 @@
+{
+  "checkpoint_root": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-overfit-v9/checkpoints",
+  "iteration": 24,
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "delete_without_backup": true,
+  "user_quote": "Oh I see in that case just delete. are there other options for long term storage that are free",
+  "approval_source": "Direct user reply in this session after the private HF quota rejection",
+  "recorded_at_utc": "2026-12-01T03:42:59.315213+00:00",
+  "scope": "Remove only iter_0000024 after unchanged-source verification. Preserve parent tracker, rollout state, and every other checkpoint."
+}

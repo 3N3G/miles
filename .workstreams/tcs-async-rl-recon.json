@@ -8540,15 +8540,22 @@
       "actor": "codex",
       "summary": "Archived all8 failure-evidence files for checkpoint backup580617; GPU580308 remains queued with healthy supervision.",
       "revision": 906
+    },
+    {
+      "id": "98fa5199-89e2-404c-87de-c58605a4ac22",
+      "at": "2026-12-01T03:42:59.403223Z",
+      "actor": "codex",
+      "summary": "User waived the backup condition for iteration24 and selected Box for future storage; prepare exact scoped eviction and CLI access.",
+      "revision": 907
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Archived all8 failure-evidence files for checkpoint backup580617; GPU580308 remains queued with healthy supervision.",
-  "nextAction": "Continue GPU580308 supervision. Preserve checkpoint24 pending the user decision about private storage or deletion without backup.",
+  "summary": "GPU580308 remains PENDING and supervised. User approved deleting only old iteration24 without backup after the Hub quota failure. Box selected for future archives.",
+  "nextAction": "Verify unchanged checkpoint files and remove only iteration24 in a CPU job. Prepare Box browser authentication and continue foreground GPU supervision.",
   "owner": "Codex",
-  "revision": 906,
-  "updatedAt": "2026-12-01T03:35:44.313804Z"
+  "revision": 907,
+  "updatedAt": "2026-12-01T03:42:59.403223Z"
 }

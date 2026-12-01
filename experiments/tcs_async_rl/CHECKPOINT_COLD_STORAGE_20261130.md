@@ -44,3 +44,14 @@ The user decision about additional private capacity versus deletion without a ba
 All eight failure-evidence files, totaling 16,747 bytes, passed immutable archive hash verification:
 [failure evidence](https://huggingface.co/datasets/3N3G/internalization-runs/tree/539f99e0cd1b7b2b3c078a51c976fad8b8a7d940/miles/checkpoint-backup-v9-20261130-v1).
 The failed upload does not constitute a checkpoint backup.
+
+## User-approved exception and replacement storage
+
+After the quota rejection, the user answered, “Oh I see in that case just delete.”
+This permits removal of iteration24 without a remote weight backup. The exact approval is recorded in the evidence directory.
+`checkpoint_eviction.py` verifies the complete old manifest before removing that one iteration directory.
+It verifies every protected file afterward and leaves an eviction receipt beside the old tracker.
+Four CPU tests cover hidden metadata, complete restore state, scoped deletion, changed files, and owner checks.
+
+The user selected CMU Box for future storage. Prepare its CLI connection and test a small upload and restore first.
+No additional checkpoint deletion is part of this one-checkpoint exception.

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived all8 failure-evidence files for checkpoint backup580617; GPU580308 remains queued with healthy supervision. Jobs: hpcfund/580617 FAILED; hpcfund/580308 PENDING
-  Next: Continue GPU580308 supervision. Preserve checkpoint24 pending the user decision about private storage or deletion without backup.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): GPU580308 remains PENDING and supervised. User approved deleting only old iteration24 without backup after the Hub quota failure. Box selected for future archives. Jobs: hpcfund/580617 FAILED; hpcfund/580308 PENDING
+  Next: Verify unchanged checkpoint files and remove only iteration24 in a CPU job. Prepare Box browser authentication and continue foreground GPU supervision.
 
 ## Next / blocked
 
