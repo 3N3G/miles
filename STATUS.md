@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified cap-run controls, scratch recovery and all 28 preflight archive files; supervision remains attached. Jobs: hpcfund/580308 PENDING; hpcfund/574147 COMPLETED
-  Next: Watch AMD job580308 for allocation, validate its first real cap-weighted update, and monitor through terminal artifacts.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Job580308 remains PENDING with healthy monitoring. Shared AMD space is 96.7GB against a90.7GB reserve. One optional obsolete-checkpoint deletion is recorded for user decision; no checkpoints removed. Jobs: hpcfund/580308 PENDING; hpcfund/574147 COMPLETED
+  Next: Continue foreground monitoring of580308. Preserve every checkpoint unless the user approves the specific optional deletion in QUESTIONS.md.
 
 ## Next / blocked
 

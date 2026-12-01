@@ -8500,15 +8500,22 @@
       "actor": "codex",
       "summary": "Verified cap-run controls, scratch recovery and all 28 preflight archive files; supervision remains attached.",
       "revision": 901
+    },
+    {
+      "id": "13c96176-9643-44d8-95d1-8be82f48ea5f",
+      "at": "2026-12-01T03:14:39.545802Z",
+      "actor": "codex",
+      "summary": "Recorded a concrete optional storage decision as shared AMD free space falls; job580308 remains pending and supervised.",
+      "revision": 902
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Verified cap-run controls, scratch recovery and all 28 preflight archive files; supervision remains attached.",
-  "nextAction": "Watch AMD job580308 for allocation, validate its first real cap-weighted update, and monitor through terminal artifacts.",
+  "summary": "Job580308 remains PENDING with healthy monitoring. Shared AMD space is 96.7GB against a90.7GB reserve. One optional obsolete-checkpoint deletion is recorded for user decision; no checkpoints removed.",
+  "nextAction": "Continue foreground monitoring of580308. Preserve every checkpoint unless the user approves the specific optional deletion in QUESTIONS.md.",
   "owner": "Codex",
-  "revision": 901,
-  "updatedAt": "2026-12-01T00:55:43.176972Z"
+  "revision": 902,
+  "updatedAt": "2026-12-01T03:14:39.545802Z"
 }

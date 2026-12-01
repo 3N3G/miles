@@ -1,5 +1,15 @@
 # Open questions
 
+## 2026-11-30: Optional recovery of AMD checkpoint space
+
+- Question: may the obsolete `easy-overfit-v9/checkpoints/iter_0000024` checkpoint be removed if more AMD scratch space is needed?
+- Evidence: at 2026-12-01 03:12 UTC, shared free space was 96,725,680,128 bytes, down from 105,506,541,568 after temporary-cache cleanup. The queued cap-penalty run requires 90,696,450,048 bytes. The proposed old checkpoint occupies 60,577,378,304 allocated bytes.
+- Options: authorize removal of this one old checkpoint, or preserve it and accept a delayed or early-stopped run if shared space falls below the required reserve.
+- Recommendation: remove this obsolete checkpoint if the user no longer needs to reload that early model. Preserve its configurations, metrics, judge receipts, rollout traces and rollout-state files. Preserve every other checkpoint, including the current source at iteration 136.
+- Limit: this checkpoint has no remote weight backup. Deletion would prevent reloading that exact early model. The old continuation configurations remain historical records.
+- Blocks: no current monitoring or queued work. Additional storage recovery becomes necessary if shared free space crosses the run's reserve.
+- Permission basis: the [current plan](experiments/tcs_async_rl/CAP_PENALTY_RUN_PLAN_20261130.md) says, “Preserve that checkpoint and every earlier checkpoint.” No deletion is authorized or performed.
+
 ## 2026-11-24: Implicit monotonicity in an auction proof
 
 - Question: does the auction payment item require an explicit single-bidder monotonicity argument when the candidate states the correct formula?
