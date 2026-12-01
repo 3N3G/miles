@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): CPU job580617 backs up old iteration24 before approved eviction; GPU job580308 remains supervised in queue. Jobs: hpcfund/580617 SUBMITTED; hpcfund/580308 PENDING
-  Next: Verify immutable backup hashes before removing only iteration24. Continue foreground supervision of GPU job580308.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): CPU backup580617 failed because private Hugging Face storage rejected the60.6GB addition; no checkpoint deleted. Jobs: hpcfund/580617 FAILED; hpcfund/580308 PENDING
+  Next: Inspect remaining private storage and lossless backup options. Keep GPU580308 and its services supervised while queued.
 
 ## Next / blocked
 

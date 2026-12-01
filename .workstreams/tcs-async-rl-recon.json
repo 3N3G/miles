@@ -1117,7 +1117,7 @@
     {
       "id": "580617",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "FAILED"
     },
     {
       "id": "580308",
@@ -8526,15 +8526,22 @@
       "actor": "codex",
       "summary": "CPU job580617 backs up old iteration24 before approved eviction; GPU job580308 remains supervised in queue.",
       "revision": 904
+    },
+    {
+      "id": "b69d305f-74e3-4a90-be2d-1e7d7a982fb1",
+      "at": "2026-12-01T03:31:21.040532Z",
+      "actor": "codex",
+      "summary": "CPU backup580617 failed because private Hugging Face storage rejected the60.6GB addition; no checkpoint deleted.",
+      "revision": 905
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "CPU job580617 backs up old iteration24 before approved eviction; GPU job580308 remains supervised in queue.",
-  "nextAction": "Verify immutable backup hashes before removing only iteration24. Continue foreground supervision of GPU job580308.",
+  "summary": "CPU backup580617 failed because private Hugging Face storage rejected the60.6GB addition; no checkpoint deleted.",
+  "nextAction": "Inspect remaining private storage and lossless backup options. Keep GPU580308 and its services supervised while queued.",
   "owner": "Codex",
-  "revision": 904,
-  "updatedAt": "2026-12-01T03:25:55.004706Z"
+  "revision": 905,
+  "updatedAt": "2026-12-01T03:31:21.040532Z"
 }
