@@ -55,3 +55,12 @@ Four CPU tests cover hidden metadata, complete restore state, scoped deletion, c
 
 The user selected CMU Box for future storage. Prepare its CLI connection and test a small upload and restore first.
 No additional checkpoint deletion is part of this one-checkpoint exception.
+
+CPU job580685 completed the scoped eviction in2 minutes20 seconds.
+It removed exactly60,577,362,474 bytes from iteration24 and verified all51 retained files against their prior hashes.
+Shared free space afterward was155,743,948,800 bytes. The active136,124 and108 checkpoint trackers and directories were also checked.
+All nine result artifacts, totaling9,361 bytes, passed immutable verification:
+[eviction receipt and checks](https://huggingface.co/datasets/3N3G/internalization-runs/tree/069e98dae11d48677e9f4dfa416b89dfcac99f9f/miles/checkpoint24-eviction-20261130-v1).
+Iteration24 no longer has a loadable local or remote weight copy. The user explicitly authorized this exception.
+
+The [Box setup record](BOX_STORAGE_20261130.md) contains the successful authorization, capacity check and multipart readback evidence.

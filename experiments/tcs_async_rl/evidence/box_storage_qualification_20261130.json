@@ -1,0 +1,70 @@
+{
+  "rclone_version": "v1.76.0",
+  "official_binary_archive_sha256": "ee169016675e23a69d77240565133ff7dbc9b33d16fa8f7053d4af39f1eaeb78",
+  "credential_values_inspected": false,
+  "credential_file_mode": "0600",
+  "credential_directory_mode": "0700",
+  "authenticated_remote": "cmu-box",
+  "multipart_readback": {
+    "bytes": 67108864,
+    "sha256": "1c2b95218c128e5712011ac02792f87e0fccefbdb4f46fdec6970251f1a0908f",
+    "remote": "cmu-box:miles-checkpoints/verification-20261130/01a1ed24-1032-7731-910b-824f484f5f71/multipart.bin",
+    "source": "64MiB random binary file",
+    "protocol": "Rclone Box multipart upload followed by a full download and SHA256 comparison",
+    "rclone_version": "v1.76.0",
+    "restored_sha256": "1c2b95218c128e5712011ac02792f87e0fccefbdb4f46fdec6970251f1a0908f",
+    "readback_verified": true
+  },
+  "streaming_readback": {
+    "source": "/work1/aviralkumar/geney/tcs-async-rl/tmp/box-stream-check-20261130/checkpoints",
+    "destination": "cmu-box:miles-checkpoints/verification-20261130/streaming-fixture",
+    "bytes": 67108946,
+    "quota_before": {
+      "total": 1099511627776,
+      "used": 1875887,
+      "free": 1099509751889
+    },
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "pid": 2584862,
+    "local_checkpoint_deleted": false,
+    "at_utc": "2026-12-01T03:56:24.435703+00:00",
+    "verified_files": 4,
+    "verified_bytes": 67108946,
+    "method": "Successful rclone check --download of every pinned source file; source inventory unchanged",
+    "readback_verified": true
+  },
+  "streaming_report": [
+    "= latest_checkpointed_iteration.txt",
+    "= iter_0000000/.metadata",
+    "= iter_0000000/__0_0.distcp",
+    "= rollout/0/data_source.pt"
+  ],
+  "archives": {
+    "box-storage-check-20261130-v1": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/79061ef88c0aa4f18a025e594b9afa1b6b70875c",
+      "verified_files": 2,
+      "verified_bytes": 886,
+      "verified": true
+    },
+    "box-stream-check-20261130-v1": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/86c52fb26abb8ebeea2fd7efa69bd625c6b2e8b1",
+      "verified_files": 1,
+      "verified_bytes": 108,
+      "verified": true
+    },
+    "box-stream-check-20261130-v2": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/ca8895a4769d74faaefbb827ddb7ba4d65e15043",
+      "verified_files": 3,
+      "verified_bytes": 1195,
+      "verified": true
+    },
+    "box-stream-check-20261130-v3": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/86e3de67c23948ca2445796f72cf24b2f46b623b",
+      "verified_files": 6,
+      "verified_bytes": 3632,
+      "verified": true
+    }
+  },
+  "negative_acceptance_checks": "Empty, partial and error-containing reports rejected against the actual four-file inventory",
+  "source_checkpoints_deleted": false
+}

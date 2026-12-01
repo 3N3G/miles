@@ -35,3 +35,8 @@ All 28 preflight artifacts, totaling 9,966,788 bytes, passed immutable readback 
 While the job waited, a separate storage-preflight fix passed 15 CPU tests.
 Explicit zero-update evaluation now reserves conversion/workspace space without reserving training checkpoint copies.
 It does not alter the frozen GPU training source or its save policy. A future final screen must set `evaluation_only=true`.
+
+The user later authorized one additional storage exception after a private HF quota rejection.
+See the [cold-storage record](CHECKPOINT_COLD_STORAGE_20261130.md) for the completed iteration24-only eviction and its verified receipt.
+The [Box setup record](BOX_STORAGE_20261130.md) owns the replacement archive procedure and successful connection tests.
+The frozen cap-run configuration and its current iteration136 source remain unchanged.

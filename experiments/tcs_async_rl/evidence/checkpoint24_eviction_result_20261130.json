@@ -1,0 +1,19 @@
+{
+  "job_id": "580685",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:02:20",
+  "gpus": 0,
+  "removed_directory": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-overfit-v9/checkpoints/iter_0000024",
+  "removed_bytes": 60577362474,
+  "preserved_files": 51,
+  "protected_files_verified": true,
+  "remote_weight_backup_exists": false,
+  "shared_free_bytes_after": 155743948800,
+  "evidence_archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/069e98dae11d48677e9f4dfa416b89dfcac99f9f",
+    "verified_files": 9,
+    "verified_bytes": 9361,
+    "verified": true
+  }
+}
