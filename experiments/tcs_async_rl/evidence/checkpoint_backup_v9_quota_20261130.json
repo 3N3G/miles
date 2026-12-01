@@ -1,0 +1,22 @@
+{
+  "job_id": "580617",
+  "state": "FAILED",
+  "exit_code": "1:0",
+  "elapsed": "00:03:36",
+  "gpus": 0,
+  "source_commit": "fad9f2f5daedb9f7c9ad8f73e077b7ac86904a8f",
+  "manifest_files": 55,
+  "manifest_bytes": 60623529764,
+  "failure": "HTTP403 Private storage limit reached for user3N3G",
+  "checkpoint_files_deleted": false,
+  "failure_evidence_archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/539f99e0cd1b7b2b3c078a51c976fad8b8a7d940",
+    "verified_files": 8,
+    "verified_bytes": 16747,
+    "verified": true
+  },
+  "immutable_prefix": "miles/checkpoint-backup-v9-20261130-v1",
+  "result_repo_used_bytes": 59708610602,
+  "user_is_pro": false,
+  "at_utc": "2026-12-01T03:34:00+00:00"
+}

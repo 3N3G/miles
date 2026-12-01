@@ -33,3 +33,14 @@ The historical launcher configurations remain unchanged.
 
 The GPU run and its monitoring continue independently. Its approved resource limits and save policy remain unchanged.
 Record the CPU submission and final backup evidence in the normal job registry.
+
+## First attempt
+
+CPU job 580617 failed after 3 minutes 36 seconds. Hugging Face returned HTTP 403, “Private storage limit reached.”
+Its complete manifest contains 55 files and 60,623,529,764 bytes. No checkpoint file was removed.
+The results repository alone uses 59,708,610,602 bytes. The account reports a free plan.
+The user decision about additional private capacity versus deletion without a backup is recorded in `QUESTIONS.md`.
+
+All eight failure-evidence files, totaling 16,747 bytes, passed immutable archive hash verification:
+[failure evidence](https://huggingface.co/datasets/3N3G/internalization-runs/tree/539f99e0cd1b7b2b3c078a51c976fad8b8a7d940/miles/checkpoint-backup-v9-20261130-v1).
+The failed upload does not constitute a checkpoint backup.

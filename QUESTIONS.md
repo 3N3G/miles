@@ -1,5 +1,15 @@
 # Open questions
 
+## 2026-11-30: Private checkpoint backup exceeds Hugging Face quota
+
+- Question: preserve iteration 24 until private storage is increased, or remove it without a backup under the earlier deletion approval?
+- Evidence: CPU backup job 580617 failed with HTTP 403, “Private storage limit reached.” Its manifest contains 55 files and 60,623,529,764 bytes. No checkpoint file was deleted. The results repository alone uses 59,708,610,602 bytes, and the account reports `is_pro=false`.
+- Options: increase private Hub storage and retry the complete backup, or explicitly permit this one deletion without a remote weight backup.
+- Recommendation: preserve it until a complete backup is verified. The current source at iteration 136 and all other checkpoints remain untouched.
+- Blocks: this optional storage recovery. GPU job 580308 remains queued with foreground supervision and resource guards.
+- Permission basis: the user's latest request puts old checkpoints on Hugging Face before local removal. Public release and new storage charges are not authorized.
+- Storage plans: [official Hub limits](https://huggingface.co/docs/hub/en/storage-limits). Free private storage is 100 GB. A new repository under the same account would share the quota.
+
 ## 2026-11-24: Implicit monotonicity in an auction proof
 
 - Question: does the auction payment item require an explicit single-bidder monotonicity argument when the candidate states the correct formula?
