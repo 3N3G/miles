@@ -1,0 +1,22 @@
+{
+  "at_utc": "2026-12-01T17:08:28.927523+00:00",
+  "job_id": "580308",
+  "state": "PENDING",
+  "reason": "Priority",
+  "squeue_start_output": "             JOBID PARTITION     NAME     USER ST          START_TIME  NODES SCHEDNODES           NODELIST(REASON)\n            580308   mi3508x tcs-cap2    geney PD 2026-12-02T08:26:00      1 k007-003             (Priority)\n",
+  "scheduler_timezone": "America/Chicago",
+  "tentative_start_utc": "2026-12-02T14:26:00+00:00",
+  "tentative_start_eastern": "2026-12-02T09:26:00-05:00",
+  "estimate_is_not_a_reservation": true,
+  "training_gpu_time_seconds": 0,
+  "judge_spent_reserved_usd": 11.526511300000001,
+  "budget_sha256": "9585f4b361f69e7b3bc8b772c1f953499ffa6818b826bbb81002c3a09e8a1d21",
+  "scorer_health": {
+    "ready": true,
+    "protocol_version": 3,
+    "question_key": "3c6a5a7320e4c68929c7fe4e17516305aadc7697a09a06ef7aaa1dab8607c9d4",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "high"
+  },
+  "supervisor_service": "MainPID=2652871\nNRestarts=0\nActiveState=active\n"
+}
