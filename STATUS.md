@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted supervised cap-penalty RL as AMD job 580308. Jobs: hpcfund/580308 SUBMITTED; hpcfund/574147 COMPLETED
-  Next: Attach scorer, reward tunnel and guards, then monitor through terminal state and verified artifacts.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): RL job 580308 is PENDING Jobs: hpcfund/580308 PENDING; hpcfund/574147 COMPLETED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 

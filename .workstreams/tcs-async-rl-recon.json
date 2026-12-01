@@ -1117,7 +1117,7 @@
     {
       "id": "580308",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "PENDING"
     },
     {
       "id": "574147",
@@ -8486,15 +8486,22 @@
       "actor": "codex",
       "summary": "Submitted supervised cap-penalty RL as AMD job 580308.",
       "revision": 899
+    },
+    {
+      "id": "6faaecb4-13b8-496c-8e66-6bf4f4f62fe7",
+      "at": "2026-12-01T00:40:14.954577Z",
+      "actor": "codex",
+      "summary": "RL job 580308 is PENDING",
+      "revision": 900
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Submitted supervised cap-penalty RL as AMD job 580308.",
-  "nextAction": "Attach scorer, reward tunnel and guards, then monitor through terminal state and verified artifacts.",
+  "summary": "RL job 580308 is PENDING",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 899,
-  "updatedAt": "2026-12-01T00:38:46.058747Z"
+  "revision": 900,
+  "updatedAt": "2026-12-01T00:40:14.954577Z"
 }
