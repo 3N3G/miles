@@ -8587,15 +8587,22 @@
       "actor": "codex",
       "summary": "Box source136 backup verified125/125 files and65.08GB; GPU580308 is PENDING with supervision attached.",
       "revision": 912
+    },
+    {
+      "id": "da7e5c54-106a-4fa1-ae68-682604b8cd31",
+      "at": "2026-12-01T07:19:01.685427Z",
+      "actor": "codex",
+      "summary": "Align the workstream title and endpoint with the active approved cap-penalty continuation; Box callback and full backup are verified.",
+      "revision": 913
     }
   ],
   "projectId": "understanding",
-  "title": "Explore CISPO and GRPO on exact-reward toy tasks",
-  "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
+  "title": "Run and supervise the TCS cap-penalty continuation",
+  "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "Box source136 backup verified125/125 files and65.08GB; GPU580308 is PENDING with supervision attached.",
-  "nextAction": "Validate the first real cap-weighted optimizer update once GPU580308 starts. Continue foreground supervision through terminal artifacts, checkpoint and W&B verification.",
+  "summary": "Box login and the 125-file, 65.08 GB source136 backup are verified. AMD job580308 remains PENDING for priority as of 2026-12-01 07:18 UTC. Scorer, guard and foreground supervisor are healthy.",
+  "nextAction": "Validate the first real cap-weighted optimizer update when job580308 starts. Continue foreground supervision through terminal artifacts, checkpoint, HF archive and W&B verification.",
   "owner": "Codex",
-  "revision": 912,
-  "updatedAt": "2026-12-01T05:13:00.515343Z"
+  "revision": 913,
+  "updatedAt": "2026-12-01T07:19:01.685427Z"
 }
