@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): CPU580685 validates and removes only the explicitly approved old checkpoint24; GPU580308 stays supervised. Jobs: hpcfund/580685 SUBMITTED; hpcfund/580617 FAILED
-  Next: Verify the eviction receipt and protected checkpoints. Finish Box authentication setup while monitoring queued GPU580308.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Old checkpoint24 alone removed with51 protected files verified; Box authentication and full streamed fixture readback pass. Jobs: hpcfund/580685 COMPLETED; hpcfund/580617 FAILED
+  Next: Start a full Box backup of source136 while keeping it on AMD. Continue foreground supervision of queued GPU580308.
 
 ## Next / blocked
 

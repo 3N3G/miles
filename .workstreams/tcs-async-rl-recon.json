@@ -1117,7 +1117,7 @@
     {
       "id": "580685",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "COMPLETED"
     },
     {
       "id": "580617",
@@ -8559,15 +8559,22 @@
       "actor": "codex",
       "summary": "CPU580685 validates and removes only the explicitly approved old checkpoint24; GPU580308 stays supervised.",
       "revision": 908
+    },
+    {
+      "id": "b8200746-4dad-478c-99c2-d7077ad313b8",
+      "at": "2026-12-01T03:58:51.900567Z",
+      "actor": "codex",
+      "summary": "Old checkpoint24 alone removed with51 protected files verified; Box authentication and full streamed fixture readback pass.",
+      "revision": 909
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "CPU580685 validates and removes only the explicitly approved old checkpoint24; GPU580308 stays supervised.",
-  "nextAction": "Verify the eviction receipt and protected checkpoints. Finish Box authentication setup while monitoring queued GPU580308.",
+  "summary": "Old checkpoint24 alone removed with51 protected files verified; Box authentication and full streamed fixture readback pass.",
+  "nextAction": "Start a full Box backup of source136 while keeping it on AMD. Continue foreground supervision of queued GPU580308.",
   "owner": "Codex",
-  "revision": 908,
-  "updatedAt": "2026-12-01T03:44:04.612152Z"
+  "revision": 909,
+  "updatedAt": "2026-12-01T03:58:51.900567Z"
 }
