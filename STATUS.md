@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Preparing the requested cap-penalty training run on AMD. Checking checkpoint state, resources, judge budget, monitoring and archival. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
-  Next: Freeze a fresh run plan and configuration with the approved objective and unchanged optimizer, validate readiness, then submit and supervise the authorized run.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Submitted supervised cap-penalty RL as AMD job 580308. Jobs: hpcfund/580308 SUBMITTED; hpcfund/574147 COMPLETED
+  Next: Attach scorer, reward tunnel and guards, then monitor through terminal state and verified artifacts.
 
 ## Next / blocked
 

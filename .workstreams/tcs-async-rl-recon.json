@@ -1115,6 +1115,11 @@
   ],
   "jobs": [
     {
+      "id": "580308",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "574147",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -8474,15 +8479,22 @@
       "actor": "codex",
       "summary": "Prepare and supervise the user-requested TCS cap-penalty training run",
       "revision": 898
+    },
+    {
+      "id": "eb0ae7d3-81af-4b75-af76-a94ff8ee096a",
+      "at": "2026-12-01T00:38:46.058747Z",
+      "actor": "codex",
+      "summary": "Submitted supervised cap-penalty RL as AMD job 580308.",
+      "revision": 899
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Preparing the requested cap-penalty training run on AMD. Checking checkpoint state, resources, judge budget, monitoring and archival.",
-  "nextAction": "Freeze a fresh run plan and configuration with the approved objective and unchanged optimizer, validate readiness, then submit and supervise the authorized run.",
+  "summary": "Submitted supervised cap-penalty RL as AMD job 580308.",
+  "nextAction": "Attach scorer, reward tunnel and guards, then monitor through terminal state and verified artifacts.",
   "owner": "Codex",
-  "revision": 898,
-  "updatedAt": "2026-12-01T00:07:25.603275Z"
+  "revision": 899,
+  "updatedAt": "2026-12-01T00:38:46.058747Z"
 }
