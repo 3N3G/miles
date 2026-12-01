@@ -270,6 +270,16 @@ class CheckpointPolicyTests(unittest.TestCase):
                     external or periodic,
                 )
 
+    def test_explicit_inference_only_run_reserves_workspace_without_training_checkpoints(self):
+        run = Path("/work/runs/evaluation")
+        config, _ = self.config(run)
+        config.update(evaluation_only=True, scope={"optimizer_updates": 0})
+        self.assertEqual(storage_required(config, run, 1000), 2000 + 20 * 2**30)
+        for updates in (None, False, 1):
+            config["scope"]["optimizer_updates"] = updates
+            with self.subTest(updates=updates), self.assertRaises(ValueError):
+                storage_required(config, run, 1000)
+
     def test_checkpoint_peak_follows_verified_save_policy_and_positive_native_interval(self):
         run = Path("/work/runs/continuation")
         config, training = self.config(run)

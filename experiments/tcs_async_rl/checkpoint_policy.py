@@ -24,7 +24,13 @@ def single_checkpoint(config, run_dir):
 
 
 def storage_required(config, run_dir, parameters):
-    copies = 1 if single_checkpoint(config, run_dir) else 2
+    if config.get("evaluation_only"):
+        updates = config.get("scope", {}).get("optimizer_updates")
+        if type(updates) is not int or updates != 0:
+            raise ValueError("Evaluation-only storage requires explicitly zero optimizer updates")
+        copies = 0
+    else:
+        copies = 1 if single_checkpoint(config, run_dir) else 2
     # Each model+master+Adam checkpoint costs about 14 bytes per parameter.
     # Preserve the existing conversion allowance and 20-GiB workspace margin.
     return (14 * copies + 2) * parameters + 20 * GIB
