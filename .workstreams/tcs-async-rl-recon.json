@@ -8467,15 +8467,22 @@
       "actor": "codex",
       "summary": "Finished opt-in cap implementation, CPU validation, verified artifact upload and AMD deployment",
       "revision": 897
+    },
+    {
+      "id": "a101e909-fcad-49ab-9314-483a8f32c4eb",
+      "at": "2026-12-01T00:07:25.603275Z",
+      "actor": "codex",
+      "summary": "Prepare and supervise the user-requested TCS cap-penalty training run",
+      "revision": 898
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
-  "state": "finished",
-  "summary": "Bounded cap contribution implemented and copied to AMD. All 78 CPU tests pass; 3584-answer replay verified. All 9 evidence files are archived and verified.",
-  "nextAction": "Use the two-hook overlay in a fresh approved GPU run plan. Keep learning rate 1e-6 and batch 128 unchanged for the first test. No GPU job submitted.",
+  "state": "running",
+  "summary": "Preparing the requested cap-penalty training run on AMD. Checking checkpoint state, resources, judge budget, monitoring and archival.",
+  "nextAction": "Freeze a fresh run plan and configuration with the approved objective and unchanged optimizer, validate readiness, then submit and supervise the authorized run.",
   "owner": "Codex",
-  "revision": 897,
-  "updatedAt": "2026-11-30T23:57:34.583008Z"
+  "revision": 898,
+  "updatedAt": "2026-12-01T00:07:25.603275Z"
 }

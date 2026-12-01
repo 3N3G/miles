@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Preparing the requested cap-penalty training run on AMD. Checking checkpoint state, resources, judge budget, monitoring and archival. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
+  Next: Freeze a fresh run plan and configuration with the approved objective and unchanged optimizer, validate readiness, then submit and supervise the authorized run.
 
 ## Next / blocked
 
@@ -16,6 +17,5 @@
 
 ## Finished
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Bounded cap contribution implemented and copied to AMD. All 78 CPU tests pass; 3584-answer replay verified. All 9 evidence files are archived and verified. Jobs: hpcfund/574147 COMPLETED; hpcfund/574249 COMPLETED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- 1 more records in `.workstreams/`.
+- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.
