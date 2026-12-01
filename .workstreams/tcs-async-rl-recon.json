@@ -8580,15 +8580,22 @@
       "actor": "codex",
       "summary": "GPU580308 still waits for priority; all125 files/65.08GB copied to Box and complete readback is running.",
       "revision": 911
+    },
+    {
+      "id": "8af21d99-6a14-40f0-af12-8da77a39d615",
+      "at": "2026-12-01T05:13:00.515343Z",
+      "actor": "codex",
+      "summary": "Box source136 backup verified125/125 files and65.08GB; GPU580308 is PENDING with supervision attached.",
+      "revision": 912
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "GPU580308 still waits for priority; all125 files/65.08GB copied to Box and complete readback is running.",
-  "nextAction": "Finish the full Box comparison and archive its receipt. Keep foreground GPU580308 supervision through scheduler termination, checkpoint and W&B verification.",
+  "summary": "Box source136 backup verified125/125 files and65.08GB; GPU580308 is PENDING with supervision attached.",
+  "nextAction": "Validate the first real cap-weighted optimizer update once GPU580308 starts. Continue foreground supervision through terminal artifacts, checkpoint and W&B verification.",
   "owner": "Codex",
-  "revision": 911,
-  "updatedAt": "2026-12-01T04:50:39.280189Z"
+  "revision": 912,
+  "updatedAt": "2026-12-01T05:13:00.515343Z"
 }

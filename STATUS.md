@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): GPU580308 still waits for priority; all125 files/65.08GB copied to Box and complete readback is running. Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
-  Next: Finish the full Box comparison and archive its receipt. Keep foreground GPU580308 supervision through scheduler termination, checkpoint and W&B verification.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Box source136 backup verified125/125 files and65.08GB; GPU580308 is PENDING with supervision attached. Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
+  Next: Validate the first real cap-weighted optimizer update once GPU580308 starts. Continue foreground supervision through terminal artifacts, checkpoint and W&B verification.
 
 ## Next / blocked
 
