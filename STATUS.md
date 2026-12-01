@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): AMD job580308 remains PENDING for priority at 2026-12-01 12:12 UTC, with no estimated start and zero GPU time used. Scorer, guard and foreground supervisor are healthy. Judge spending remains $11.5265 Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
-  Next: Keep watching the existing allocation. Validate its first cap-weighted optimizer update when it starts, then supervise through terminal checkpoint, HF archive and W&B verification.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): RL job 580308 is PENDING Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 
