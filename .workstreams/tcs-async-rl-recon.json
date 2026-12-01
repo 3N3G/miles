@@ -1115,6 +1115,11 @@
   ],
   "jobs": [
     {
+      "id": "580308",
+      "cluster": "hpcfund",
+      "status": "PENDING"
+    },
+    {
       "id": "580685",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -1123,11 +1128,6 @@
       "id": "580617",
       "cluster": "hpcfund",
       "status": "FAILED"
-    },
-    {
-      "id": "580308",
-      "cluster": "hpcfund",
-      "status": "PENDING"
     },
     {
       "id": "574147",
@@ -8573,15 +8573,22 @@
       "actor": "codex",
       "summary": "Box backup streams125 files/65.08GB from source136 without deleting it; GPU580308 remains pending and supervised.",
       "revision": 910
+    },
+    {
+      "id": "e5769698-e3ad-4fc4-99b5-1b922baa638b",
+      "at": "2026-12-01T04:50:39.280189Z",
+      "actor": "codex",
+      "summary": "GPU580308 still waits for priority; all125 files/65.08GB copied to Box and complete readback is running.",
+      "revision": 911
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Box backup streams125 files/65.08GB from source136 without deleting it; GPU580308 remains pending and supervised.",
-  "nextAction": "Verify the complete Box readback and retain source136 on AMD. Keep foreground supervision of GPU580308 through its terminal artifacts.",
+  "summary": "GPU580308 still waits for priority; all125 files/65.08GB copied to Box and complete readback is running.",
+  "nextAction": "Finish the full Box comparison and archive its receipt. Keep foreground GPU580308 supervision through scheduler termination, checkpoint and W&B verification.",
   "owner": "Codex",
-  "revision": 910,
-  "updatedAt": "2026-12-01T04:00:39.399701Z"
+  "revision": 911,
+  "updatedAt": "2026-12-01T04:50:39.280189Z"
 }

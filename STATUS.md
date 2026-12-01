@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Box backup streams125 files/65.08GB from source136 without deleting it; GPU580308 remains pending and supervised. Jobs: hpcfund/580685 COMPLETED; hpcfund/580617 FAILED
-  Next: Verify the complete Box readback and retain source136 on AMD. Keep foreground supervision of GPU580308 through its terminal artifacts.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): GPU580308 still waits for priority; all125 files/65.08GB copied to Box and complete readback is running. Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
+  Next: Finish the full Box comparison and archive its receipt. Keep foreground GPU580308 supervision through scheduler termination, checkpoint and W&B verification.
 
 ## Next / blocked
 
