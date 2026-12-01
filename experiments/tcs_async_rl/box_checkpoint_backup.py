@@ -74,7 +74,7 @@ def backup(cli):
     ):
         print(json.dumps({"phase": stage, "files": len(before), "bytes": size, "destination": destination}), flush=True)
         with (cli.output / f"{stage}.log").open("w") as log:
-            subprocess.run(["rclone", *arguments, "--files-from-raw", str(files), "--stats", "30s", "--stats-one-line", "--log-level", "NOTICE", *OPTIONS], stdout=log, stderr=subprocess.STDOUT, check=True)
+            subprocess.run(["rclone", *arguments, "--files-from-raw", str(files), "--stats", "30s", "--stats-one-line", "--stats-log-level", "NOTICE", "--log-level", "NOTICE", *OPTIONS], stdout=log, stderr=subprocess.STDOUT, check=True)
     validate_readback((cli.output / "readback-files.txt").read_text(), before)
     if inventory(source) != before:
         raise RuntimeError("Source checkpoint changed during backup")

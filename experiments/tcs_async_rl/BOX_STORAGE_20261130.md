@@ -3,6 +3,9 @@
 The user selected Box after the private Hugging Face quota rejected the old checkpoint backup.
 This is storage setup, separate from the cap-penalty training run.
 
+Box is connected. The first full checkpoint backup passed all125 file comparisons on December1.
+The verified folder is [available in Box](https://app.box.com/folder/442806690204).
+
 ## VM installation
 
 - Executable: `/home/ubuntu/.local/bin/rclone`, version `v1.76.0`, Linux ARM64.
@@ -74,3 +77,20 @@ Copy and readback consume that inventory. All three fixture attempt directories 
 
 `box_checkpoint_backup.py` implements the streamed copy, full readback, exact file-count check and source-stability check.
 It never deletes a source checkpoint. Its first full target is the existing iteration136 source, which stays on AMD for training.
+
+## First full checkpoint backup
+
+The iteration136 tree contains125 files and65,078,410,396 bytes, including optimizer and rollout state.
+All125 source/destination comparisons passed with zero differences. The source inventory stayed unchanged.
+The operation finished at2026-12-01 05:04:23 UTC and its process exited0.
+The AMD source remains present for the queued training job.
+
+The uploaded proof receipt was downloaded separately and matched SHA256
+`96d1b270b20638875cc429833e042df324ec9ed536399d50eedcbef8b6ce76a2` across56,399 bytes.
+All nine metadata artifacts, totaling141,506 bytes, passed [immutable HF verification](https://huggingface.co/datasets/3N3G/internalization-runs/tree/1e2299580b1fa2a7250d5659d669ad91a28633e5/miles/box-checkpoint136-backup-20261130-v1).
+The checkpoint bytes are in Box. This HF prefix contains verification evidence only.
+
+The run used archiver commit `0c17d9139257e73c250569363f594aa5849091e5` and Rclone1.76.0.
+Future transfers now set the statistics log level to NOTICE explicitly.
+The completed run's default INFO statistics were suppressed by its NOTICE log threshold, so its foreground observer tracked process I/O instead.
+This logging correction does not change archive contents or the completed run's source.

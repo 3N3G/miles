@@ -1,0 +1,28 @@
+{
+  "source": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-medium-236-v2/checkpoints",
+  "destination": "cmu-box:miles-checkpoints/easy-medium-236-v2/checkpoints",
+  "bytes": 65078410396,
+  "source_commit": "0c17d9139257e73c250569363f594aa5849091e5",
+  "rclone_version": "rclone v1.76.0",
+  "at_utc": "2026-12-01T05:04:23.813677+00:00",
+  "verified_files": 125,
+  "verified_bytes": 65078410396,
+  "method": "Successful rclone check --download of every pinned source file; source inventory unchanged",
+  "readback_verified": true,
+  "local_checkpoint_deleted": false,
+  "box_folder_url": "https://app.box.com/folder/442806690204",
+  "proof_receipt_readback": {
+    "verified": true,
+    "sha256": "96d1b270b20638875cc429833e042df324ec9ed536399d50eedcbef8b6ce76a2",
+    "bytes": 56399,
+    "remote": "cmu-box:miles-checkpoints/easy-medium-236-v2/checkpoints/_backup/backup-receipt.json"
+  },
+  "metadata_archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/1e2299580b1fa2a7250d5659d669ad91a28633e5",
+    "verified_files": 9,
+    "verified_bytes": 141506,
+    "verified": true
+  },
+  "matched_file_comparisons": 125,
+  "process_exit_code": 0
+}
