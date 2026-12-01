@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Job580308 remains PENDING with healthy monitoring. Shared AMD space is 96.7GB against a90.7GB reserve. One optional obsolete-checkpoint deletion is recorded for user decision; no checkpoints removed. Jobs: hpcfund/580308 PENDING; hpcfund/574147 COMPLETED
-  Next: Continue foreground monitoring of580308. Preserve every checkpoint unless the user approves the specific optional deletion in QUESTIONS.md.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Job580308 remains PENDING and supervised. Preparing a CPU-only private backup of old iteration24 before the approved local deletion; all other checkpoints stay local. Jobs: hpcfund/580308 PENDING; hpcfund/574147 COMPLETED
+  Next: Upload and verify the old checkpoint tree, remove only its authorized iteration24 directory, and continue foreground monitoring of580308.
 
 ## Next / blocked
 

@@ -8507,15 +8507,22 @@
       "actor": "codex",
       "summary": "Recorded a concrete optional storage decision as shared AMD free space falls; job580308 remains pending and supervised.",
       "revision": 902
+    },
+    {
+      "id": "898abafa-da0f-4902-815b-54beea8659d3",
+      "at": "2026-12-01T03:24:50.798980Z",
+      "actor": "codex",
+      "summary": "User approved backing up iteration24 to private Hugging Face and removing only that local checkpoint after verification.",
+      "revision": 903
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Job580308 remains PENDING with healthy monitoring. Shared AMD space is 96.7GB against a90.7GB reserve. One optional obsolete-checkpoint deletion is recorded for user decision; no checkpoints removed.",
-  "nextAction": "Continue foreground monitoring of580308. Preserve every checkpoint unless the user approves the specific optional deletion in QUESTIONS.md.",
+  "summary": "Job580308 remains PENDING and supervised. Preparing a CPU-only private backup of old iteration24 before the approved local deletion; all other checkpoints stay local.",
+  "nextAction": "Upload and verify the old checkpoint tree, remove only its authorized iteration24 directory, and continue foreground monitoring of580308.",
   "owner": "Codex",
-  "revision": 902,
-  "updatedAt": "2026-12-01T03:14:39.545802Z"
+  "revision": 903,
+  "updatedAt": "2026-12-01T03:24:50.798980Z"
 }
