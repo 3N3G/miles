@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Old checkpoint24 alone removed with51 protected files verified; Box authentication and full streamed fixture readback pass. Jobs: hpcfund/580685 COMPLETED; hpcfund/580617 FAILED
-  Next: Start a full Box backup of source136 while keeping it on AMD. Continue foreground supervision of queued GPU580308.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Box backup streams125 files/65.08GB from source136 without deleting it; GPU580308 remains pending and supervised. Jobs: hpcfund/580685 COMPLETED; hpcfund/580617 FAILED
+  Next: Verify the complete Box readback and retain source136 on AMD. Keep foreground supervision of GPU580308 through its terminal artifacts.
 
 ## Next / blocked
 

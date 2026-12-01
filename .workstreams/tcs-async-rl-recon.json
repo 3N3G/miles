@@ -8566,15 +8566,22 @@
       "actor": "codex",
       "summary": "Old checkpoint24 alone removed with51 protected files verified; Box authentication and full streamed fixture readback pass.",
       "revision": 909
+    },
+    {
+      "id": "c3710958-1f11-4f77-9dfe-379a7765d8d7",
+      "at": "2026-12-01T04:00:39.399701Z",
+      "actor": "codex",
+      "summary": "Box backup streams125 files/65.08GB from source136 without deleting it; GPU580308 remains pending and supervised.",
+      "revision": 910
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Old checkpoint24 alone removed with51 protected files verified; Box authentication and full streamed fixture readback pass.",
-  "nextAction": "Start a full Box backup of source136 while keeping it on AMD. Continue foreground supervision of queued GPU580308.",
+  "summary": "Box backup streams125 files/65.08GB from source136 without deleting it; GPU580308 remains pending and supervised.",
+  "nextAction": "Verify the complete Box readback and retain source136 on AMD. Keep foreground supervision of GPU580308 through its terminal artifacts.",
   "owner": "Codex",
-  "revision": 909,
-  "updatedAt": "2026-12-01T03:58:51.900567Z"
+  "revision": 910,
+  "updatedAt": "2026-12-01T04:00:39.399701Z"
 }
