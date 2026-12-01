@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Box login and the 125-file, 65.08 GB source136 backup are verified. AMD job580308 remains PENDING for priority as of 2026-12-01 07:18 UTC. Scorer, guard and foreground supervisor are healthy. Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
-  Next: Validate the first real cap-weighted optimizer update when job580308 starts. Continue foreground supervision through terminal artifacts, checkpoint, HF archive and W&B verification
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): AMD job580308 remains PENDING for priority at 2026-12-01 12:12 UTC, with no estimated start and zero GPU time used. Scorer, guard and foreground supervisor are healthy. Judge spending remains $11.5265 Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
+  Next: Keep watching the existing allocation. Validate its first cap-weighted optimizer update when it starts, then supervise through terminal checkpoint, HF archive and W&B verification.
 
 ## Next / blocked
 

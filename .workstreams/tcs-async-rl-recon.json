@@ -8594,15 +8594,22 @@
       "actor": "codex",
       "summary": "Align the workstream title and endpoint with the active approved cap-penalty continuation; Box callback and full backup are verified.",
       "revision": 913
+    },
+    {
+      "id": "58faee1c-524a-4ee6-8ba4-1c65fb4e6f4f",
+      "at": "2026-12-01T12:12:22.436779Z",
+      "actor": "codex",
+      "summary": "Foreground queue supervision remains healthy after 11.6 hours pending; no training GPU time or new judge spending.",
+      "revision": 914
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "Box login and the 125-file, 65.08 GB source136 backup are verified. AMD job580308 remains PENDING for priority as of 2026-12-01 07:18 UTC. Scorer, guard and foreground supervisor are healthy.",
-  "nextAction": "Validate the first real cap-weighted optimizer update when job580308 starts. Continue foreground supervision through terminal artifacts, checkpoint, HF archive and W&B verification.",
+  "summary": "AMD job580308 remains PENDING for priority at 2026-12-01 12:12 UTC, with no estimated start and zero GPU time used. Scorer, guard and foreground supervisor are healthy. Judge spending remains $11.5265/$25. AMD free space is139.1GB versus90.7GB required. Box backup remains verified.",
+  "nextAction": "Keep watching the existing allocation. Validate its first cap-weighted optimizer update when it starts, then supervise through terminal checkpoint, HF archive and W&B verification.",
   "owner": "Codex",
-  "revision": 913,
-  "updatedAt": "2026-12-01T07:19:01.685427Z"
+  "revision": 914,
+  "updatedAt": "2026-12-01T12:12:22.436779Z"
 }
