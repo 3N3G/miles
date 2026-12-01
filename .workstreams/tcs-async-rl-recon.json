@@ -8493,15 +8493,22 @@
       "actor": "codex",
       "summary": "RL job 580308 is PENDING",
       "revision": 900
+    },
+    {
+      "id": "aeecffa1-65f2-4399-870a-805b41705786",
+      "at": "2026-12-01T00:55:43.176972Z",
+      "actor": "codex",
+      "summary": "Verified cap-run controls, scratch recovery and all 28 preflight archive files; supervision remains attached.",
+      "revision": 901
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "RL job 580308 is PENDING",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "Verified cap-run controls, scratch recovery and all 28 preflight archive files; supervision remains attached.",
+  "nextAction": "Watch AMD job580308 for allocation, validate its first real cap-weighted update, and monitor through terminal artifacts.",
   "owner": "Codex",
-  "revision": 900,
-  "updatedAt": "2026-12-01T00:40:14.954577Z"
+  "revision": 901,
+  "updatedAt": "2026-12-01T00:55:43.176972Z"
 }

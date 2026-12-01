@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): RL job 580308 is PENDING Jobs: hpcfund/580308 PENDING; hpcfund/574147 COMPLETED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Verified cap-run controls, scratch recovery and all 28 preflight archive files; supervision remains attached. Jobs: hpcfund/580308 PENDING; hpcfund/574147 COMPLETED
+  Next: Watch AMD job580308 for allocation, validate its first real cap-weighted update, and monitor through terminal artifacts.
 
 ## Next / blocked
 
