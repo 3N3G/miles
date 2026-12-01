@@ -1,0 +1,29 @@
+{
+  "run": "cap-penalty-236-v1",
+  "preflight_hf": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/260da4bb4829e29385e85e6f8dac7d5ddcfbd8d0",
+    "verified_files": 28,
+    "verified_bytes": 9966788,
+    "verified": true
+  },
+  "readiness": {
+    "at_utc": "2026-12-01T00:51:19.318275+00:00",
+    "job_id": "580308",
+    "scheduler": {
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "start_cluster_time": "Unknown",
+      "end_cluster_time": "Unknown"
+    },
+    "training_source_commit": "6934aa6ebeedd0eed26cfc525adc4063ffce0ba1",
+    "vm_source_commit": "ec5fd3beb6f87582f8b91946bb24794cdedfe2ff",
+    "fresh_controls_passed": true,
+    "scorer": "gpt-6-luna/high",
+    "new_optimizer_updates": 0,
+    "shared_judge_spent_reserved_usd": 11.526511300000001,
+    "amd_free_bytes_after_cleanup": 105506541568,
+    "checkpoints_untouched": true
+  },
+  "operations": "experiments/tcs_async_rl/OPERATIONS_CAP_PENALTY_236_20261130.md"
+}
