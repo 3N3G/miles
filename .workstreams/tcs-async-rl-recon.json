@@ -8533,15 +8533,22 @@
       "actor": "codex",
       "summary": "CPU backup580617 failed because private Hugging Face storage rejected the60.6GB addition; no checkpoint deleted.",
       "revision": 905
+    },
+    {
+      "id": "14c536b8-1c3a-4245-ba29-7e8a0f8be087",
+      "at": "2026-12-01T03:35:44.313804Z",
+      "actor": "codex",
+      "summary": "Archived all8 failure-evidence files for checkpoint backup580617; GPU580308 remains queued with healthy supervision.",
+      "revision": 906
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "CPU backup580617 failed because private Hugging Face storage rejected the60.6GB addition; no checkpoint deleted.",
-  "nextAction": "Inspect remaining private storage and lossless backup options. Keep GPU580308 and its services supervised while queued.",
+  "summary": "Archived all8 failure-evidence files for checkpoint backup580617; GPU580308 remains queued with healthy supervision.",
+  "nextAction": "Continue GPU580308 supervision. Preserve checkpoint24 pending the user decision about private storage or deletion without backup.",
   "owner": "Codex",
-  "revision": 905,
-  "updatedAt": "2026-12-01T03:31:21.040532Z"
+  "revision": 906,
+  "updatedAt": "2026-12-01T03:35:44.313804Z"
 }

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): CPU backup580617 failed because private Hugging Face storage rejected the60.6GB addition; no checkpoint deleted. Jobs: hpcfund/580617 FAILED; hpcfund/580308 PENDING
-  Next: Inspect remaining private storage and lossless backup options. Keep GPU580308 and its services supervised while queued.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Archived all8 failure-evidence files for checkpoint backup580617; GPU580308 remains queued with healthy supervision. Jobs: hpcfund/580617 FAILED; hpcfund/580308 PENDING
+  Next: Continue GPU580308 supervision. Preserve checkpoint24 pending the user decision about private storage or deletion without backup.
 
 ## Next / blocked
 
