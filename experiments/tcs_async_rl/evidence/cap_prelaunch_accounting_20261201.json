@@ -1,0 +1,84 @@
+{
+  "recorded_at_utc": "2026-12-01T06:14:43.263280+00:00",
+  "scope": "Read-only accounting of prior durable training answers. No new sampling, judge calls, model training or protocol change.",
+  "sources": [
+    {
+      "run": "easy-medium-236-v1",
+      "durable_rollout_range": [
+        109,
+        124
+      ],
+      "cache_sha256": "97dc764fbd19a2eb01b7dd517b18b0fd88d5e34b0bc71c6eb088346f74c3494e"
+    },
+    {
+      "run": "easy-medium-236-v2",
+      "durable_rollout_range": [
+        125,
+        136
+      ],
+      "cache_sha256": "20d8346103ac9242343c1a8b59660f2cc5605b5d959ac7bf7eeec2bbf6d7e9ba"
+    }
+  ],
+  "durable_batches": 28,
+  "answers": 3584,
+  "full_score_answers": 741,
+  "zero_score_answers": 1464,
+  "response_tokens": 250598348,
+  "full_score_fitting_token_counts": {
+    "8192": 0,
+    "16384": 1,
+    "32768": 171,
+    "65536": 596,
+    "90000": 741
+  },
+  "full_score_over_32768": 570,
+  "zero_score_response_tokens": 123410958,
+  "zero_score_response_token_fraction": 0.49246516980231647,
+  "zero_score_and_over_32768_answers": 1452,
+  "zero_score_and_over_32768_token_fraction": 0.49118198895708604,
+  "method": "Zip the same-question score and response-length arrays from each accepted durable batch. Count score==7 and score==0, then sum response tokens in each subset. Exclude non-durable source-v1 updates125\u2013127.",
+  "limitations": [
+    "Seven points is a supplied-rubric Luna judge score, not independently established proof correctness.",
+    "These are previously produced trajectories. This does not measure performance under a shorter output cap.",
+    "Unconsumed generated answers and failed-job-only updates are excluded."
+  ],
+  "native_argument_comparison": {
+    "easy-medium-236-v2": {
+      "enable_mtp_training": true,
+      "mtp_num_layers": 1,
+      "mtp_loss_scaling_factor": 0.2,
+      "mtp_detach_heads": true,
+      "tensor_model_parallel_size": 2,
+      "calculate_per_token_loss": false,
+      "global_batch_size": 128,
+      "n_samples_per_prompt": 32,
+      "rollout_max_response_len": 90000
+    },
+    "gsm8k-cispo-v2": {
+      "enable_mtp_training": false,
+      "mtp_num_layers": null,
+      "mtp_loss_scaling_factor": 0.2,
+      "mtp_detach_heads": true,
+      "tensor_model_parallel_size": 1,
+      "calculate_per_token_loss": false,
+      "global_batch_size": 128,
+      "n_samples_per_prompt": 32,
+      "rollout_max_response_len": 1024
+    },
+    "gsm8k-reference-v4": {
+      "enable_mtp_training": false,
+      "mtp_num_layers": null,
+      "mtp_loss_scaling_factor": 0.2,
+      "mtp_detach_heads": true,
+      "tensor_model_parallel_size": 1,
+      "calculate_per_token_loss": false,
+      "global_batch_size": 256,
+      "n_samples_per_prompt": 8,
+      "rollout_max_response_len": 1024
+    }
+  },
+  "mtp_gradient_scope": "The validated TCS flag mtp_detach_heads=true is documented to detach embedding, output and main hidden states. MTP loss magnitude alone does not establish policy-gradient interference.",
+  "parent_stop_to_terminal_seconds": 791,
+  "current_save_margin_seconds": 2700,
+  "current_configuration_changed": false
+}
