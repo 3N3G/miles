@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): Job580308 remains PENDING and supervised. Preparing a CPU-only private backup of old iteration24 before the approved local deletion; all other checkpoints stay local. Jobs: hpcfund/580308 PENDING; hpcfund/574147 COMPLETED
-  Next: Upload and verify the old checkpoint tree, remove only its authorized iteration24 directory, and continue foreground monitoring of580308.
+- [Explore CISPO and GRPO on exact-reward toy tasks](.workstreams/tcs-async-rl-recon.json): CPU job580617 backs up old iteration24 before approved eviction; GPU job580308 remains supervised in queue. Jobs: hpcfund/580617 SUBMITTED; hpcfund/580308 PENDING
+  Next: Verify immutable backup hashes before removing only iteration24. Continue foreground supervision of GPU job580308.
 
 ## Next / blocked
 

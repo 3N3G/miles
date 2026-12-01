@@ -1115,6 +1115,11 @@
   ],
   "jobs": [
     {
+      "id": "580617",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "580308",
       "cluster": "hpcfund",
       "status": "PENDING"
@@ -8514,15 +8519,22 @@
       "actor": "codex",
       "summary": "User approved backing up iteration24 to private Hugging Face and removing only that local checkpoint after verification.",
       "revision": 903
+    },
+    {
+      "id": "db556701-3fb2-4736-a0a8-376e4b56b74c",
+      "at": "2026-12-01T03:25:55.004706Z",
+      "actor": "codex",
+      "summary": "CPU job580617 backs up old iteration24 before approved eviction; GPU job580308 remains supervised in queue.",
+      "revision": 904
     }
   ],
   "projectId": "understanding",
   "title": "Explore CISPO and GRPO on exact-reward toy tasks",
   "endpoint": "Complete fixed-checkpoint Countdown comparisons using repeated sampled rollouts and error bars, preserve old results, and verify every job and archive.",
   "state": "running",
-  "summary": "Job580308 remains PENDING and supervised. Preparing a CPU-only private backup of old iteration24 before the approved local deletion; all other checkpoints stay local.",
-  "nextAction": "Upload and verify the old checkpoint tree, remove only its authorized iteration24 directory, and continue foreground monitoring of580308.",
+  "summary": "CPU job580617 backs up old iteration24 before approved eviction; GPU job580308 remains supervised in queue.",
+  "nextAction": "Verify immutable backup hashes before removing only iteration24. Continue foreground supervision of GPU job580308.",
   "owner": "Codex",
-  "revision": 903,
-  "updatedAt": "2026-12-01T03:24:50.798980Z"
+  "revision": 904,
+  "updatedAt": "2026-12-01T03:25:55.004706Z"
 }
