@@ -1131,6 +1131,10 @@
     {
       "path": "experiments/tcs_async_rl/CAP_INFERENCE_REPAIR_20261202.md",
       "label": "Observed reward-request failure, lost durability and authorized remaining-budget repair"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/cap_inference_repair_preflight_20261202.json",
+      "label": "Validated remaining-budget configuration and exact native argument comparison"
     }
   ],
   "jobs": [
@@ -8808,15 +8812,22 @@
       "actor": "codex",
       "summary": "Diagnosed fatal provider400/reward502; record exact repair and remaining26305 node-seconds before a diagnostic call or replacement.",
       "revision": 940
+    },
+    {
+      "id": "f68d650d-9c27-4337-b790-dfa63141ed5b",
+      "at": "2026-12-02T14:07:35.897986Z",
+      "actor": "codex",
+      "summary": "Validated50 CPU tests and an unchanged scientific recipe for the7h18m replacement; wait for parent closure before ledger transfer and API check.",
+      "revision": 941
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "GPU580308 failed after14 finite updates because one provider HTTP400 became reward502 and killed the rollout worker. No new checkpoint exists. Repair request handling and restart136 within the remaining7h18m bound.",
+  "summary": "Reward400 recovery and opt-in completed-actor saving pass50 CPU tests. The replacement preserves all scientific arguments and requests at most7h18m. Failed-run archival and the exact-payload API check remain pending.",
   "nextAction": "Finalize the failed run, validate bounded reward retries and failure-time saving, then submit the remaining-budget replacement.",
   "owner": "Codex",
-  "revision": 940,
-  "updatedAt": "2026-12-02T13:50:47.754617Z"
+  "revision": 941,
+  "updatedAt": "2026-12-02T14:07:35.897986Z"
 }
