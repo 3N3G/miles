@@ -99,7 +99,8 @@ This logging correction does not change archive contents or the completed run's 
 
 The inactive iteration124 tree passed all45 file comparisons on December2.
 It contains61,959,830,670 bytes, including optimizer and rollout state.
-The source inventory stayed unchanged. The backup service exited0 at06:52:40 UTC.
+The source inventory stayed unchanged. The backup receipt was written at06:52:40 UTC.
+The completed backup service reported exit0.
 Both iteration124 and the active iteration136 source remain on AMD.
 No further local checkpoint was deleted.
 
