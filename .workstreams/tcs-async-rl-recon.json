@@ -8917,15 +8917,22 @@
       "actor": "codex",
       "summary": "Checked fallback capacity: bothMI300 nodes busy, oneMI250 idle but no qualified long-context restore layout; unchanged584201 remains queued and healthy.",
       "revision": 952
+    },
+    {
+      "id": "43294b49-999a-4e78-ab17-942a888f1be6",
+      "at": "2026-12-02T23:25:11.500867Z",
+      "actor": "codex",
+      "summary": "Start user-requested stitched TCS training history from update1, preserving failed branches and marking protocol boundaries; GPU supervision continues.",
+      "revision": 953
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "GPU584201 stays PENDING with no start estimate or new updates. BothMI300 nodes are occupied. OneMI250 is idle but lacks a qualified long-context layout. Helpers remain healthy.",
-  "nextAction": "Continue foreground checks on the unchanged MI350 job. Verify restore and first update when allocated, then supervise saving, archives, W&B and the fixed screen.",
+  "summary": "GPU584201 remains queued with healthy helpers. User requested a single W&B history from update1 through the latest saved state. Reconstructing durable checkpoint lineage and grading/data boundaries.",
+  "nextAction": "Publish and verify the complete stitched history without changing original runs. Continue foreground supervision of584201 and the approved final screen.",
   "owner": "Codex",
-  "revision": 952,
-  "updatedAt": "2026-12-02T22:14:55.772155Z"
+  "revision": 953,
+  "updatedAt": "2026-12-02T23:25:11.500867Z"
 }

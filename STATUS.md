@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU584201 stays PENDING with no start estimate or new updates. BothMI300 nodes are occupied. OneMI250 is idle but lacks a qualified long-context layout. Helpers remain healthy. Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
-  Next: Continue foreground checks on the unchanged MI350 job. Verify restore and first update when allocated, then supervise saving, archives, W&B and the fixed screen.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU584201 remains queued with healthy helpers. User requested a single W&B history from update1 through the latest saved state. Reconstructing durable checkpoint lineage and grading/data boundaries. Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
+  Next: Publish and verify the complete stitched history without changing original runs. Continue foreground supervision of584201 and the approved final screen.
 
 ## Next / blocked
 
