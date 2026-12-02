@@ -1,0 +1,79 @@
+{
+  "reviewed_at_utc": "2026-12-02T10:02:40.514951+00:00",
+  "job_id": "580308",
+  "scheduler_state": "RUNNING",
+  "valid_updates": 2,
+  "skipped_updates": 0,
+  "nonfinite_steps": [],
+  "rows": [
+    {
+      "optimizer_step": 137,
+      "rollout/episode_raw_reward": 2.8046875,
+      "rollout/cap_penalty/cap_fraction": 0.078125,
+      "rollout/cap_penalty/quality_within_group_variance": 0.039715202487244895,
+      "rollout/cap_penalty/quality_advantage_std": 0.9842501356425785,
+      "rollout/cap_penalty/combined_advantage_std": 0.9853716919420807,
+      "rollout/constant_reward_group_fraction": 0.0,
+      "train/full_policy_entropy": 0.47868236899375916,
+      "train/sampling_entropy": 0.39592352509498596,
+      "train/kl_loss": 0.010111095383763313,
+      "train/train_rollout_kl": 0.0002878867380786687,
+      "train/ess_ratio": 0.999424397945404,
+      "train/grad_norm": 0.09213376045227051,
+      "train/pg_clipfrac": 0.0,
+      "train/num_microbatches": 88,
+      "rollout/fully_async/max_staleness": 2,
+      "perf/train_time": 921.1871910095215,
+      "perf/train_wait_time": 19.863237857818604
+    },
+    {
+      "optimizer_step": 138,
+      "rollout/episode_raw_reward": 1.78125,
+      "rollout/cap_penalty/cap_fraction": 0.2265625,
+      "rollout/cap_penalty/quality_within_group_variance": 0.02898796237244898,
+      "rollout/cap_penalty/quality_advantage_std": 0.9842484967804409,
+      "rollout/cap_penalty/combined_advantage_std": 0.9881310112037816,
+      "rollout/constant_reward_group_fraction": 0.0,
+      "train/full_policy_entropy": 0.45917266607284546,
+      "train/sampling_entropy": 0.3808174729347229,
+      "train/kl_loss": 0.010229182429611683,
+      "train/train_rollout_kl": 0.0002761079231277108,
+      "train/ess_ratio": 0.9994478821754456,
+      "train/grad_norm": 0.08675190806388855,
+      "train/pg_clipfrac": 0.0,
+      "train/num_microbatches": 116,
+      "rollout/fully_async/max_staleness": 1,
+      "perf/train_time": 1155.2866473197937,
+      "perf/train_wait_time": 718.4148027896881
+    }
+  ],
+  "resource_observation": {
+    "elapsed_seconds": 3643,
+    "spent_reserved_usd": 12.4303376,
+    "free_bytes": 164741734400
+  },
+  "stop_reason": null,
+  "raw_audits": {
+    "restored_batch_answers_read": 4,
+    "fresh_blind_answer": 3791,
+    "fresh_blind_local_score": 3,
+    "fresh_luna_score": 3,
+    "fresh_item_matches": 5,
+    "not_human_accuracy": true,
+    "original_four_case_audit_ambiguities": 1
+  },
+  "diagnostic_findings": [
+    "Both batches contain four varied-reward medium groups. Different questions prevent a learning inference from their mean reward difference.",
+    "All finite policy-health diagnostics pass. Trainer\u2013rollout divergence remains below0.0003; ESS ratio exceeds0.999.",
+    "The second update waits718.4s for samples and trains1155.3s. First restored-batch delivery throughput excludes earlier generation work.",
+    "Current cap contribution stays centered and bounded below0.05. Raw quality grades are unchanged.",
+    "One fresh blinded local rubric assessment matches Luna on all5 items. A graph-density gap, not infrastructure failure, explains its partial credit."
+  ],
+  "next_review": "Inspect further complete updates and the existing update-direction probe at optimizer140. Continue through the approved final checkpoint and matched screen.",
+  "archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/dfc3a2fa24f52c8a117877dd85ace398bf1adec2",
+    "verified_files": 6,
+    "verified_bytes": 44013,
+    "verified": true
+  }
+}

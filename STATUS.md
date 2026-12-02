@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Update137 completed. Cap arithmetic and128 unchanged grades verified. All3 engines publish matching new weights. W&B has1 verified row. One proof-rubric item remains ambiguous. Jobs: hpcfund/580308 RUNNING; hpcfund/583549 FAILED
-  Next: Continue foreground supervision through the12-hour allocation and final save. Review policy health and seeded graded proofs hourly, then perform the approved fixed12-question scree
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): First hour:2 healthy updates through138. W&B verifies both. All8 question groups have varied rewards. A fresh blind local3/7 assessment matches Luna on5 items. Jobs: hpcfund/580308 RUNNING; hpcfund/583549 FAILED
+  Next: Continue foreground supervision and hourly detailed reviews. Inspect the existing update-direction probe at140, then complete final checkpoint/archive/W&B verification and the appr
 
 ## Next / blocked
 
