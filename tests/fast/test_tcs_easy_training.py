@@ -326,6 +326,70 @@ class EasyDataTests(unittest.TestCase):
 
 
 class MultiQuestionTests(unittest.IsolatedAsyncioTestCase):
+    async def test_unknown_http400_retries_exact_payload_and_preserves_failed_cache(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            config = json.loads((BASE / "judge_group_v2_inference_repair.json").read_text())
+            config["grading_method"] = "reference_guided"
+            verdict = {"candidate": [{"item": 1, "satisfied": True, "reason": "proved"}]}
+            good = {
+                "http_status": 200,
+                "body": {
+                    "usage": {"prompt_tokens": 50, "completion_tokens": 10},
+                    "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(verdict)}}],
+                },
+            }
+            kwargs = dict(
+                identity="http400",
+                candidate="answer",
+                row=question(0),
+                swapped=False,
+                judge={"primary_model": "dummy", "reasoning_effort": "high", "max_completion_tokens": 8192},
+                config=config,
+                prompt="judge",
+                key="dummy",
+                budget=Budget(root, config),
+                semaphore=asyncio.Semaphore(1),
+                directory=root,
+            )
+            with patch("experiments.tcs_async_rl.grade_group.request_chat", side_effect=[{"http_status": 400}, good]) as client:
+                result = await grade_one(**kwargs)
+                failed = next(root.glob("*-attempt0.json"))
+                failed_bytes = failed.read_bytes()
+                await grade_one(**kwargs)
+                next(root.glob("http400-order0-????????????.json")).unlink()
+                await grade_one(**kwargs)
+            self.assertEqual(result["candidate"]["score"], 7)
+            self.assertEqual(client.call_count, 2)
+            self.assertEqual(client.call_args_list[0].args[0], client.call_args_list[1].args[0])
+            self.assertEqual(failed.read_bytes(), failed_bytes)
+            self.assertEqual(len((root / "http-retries.jsonl").read_text().splitlines()), 1)
+
+    async def test_known_http400_is_terminal_and_unknown_retries_are_bounded(self):
+        for code in ("context_length_exceeded", None):
+            with self.subTest(code=code), tempfile.TemporaryDirectory() as name:
+                root = Path(name)
+                config = json.loads((BASE / "judge_group_v2_inference_repair.json").read_text())
+                config["grading_method"] = "reference_guided"
+                response = {"http_status": 400, "provider_error": {"code": code}}
+                with patch("experiments.tcs_async_rl.grade_group.request_chat", return_value=response) as client:
+                    with self.assertRaises(RuntimeError):
+                        await grade_one(
+                            identity="bad400",
+                            candidate="answer",
+                            row=question(0),
+                            swapped=False,
+                            judge={"primary_model": "dummy", "reasoning_effort": "high", "max_completion_tokens": 8192},
+                            config=config,
+                            prompt="judge",
+                            key="dummy",
+                            budget=Budget(root, config),
+                            semaphore=asyncio.Semaphore(1),
+                            directory=root,
+                        )
+                self.assertEqual(client.call_count, 1 if code else config["max_attempts"])
+                self.assertFalse(list(root.glob("bad400-order0-????????????.json")))
+
     async def test_malformed_verdict_retries_same_request_without_regrading_valid_score(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -587,7 +651,9 @@ class ArchiveTests(unittest.TestCase):
             for relative in ('native.log','config.json','artifact-verification-request.json',
                              'artifact-verification.log','archive-publication.json','final-upload.log',
                              'archive-readbacks/old.json','checkpoints/state.pt','ray/output.log','.cache/file'):
-                path=root/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('evidence')
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('evidence')
             entries=artifact_entries(root)
             self.assertEqual(set(entries),{'native.log','config.json'})
             invoke=Mock(return_value=subprocess.CompletedProcess([],0,
@@ -600,7 +666,8 @@ class ArchiveTests(unittest.TestCase):
 
     def test_failed_snapshot_verification_does_not_publish_a_success_receipt(self):
         with tempfile.TemporaryDirectory() as name:
-            root=Path(name);(root/'native.log').write_text('evidence')
+            root = Path(name)
+            (root / 'native.log').write_text('evidence')
             invoke=Mock(return_value=subprocess.CompletedProcess([],0,
                 'https://huggingface.co/datasets/owner/data/commit/'+'a'*40,''))
             with self.assertRaises(ValueError):

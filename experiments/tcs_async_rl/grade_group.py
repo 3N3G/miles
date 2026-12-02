@@ -148,10 +148,19 @@ async def grade_one(
                     output.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n")
                     break
                 status = receipt.get("http_status")
-                if status is not None and status not in (408, 429) and status < 500:
+                # Some provider rejections lack a stable error code. Give an
+                # unknown 400 the same bounded, identical-request retry as a
+                # transport failure. Known invalid requests remain terminal.
+                unknown_bad_request = status == 400 and not receipt.get("provider_error", {}).get("code")
+                if status is not None and status not in (408, 429) and status < 500 and not unknown_bad_request:
                     raise RuntimeError(f"Judge HTTP {status}; no zero score substituted")
                 if attempt + 1 == config["max_attempts"]:
                     raise RuntimeError("Judge retries exhausted; no zero score substituted")
+                retry_file = directory / "http-retries.jsonl"
+                event = {"receipt": attempt_name, "request_sha256": fingerprint, "http_status": status}
+                previous = [json.loads(line) for line in retry_file.read_text().splitlines()] if retry_file.exists() else []
+                if event not in previous:
+                    _append_json(retry_file, event)
                 await asyncio.sleep(min(2**attempt, 30))
     if needs_format_repair:
         # Release the concurrency permit before the bounded failure-only retry.

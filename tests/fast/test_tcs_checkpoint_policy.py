@@ -2,6 +2,7 @@ import argparse
 import ast
 import asyncio
 import copy
+import json
 import os
 import tempfile
 import unittest
@@ -14,6 +15,127 @@ from experiments.tcs_async_rl.checkpoint_policy import check_storage, single_che
 from experiments.tcs_async_rl.rl_smoke import native_argv, resolved_args
 
 from miles.utils.checkpoint_policy import should_save_checkpoint
+from miles.utils.async_utils import eager_create_task
+
+
+class RolloutFailureCheckpointTests(unittest.IsolatedAsyncioTestCase):
+    def test_opt_in_flag_defaults_off_and_rejects_unsupported_launches(self):
+        tree = ast.parse(Path("miles/utils/arguments.py").read_text())
+        call = next(n for n in ast.walk(tree) if isinstance(n, ast.Call) and n.args
+                    and isinstance(n.args[0], ast.Constant) and n.args[0].value == "--save-on-rollout-failure")
+        parser = argparse.ArgumentParser()
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[ast.Expr(value=call)], type_ignores=[])),
+                     "failure-save-flag", "exec"), {"parser": parser})
+        self.assertFalse(parser.parse_args([]).save_on_rollout_failure)
+        self.assertTrue(parser.parse_args(["--save-on-rollout-failure"]).save_on_rollout_failure)
+        clause = next(n for n in ast.walk(tree) if isinstance(n, ast.If)
+                      and ast.unparse(n.test) == "args.save_on_rollout_failure")
+        code = compile(ast.fix_missing_locations(ast.Module(body=[clause], type_ignores=[])),
+                       "failure-save-validation", "exec")
+        valid = dict(save_on_rollout_failure=True, save="/work/output", fully_async=True,
+                     colocate=False, use_critic=False)
+        exec(code, {"args": SimpleNamespace(**valid)})
+        for override in ({"save": None}, {"fully_async": False}, {"colocate": True}, {"use_critic": True}):
+            with self.subTest(override=override), self.assertRaises(AssertionError):
+                exec(code, {"args": SimpleNamespace(**(valid | override))})
+
+    async def simulate(self, root, *, failure="rollout", enabled=True, failure_step=2):
+        tree = ast.parse(Path("train_async.py").read_text())
+        function = next(n for n in tree.body if isinstance(n, ast.AsyncFunctionDef) and n.name == "train")
+        function.args.kwonlyargs[0].annotation = None
+        events = []
+        args = SimpleNamespace(
+            colocate=False,
+            fully_async=True,
+            offload_rollout=False,
+            offload_train=False,
+            use_critic=False,
+            eval_interval=None,
+            start_rollout_id=0,
+            num_rollout=10,
+            update_weights_interval=1,
+            save_trigger_sentinel=None,
+            stop_after_save_trigger=False,
+            save_interval=None,
+            single_checkpoint=False,
+            debug_exit_after_rollout=None,
+            save=str(root),
+            save_on_rollout_failure=enabled,
+        )
+
+        async def get(step):
+            if step == failure_step:
+                raise RuntimeError("reward request failed")
+            return step
+
+        async def train(step, data):
+            events.append(("train", step))
+            if failure == "optimizer" and step == 1:
+                raise RuntimeError("optimizer partially failed")
+
+        async def save_data(step):
+            events.append(("data", step))
+            if failure == "data_save":
+                raise OSError("data save failed")
+            (root / "rollout-state.json").write_text(json.dumps({"completed": step, "pending": [7]}))
+
+        async def save_model(step, *, force_sync):
+            events.append(("model", step, force_sync))
+            (root / "model-state.json").write_text(json.dumps({"completed": step}))
+
+        async def publish(*unused, rollout_id=None):
+            events.append(("publish", rollout_id))
+
+        actor = SimpleNamespace(train=train, save_model=save_model)
+        executor = SimpleNamespace(get=get, save=save_data)
+        controller = SimpleNamespace(prepare_rollout=AsyncMock())
+        namespace = dict(
+            asyncio=asyncio,
+            os=os,
+            partial=__import__("functools").partial,
+            logger=Mock(),
+            validate_async_off_policy_correction=Mock(),
+            init_orchestration_script=Mock(),
+            create_rollout_components=AsyncMock(return_value=(controller, executor, 20)),
+            create_training_models=AsyncMock(return_value=(actor, None)),
+            maybe_start_api_server=Mock(),
+            maybe_start_mini_ft_controller=Mock(),
+            update_weights=publish,
+            check_initial_weight_update=AsyncMock(),
+            EvalDispatcher=Mock(),
+            eager_create_task=eager_create_task,
+            remove_rollout_data_refs=Mock(),
+            should_save_checkpoint=should_save_checkpoint,
+            should_run_periodic_action=lambda *unused: False,
+        )
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[function], type_ignores=[])), "actual-async-driver", "exec"), namespace)
+        expected = "optimizer partially failed" if failure == "optimizer" else "reward request failed"
+        with self.assertRaisesRegex(RuntimeError, expected):
+            await namespace["train"](args, disposer=Mock())
+        return events
+
+    async def test_rollout_error_saves_completed_state_before_reraising(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            events = await self.simulate(root)
+            self.assertEqual([e for e in events if e[0] == "train"], [("train", 0), ("train", 1)])
+            self.assertEqual(events[-2:], [("data", 1), ("model", 1, True)])
+            self.assertEqual(json.loads((root / "model-state.json").read_text()), {"completed": 1})
+            self.assertEqual(json.loads((root / "rollout-state.json").read_text()), {"completed": 1, "pending": [7]})
+
+    async def test_never_saves_partial_optimizer_or_initial_failure_or_unrequested_state(self):
+        for options in ({"failure": "optimizer"}, {"failure_step": 0}, {"enabled": False}):
+            with self.subTest(options=options), tempfile.TemporaryDirectory() as name:
+                root = Path(name)
+                events = await self.simulate(root, **options)
+                self.assertFalse([e for e in events if e[0] in ("data", "model")])
+                self.assertFalse(list(root.iterdir()))
+
+    async def test_rollout_snapshot_failure_cannot_publish_model_or_hide_original_error(self):
+        with tempfile.TemporaryDirectory() as name:
+            events = await self.simulate(Path(name), failure="data_save")
+            self.assertEqual(events[-1], ("data", 1))
+            self.assertFalse([e for e in events if e[0] == "model"])
 
 
 class CheckpointPolicyTests(unittest.TestCase):

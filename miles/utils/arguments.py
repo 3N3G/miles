@@ -1615,6 +1615,15 @@ def get_miles_extra_args_provider(add_custom_arguments=None):
                 action="store_true",
                 help="Exit train_async.py after a requested synchronous checkpoint and its weight publication.",
             )
+            parser.add_argument(
+                "--save-on-rollout-failure",
+                action="store_true",
+                help=(
+                    "train_async.py: synchronously preserve the last completed actor and rollout state "
+                    "before re-raising a rollout retrieval failure. Requires --save, --fully-async, "
+                    "an actor-only run and separate training/rollout GPUs."
+                ),
+            )
             reset_arg(parser, "--async-save", action="store_true")
             parser.add_argument(
                 "--streaming-model-checkpoint-save",
@@ -3773,6 +3782,12 @@ def miles_validate_args(args):
 
     if args.stop_after_save_trigger:
         assert args.save_trigger_sentinel is not None, "--stop-after-save-trigger requires --save-trigger-sentinel."
+
+    if args.save_on_rollout_failure:
+        assert args.save is not None, "--save-on-rollout-failure requires --save."
+        assert args.fully_async and not args.colocate and not args.use_critic, (
+            "--save-on-rollout-failure requires fully-async actor-only training with separate rollout GPUs."
+        )
 
     if args.single_checkpoint:
         assert args.train_backend == "megatron", "Single-checkpoint mode currently supports Megatron only."

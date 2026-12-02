@@ -7,7 +7,8 @@ The standing inference-repair authorization covers its diagnosis, validation and
 ## Observed failure
 
 AMD580308 ended FAILED/1:0 after4h41m35s on eight GPUs.
-The actor completed14 finite updates137–150. Actual publication records cover137–149.
+The actor completed14 finite updates137–150. The initial VM snapshot confirmed publications through149.
+The complete terminal sync now confirms all14 publications, with identical records across three engines.
 Both existing direction probes140 and150 have positive same-batch surrogate gain.
 At13:33:10UTC, a single reward HTTP502 ended the asynchronous rollout worker.
 Its cause was a provider HTTP400 receipt. The client did not retain provider error fields.
@@ -50,3 +51,23 @@ Do not edit the submitted or completed configuration.
 ## Results
 
 Diagnosis is in progress. No replacement job or diagnostic paid request has been submitted at this record's creation.
+
+## Implemented repair and CPU validation
+
+- Failed provider receipts now keep only fixed allowlisted error categories and a known payload-field name.
+  They omit arbitrary messages, unknown field values, request headers and credentials.
+- An unknown HTTP400 uses the existing maximum of three identical-request attempts.
+  A recognized invalid-request code remains terminal. Each retry has a receipt link.
+  Valid grades and their cached bytes are never rerolled. Exhausted attempts still raise, without fabricated zero rewards.
+- `--save-on-rollout-failure` is opt-in and rejects unsupported launches.
+  It supports this actor-only, noncolocated, fully asynchronous recipe with an explicit output path.
+  The driver catches failures only while awaiting rollout retrieval or starting its lookahead.
+  It serializes rollout/data state before synchronously saving the last completed actor step.
+  It preserves the original failure even if saving fails. A partial optimizer failure does not trigger this path.
+- Fifty targeted CPU tests passed in14.05s, including the actual driver body executed with stand-in distributed workers.
+  They cover save ordering, preserved pending inputs, no partial/initial/unrequested save, valid-grade reuse,
+  bounded failed-request retries, known invalid requests and redacted diagnostics. Ruff checks pass.
+  Real GPU failure-time checkpoint I/O remains unverified. Normal GPU save support was previously qualified.
+
+The exact-payload paid diagnostic remains pending until the failed run's grader and archive close.
+No replacement GPU submission has occurred yet.

@@ -82,12 +82,33 @@ async def train(args, *, disposer: Disposer):
         await inference_controller.prepare_rollout(rollout_id)
         return await rollout_executor.get(rollout_id)
 
+    last_trained_rollout_id = None
+
+    async def preserve_on_rollout_failure(operation):
+        # Only the driver awaits this wrapper, outside any optimizer call. A
+        # failed lookahead is observed after the current actor step completes.
+        try:
+            return await operation
+        except (Exception, asyncio.CancelledError):
+            if getattr(args, "save_on_rollout_failure", False) and last_trained_rollout_id is not None:
+                try:
+                    should_save_checkpoint(args, last_trained_rollout_id, external_save=True, periodic_save=False)
+                    logger.error("Rollout retrieval failed; saving completed rollout_id=%d", last_trained_rollout_id)
+                    await rollout_executor.save(last_trained_rollout_id)
+                    await save_training_model(actor_model, last_trained_rollout_id, force_sync=True)
+                except Exception:
+                    # Keep the original rollout failure as the primary error.
+                    logger.exception("Failed to preserve the completed actor after rollout failure")
+            raise
+
     # async train loop.
-    rollout_data_next_future = await eager_create_task(prepare_and_generate(args.start_rollout_id))
+    rollout_data_next_future = await preserve_on_rollout_failure(
+        eager_create_task(prepare_and_generate(args.start_rollout_id))
+    )
     for rollout_id in range(args.start_rollout_id, args.num_rollout):
         # Sync the last generation
         if rollout_data_next_future is not None:
-            rollout_data_curr_ref = await rollout_data_next_future
+            rollout_data_curr_ref = await preserve_on_rollout_failure(rollout_data_next_future)
 
         has_next_rollout = rollout_id + 1 < args.num_rollout
         weight_update_due = (rollout_id + 1) % args.update_weights_interval == 0
@@ -104,7 +125,9 @@ async def train(args, *, disposer: Disposer):
         else:
             # Start the next rollout early.
             if has_next_rollout and not defer_next_drain:
-                rollout_data_next_future = await eager_create_task(prepare_and_generate(rollout_id + 1))
+                rollout_data_next_future = await preserve_on_rollout_failure(
+                    eager_create_task(prepare_and_generate(rollout_id + 1))
+                )
 
         if args.use_critic:
             values = await critic_model.train(rollout_id, rollout_data_curr_ref)
@@ -117,6 +140,7 @@ async def train(args, *, disposer: Disposer):
             remove_train_output_refs(values)
         else:
             await actor_model.train(rollout_id, rollout_data_curr_ref)
+        last_trained_rollout_id = rollout_id
         remove_rollout_data_refs(args, rollout_data_curr_ref)
 
         external_save = args.save_trigger_sentinel is not None and os.path.exists(args.save_trigger_sentinel)
@@ -149,13 +173,17 @@ async def train(args, *, disposer: Disposer):
                 rollout_data_next_future = None
             await update_weights(args, actor_model, rollout_executor, inference_controller, rollout_id=rollout_id)
             if defer_next_drain and not args.colocate and not stop_after_save:
-                rollout_data_next_future = await eager_create_task(prepare_and_generate(rollout_id + 1))
+                rollout_data_next_future = await preserve_on_rollout_failure(
+                    eager_create_task(prepare_and_generate(rollout_id + 1))
+                )
         if args.colocate:
             if args.offload_rollout:
                 await inference_controller.onload_kv()
             await inference_controller.continue_generation()
             if rollout_id + 1 < args.num_rollout and not stop_after_save:
-                rollout_data_next_future = await eager_create_task(prepare_and_generate(rollout_id + 1))
+                rollout_data_next_future = await preserve_on_rollout_failure(
+                    eager_create_task(prepare_and_generate(rollout_id + 1))
+                )
 
         if stop_after_save:
             logger.info("Requested checkpoint saved and published at rollout_id=%d, exiting", rollout_id)
