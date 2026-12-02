@@ -28,5 +28,29 @@
   "new_gpu_jobs": 0,
   "new_optimizer_updates": 0,
   "new_judge_calls": 0,
-  "code_commit": "62bba36ca"
+  "code_commit": "62bba36ca",
+  "workspace": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl?nw=vxq9u83ptle",
+    "view_id": "VmlldzoxODM5OTE0Mw==",
+    "view_name": "nw-vxq9u83ptle-v",
+    "axis": "history/update",
+    "validated_points_by_metric": {
+      "return/train": 137,
+      "policy/entropy": 112,
+      "policy/reference_kl": 112,
+      "audit/train/grad_norm": 137,
+      "audit/train/train_rollout_kl": 137,
+      "generation/response_tokens": 137,
+      "generation/cap_fraction": 137
+    },
+    "original_workspaces_unchanged": 1,
+    "run_history_points_unchanged": 137,
+    "run_state": "finished"
+  },
+  "workspace_archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/10d54deb78b4d97edf43a96676365b55a53a61fe",
+    "verified_files": 4,
+    "verified_bytes": 14417,
+    "verified": true
+  }
 }

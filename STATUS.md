@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Stitched W&B history verifies137 saved updates and11141 native values. All18 export files are verified. GPU584201 remains queued and healthy. Slurm tentatively forecastsDec3 05:56UTC. Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Full TCS history is verified in W&B:137 saved updates,7 curated plots and unchanged source runs/workspace. Both exports are verified. GPU584201 remains queued with healthy supervision. Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
   Next: Continue foreground supervision of584201. Verify restore and updates when allocated, then final saving, archives, W&B and the approved fixed screen.
 
 ## Next / blocked

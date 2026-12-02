@@ -373,6 +373,10 @@
     {
       "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/aee4d994129bb6551b9f8f6f55aa69c97ba5198e/miles/tcs-full-history-20261202-export-v1",
       "label": "Full-history export:18 files hash-verified"
+    },
+    {
+      "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl?nw=vxq9u83ptle",
+      "label": "Full TCS history:dedicated Return, Policy health and Generation view, updates1–137"
     }
   ],
   "evidence": [
@@ -8943,15 +8947,22 @@
       "actor": "codex",
       "summary": "Finished requested full TCS history:137 W&B rows,11141 native values,14 attached files and7 unchanged source runs verified; all18 export artifacts archived. GPU supervision continues.",
       "revision": 954
+    },
+    {
+      "id": "52d800fa-ca72-4e15-b012-d02161ddab4e",
+      "at": "2026-12-02T23:47:06.870304Z",
+      "actor": "codex",
+      "summary": "Verified a separate full-history workspace with explicit one-based axes,7 curated charts, unchanged original workspace and4 immutable supplementary artifacts. GPU monitoring continues.",
+      "revision": 955
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "Stitched W&B history verifies137 saved updates and11141 native values. All18 export files are verified. GPU584201 remains queued and healthy. Slurm tentatively forecastsDec3 05:56UTC.",
+  "summary": "Full TCS history is verified in W&B:137 saved updates,7 curated plots and unchanged source runs/workspace. Both exports are verified. GPU584201 remains queued with healthy supervision.",
   "nextAction": "Continue foreground supervision of584201. Verify restore and updates when allocated, then final saving, archives, W&B and the approved fixed screen.",
   "owner": "Codex",
-  "revision": 954,
-  "updatedAt": "2026-12-02T23:42:20.966422Z"
+  "revision": 955,
+  "updatedAt": "2026-12-02T23:47:06.870304Z"
 }

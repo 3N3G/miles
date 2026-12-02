@@ -4,6 +4,11 @@ The user requested one CoreWeave W&B run from the first update through the lates
 [The stitched run](https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/tcs-full-history-20261202)
 contains137 saved updates from7 source segments. Display coordinates are1–137.
 The original optimizer IDs remain0–136 in`audit/optimizer_step`.
+The [dedicated workspace](https://forge.coreweave.com/wandb/geney/tcs-async-rl?nw=vxq9u83ptle)
+selects only this run. Its7 Return, Policy health and Generation plots explicitly use`history/update`.
+Readback verifies137 return points,112 entropy/divergence points and an unchanged original workspace.
+Its4 [supplementary artifacts](https://huggingface.co/datasets/3N3G/internalization-runs/tree/10d54deb78b4d97edf43a96676365b55a53a61fe/miles/tcs-full-history-dashboard-20261202-v1)
+passed immutable verification. The SDK's URL helper drops the frontend path prefix, so the displayed link derives it from the actual run URL.
 
 The resume metadata owns segment boundaries. Each parent is cut at the checkpoint its child actually loaded.
 The first25 points use the single-writer v10 audit of inherited v9 events, rather than the merged original histories.
