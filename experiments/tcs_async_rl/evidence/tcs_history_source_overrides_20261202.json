@@ -1,0 +1,6 @@
+{
+  "easy-overfit-v9": {
+    "metrics_run": "easy-overfit-v10",
+    "reason": "The original v9 W&B history merged multiple offline writers. The v10 single-writer audit preserves the native events inherited from checkpoint24, covering original updates0-24. Every selected value must independently match the frozen checkpoint136 native event history. No new v10 update is included."
+  }
+}
