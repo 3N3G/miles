@@ -8704,15 +8704,22 @@
       "actor": "codex",
       "summary": "RL job 580308 is RUNNING",
       "revision": 928
+    },
+    {
+      "id": "10d77b93-5e7c-40da-9971-cf946b67dfee",
+      "at": "2026-12-02T09:41:26.910070Z",
+      "actor": "codex",
+      "summary": "Verified first cap-weighted update137, source/new engine identities, all128 unchanged archived grades and W&B coordinates; corrected one audit task-variant lookup.",
+      "revision": 929
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "RL job 580308 is RUNNING",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "Update137 completed. Cap arithmetic and128 unchanged grades verified. All3 engines publish matching new weights. W&B has1 verified row. One proof-rubric item remains ambiguous.",
+  "nextAction": "Continue foreground supervision through the12-hour allocation and final save. Review policy health and seeded graded proofs hourly, then perform the approved fixed12-question screen if budget permits.",
   "owner": "Codex",
-  "revision": 928,
-  "updatedAt": "2026-12-02T09:02:09.093273Z"
+  "revision": 929,
+  "updatedAt": "2026-12-02T09:41:26.910070Z"
 }

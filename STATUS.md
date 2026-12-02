@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): RL job 580308 is RUNNING Jobs: hpcfund/580308 RUNNING; hpcfund/583549 FAILED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Update137 completed. Cap arithmetic and128 unchanged grades verified. All3 engines publish matching new weights. W&B has1 verified row. One proof-rubric item remains ambiguous. Jobs: hpcfund/580308 RUNNING; hpcfund/583549 FAILED
+  Next: Continue foreground supervision through the12-hour allocation and final save. Review policy health and seeded graded proofs hourly, then perform the approved fixed12-question scree
 
 ## Next / blocked
 

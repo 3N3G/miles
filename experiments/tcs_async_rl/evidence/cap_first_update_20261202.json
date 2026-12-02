@@ -1,0 +1,73 @@
+{
+  "at_utc": "2026-12-02T09:41:26.850908+00:00",
+  "job_id": "580308",
+  "status": "RUNNING",
+  "allocation_started_utc": "2026-12-02T09:01:29Z",
+  "first_new_optimizer_step": 137,
+  "first_new_weight_publication_utc": "2026-12-02T09:21:23.302618Z",
+  "answers": 128,
+  "question_groups": 4,
+  "answers_per_group": 32,
+  "difficulty": "medium",
+  "microbatches": 88,
+  "quality_raw_mean": 2.8046875,
+  "cap_fraction": 0.078125,
+  "cap_formula_max_abs_error": 9.147606316872725e-08,
+  "cap_component_abs_max": 0.0484375,
+  "raw_grades_equal_immutable_prior_judgments": 128,
+  "all_capped_answers_have_training_weight": true,
+  "normalization_after_cap_disabled": true,
+  "metrics": {
+    "train/grad_norm": 0.09213376045227051,
+    "train/full_policy_entropy": 0.47868236899375916,
+    "train/sampling_entropy": 0.39592352509498596,
+    "train/train_rollout_kl": 0.0002878867380786687,
+    "train/kl_loss": 0.010111095383763313,
+    "train/ess_ratio": 0.999424397945404,
+    "train/pg_clipfrac": 0.0,
+    "rollout/fully_async/max_staleness": 2
+  },
+  "all_three_restored_engines_match_source136": true,
+  "new_publication_changed_tensor_checksums_per_engine": 448,
+  "all_three_new_engines_agree": true,
+  "wandb": {
+    "at_utc": "2026-12-02T09:26:45.101481+00:00",
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261202-090229-423-native",
+    "state": "running",
+    "verified_rows": 1,
+    "rows": [
+      {
+        "audit/train/train_rollout_kl": 0.0002878867380786687,
+        "audit/train/num_microbatches": 88,
+        "audit/rollout/cap_penalty/cap_advantage_abs_max": 0.0484375,
+        "_step": 0,
+        "audit/optimizer_step": 137,
+        "audit/rollout/episode_raw_reward": 2.8046875,
+        "audit/train/grad_norm": 0.09213376045227051,
+        "audit/train/full_policy_entropy": 0.47868236899375916
+      }
+    ],
+    "matches_native_optimizer_coordinate_and_values": true
+  },
+  "proof_spotcheck": {
+    "random_answers": 4,
+    "unambiguous_matching_totals": 3,
+    "ambiguous_item_decisions": 1,
+    "not_human_agreement": true,
+    "audit_lookup_repaired_to_content_hash": true
+  },
+  "task_identity": {
+    "training_task_rows": 236,
+    "underlying_nodes": 178,
+    "papers": 146,
+    "fixed_screen_distinct_papers": 12
+  },
+  "archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/5a2722729b00f0764c0e6879a1c0e6b6c602e574",
+    "verified_files": 19,
+    "verified_bytes": 324804,
+    "verified": true
+  },
+  "superseded_audit_commit": "8c365d2e764f94041058455ca73f5e658f0a0017",
+  "limits": "First batch came from restored generation version135. No learning or throughput improvement claim. Continue through terminal checkpoint, uploads, W&B verification and the approved final screen if budget permits."
+}
