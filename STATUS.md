@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Three updates through139 remain healthy in W&B. One zero-quality group has a valid7/7 reference; its sampled answer wrongly proves the false claim. Final CI analysis is tested and archived. Jobs: hpcfund/580308 RUNNING; hpcfund/583549 FAILED
-  Next: Supervise through completion. Inspect the step140 direction probe. Verify the final checkpoint, archives, W&B and approved matched screen.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Four healthy updates through140, all verified in W&B. The same-batch direction probe favors positive-advantage answers and suppresses negative ones. Matched quality measurement remains pending. Jobs: hpcfund/580308 RUNNING; hpcfund/583549 FAILED
+  Next: Continue foreground supervision and hourly proof/metric audits. Verify the final checkpoint, archives, W&B and approved matched screen.
 
 ## Next / blocked
 

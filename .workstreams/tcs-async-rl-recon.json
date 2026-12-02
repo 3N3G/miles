@@ -8739,15 +8739,22 @@
       "actor": "codex",
       "summary": "Verified the synthetic final-CI artifacts and diagnosed the first constant-zero group against its preserved7/7 reference control without another judge call.",
       "revision": 933
+    },
+    {
+      "id": "ac719762-8153-4ce1-9c86-f7641946babf",
+      "at": "2026-12-02T10:36:35.615392Z",
+      "actor": "codex",
+      "summary": "Verified the positive same-batch update-direction probe at140 and all4 W&B optimizer rows; no scientific changes.",
+      "revision": 934
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "Three updates through139 remain healthy in W&B. One zero-quality group has a valid7/7 reference; its sampled answer wrongly proves the false claim. Final CI analysis is tested and archived.",
-  "nextAction": "Supervise through completion. Inspect the step140 direction probe. Verify the final checkpoint, archives, W&B and approved matched screen.",
+  "summary": "Four healthy updates through140, all verified in W&B. The same-batch direction probe favors positive-advantage answers and suppresses negative ones. Matched quality measurement remains pending.",
+  "nextAction": "Continue foreground supervision and hourly proof/metric audits. Verify the final checkpoint, archives, W&B and approved matched screen.",
   "owner": "Codex",
-  "revision": 933,
-  "updatedAt": "2026-12-02T10:28:04.602021Z"
+  "revision": 934,
+  "updatedAt": "2026-12-02T10:36:35.615392Z"
 }
