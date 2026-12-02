@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU580308 remains PENDING at Dec02 01:07UTC, with zero training GPU time. Tentative start: Dec01 22:26 Eastern, not reserved. Managed VM supervision passed12hours with no restart. Scorer and guard are Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
-  Next: Continue foreground supervision of the existing allocation. Validate its first cap-weighted optimizer update, then verify terminal checkpoint, result archives and W&B.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): After daemon recovery at Dec02 02:49UTC, GPU580308 is still PENDING. The managed supervisor and all helpers survived without restarting. Zero training GPU time and unchanged $11.5265/$25 ledger. Tenta Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
+  Next: Continue foreground supervision of the existing job. Validate its first cap-weighted update, then verify terminal checkpoint, result archives and W&B.
 
 ## Next / blocked
 
