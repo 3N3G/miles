@@ -1,0 +1,26 @@
+{
+  "reviewed_at_utc": "2026-12-02T10:28:04.541283+00:00",
+  "optimizer_step": 139,
+  "question_key": "7f9832bfa57c58eae19618f91154af56458689299d5edf4b0cbde2ef319b7a5e",
+  "sample_index": 3998,
+  "selection": "Targeted all-zero question; uniform selection among its28 completed answers, Random(20261269). Not a representative accuracy sample.",
+  "response_tokens": 32083,
+  "quality_grades": {
+    "zero": 32
+  },
+  "completed_answers": 28,
+  "capped_answers": 4,
+  "candidate_claim": "The assertion is True.",
+  "local_assessment": "The assertion is false for unrestricted delta. The sampled completed answer provides no counterexample, fractional-movement calculation, integral-recourse lower bound or uniform-parameter contradiction. Its0/7 is justified.",
+  "reference_ceiling": {
+    "score": 7,
+    "same_model_effort_prompt_and_problem": true,
+    "immutable_source_revision": "2c13f79698fb28c1170615b2fb542c21e40efba4"
+  },
+  "quality_advantage_all_zero": true,
+  "cap_advantage_completed": 0.00625,
+  "cap_advantage_capped": -0.04375,
+  "scope": "One targeted answer from the first constant-zero group among12 delivered question groups. No population judge-accuracy claim.",
+  "new_paid_judge_calls": 0,
+  "data_prompts_rewards_or_hyperparameters_changed": false
+}

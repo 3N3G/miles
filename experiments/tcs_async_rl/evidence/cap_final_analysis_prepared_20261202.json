@@ -1,0 +1,24 @@
+{
+  "synthetic_only": true,
+  "validated_code_commit": "95e6303e56f3bcdac2b2ccc8d9f3e3b52331b1c8",
+  "source_sha256": {
+    "experiments/tcs_async_rl/compare_screens.py": "86eb8c242a69bc2ab1e277de21f1bd1f02770f1b78a57fc28421a09fa18631b8",
+    "tests/fast/test_tcs_screen_comparison.py": "8cde35179411291f4d5168522de277f5fa5de58deacb42c719e464c695cf572b"
+  },
+  "cpu_tests": 6,
+  "test_command": "python3 -m unittest tests.fast.test_tcs_screen_comparison -v",
+  "paired_seed": 20261130,
+  "paired_resamples": 10000,
+  "pngs": 3,
+  "svgs": 3,
+  "visually_inspected": "screen-change-mean_reward.png",
+  "new_gpu_jobs": 0,
+  "new_model_or_judge_calls": 0,
+  "running_gpu_source_unchanged": "6934aa6ebeedd0eed26cfc525adc4063ffce0ba1",
+  "archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/45f355cc5c2b60eff0833bac596ddce713b639db",
+    "verified_files": 9,
+    "verified_bytes": 342717,
+    "verified": true
+  }
+}

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Three finite updates through139, all verified in W&B. The approved final paired-question CI analysis is implemented and passed6 CPU tests plus synthetic PNG/SVG rendering. Jobs: hpcfund/580308 RUNNING; hpcfund/583549 FAILED
-  Next: Supervise through completion. Inspect step140 and the zero-reward group. Verify the final checkpoint, archives, W&B and approved screen.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Three updates through139 remain healthy in W&B. One zero-quality group has a valid7/7 reference; its sampled answer wrongly proves the false claim. Final CI analysis is tested and archived. Jobs: hpcfund/580308 RUNNING; hpcfund/583549 FAILED
+  Next: Supervise through completion. Inspect the step140 direction probe. Verify the final checkpoint, archives, W&B and approved matched screen.
 
 ## Next / blocked
 
