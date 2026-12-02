@@ -40,6 +40,9 @@ This error path has CPU orchestration tests. Real GPU failure-time I/O remains u
 
 At14:43UTC on December2, Slurm reported PENDING/Priority and forecast December3 at12:07UTC.
 That forecast is provisional. No training GPU time or optimizer progress is implied by it.
+At17:02UTC, the provisional forecast moved to December3 at05:55UTC.
+A fresh metadata check found153073598464 free scratch bytes, above the90696450048-byte reserve.
+The manager remained active with zero restarts. No optimizer update had started.
 
 ## Evidence and endpoint
 

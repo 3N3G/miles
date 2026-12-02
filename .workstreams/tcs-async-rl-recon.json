@@ -8889,15 +8889,22 @@
       "actor": "codex",
       "summary": "Verified the immutable first-attempt report export, all7 files and14 optimizer rows; replacement584201 remains queued with healthy supervision.",
       "revision": 948
+    },
+    {
+      "id": "53568f41-ad79-41c9-adf8-857441e28cbd",
+      "at": "2026-12-02T17:02:56.500228Z",
+      "actor": "codex",
+      "summary": "Fresh queue and filesystem checks:584201 still pending, tentative start moves toDec3 05:55UTC,153.07GB free, services healthy with zero restarts.",
+      "revision": 949
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "Replacement584201 remains PENDING with healthy managed supervision and scorer. First-attempt report export verifies all7 files and14 native rows. No saved new checkpoint or learning estimate from the failed run.",
+  "summary": "Replacement584201 is PENDING. Fresh17:02UTC checks find153.07GB AMD scratch free, healthy services and zero supervisor restarts. Slurm tentatively forecastsDec3 05:55UTC. No replacement optimizer update yet.",
   "nextAction": "Monitor replacement queue, producer errors and helpers. Verify restored weights and first update, then supervise saving, archives, W&B and the fixed screen.",
   "owner": "Codex",
-  "revision": 948,
-  "updatedAt": "2026-12-02T15:11:19.656192Z"
+  "revision": 949,
+  "updatedAt": "2026-12-02T17:02:56.500228Z"
 }
