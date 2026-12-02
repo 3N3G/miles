@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Four healthy updates through140, all verified in W&B. The same-batch direction probe favors positive-advantage answers and suppresses negative ones. Matched quality measurement remains pending. Jobs: hpcfund/580308 RUNNING; hpcfund/583549 FAILED
-  Next: Continue foreground supervision and hourly proof/metric audits. Verify the final checkpoint, archives, W&B and approved matched screen.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Five finite updates through141, all independently verified in W&B. A second fresh blind local proof audit matches Luna3/7 on all4 items. Cap rates remain high and matched quality measurement is pendin Jobs: hpcfund/580308 RUNNING; hpcfund/583549 FAILED
+  Next: Continue hourly proof and metric audits through final save, immutable archives, W&B verification and the approved matched screen.
 
 ## Next / blocked
 

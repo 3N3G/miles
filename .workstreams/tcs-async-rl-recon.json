@@ -1111,6 +1111,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/long236_group_size_audit_20261126.json",
       "label": "Exact subgroup-count tradeoffs on saved answers"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/cap_hour02_20261202.json",
+      "label": "Second-hour metrics, independent W&B checks and blinded proof audit"
     }
   ],
   "jobs": [
@@ -8746,15 +8750,22 @@
       "actor": "codex",
       "summary": "Verified the positive same-batch update-direction probe at140 and all4 W&B optimizer rows; no scientific changes.",
       "revision": 934
+    },
+    {
+      "id": "41041fc0-a0a5-4822-8371-6b8164739334",
+      "at": "2026-12-02T11:00:28.396179Z",
+      "actor": "codex",
+      "summary": "Second-hour review verifies5 updates,65 W&B values and a fresh3/7 blind proof match; all11 evidence files archived.",
+      "revision": 935
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "Four healthy updates through140, all verified in W&B. The same-batch direction probe favors positive-advantage answers and suppresses negative ones. Matched quality measurement remains pending.",
-  "nextAction": "Continue foreground supervision and hourly proof/metric audits. Verify the final checkpoint, archives, W&B and approved matched screen.",
+  "summary": "Five finite updates through141, all independently verified in W&B. A second fresh blind local proof audit matches Luna3/7 on all4 items. Cap rates remain high and matched quality measurement is pending.",
+  "nextAction": "Continue hourly proof and metric audits through final save, immutable archives, W&B verification and the approved matched screen.",
   "owner": "Codex",
-  "revision": 934,
-  "updatedAt": "2026-12-02T10:36:35.615392Z"
+  "revision": 935,
+  "updatedAt": "2026-12-02T11:00:28.396179Z"
 }
