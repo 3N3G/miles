@@ -71,3 +71,16 @@ Diagnosis is in progress. No replacement job or diagnostic paid request has been
 
 The exact-payload paid diagnostic remains pending until the failed run's grader and archive close.
 No replacement GPU submission has occurred yet.
+
+## Exact-request API result and next bounded validation
+
+The single exact-payload replay returned HTTP200, instead of the original400.
+It exhausted8192 completion tokens without a finished verdict. It cost0.0049365USD.
+The cumulative ledger now contains15.5422868USD spent plus conservatively reserved amounts.
+Thus the original rejection is not reproducible on this replay. Its original provider reason remains unknown.
+
+Next, exercise the real local scorer on the same saved final answer.
+It will reuse the failed0 and unfinished1 receipts, then apply the existing length-retry ceiling32768.
+The prompt, model, high effort, rubric and candidate stay identical. Only the existing allowed verdict budget can grow.
+No valid verdict is rerolled. No generator sample, optimizer update or new GPU allocation occurs in this check.
+The test scorer closes before the job supervisor starts. Submit only after a valid HTTP200 grade is verified.

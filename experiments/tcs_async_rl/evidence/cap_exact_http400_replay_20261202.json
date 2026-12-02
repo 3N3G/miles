@@ -1,0 +1,10 @@
+{
+  "request_sha256": "828c630263ab12d487e8d4269baf940f72b0c35a8ab7f8eb36747d7cf2d3db65",
+  "maximum_new_paid_calls": 1,
+  "budget_before": 15.5373503,
+  "new_paid_calls": 1,
+  "http_status": 200,
+  "provider_error": null,
+  "budget_after": 15.5422868,
+  "finish_reason": "length"
+}

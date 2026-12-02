@@ -7,12 +7,17 @@ Without that flag, validate the exact cached request and print its fingerprint.
 import hashlib
 import json
 import sys
+import urllib.request
 from pathlib import Path
+from urllib.parse import urlsplit
 
+from experiments.tcs_async_rl.amd_preflight import load_configs
+from experiments.tcs_async_rl.auto_rl import start_service
+from experiments.tcs_async_rl.diagnose_rl import completed_judge_receipt
 from experiments.tcs_async_rl.grade_group import Budget, reserve_cost, usage_cost
 from experiments.tcs_async_rl.judge_client import load_credentials, request_chat
 from experiments.tcs_async_rl.judge_comparison import judge_settings
-from experiments.tcs_async_rl.reward_hook import question_key
+from experiments.tcs_async_rl.reward_hook import question_key, validate_reward
 from experiments.tcs_async_rl.rl_artifacts import _atomic_bytes
 from experiments.tcs_async_rl.rubric_judge import messages, parse_grade, rubric_items
 
@@ -20,6 +25,7 @@ RUN = Path.home() / ".cache/miles/tcs-async-rl/runs/cap-penalty-236-v2"
 QUESTION = "ebc4e9e3ff16a2c07cdb278307bc0a39b0b06db8b57ca4e3808506f2680b0634"
 IDENTITY = "online-ce1ee601a69b5670934af8c1"
 FINGERPRINT_PREFIX = "828c630263ab"
+CONFIG = Path(__file__).resolve().parents[1] / "judge_reference_v5_20261125.json"
 
 
 def save(path, value):
@@ -39,7 +45,7 @@ def main():
     assert fingerprint == failed["request_sha256"] and fingerprint.startswith(FINGERPRINT_PREFIX)
     row = next(q for q in json.loads((RUN / "input.json").read_text())["questions"] if question_key(q) == QUESTION)
     content = json.loads(payload["messages"][1]["content"])
-    config_path = Path(__file__).resolve().parents[1] / "judge_reference_v5_20261125.json"
+    config_path = CONFIG
     config = json.loads(config_path.read_text())
     judge = judge_settings(config_path, config)
     assert (payload["model"], payload["reasoning_effort"]) == (
@@ -93,5 +99,44 @@ def main():
     print(json.dumps(result))
 
 
+def finish_via_service():
+    """Exercise the real scorer and its existing bounded length-retry policy."""
+    config_path = CONFIG.parent / "rl_cap_penalty_236_v2.json"
+    config, training = load_configs(config_path)
+    assert config == json.loads((RUN / "approved-config.json").read_text())
+    port = urlsplit(config["overrides"]["rm_url"]).port
+    folder = RUN / "judging" / QUESTION
+    original = json.loads((folder / f"{IDENTITY}-order0-{FINGERPRINT_PREFIX}-attempt0.json").read_text())
+    content = json.loads(original["payload"]["messages"][1]["content"])
+    service, _ = start_service(
+        input_file=RUN / "input.json", directory=RUN, port=port, training=training,
+        python=Path.home() / ".cache/miles/tcs-async-rl/judge-service-venv/bin/python", judge_config=CONFIG,
+    )
+    try:
+        request = urllib.request.Request(
+            config["overrides"]["rm_url"],
+            data=json.dumps({"question_key": QUESTION, "final_answer": content["candidate_solution"]}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(request, timeout=1800) as response:
+            result = validate_reward(json.load(response))
+        receipt = completed_judge_receipt(folder, IDENTITY, 0)
+        before, after = original["payload"], receipt["payload"]
+        assert {k:v for k,v in before.items() if k != "max_completion_tokens"} == {
+            k:v for k,v in after.items() if k != "max_completion_tokens"
+        }
+        result.update(http_status=200, exact_scoring_content_preserved=True,
+                      final_max_completion_tokens=after["max_completion_tokens"])
+    finally:
+        service.terminate()
+        service.wait(timeout=15)
+    result["control_service_closed"] = True
+    result["scope"] = "Saved-answer replay only. No new generator sample or optimizer update."
+    save(RUN / "scorer-recovery-control.json", result)
+    print(json.dumps(result))
+
+
 if __name__ == "__main__":
     main()
+    if "--finish-via-service" in sys.argv:
+        finish_via_service()
