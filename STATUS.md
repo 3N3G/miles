@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Eleven finite updates through147, all verified in W&B and across3 engines. Forty-two of44 question groups have varying grades. The latest blind medium proof matches Luna2/7; fixed-question quality cha Jobs: hpcfund/580308 RUNNING; hpcfund/583549 FAILED
-  Next: Continue hourly proof and metric audits through final save, immutable archives, W&B verification and the approved matched screen.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): RL job 580308 is FAILED Jobs: hpcfund/580308 FAILED; hpcfund/583549 FAILED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 
