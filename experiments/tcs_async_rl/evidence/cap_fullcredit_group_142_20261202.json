@@ -1,0 +1,143 @@
+{
+  "reviewed_at_utc": "2026-12-02T11:28:29.587405+00:00",
+  "optimizer_step": 142,
+  "question_key": "610686fe7b5e61cb0b06e5f9ed2f980d5cf7581d510b86d4eec4e532a28ce497",
+  "selection": "Targeted all-full-credit easy group, then uniform one of32 with seed20261272. Grade known before review.",
+  "not_blind": true,
+  "local_review": {
+    "sample4293": {
+      "total": 7,
+      "items": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "reason": "Valid collision-witness decomposition, union bound and explicit binomial coefficient estimate. No independence is assumed. Empty/singleton sets handled in the main proof. The full-credit score is defensible under v5."
+    },
+    "sample4306": {
+      "scope_read": "Proof prefix and repetitive suffix read. Exact line counts computed over the entire final answer. The entire266589-character candidate was compared byte-for-byte to the original provider receipt.",
+      "reason": "The answer proves the union-bound result before entering a long repeated line loop. Raw mathematical credit and failed stopping are separate outcomes. No claim that every repeated line was manually read."
+    }
+  },
+  "observations": [
+    {
+      "sample_index": 4293,
+      "status": "completed",
+      "final_characters": 4728,
+      "judge": {
+        "order_scores": [
+          7.0
+        ],
+        "reference_scores": [],
+        "candidate_decisions": [
+          [
+            {
+              "item": 1,
+              "satisfied": true,
+              "reason": "It distinguishes the global failure event from individual pair-collision events and uses the union bound, which requires no independence."
+            },
+            {
+              "item": 2,
+              "satisfied": true,
+              "reason": "It expresses failure exactly as the existence of an unordered distinct pair in S with equal hash values."
+            },
+            {
+              "item": 3,
+              "satisfied": true,
+              "reason": "It sums the per-pair bounds over the binom(|S|,2) witnesses, obtaining the stated aggregate estimate."
+            },
+            {
+              "item": 4,
+              "satisfied": true,
+              "reason": "It bounds the estimate by 1/2 using |S| \u2264 2^{r/2} and correctly converts it to a failure-probability bound, including the small-set cases."
+            },
+            {
+              "item": 5,
+              "satisfied": true,
+              "reason": "The witness characterization, pairwise estimate, aggregation, and size-bound substitution are composed in a coherent proof of the claim."
+            }
+          ]
+        ]
+      },
+      "most_common_line": [
+        "The assertion to prove is:",
+        1
+      ],
+      "cap_metadata": {
+        "protocol": "tcs_centered_cap_advantage_v1",
+        "coefficient": 0.05,
+        "capped": 0,
+        "quality_normalized": 1.0,
+        "quality_advantage": 0.0,
+        "cap_cost": 0.0,
+        "cap_advantage": 0.0015625,
+        "combined_advantage": 0.0015625
+      }
+    },
+    {
+      "sample_index": 4306,
+      "status": "truncated",
+      "final_characters": 266589,
+      "judge": {
+        "order_scores": [
+          7.0
+        ],
+        "reference_scores": [],
+        "candidate_decisions": [
+          [
+            {
+              "item": 1,
+              "satisfied": true,
+              "reason": "It distinguishes the global collision event from fixed-pair guarantees and notes that collision events need not be independent."
+            },
+            {
+              "item": 2,
+              "satisfied": true,
+              "reason": "It characterizes failure as a collision on some unordered pair in S and writes the failure event as the union over those pairs."
+            },
+            {
+              "item": 3,
+              "satisfied": true,
+              "reason": "It applies the union bound and the per-pair 2^{-r} bound to obtain the estimate binom(|S|,2)2^{-r}, without assuming independence."
+            },
+            {
+              "item": 4,
+              "satisfied": true,
+              "reason": "It bounds the estimate by 1/2 using |S|\u22642^{r/2}, then takes the complement to obtain injectivity probability at least 1/2."
+            },
+            {
+              "item": 5,
+              "satisfied": true,
+              "reason": "The stated strategy coherently proceeds from collision witnesses through aggregation and the size estimate to the desired probability bound."
+            }
+          ]
+        ]
+      },
+      "most_common_line": [
+        "I'll write the response.",
+        9391
+      ],
+      "cap_metadata": {
+        "protocol": "tcs_centered_cap_advantage_v1",
+        "coefficient": 0.05,
+        "capped": 1,
+        "quality_normalized": 1.0,
+        "quality_advantage": 0.0,
+        "cap_cost": 0.05,
+        "cap_advantage": -0.0484375,
+        "combined_advantage": -0.0484375
+      }
+    }
+  ],
+  "new_paid_judge_calls": 0,
+  "scientific_change": false,
+  "interpretation_limit": "Targeted inspection of the all-full-credit easy group. This is not random judge accuracy or evidence of policy improvement. The actual cap status triggers the already approved centered penalty despite mathematical full credit.",
+  "archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/0dd8c6913361a34b75d41ab7026b34a2da43ea64",
+    "verified_files": 9,
+    "verified_bytes": 960001,
+    "verified": true
+  }
+}

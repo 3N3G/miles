@@ -1115,6 +1115,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/cap_hour02_20261202.json",
       "label": "Second-hour metrics, independent W&B checks and blinded proof audit"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/cap_fullcredit_group_142_20261202.json",
+      "label": "Full mathematical credit can coexist with a verified repetitive cap; nine artifacts archived"
     }
   ],
   "jobs": [
@@ -8757,15 +8761,22 @@
       "actor": "codex",
       "summary": "Second-hour review verifies5 updates,65 W&B values and a fresh3/7 blind proof match; all11 evidence files archived.",
       "revision": 935
+    },
+    {
+      "id": "d9b615ef-9102-4a53-8ca7-a0354f354f95",
+      "at": "2026-12-02T11:29:07.296095Z",
+      "actor": "codex",
+      "summary": "Verified a correct7/7 easy proof and a full-credit answer with9391 repeated lines; actual cap gets the approved negative advantage.",
+      "revision": 936
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "Five finite updates through141, all independently verified in W&B. A second fresh blind local proof audit matches Luna3/7 on all4 items. Cap rates remain high and matched quality measurement is pending.",
+  "summary": "Six finite updates through142, all verified in W&B. A targeted full-credit answer then loops9391 times to the cap. Its negative cap advantage is correct. Fixed-question quality change remains pending.",
   "nextAction": "Continue hourly proof and metric audits through final save, immutable archives, W&B verification and the approved matched screen.",
   "owner": "Codex",
-  "revision": 935,
-  "updatedAt": "2026-12-02T11:00:28.396179Z"
+  "revision": 936,
+  "updatedAt": "2026-12-02T11:29:07.296095Z"
 }
