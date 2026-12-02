@@ -1127,6 +1127,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/cap_hour04_20261202.json",
       "label": "Fourth-hour metrics,44-group reward coverage and blind2/7 matrix-proof review"
+    },
+    {
+      "path": "experiments/tcs_async_rl/CAP_INFERENCE_REPAIR_20261202.md",
+      "label": "Observed reward-request failure, lost durability and authorized remaining-budget repair"
     }
   ],
   "jobs": [
@@ -8797,15 +8801,22 @@
       "actor": "codex",
       "summary": "RL job 580308 is FAILED",
       "revision": 939
+    },
+    {
+      "id": "dc42343b-e51a-44cf-bcf7-da135d18a5ad",
+      "at": "2026-12-02T13:50:47.754617Z",
+      "actor": "codex",
+      "summary": "Diagnosed fatal provider400/reward502; record exact repair and remaining26305 node-seconds before a diagnostic call or replacement.",
+      "revision": 940
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "RL job 580308 is FAILED",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "GPU580308 failed after14 finite updates because one provider HTTP400 became reward502 and killed the rollout worker. No new checkpoint exists. Repair request handling and restart136 within the remaining7h18m bound.",
+  "nextAction": "Finalize the failed run, validate bounded reward retries and failure-time saving, then submit the remaining-budget replacement.",
   "owner": "Codex",
-  "revision": 939,
-  "updatedAt": "2026-12-02T13:43:23.910813Z"
+  "revision": 940,
+  "updatedAt": "2026-12-02T13:50:47.754617Z"
 }

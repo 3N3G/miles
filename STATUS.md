@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): RL job 580308 is FAILED Jobs: hpcfund/580308 FAILED; hpcfund/583549 FAILED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU580308 failed after14 finite updates because one provider HTTP400 became reward502 and killed the rollout worker. No new checkpoint exists. Repair request handling and restart136 within the remaini Jobs: hpcfund/580308 FAILED; hpcfund/583549 FAILED
+  Next: Finalize the failed run, validate bounded reward retries and failure-time saving, then submit the remaining-budget replacement.
 
 ## Next / blocked
 
