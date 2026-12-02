@@ -8664,15 +8664,22 @@
       "actor": "codex",
       "summary": "Record an optional exact checkpoint124 eviction decision after verified Box backup; unchanged GPU job remains queued and supervised.",
       "revision": 923
+    },
+    {
+      "id": "f0f10f12-15a2-48cb-971a-eb9fd6909ba8",
+      "at": "2026-12-02T07:22:38.217813Z",
+      "actor": "codex",
+      "summary": "User approved deletion of only the four fully backed-up iteration124 files; prepare source rehash and scoped CPU eviction.",
+      "revision": 924
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "GPU580308 remains queued and supervised. Both checkpoint136 and checkpoint124 have complete verified Box backups; all local sources remain.",
-  "nextAction": "Continue supervising GPU580308. Await the optional checkpoint124 storage decision while preserving all local sources. Verify the first restored cap-weighted update when allocated.",
+  "summary": "GPU580308 stays queued and supervised. User approved reclaiming only the four verified Box-backed iteration124 files.",
+  "nextAction": "Run the scoped CPU rehash/eviction, verify retained files, and archive its evidence. Continue supervising GPU580308.",
   "owner": "Codex",
-  "revision": 923,
-  "updatedAt": "2026-12-02T07:19:21.386282Z"
+  "revision": 924,
+  "updatedAt": "2026-12-02T07:22:38.217813Z"
 }

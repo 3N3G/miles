@@ -1,16 +1,5 @@
 # Open questions
 
-## 2026-12-02: Reclaim the verified Box copy of inactive checkpoint124
-
-- Question: may the four model/optimizer files in `easy-medium-236-v1/checkpoints/iter_0000124` be deleted from AMD after its complete Box backup passed verification?
-- Evidence: all45 files/61,959,830,670 bytes in that checkpoint tree passed full source/destination download comparison. The separate proof receipt and all10 HF metadata artifacts also passed readback. The four iteration124 files total60,577,362,797 bytes. Both124 and active source136 remain local.
-- Storage observation: at07:18 UTC, shared AMD scratch had111,844,618,240 bytes free. The run reserves90,696,450,048 bytes. Free space has fallen from155.7GB after the earlier approved eviction. The job remains queued and uses no training GPU time.
-- Options: remove only the four verified iteration124 files and keep its tracker, rollout state and Box copy; or retain all local checkpoints and let the existing storage guard limit training if space falls further.
-- Recommendation: allow the first option. Keep active source136 and all other local checkpoints intact. Validate an exact deletion manifest and preserve the existing evidence.
-- Blocks: only this optional storage reclamation. GPU580308 remains submitted and supervised under the unchanged plan.
-- Permission basis: `experiments/tcs_async_rl/CAP_PENALTY_RUN_PLAN_20261130.md` says “Preserve consumed rollout traces, all checkpoint directories, judge receipts and metrics.” The previous explicit deletion exception named iteration24 only. No additional deletion is inferred.
-- Verification: `experiments/tcs_async_rl/evidence/box_checkpoint124_backup_20261202.json`.
-
 
 ## 2026-11-24: Implicit monotonicity in an auction proof
 
@@ -353,3 +342,15 @@
 - Permission basis: global AGENTS.md reserves experiment changes and new GPU jobs for the user. Colocation requires `pause_generation_mode=retract` in this framework, so a one-GPU run would change more than the GPU count.
 - Final status: closed without a user decision. The original eight-MI350 retry563768 completed all250 updates. No resource variant was approved or submitted. No answer was inferred from the unanswered question.
 - Remaining blocker: none for the approved control. Its final report is [here](experiments/tcs_async_rl/RESULTS_GSM8K_CONTROL_20261128.md).
+
+## 2026-12-02: Reclaim the verified Box copy of inactive checkpoint124
+
+- Question: may the four model/optimizer files in `easy-medium-236-v1/checkpoints/iter_0000124` be deleted from AMD after its complete Box backup passed verification?
+- Evidence: all45 files/61,959,830,670 bytes in that checkpoint tree passed full source/destination download comparison. The separate proof receipt and all10 HF metadata artifacts also passed readback. The four iteration124 files total60,577,362,797 bytes. Both124 and active source136 remain local.
+- Storage observation: at07:18 UTC, shared AMD scratch had111,844,618,240 bytes free. The run reserves90,696,450,048 bytes. Free space has fallen from155.7GB after the earlier approved eviction. The job remains queued and uses no training GPU time.
+- Options: remove only the four verified iteration124 files and keep its tracker, rollout state and Box copy; or retain all local checkpoints and let the existing storage guard limit training if space falls further.
+- Recommendation: allow the first option. Keep active source136 and all other local checkpoints intact. Validate an exact deletion manifest and preserve the existing evidence.
+- Blocks: only this optional storage reclamation. GPU580308 remains submitted and supervised under the unchanged plan.
+- Permission basis: `experiments/tcs_async_rl/CAP_PENALTY_RUN_PLAN_20261130.md` says “Preserve consumed rollout traces, all checkpoint directories, judge receipts and metrics.” The previous explicit deletion exception named iteration24 only. No additional deletion is inferred.
+- Verification: `experiments/tcs_async_rl/evidence/box_checkpoint124_backup_20261202.json`.
+- Answer: “Delete verified old checkpoint124 files.” The user approved this exact exception on December2. Rehash against the pinned Box receipt before deletion.

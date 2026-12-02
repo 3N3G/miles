@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU580308 remains queued and supervised. Both checkpoint136 and checkpoint124 have complete verified Box backups; all local sources remain. Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
-  Next: Continue supervising GPU580308. Await the optional checkpoint124 storage decision while preserving all local sources. Verify the first restored cap-weighted update when allocated.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU580308 stays queued and supervised. User approved reclaiming only the four verified Box-backed iteration124 files. Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
+  Next: Run the scoped CPU rehash/eviction, verify retained files, and archive its evidence. Continue supervising GPU580308.
 
 ## Next / blocked
 

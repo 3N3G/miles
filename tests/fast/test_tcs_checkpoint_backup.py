@@ -1,4 +1,5 @@
 import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +9,62 @@ from experiments.tcs_async_rl.checkpoint_eviction import evict
 
 
 class CheckpointBackupTests(unittest.TestCase):
+    def test_verified_box_eviction_rejects_bad_evidence_before_any_deletion(self):
+        for condition in ("success", "receipt_digest", "wrong_source", "partial_backup", "changed_bytes", "wrong_scope", "extra_directory"):
+            with self.subTest(condition=condition), tempfile.TemporaryDirectory() as name:
+                root = Path(name) / "checkpoints"
+                target = root / "iter_0000124"
+                target.mkdir(parents=True)
+                files = {
+                    "latest_checkpointed_iteration.txt": b"124",
+                    "iter_0000124/.metadata": b"layout",
+                    "iter_0000124/__0_0.distcp": b"weights and optimizer",
+                    "iter_0000124/__1_0.distcp": b"second rank",
+                    "iter_0000124/metadata.json": b"{}",
+                    "rollout/124/state.pt": b"preserve rollout",
+                }
+                for relative, data in files.items():
+                    path = root / relative
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+                _, entries = manifest(root)
+                rows = [{"Path": key, "Size": len(data), "Hashes": {"sha1": hashlib.sha1(data).hexdigest()}}
+                        for key, data in files.items()]
+                backup = {"source": str(root), "destination": "cmu-box:verified/checkpoints", "readback_verified": True,
+                          "verified_files": len(files), "verified_bytes": sum(map(len, files.values())),
+                          "files": {key: {"Size": len(data)} for key, data in files.items()},
+                          "remote_file_hashes_and_ids": rows}
+                approval = {"checkpoint_root": str(root), "iteration": 124, "session_uuid": "owner",
+                            "delete_after_verified_backup": True, "user_quote": "Delete verified old checkpoint124 files",
+                            "files": [key for key in files if key.startswith("iter_0000124/")]}
+                if condition == "wrong_source":
+                    backup["source"] += "/different"
+                elif condition == "partial_backup":
+                    rows.pop()
+                elif condition == "changed_bytes":
+                    rows[2]["Hashes"]["sha1"] = "0" * 40
+                elif condition == "wrong_scope":
+                    approval["files"].pop()
+                elif condition == "extra_directory":
+                    (target / ".cache").mkdir()
+                receipt_path = Path(name) / "backup-receipt.json"
+                receipt_path.write_text(json.dumps(backup))
+                approval["backup_receipt_sha256"] = hashlib.sha256(receipt_path.read_bytes()).hexdigest()
+                if condition == "receipt_digest":
+                    approval["backup_receipt_sha256"] = "0" * 64
+                if condition == "success":
+                    result = evict(approval, entries, Path(name) / "evidence", "owner", backup_receipt=receipt_path)
+                    self.assertFalse(target.exists())
+                    self.assertTrue(result["remote_weight_backup_exists"])
+                    self.assertEqual(result["preserved_files"], 2)
+                else:
+                    with self.assertRaises(ValueError):
+                        evict(approval, entries, Path(name) / "evidence", "owner", backup_receipt=receipt_path)
+                    for relative, data in files.items():
+                        self.assertEqual((root / relative).read_bytes(), data)
+                self.assertEqual((root / "rollout/124/state.pt").read_bytes(), b"preserve rollout")
+                self.assertEqual((root / "latest_checkpointed_iteration.txt").read_bytes(), b"124")
+
     def test_scoped_eviction_preserves_other_iterations_tracker_and_rollout_state(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name) / "checkpoints"

@@ -114,3 +114,15 @@ The backup used archiver commit `7b82d089cdf2aee43fb9933440d2913a827e3e96` and R
 The GPU run remained pending during this storage operation.
 Its scientific configuration and judge budget did not change.
 The [verification record](evidence/box_checkpoint124_backup_20261202.json) records the exact source and receipts.
+
+## Approved local reclamation after the second backup
+
+On December2, the user approved deleting only the four verified iteration124 files from AMD.
+The [recorded approval](evidence/checkpoint124_eviction_approval_20261202.json) pins their paths and the separately read-back Box receipt.
+This is an explicit exception to the run plan's checkpoint-retention rule.
+Active source136, every other checkpoint, the parent tracker and rollout state stay local.
+
+Before deletion, a CPU allocation rehashes the complete source tree against the pinned Box SHA1 values.
+The helper also captures source SHA256 values and checks that the inventory stays unchanged.
+It rejects a missing backup, a changed receipt, incomplete inventory, changed bytes or extra deletion paths.
+After deletion, it rehashes every retained file. The Box copy remains the loadable iteration124 backup.

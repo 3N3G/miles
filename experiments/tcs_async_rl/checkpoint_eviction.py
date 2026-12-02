@@ -2,6 +2,7 @@
 
 import argparse
 import datetime
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -10,10 +11,40 @@ from experiments.tcs_async_rl.checkpoint_backup import manifest
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
 
 
-def evict(approval, expected, output, session_uuid):
+def verify_box_backup(root, expected, approval, receipt_path):
+    """Rehash the source against the separately read-back, pinned Box receipt."""
+    if receipt_path is None or file_sha256(receipt_path) != approval["backup_receipt_sha256"]:
+        raise ValueError("Box backup receipt does not match the approved digest")
+    backup = json.loads(receipt_path.read_text())
+    rows = backup["remote_file_hashes_and_ids"]
+    indexed = {row["Path"]: row for row in rows}
+    if (
+        backup["source"] != str(root)
+        or backup["readback_verified"] is not True
+        or backup["verified_files"] != len(expected)
+        or backup["verified_bytes"] != sum(item["bytes"] for item in expected.values())
+        or len(rows) != len(indexed)
+        or set(indexed) != set(expected)
+        or set(backup["files"]) != set(expected)
+    ):
+        raise ValueError("Box backup does not cover the exact current source inventory")
+    for name, item in expected.items():
+        row = indexed[name]
+        if row["Size"] != item["bytes"] or backup["files"][name]["Size"] != item["bytes"]:
+            raise ValueError("Box backup file size differs from the source")
+        with (root / name).open("rb") as source:
+            digest = hashlib.file_digest(source, "sha1").hexdigest()
+        if digest != row["Hashes"]["sha1"]:
+            raise ValueError("Box backup SHA1 differs from the current source")
+    return {"destination": backup["destination"], "receipt_sha256": file_sha256(receipt_path),
+            "verified_files": len(expected), "verified_bytes": backup["verified_bytes"]}
+
+
+def evict(approval, expected, output, session_uuid, *, backup_receipt=None):
     root = Path(approval["checkpoint_root"])
     iteration = approval["iteration"]
-    if type(iteration) is not int or iteration < 0 or approval["session_uuid"] != session_uuid or approval["delete_without_backup"] is not True or not approval["user_quote"] or root.resolve() != root:
+    backed_up = approval.get("delete_after_verified_backup") is True
+    if type(iteration) is not int or iteration < 0 or approval["session_uuid"] != session_uuid or (approval.get("delete_without_backup") is not True and not backed_up) or not approval["user_quote"] or root.resolve() != root:
         raise ValueError("Expected the exact recorded local-deletion exception")
     tracked, current = manifest(root)
     if tracked != iteration or current != expected:
@@ -25,8 +56,13 @@ def evict(approval, expected, output, session_uuid):
     kept = {name: item for name, item in expected.items() if name not in removed}
     if not removed:
         raise ValueError("Expected a nonempty, exactly scoped checkpoint")
+    backup = None
+    if backed_up:
+        if set(approval["files"]) != set(removed) or {str(p.relative_to(root)) for p in target.rglob("*")} != set(removed):
+            raise ValueError("Deletion must contain exactly the approved files")
+        backup = verify_box_backup(root, expected, approval, backup_receipt)
     output.mkdir(parents=True, exist_ok=True)
-    intent = {"approval": approval, "removed_files": removed, "preserved_files": len(kept)}
+    intent = {"approval": approval, "removed_files": removed, "preserved_files": len(kept), "backup_verification": backup}
     (output / "eviction-intent.json").write_text(json.dumps(intent, indent=2) + "\n")
     free_before = shutil.disk_usage(root).free
     shutil.rmtree(target)
@@ -40,7 +76,7 @@ def evict(approval, expected, output, session_uuid):
         "removed_directory": str(target),
         "removed_bytes": sum(item["bytes"] for item in removed.values()),
         "protected_files_verified": True,
-        "remote_weight_backup_exists": False,
+        "remote_weight_backup_exists": backup is not None,
         "free_bytes_before": free_before,
         "free_bytes_after": shutil.disk_usage(root).free,
     }
@@ -53,9 +89,20 @@ def evict(approval, expected, output, session_uuid):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--approval", type=Path, required=True)
-    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--session-uuid", required=True)
+    parser.add_argument("--backup-receipt", type=Path)
     cli = parser.parse_args()
-    result = evict(json.loads(cli.approval.read_text()), json.loads(cli.manifest.read_text()), cli.output, cli.session_uuid)
+    approval = json.loads(cli.approval.read_text())
+    if cli.manifest is not None:
+        expected = json.loads(cli.manifest.read_text())
+    elif cli.backup_receipt is not None and approval.get("delete_after_verified_backup") is True:
+        _, expected = manifest(Path(approval["checkpoint_root"]))
+        cli.output.mkdir(parents=True, exist_ok=True)
+        (cli.output / "source-manifest.json").write_text(json.dumps(expected, indent=2) + "\n")
+    else:
+        parser.error("An explicit manifest is required without a verified backup")
+    result = evict(approval, expected, cli.output, cli.session_uuid,
+                   backup_receipt=cli.backup_receipt)
     print(json.dumps(result), flush=True)
