@@ -84,3 +84,14 @@ It will reuse the failed0 and unfinished1 receipts, then apply the existing leng
 The prompt, model, high effort, rubric and candidate stay identical. Only the existing allowed verdict budget can grow.
 No valid verdict is rerolled. No generator sample, optimizer update or new GPU allocation occurs in this check.
 The test scorer closes before the job supervisor starts. Submit only after a valid HTTP200 grade is verified.
+
+## Recovery gate passed
+
+The actual scorer returned HTTP200 and a valid4/7 weighted rubric grade after its existing16384-token retry.
+It preserved all scoring content and validated the original unfinished-request lineage.
+Only two new API calls were sent across the exact-payload diagnostic and this normal length retry.
+The temporary scorer closed. Source136 and the cumulative ledger remain preserved.
+The local manifest now uses the container field derived by `load_configs`; its earlier raw copy is archived byte-for-byte.
+The guard caught that preparation mismatch before the service started or another paid call occurred.
+See [the exact recovery receipt](evidence/cap_scorer_recovery_20261202.json).
+The remaining-budget replacement is ready for submission under the recorded inference-repair authorization.

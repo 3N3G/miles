@@ -1,0 +1,27 @@
+{
+  "reward": 4.0,
+  "judge_presentations": 1.0,
+  "generator_truncated": 0.0,
+  "http_status": 200,
+  "exact_scoring_content_preserved": true,
+  "final_max_completion_tokens": 16384,
+  "control_service_closed": true,
+  "scope": "Saved-answer replay only. No new generator sample or optimizer update.",
+  "at_utc": "2026-12-02T14:37:11.680449+00:00",
+  "new_reserved_api_calls": 2,
+  "shared_spent_reserved_usd": 15.5467973,
+  "original_http400_reproducible": false,
+  "original_provider_reason_unknown": true,
+  "maximum_configured_judge_completion_tokens": 32768,
+  "raw_configuration_unchanged": true,
+  "manifest_resolution": {
+    "raw_config_sha256": "c530ea0cadc2288b0c9dcda064e7eb91916d29df6ee74ff81dab7b225024ebf7",
+    "resolved_manifest_sha256": "b0926b3b17e0a64c8e99979d1d687acb599234307f35fc8f0e90ad9f899233a5",
+    "derived_fields": [
+      "container"
+    ],
+    "owner": "experiments.tcs_async_rl.amd_preflight.load_configs",
+    "original_bytes_preserved": "approved-config.raw-before-container-resolution.json",
+    "guard_rejected_before_service_or_paid_call": true
+  }
+}

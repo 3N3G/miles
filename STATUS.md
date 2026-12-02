@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Failed run fully archived:1848 traces plus7576 metadata files verified,14 W&B rows and failed state confirmed, all helpers closed. The exact15.5373503USD ledger and5552 cache files are copied for the  Jobs: hpcfund/580308 FAILED; hpcfund/583549 FAILED
-  Next: Replay the single rejected request, verify the repaired scorer, then submit and supervise the remaining7h18m allocation.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Repair qualified:50 CPU tests pass, and the original rejected answer now grades4/7 through the actual scorer using its existing16k retry. The remaining7h18m replacement is ready, with the same scienti Jobs: hpcfund/580308 FAILED; hpcfund/583549 FAILED
+  Next: Submit the bounded replacement from136, start its managed supervisor, and verify the first new update and W&B row.
 
 ## Next / blocked
 
