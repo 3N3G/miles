@@ -8882,15 +8882,22 @@
       "actor": "codex",
       "summary": "Verified all24 repair prelaunch artifacts and the new managed supervisor; queued584201 remains under foreground observation with earlier producer-error checks.",
       "revision": 947
+    },
+    {
+      "id": "231e382d-3b26-4bb2-ac13-122ad9b74ea0",
+      "at": "2026-12-02T15:11:19.656192Z",
+      "actor": "codex",
+      "summary": "Verified the immutable first-attempt report export, all7 files and14 optimizer rows; replacement584201 remains queued with healthy supervision.",
+      "revision": 948
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "Replacement584201 is PENDING with healthy managed supervision and scorer. All24 prelaunch artifacts are verified. Same CISPO recipe, source136 and a7h18m allocation cap. No replacement optimizer update yet.",
-  "nextAction": "Monitor queue and helpers. Verify restored weights and first update, then supervise saving, archives, W&B and the fixed screen.",
+  "summary": "Replacement584201 remains PENDING with healthy managed supervision and scorer. First-attempt report export verifies all7 files and14 native rows. No saved new checkpoint or learning estimate from the failed run.",
+  "nextAction": "Monitor replacement queue, producer errors and helpers. Verify restored weights and first update, then supervise saving, archives, W&B and the fixed screen.",
   "owner": "Codex",
-  "revision": 947,
-  "updatedAt": "2026-12-02T14:56:08.113853Z"
+  "revision": 948,
+  "updatedAt": "2026-12-02T15:11:19.656192Z"
 }

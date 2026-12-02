@@ -1,0 +1,12 @@
+{
+  "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/2f207a7fe1b5c4851495cdb0c18c32d3416182fd",
+  "verified_files": 7,
+  "verified_bytes": 95143,
+  "verified": true,
+  "run_prefix": "miles/cap-penalty-236-first-attempt-report-20261202-v1",
+  "report_source_commit": "d269bea9bbe9468819f2e84a37debb5a0e86c073",
+  "optimizer_rows": 14,
+  "new_gpu_jobs": 0,
+  "new_judge_calls": 0,
+  "limitation": "No saved new checkpoint or matched after-evaluation. This archive does not establish a learning effect."
+}

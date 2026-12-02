@@ -46,6 +46,8 @@ That forecast is provisional. No training GPU time or optimizer progress is impl
 All24 prelaunch/recovery artifacts passed immutable verification:
 [prelaunch archive](https://huggingface.co/datasets/3N3G/internalization-runs/tree/2093a7b1433aa5325e55e7c16ad8c62c5a969fea/miles/cap-penalty-236-v2-prelaunch-20261202-v1).
 The [failed-run closure](evidence/cap_failed_finalization_20261202.json) preserves14 updates, all archives and the failed W&B state.
+The [first-attempt report export](evidence/cap_first_attempt_report_archive_20261202.json) preserves the report,
+14 native rows and terminal W&B readback. All7 files passed immutable verification.
 
 Do not end supervision at the first successful update. Complete the approved
 [fixed final screen](CAP_FINAL_SCREEN_OPERATIONS_20261202.md) if a valid final checkpoint and ledger budget remain.
