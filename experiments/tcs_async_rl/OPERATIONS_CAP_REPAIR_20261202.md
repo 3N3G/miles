@@ -50,6 +50,9 @@ The earlier05:55UTC estimate no longer applies. Scratch had149766254592 free byt
 The22:12UTC [fallback inventory](evidence/cap_queue_fallback_20261202.json) found both MI300 nodes occupied and one idle MI250 node.
 The idle hardware has no qualified long-context training or optimizer-restore layout. The preceding actor snapshot used248.22GiB,
 including reservations. This is not a proven minimum active-memory requirement. No GPU or scheduling field changed.
+At23:42UTC, Slurm restored a provisional December3 05:56UTC forecast. The job remained PENDING/Priority.
+Scratch had148848103424 free bytes. The [requested full-history reconstruction](TCS_HISTORY_OPERATIONS_20261202.md)
+completed independently, without training, judge calls or changes to this allocation.
 
 ## Evidence and endpoint
 

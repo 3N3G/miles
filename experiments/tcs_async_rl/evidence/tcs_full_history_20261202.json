@@ -1,0 +1,32 @@
+{
+  "wandb": {
+    "history_sha256": "8018ac41e76f5cf9bcd36936cc9f3655199d2df48aa6758ab1dcbd82b4836877",
+    "lineage_sha256": "90c7346c1c5a8056f9d363e04f0475a7b6062b23f28ffbd420f58193ca36ff85",
+    "native_verification_sha256": "76e958bd4fa8a4f0372850c4b0c6db994902c05f96e48cb571f476b970337e3d",
+    "rows": 137,
+    "run_path": "geney/tcs-async-rl/tcs-full-history-20261202",
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/tcs-full-history-20261202",
+    "state": "finished",
+    "verified_points": 137
+  },
+  "native": {
+    "native_scalars_checked": 11141,
+    "rows_checked": 137,
+    "files": {
+      "actor_cell00000_rank00000.jsonl": "f47d949fc105c85f649b0dafe2953488511c6887ec3995e82200bd118a44c627",
+      "rollout_executor.jsonl": "3d08ce02fbe51c0e5e0731c841092986df32ec0eed967afafa91bd9b55fb6604"
+    }
+  },
+  "archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/aee4d994129bb6551b9f8f6f55aa69c97ba5198e",
+    "verified_files": 18,
+    "verified_bytes": 2010648,
+    "verified": true
+  },
+  "source_runs_unchanged": 7,
+  "wandb_files_verified": 14,
+  "new_gpu_jobs": 0,
+  "new_optimizer_updates": 0,
+  "new_judge_calls": 0,
+  "code_commit": "62bba36ca"
+}

@@ -365,6 +365,14 @@
     {
       "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/05550135e6475e53c77ca409c4a9ea936a6e036e/miles/judge-comparison-v2-20261124",
       "label": "Fresh40-answer repair validation, all633 artifacts verified, plus ten-case interpretation packet"
+    },
+    {
+      "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/tcs-full-history-20261202",
+      "label": "Complete saved TCS history:137 updates,11141 native values verified"
+    },
+    {
+      "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/aee4d994129bb6551b9f8f6f55aa69c97ba5198e/miles/tcs-full-history-20261202-export-v1",
+      "label": "Full-history export:18 files hash-verified"
     }
   ],
   "evidence": [
@@ -1151,6 +1159,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/cap_repair_prelaunch_archive_20261202.json",
       "label": "All24 prelaunch/recovery artifacts verified in the immutable private archive"
+    },
+    {
+      "path": "experiments/tcs_async_rl/TCS_HISTORY_OPERATIONS_20261202.md",
+      "label": "Saved-history lineage, publication and independent verification"
     }
   ],
   "jobs": [
@@ -8924,15 +8936,22 @@
       "actor": "codex",
       "summary": "Start user-requested stitched TCS training history from update1, preserving failed branches and marking protocol boundaries; GPU supervision continues.",
       "revision": 953
+    },
+    {
+      "id": "285fa4aa-8416-443e-90ad-207bfdf001d4",
+      "at": "2026-12-02T23:42:20.966422Z",
+      "actor": "codex",
+      "summary": "Finished requested full TCS history:137 W&B rows,11141 native values,14 attached files and7 unchanged source runs verified; all18 export artifacts archived. GPU supervision continues.",
+      "revision": 954
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "GPU584201 remains queued with healthy helpers. User requested a single W&B history from update1 through the latest saved state. Reconstructing durable checkpoint lineage and grading/data boundaries.",
-  "nextAction": "Publish and verify the complete stitched history without changing original runs. Continue foreground supervision of584201 and the approved final screen.",
+  "summary": "Stitched W&B history verifies137 saved updates and11141 native values. All18 export files are verified. GPU584201 remains queued and healthy. Slurm tentatively forecastsDec3 05:56UTC.",
+  "nextAction": "Continue foreground supervision of584201. Verify restore and updates when allocated, then final saving, archives, W&B and the approved fixed screen.",
   "owner": "Codex",
-  "revision": 953,
-  "updatedAt": "2026-12-02T23:25:11.500867Z"
+  "revision": 954,
+  "updatedAt": "2026-12-02T23:42:20.966422Z"
 }

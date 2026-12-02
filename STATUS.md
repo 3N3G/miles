@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU584201 remains queued with healthy helpers. User requested a single W&B history from update1 through the latest saved state. Reconstructing durable checkpoint lineage and grading/data boundaries. Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
-  Next: Publish and verify the complete stitched history without changing original runs. Continue foreground supervision of584201 and the approved final screen.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Stitched W&B history verifies137 saved updates and11141 native values. All18 export files are verified. GPU584201 remains queued and healthy. Slurm tentatively forecastsDec3 05:56UTC. Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
+  Next: Continue foreground supervision of584201. Verify restore and updates when allocated, then final saving, archives, W&B and the approved fixed screen.
 
 ## Next / blocked
 
