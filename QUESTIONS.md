@@ -1,5 +1,17 @@
 # Open questions
 
+## 2026-12-02: Reclaim the verified Box copy of inactive checkpoint124
+
+- Question: may the four model/optimizer files in `easy-medium-236-v1/checkpoints/iter_0000124` be deleted from AMD after its complete Box backup passed verification?
+- Evidence: all45 files/61,959,830,670 bytes in that checkpoint tree passed full source/destination download comparison. The separate proof receipt and all10 HF metadata artifacts also passed readback. The four iteration124 files total60,577,362,797 bytes. Both124 and active source136 remain local.
+- Storage observation: at07:18 UTC, shared AMD scratch had111,844,618,240 bytes free. The run reserves90,696,450,048 bytes. Free space has fallen from155.7GB after the earlier approved eviction. The job remains queued and uses no training GPU time.
+- Options: remove only the four verified iteration124 files and keep its tracker, rollout state and Box copy; or retain all local checkpoints and let the existing storage guard limit training if space falls further.
+- Recommendation: allow the first option. Keep active source136 and all other local checkpoints intact. Validate an exact deletion manifest and preserve the existing evidence.
+- Blocks: only this optional storage reclamation. GPU580308 remains submitted and supervised under the unchanged plan.
+- Permission basis: `experiments/tcs_async_rl/CAP_PENALTY_RUN_PLAN_20261130.md` says “Preserve consumed rollout traces, all checkpoint directories, judge receipts and metrics.” The previous explicit deletion exception named iteration24 only. No additional deletion is inferred.
+- Verification: `experiments/tcs_async_rl/evidence/box_checkpoint124_backup_20261202.json`.
+
+
 ## 2026-11-24: Implicit monotonicity in an auction proof
 
 - Question: does the auction payment item require an explicit single-bidder monotonicity argument when the candidate states the correct formula?

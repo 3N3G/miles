@@ -8657,6 +8657,13 @@
       "actor": "codex",
       "summary": "Verified all45 files/61.96GB of checkpoint124 in Box and all10 metadata artifacts in private HF; no local deletion.",
       "revision": 922
+    },
+    {
+      "id": "39e4e950-c660-4450-80e8-77aacde35c3d",
+      "at": "2026-12-02T07:19:21.386282Z",
+      "actor": "codex",
+      "summary": "Record an optional exact checkpoint124 eviction decision after verified Box backup; unchanged GPU job remains queued and supervised.",
+      "revision": 923
     }
   ],
   "projectId": "understanding",
@@ -8664,8 +8671,8 @@
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
   "summary": "GPU580308 remains queued and supervised. Both checkpoint136 and checkpoint124 have complete verified Box backups; all local sources remain.",
-  "nextAction": "Continue foreground supervision of GPU580308. Verify restore, cap-weighted advantages and W&B coordinates when allocated.",
+  "nextAction": "Continue supervising GPU580308. Await the optional checkpoint124 storage decision while preserving all local sources. Verify the first restored cap-weighted update when allocated.",
   "owner": "Codex",
-  "revision": 922,
-  "updatedAt": "2026-12-02T06:58:17.452052Z"
+  "revision": 923,
+  "updatedAt": "2026-12-02T07:19:21.386282Z"
 }

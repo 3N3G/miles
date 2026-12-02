@@ -5,7 +5,7 @@
 ## Running
 
 - [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU580308 remains queued and supervised. Both checkpoint136 and checkpoint124 have complete verified Box backups; all local sources remain. Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
-  Next: Continue foreground supervision of GPU580308. Verify restore, cap-weighted advantages and W&B coordinates when allocated.
+  Next: Continue supervising GPU580308. Await the optional checkpoint124 storage decision while preserving all local sources. Verify the first restored cap-weighted update when allocated.
 
 ## Next / blocked
 
