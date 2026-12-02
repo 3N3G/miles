@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU580308 stays queued and supervised. CPU583549 rehashes and reclaims only the four approved Box-backed iteration124 files. Jobs: hpcfund/580308 PENDING; hpcfund/583549 SUBMITTED
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU580308 stays queued and supervised. CPU583549 rehashes and reclaims only the four approved Box-backed iteration124 files. Jobs: hpcfund/580308 PENDING; hpcfund/583549 RUNNING
   Next: Supervise CPU583549 through retained-file checks and immutable evidence upload. Continue supervising GPU580308 and validate its first restored update when allocated.
 
 ## Next / blocked

@@ -1122,12 +1122,1077 @@
     {
       "id": "583549",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "RUNNING"
     },
     {
       "id": "580685",
       "cluster": "hpcfund",
       "status": "COMPLETED"
+    },
+    {
+      "id": "580617",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "574147",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "574249",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "574250",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "574269",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "574325",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "574343",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "574344",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "574347",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "574437",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "574543",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "574728",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "574730",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "574747",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "574748",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "574779",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "574980",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "574981",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575080",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575082",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "575107",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575109",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575180",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575181",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575193",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575292",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575293",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575389",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575392",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575481",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "575582",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575793",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575804",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575811",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575869",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575885",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575886",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575890",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575914",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "575932",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "575975",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576071",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576334",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576359",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576445",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "576540",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576541",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576542",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576543",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576544",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576600",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "576603",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576607",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "576749",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "576772",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "576795",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "576796",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "576902",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576923",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576924",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576925",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576957",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576965",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576974",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576975",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "576976",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "576988",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "577012",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577015",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577077",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577078",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577091",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577098",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577102",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577103",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577104",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577105",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577106",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577110",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577114",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577115",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577158",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577159",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577160",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577161",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577162",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577163",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577172",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577173",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577181",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577183",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577195",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577196",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577204",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577205",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577244",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577245",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577246",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577247",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577271",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577272",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577279",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577280",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577285",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577293",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577294",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577295",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577298",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577299",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577300",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577313",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "577314",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578395",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "578396",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "578402",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "578403",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "578404",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "578405",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "578414",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "578415",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "578430",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578431",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578432",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578433",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578434",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578435",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578436",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578437",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578512",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "578535",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578536",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578537",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578539",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578540",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578541",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578542",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578545",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "578546",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578547",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578548",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578549",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578550",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578551",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578552",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578553",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "578554",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578555",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "578557",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578558",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578559",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578560",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578811",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "578812",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "578814",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "579009",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "579010",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "579055",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "579217",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "579218",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "579219",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "579220",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "579221",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "579222",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "563768",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "562347",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "562230",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "562208",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "561193",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "561051",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "558806",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "552495",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "549728",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "548575",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "548472",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "546404",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "544406",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "540286",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "539594",
+      "cluster": "hpcfund",
+      "status": "TIMEOUT"
+    },
+    {
+      "id": "538647",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "538154",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "537888",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "537846",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "536360",
+      "cluster": "hpcfund",
+      "status": "TIMEOUT"
+    },
+    {
+      "id": "536321",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "535170",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "535067",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "534576",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "534575",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "534425",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "534174",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "534420",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "534333",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "534352",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "534317",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "534296",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "534034",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "530287",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "533702",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "533964",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "534010",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "534013",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "534033",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "534037",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "534048",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "534065",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "534098",
+      "cluster": "hpcfund",
+      "status": "CANCELLED"
+    },
+    {
+      "id": "534132",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "534140",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "534162",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "534165",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "534173",
+      "cluster": "hpcfund",
+      "status": "FAILED"
+    },
+    {
+      "id": "534191",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "534297",
+      "cluster": "hpcfund",
+      "status": "FAILED"
     }
   ],
   "sessions": [
@@ -7618,6 +8683,13 @@
       "actor": "codex",
       "summary": "Submitted CPU583549 to rehash the verified Box backup and remove only the four approved iteration124 files; GPU580308 remains pending.",
       "revision": 925
+    },
+    {
+      "id": "cfa68eae-573f-4777-96cd-57161087f307",
+      "at": "2026-12-02T07:25:05.795943Z",
+      "actor": "codex",
+      "summary": "Retain historical job records while adding the running scoped CPU eviction.",
+      "revision": 926
     }
   ],
   "projectId": "understanding",
@@ -7627,6 +8699,6 @@
   "summary": "GPU580308 stays queued and supervised. CPU583549 rehashes and reclaims only the four approved Box-backed iteration124 files.",
   "nextAction": "Supervise CPU583549 through retained-file checks and immutable evidence upload. Continue supervising GPU580308 and validate its first restored update when allocated.",
   "owner": "Codex",
-  "revision": 925,
-  "updatedAt": "2026-12-02T07:24:51.056577Z"
+  "revision": 926,
+  "updatedAt": "2026-12-02T07:25:05.795943Z"
 }
