@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU580308 is PENDING for priority as of Dec1 17:08UTC. Slurm tentatively estimates Dec2 09:26 Eastern, not a reservation. Zero training GPU time and $11.5265/$25 judge spending. The managed supervisor Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
-  Next: Keep watching the existing allocation and disk reserve. Validate the first cap-weighted optimizer update, then supervise terminal checkpoint, result archives and W&B.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU580308 remains PENDING at Dec02 01:07UTC, with zero training GPU time. Tentative start: Dec01 22:26 Eastern, not reserved. Managed VM supervision passed12hours with no restart. Scorer and guard are Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
+  Next: Continue foreground supervision of the existing allocation. Validate its first cap-weighted optimizer update, then verify terminal checkpoint, result archives and W&B.
 
 ## Next / blocked
 

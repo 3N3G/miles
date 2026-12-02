@@ -8622,15 +8622,22 @@
       "actor": "codex",
       "summary": "Record moved tentative queue estimate; GPU580308 stays pending with healthy foreground supervision and unchanged spending.",
       "revision": 917
+    },
+    {
+      "id": "708273e5-83e0-4f7c-a62f-6798f98c5f21",
+      "at": "2026-12-02T01:07:57.364356Z",
+      "actor": "codex",
+      "summary": "Verified managed supervision beyond12hours with no restart; existing GPU580308 still waits for priority.",
+      "revision": 918
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "GPU580308 is PENDING for priority as of Dec1 17:08UTC. Slurm tentatively estimates Dec2 09:26 Eastern, not a reservation. Zero training GPU time and $11.5265/$25 judge spending. The managed supervisor and helpers are healthy, with no restart since repair.",
-  "nextAction": "Keep watching the existing allocation and disk reserve. Validate the first cap-weighted optimizer update, then supervise terminal checkpoint, result archives and W&B.",
+  "summary": "GPU580308 remains PENDING at Dec02 01:07UTC, with zero training GPU time. Tentative start: Dec01 22:26 Eastern, not reserved. Managed VM supervision passed12hours with no restart. Scorer and guard are healthy. Judge spending remains $11.5265/$25. Box backup verified.",
+  "nextAction": "Continue foreground supervision of the existing allocation. Validate its first cap-weighted optimizer update, then verify terminal checkpoint, result archives and W&B.",
   "owner": "Codex",
-  "revision": 917,
-  "updatedAt": "2026-12-01T17:08:29.098662Z"
+  "revision": 918,
+  "updatedAt": "2026-12-02T01:07:57.364356Z"
 }
