@@ -43,6 +43,8 @@ That forecast is provisional. No training GPU time or optimizer progress is impl
 At17:02UTC, the provisional forecast moved to December3 at05:55UTC.
 A fresh metadata check found153073598464 free scratch bytes, above the90696450048-byte reserve.
 The manager remained active with zero restarts. No optimizer update had started.
+At20:01UTC, a fresh UTC scheduler query confirmed the same05:55UTC forecast and Priority reason.
+All4 nodes in`mi3508x` were allocated. Scratch had150324269056 free bytes. Helpers remained healthy with zero updates.
 
 ## Evidence and endpoint
 

@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Replacement584201 is PENDING. Fresh17:02UTC checks find153.07GB AMD scratch free, healthy services and zero supervisor restarts. Slurm tentatively forecastsDec3 05:55UTC. No replacement optimizer upda Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU584201 remains queued. All4 requested-partition nodes are occupied. Dec3 05:55UTC start is tentative. Fresh20:01UTC checks: helpers healthy,150.32GB scratch free, zero new updates. Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
   Next: Monitor replacement queue, producer errors and helpers. Verify restored weights and first update, then supervise saving, archives, W&B and the fixed screen.
 
 ## Next / blocked
