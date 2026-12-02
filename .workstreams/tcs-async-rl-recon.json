@@ -1147,6 +1147,11 @@
   ],
   "jobs": [
     {
+      "id": "584201",
+      "cluster": "hpcfund",
+      "status": "UNKNOWN"
+    },
+    {
       "id": "580308",
       "cluster": "hpcfund",
       "status": "FAILED"
@@ -8848,15 +8853,22 @@
       "actor": "codex",
       "summary": "Qualified the real scorer recovery with valid4/7 and unchanged scoring content; two total diagnostic/recovery API calls, within the inherited25USD ledger.",
       "revision": 944
+    },
+    {
+      "id": "4213057b-8df3-43c6-ac57-7b694fb8cd30",
+      "at": "2026-12-02T14:38:52.054826Z",
+      "actor": "codex",
+      "summary": "Submitted bounded cap-repair job584201 from136; scheduler UNKNOWN",
+      "revision": 945
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "Repair qualified:50 CPU tests pass, and the original rejected answer now grades4/7 through the actual scorer using its existing16k retry. The remaining7h18m replacement is ready, with the same scientific settings.",
-  "nextAction": "Submit the bounded replacement from136, start its managed supervisor, and verify the first new update and W&B row.",
+  "summary": "Submitted bounded cap-repair job584201 from136; scheduler UNKNOWN",
+  "nextAction": "Start its managed supervisor and verify restored weights, the first complete update and native W&B coordinates.",
   "owner": "Codex",
-  "revision": 944,
-  "updatedAt": "2026-12-02T14:37:11.800595Z"
+  "revision": 945,
+  "updatedAt": "2026-12-02T14:38:52.054826Z"
 }

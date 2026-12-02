@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Repair qualified:50 CPU tests pass, and the original rejected answer now grades4/7 through the actual scorer using its existing16k retry. The remaining7h18m replacement is ready, with the same scienti Jobs: hpcfund/580308 FAILED; hpcfund/583549 FAILED
-  Next: Submit the bounded replacement from136, start its managed supervisor, and verify the first new update and W&B row.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Submitted bounded cap-repair job584201 from136; scheduler UNKNOWN Jobs: hpcfund/584201 UNKNOWN; hpcfund/580308 FAILED
+  Next: Start its managed supervisor and verify restored weights, the first complete update and native W&B coordinates.
 
 ## Next / blocked
 
