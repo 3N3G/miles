@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU580308 remains queued and supervised. Verified Box-backed iteration124 reclaimed60.58GB. All41 retained files passed hashes, and source136 stays intact. Jobs: hpcfund/580308 PENDING; hpcfund/583549 FAILED
-  Next: Continue foreground supervision of GPU580308. Validate restore, cap-weighted advantages, finite metrics and W&B coordinates at its first new update.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): RL job 580308 is RUNNING Jobs: hpcfund/580308 RUNNING; hpcfund/583549 FAILED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 

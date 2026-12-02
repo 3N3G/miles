@@ -1117,7 +1117,7 @@
     {
       "id": "580308",
       "cluster": "hpcfund",
-      "status": "PENDING"
+      "status": "RUNNING"
     },
     {
       "id": "583549",
@@ -8697,15 +8697,22 @@
       "actor": "codex",
       "summary": "Completed exact Box-backed checkpoint124 reclamation, reconciled the post-success timestamp failure, and verified all14 archived evidence files.",
       "revision": 927
+    },
+    {
+      "id": "c94c549b-b96f-4c22-9854-b364cf93688e",
+      "at": "2026-12-02T09:02:09.093273Z",
+      "actor": "codex",
+      "summary": "RL job 580308 is RUNNING",
+      "revision": 928
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "GPU580308 remains queued and supervised. Verified Box-backed iteration124 reclaimed60.58GB. All41 retained files passed hashes, and source136 stays intact.",
-  "nextAction": "Continue foreground supervision of GPU580308. Validate restore, cap-weighted advantages, finite metrics and W&B coordinates at its first new update.",
+  "summary": "RL job 580308 is RUNNING",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 927,
-  "updatedAt": "2026-12-02T07:33:53.868114Z"
+  "revision": 928,
+  "updatedAt": "2026-12-02T09:02:09.093273Z"
 }
