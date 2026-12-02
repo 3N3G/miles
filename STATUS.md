@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): RL job 580308 ended FAILED; acceptance False Jobs: hpcfund/580308 FAILED; hpcfund/583549 FAILED
-  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Failed run fully archived:1848 traces plus7576 metadata files verified,14 W&B rows and failed state confirmed, all helpers closed. The exact15.5373503USD ledger and5552 cache files are copied for the  Jobs: hpcfund/580308 FAILED; hpcfund/583549 FAILED
+  Next: Replay the single rejected request, verify the repaired scorer, then submit and supervise the remaining7h18m allocation.
 
 ## Next / blocked
 

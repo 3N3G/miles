@@ -1135,6 +1135,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/cap_inference_repair_preflight_20261202.json",
       "label": "Validated remaining-budget configuration and exact native argument comparison"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/cap_failed_finalization_20261202.json",
+      "label": "Failed-run final verification, helper closure and exact spending/cache transfer"
     }
   ],
   "jobs": [
@@ -8826,15 +8830,22 @@
       "actor": "codex",
       "summary": "RL job 580308 ended FAILED; acceptance False",
       "revision": 942
+    },
+    {
+      "id": "df4e491c-7a7e-48aa-805d-3f0be71b08fa",
+      "at": "2026-12-02T14:25:14.241352Z",
+      "actor": "codex",
+      "summary": "Closed failed580308 with all traces,metadata and14 W&B rows verified; transferred the exact ledger and5552 hashed cache files before one diagnostic replay.",
+      "revision": 943
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "RL job 580308 ended FAILED; acceptance False",
-  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
+  "summary": "Failed run fully archived:1848 traces plus7576 metadata files verified,14 W&B rows and failed state confirmed, all helpers closed. The exact15.5373503USD ledger and5552 cache files are copied for the bounded repair.",
+  "nextAction": "Replay the single rejected request, verify the repaired scorer, then submit and supervise the remaining7h18m allocation.",
   "owner": "Codex",
-  "revision": 942,
-  "updatedAt": "2026-12-02T14:19:00.261904Z"
+  "revision": 943,
+  "updatedAt": "2026-12-02T14:25:14.241352Z"
 }
