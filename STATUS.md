@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Submitted bounded cap-repair job584201 from136; scheduler UNKNOWN Jobs: hpcfund/584201 UNKNOWN; hpcfund/580308 FAILED
-  Next: Start its managed supervisor and verify restored weights, the first complete update and native W&B coordinates.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): RL job 584201 is PENDING Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 

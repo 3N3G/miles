@@ -1149,7 +1149,7 @@
     {
       "id": "584201",
       "cluster": "hpcfund",
-      "status": "UNKNOWN"
+      "status": "PENDING"
     },
     {
       "id": "580308",
@@ -8860,15 +8860,22 @@
       "actor": "codex",
       "summary": "Submitted bounded cap-repair job584201 from136; scheduler UNKNOWN",
       "revision": 945
+    },
+    {
+      "id": "c7509f98-995d-4bab-b9f3-6cf266f8b459",
+      "at": "2026-12-02T14:41:17.560204Z",
+      "actor": "codex",
+      "summary": "RL job 584201 is PENDING",
+      "revision": 946
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "Submitted bounded cap-repair job584201 from136; scheduler UNKNOWN",
-  "nextAction": "Start its managed supervisor and verify restored weights, the first complete update and native W&B coordinates.",
+  "summary": "RL job 584201 is PENDING",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 945,
-  "updatedAt": "2026-12-02T14:38:52.054826Z"
+  "revision": 946,
+  "updatedAt": "2026-12-02T14:41:17.560204Z"
 }
