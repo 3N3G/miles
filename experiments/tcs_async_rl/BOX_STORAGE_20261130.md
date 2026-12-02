@@ -94,3 +94,22 @@ The run used archiver commit `0c17d9139257e73c250569363f594aa5849091e5` and Rclo
 Future transfers now set the statistics log level to NOTICE explicitly.
 The completed run's default INFO statistics were suppressed by its NOTICE log threshold, so its foreground observer tracked process I/O instead.
 This logging correction does not change archive contents or the completed run's source.
+
+## Second full checkpoint backup
+
+The inactive iteration124 tree passed all45 file comparisons on December2.
+It contains61,959,830,670 bytes, including optimizer and rollout state.
+The source inventory stayed unchanged. The backup service exited0 at06:52:40 UTC.
+Both iteration124 and the active iteration136 source remain on AMD.
+No further local checkpoint was deleted.
+
+The [iteration124 backup folder](https://app.box.com/folder/443170703708) contains the checkpoint and its proof receipt.
+The separately downloaded receipt matched SHA256
+`875d6621dc9f1898c583ab39155115277b4e8594310c2d9654c071843a50ee8d` across20,690 bytes.
+All10 metadata artifacts, totaling63,175 bytes, passed [immutable HF verification](https://huggingface.co/datasets/3N3G/internalization-runs/tree/f81cfae7239212804ecfe78a31fb61d617245375/miles/box-checkpoint124-backup-20261202-v1).
+HF contains verification evidence only. Checkpoint bytes are in Box.
+The backup used archiver commit `7b82d089cdf2aee43fb9933440d2913a827e3e96` and Rclone1.76.0.
+
+The GPU run remained pending during this storage operation.
+Its scientific configuration and judge budget did not change.
+The [verification record](evidence/box_checkpoint124_backup_20261202.json) records the exact source and receipts.

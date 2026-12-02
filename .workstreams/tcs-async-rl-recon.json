@@ -8650,15 +8650,22 @@
       "actor": "codex",
       "summary": "GPU580308 stays queued and supervised; inactive checkpoint124 backs up45 files/61.96GB to Box without local deletion.",
       "revision": 921
+    },
+    {
+      "id": "74a4ff82-4059-4c18-a6a8-c239d31c33cc",
+      "at": "2026-12-02T06:58:17.452052Z",
+      "actor": "codex",
+      "summary": "Verified all45 files/61.96GB of checkpoint124 in Box and all10 metadata artifacts in private HF; no local deletion.",
+      "revision": 922
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "GPU580308 stays queued and supervised; inactive checkpoint124 backs up45 files/61.96GB to Box without local deletion.",
-  "nextAction": "Verify the complete Box readback while continuing foreground supervision of GPU580308. Validate its first cap-weighted update when allocated.",
+  "summary": "GPU580308 remains queued and supervised. Both checkpoint136 and checkpoint124 have complete verified Box backups; all local sources remain.",
+  "nextAction": "Continue foreground supervision of GPU580308. Verify restore, cap-weighted advantages and W&B coordinates when allocated.",
   "owner": "Codex",
-  "revision": 921,
-  "updatedAt": "2026-12-02T05:57:24.996602Z"
+  "revision": 922,
+  "updatedAt": "2026-12-02T06:58:17.452052Z"
 }
