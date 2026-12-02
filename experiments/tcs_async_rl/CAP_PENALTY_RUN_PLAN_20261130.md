@@ -79,7 +79,10 @@ Do not silently extend compute, change research hyperparameters, switch graders 
 
 ## Results
 
-Pending. No optimizer update or GPU submission has occurred for this run at plan creation.
+The first allocation completed14 updates, then failed after one judge-request error.
+No new checkpoint was saved. The [standalone report](RESULTS_CAP_PENALTY_FIRST_ATTEMPT_20261202.md) covers that attempt.
+The [bounded repair](CAP_INFERENCE_REPAIR_20261202.md) preserves the original cumulative limit.
+Final matched-quality results remain pending.
 
 ### Planned figures
 
