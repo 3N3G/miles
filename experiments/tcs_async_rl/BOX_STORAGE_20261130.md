@@ -101,8 +101,8 @@ The inactive iteration124 tree passed all45 file comparisons on December2.
 It contains61,959,830,670 bytes, including optimizer and rollout state.
 The source inventory stayed unchanged. The backup receipt was written at06:52:40 UTC.
 The completed backup service reported exit0.
-Both iteration124 and the active iteration136 source remain on AMD.
-No further local checkpoint was deleted.
+At backup completion, both iteration124 and the active iteration136 source remained on AMD.
+The backup operation did not delete a local checkpoint.
 
 The [iteration124 backup folder](https://app.box.com/folder/443170703708) contains the checkpoint and its proof receipt.
 The separately downloaded receipt matched SHA256
@@ -126,3 +126,18 @@ Before deletion, a CPU allocation rehashes the complete source tree against the 
 The helper also captures source SHA256 values and checks that the inventory stays unchanged.
 It rejects a missing backup, a changed receipt, incomplete inventory, changed bytes or extra deletion paths.
 After deletion, it rehashes every retained file. The Box copy remains the loadable iteration124 backup.
+
+The scoped deletion removed60,577,362,797 bytes and verified all41 retained files by SHA256.
+Shared free space afterward was170,897,887,232 bytes. Source136 stayed present and its before/after size and timestamp checks passed.
+All45 Box file IDs, sizes and SHA1 values stayed unchanged in a post-deletion metadata readback.
+Iteration124 is now loadable from Box. Its parent tracker and rollout state remain on AMD, with an explicit eviction receipt.
+Do not treat that retained tracker as evidence of local loadable weights.
+
+CPU583549 reports FAILED/1:0 because its final reporting wrapper used `datetime.UTC` under an older system Python.
+The deletion helper had exited0, and the source136 before/after assertions had passed before this timestamp error.
+A read-only reconciliation repaired the report using `datetime.timezone.utc`. The original wrapper and scheduler failure remain preserved.
+The deletion was not repeated. No replacement CPU or GPU job was submitted.
+
+All14 evidence files, totaling44,577 bytes, passed [immutable HF readback](https://huggingface.co/datasets/3N3G/internalization-runs/tree/3a49a1c8ed0d08f1d8f40f6abda263c334ef2d65/miles/checkpoint124-eviction-20261202-v1).
+The [reconciled result](evidence/checkpoint124_eviction_result_20261202.json) distinguishes successful storage reclamation from the failed reporting wrapper.
+GPU580308 remained pending with healthy supervision throughout this operation.

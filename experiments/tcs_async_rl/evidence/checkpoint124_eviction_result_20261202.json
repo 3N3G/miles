@@ -1,0 +1,35 @@
+{
+  "at_utc": "2026-12-02T07:30:20.021791+00:00",
+  "removed_directory": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-medium-236-v1/checkpoints/iter_0000124",
+  "removed_bytes": 60577362797,
+  "preserved_files": 41,
+  "protected_files_verified": true,
+  "remote_weight_backup_exists": true,
+  "backup_verification": {
+    "destination": "cmu-box:miles-checkpoints/easy-medium-236-v1/checkpoints",
+    "receipt_sha256": "875d6621dc9f1898c583ab39155115277b4e8594310c2d9654c071843a50ee8d",
+    "verified_files": 45,
+    "verified_bytes": 61959830670
+  },
+  "free_bytes_before": 110083850240,
+  "free_bytes_after": 170897887232,
+  "job_id": "583549",
+  "scheduler_status": "FAILED",
+  "exit_code": "1:0",
+  "elapsed": "00:05:51",
+  "eviction_succeeded": true,
+  "reporting_reconciled": true,
+  "reporting_failure": "datetime.UTC missing in system Python after successful child and source136 assertions",
+  "repair": "Read-only receipt, retained-file size, tracker and source136 reconciliation; no deletion rerun",
+  "source136_present": true,
+  "source136_before_after_stat_assertions_passed": true,
+  "box_metadata_unchanged_after_eviction": true,
+  "metadata_archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/3a49a1c8ed0d08f1d8f40f6abda263c334ef2d65",
+    "verified_files": 14,
+    "verified_bytes": 44577,
+    "verified": true
+  },
+  "new_gpu_jobs": 0,
+  "source_commit": "9eca68dca48ff6e1647c3e502afd3b4290dedb95"
+}

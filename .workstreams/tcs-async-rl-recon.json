@@ -1122,7 +1122,7 @@
     {
       "id": "583549",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "FAILED"
     },
     {
       "id": "580685",
@@ -8690,15 +8690,22 @@
       "actor": "codex",
       "summary": "Retain historical job records while adding the running scoped CPU eviction.",
       "revision": 926
+    },
+    {
+      "id": "6a49124a-c9ba-40e6-a5df-4cd45c5d8ecc",
+      "at": "2026-12-02T07:33:53.868114Z",
+      "actor": "codex",
+      "summary": "Completed exact Box-backed checkpoint124 reclamation, reconciled the post-success timestamp failure, and verified all14 archived evidence files.",
+      "revision": 927
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "GPU580308 stays queued and supervised. CPU583549 rehashes and reclaims only the four approved Box-backed iteration124 files.",
-  "nextAction": "Supervise CPU583549 through retained-file checks and immutable evidence upload. Continue supervising GPU580308 and validate its first restored update when allocated.",
+  "summary": "GPU580308 remains queued and supervised. Verified Box-backed iteration124 reclaimed60.58GB. All41 retained files passed hashes, and source136 stays intact.",
+  "nextAction": "Continue foreground supervision of GPU580308. Validate restore, cap-weighted advantages, finite metrics and W&B coordinates at its first new update.",
   "owner": "Codex",
-  "revision": 926,
-  "updatedAt": "2026-12-02T07:25:05.795943Z"
+  "revision": 927,
+  "updatedAt": "2026-12-02T07:33:53.868114Z"
 }
