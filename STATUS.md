@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Reward400 recovery and opt-in completed-actor saving pass50 CPU tests. The replacement preserves all scientific arguments and requests at most7h18m. Failed-run archival and the exact-payload API check Jobs: hpcfund/580308 FAILED; hpcfund/583549 FAILED
-  Next: Finalize the failed run, validate bounded reward retries and failure-time saving, then submit the remaining-budget replacement.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): RL job 580308 ended FAILED; acceptance False Jobs: hpcfund/580308 FAILED; hpcfund/583549 FAILED
+  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
 
 ## Next / blocked
 

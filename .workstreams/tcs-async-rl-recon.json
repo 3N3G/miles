@@ -8819,15 +8819,22 @@
       "actor": "codex",
       "summary": "Validated50 CPU tests and an unchanged scientific recipe for the7h18m replacement; wait for parent closure before ledger transfer and API check.",
       "revision": 941
+    },
+    {
+      "id": "740bce41-9b63-4ab3-a477-d60b6b19a1f8",
+      "at": "2026-12-02T14:19:00.261904Z",
+      "actor": "codex",
+      "summary": "RL job 580308 ended FAILED; acceptance False",
+      "revision": 942
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "Reward400 recovery and opt-in completed-actor saving pass50 CPU tests. The replacement preserves all scientific arguments and requests at most7h18m. Failed-run archival and the exact-payload API check remain pending.",
-  "nextAction": "Finalize the failed run, validate bounded reward retries and failure-time saving, then submit the remaining-budget replacement.",
+  "summary": "RL job 580308 ended FAILED; acceptance False",
+  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
   "owner": "Codex",
-  "revision": 941,
-  "updatedAt": "2026-12-02T14:07:35.897986Z"
+  "revision": 942,
+  "updatedAt": "2026-12-02T14:19:00.261904Z"
 }
