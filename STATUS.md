@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU584201 has queued7hours with zero updates. At21:42UTC, Slurm withdrew its start estimate. Helpers are healthy and AMD has149.77GB free. Usable checkpoint remains136. Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
-  Next: Keep foreground queue and producer-error checks. Verify restore and first update when allocated, then supervise saving, archives, W&B and the fixed screen.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU584201 stays PENDING with no start estimate or new updates. BothMI300 nodes are occupied. OneMI250 is idle but lacks a qualified long-context layout. Helpers remain healthy. Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
+  Next: Continue foreground checks on the unchanged MI350 job. Verify restore and first update when allocated, then supervise saving, archives, W&B and the fixed screen.
 
 ## Next / blocked
 

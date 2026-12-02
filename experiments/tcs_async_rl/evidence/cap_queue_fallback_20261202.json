@@ -1,0 +1,37 @@
+{
+  "observed_at_utc": "2026-12-02T22:12:51+00:00",
+  "job_id": "584201",
+  "scheduler_state": "PENDING",
+  "scheduler_reason": "Priority",
+  "estimated_start_utc": null,
+  "partition_states": {
+    "mi3508x": {
+      "allocated": 4,
+      "idle": 0
+    },
+    "mi3008x": {
+      "allocated": 2,
+      "idle": 0
+    },
+    "mi2508x": {
+      "allocated": 7,
+      "idle": 1,
+      "down": 2
+    }
+  },
+  "idle_alternative_node": "k004-005",
+  "idle_alternative_local_runtime_qualified": false,
+  "previous_gpu_snapshot": {
+    "run": "cap-penalty-236-v1",
+    "at_utc": "2026-12-02T09:24:11.503426+00:00",
+    "sha256": "1890da3cfa2c181f32e525fc92eca9e2fb3fcc72c2bac0e908d42beb70f17190",
+    "maximum_device_used_bytes": 266520264704,
+    "maximum_device_used_gib": 248.21633911132812,
+    "limitations": "One point-in-time snapshot, includes allocator reservations. This is not a continuous peak trace or a proven minimum active-memory requirement."
+  },
+  "hardware_source": "https://instinct.docs.amd.com/projects/system-acceptance/en/latest/gpus/mi250.html",
+  "mi250_gcd_hbm_gb": 64,
+  "decision": "Keep the submitted qualified MI350 job unchanged. MI300 is occupied and the idle MI250 has no qualified long-context trainer/optimizer-restore layout. No GPU job or scheduling field changed.",
+  "new_gpu_jobs": 0,
+  "new_judge_calls": 0
+}

@@ -47,6 +47,9 @@ At20:01UTC, a fresh UTC scheduler query confirmed the same05:55UTC forecast and 
 All4 nodes in`mi3508x` were allocated. Scratch had150324269056 free bytes. Helpers remained healthy with zero updates.
 At21:42UTC, Slurm still reported PENDING/Priority but returned N/A for the start forecast.
 The earlier05:55UTC estimate no longer applies. Scratch had149766254592 free bytes. Helpers remained healthy with zero updates.
+The22:12UTC [fallback inventory](evidence/cap_queue_fallback_20261202.json) found both MI300 nodes occupied and one idle MI250 node.
+The idle hardware has no qualified long-context training or optimizer-restore layout. The preceding actor snapshot used248.22GiB,
+including reservations. This is not a proven minimum active-memory requirement. No GPU or scheduling field changed.
 
 ## Evidence and endpoint
 
