@@ -14,6 +14,7 @@ import statistics
 from pathlib import Path
 
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
+from experiments.tcs_async_rl.toy_countdown_stochastic_analysis import paired_change
 
 
 def validate_summary(summary):
@@ -95,6 +96,64 @@ def compare(before, after=None):
     return {"questions": rows, "by_difficulty": aggregates, "paired": after is not None}
 
 
+def paired_question_intervals(result, *, seed, resamples):
+    """Resample matched question means, keeping the two difficulty strata apart."""
+    if not result["paired"]:
+        raise ValueError("Paired uncertainty requires two complete checkpoint screens")
+    if type(seed) is not int or type(resamples) is not int or resamples <= 0:
+        raise ValueError("Use an explicit integer bootstrap seed and positive resample count")
+    by_difficulty = {}
+    for difficulty in ("easy", "medium"):
+        members = [row for row in result["questions"] if row["difficulty"] == difficulty]
+        estimates = {}
+        for metric, field, divisor in (
+            ("mean_reward", "mean_reward", 1),
+            ("full_credit_fraction", "full_credit", 32),
+            ("cap_fraction", "capped", 32),
+        ):
+            before = {row["question_key"]: row[f"before_{field}"] / divisor for row in members}
+            after = {row["question_key"]: row[f"after_{field}"] / divisor for row in members}
+            estimates[metric] = paired_change(before, after, seed=seed, resamples=resamples)
+        by_difficulty[difficulty] = estimates
+    return {
+        "method": "Percentile paired question bootstrap, stratified by difficulty",
+        "confidence_level": 0.95,
+        "seed": seed,
+        "resamples": resamples,
+        "evaluation_runs_per_checkpoint": 1,
+        "training_seed_uncertainty_measured": False,
+        "not_a_causal_effect_estimate": True,
+        "by_difficulty": by_difficulty,
+    }
+
+
+def plot_paired_intervals(intervals, output, *, title="Matched-question change: after minus before"):
+    import matplotlib.pyplot as plt
+
+    for metric, label, bound in (
+        ("mean_reward", "Change in mean rubric score (points)", 7),
+        ("full_credit_fraction", "Change in full-credit fraction", 1),
+        ("cap_fraction", "Change in capped-answer fraction", 1),
+    ):
+        fig, ax = plt.subplots(figsize=(7, 5))
+        for position, difficulty in enumerate(("easy", "medium")):
+            estimate = intervals["by_difficulty"][difficulty][metric]
+            lower, upper = estimate["paired_question_bootstrap_95_interval"]
+            ax.vlines(position, lower, upper, color="#0072B2", linewidth=2)
+            ax.hlines([lower, upper], position - 0.05, position + 0.05, color="#0072B2")
+            ax.scatter(position, estimate["change"], color="#0072B2", marker="s", zorder=3)
+        ax.axhline(0, color="#777777", linestyle="--", linewidth=1)
+        ax.set(xticks=[0, 1], xticklabels=["Easy (6 questions)", "Medium (6 questions)"],
+               ylabel=label, ylim=(-bound, bound), xlim=(-0.5, 1.5))
+        ax.set_title(title)
+        fig.text(0.5, 0.015, "95% paired question-bootstrap intervals. One training seed.\n"
+                 "Development questions; no untreated continuation control.", ha="center", fontsize=9)
+        fig.tight_layout(rect=(0, 0.075, 1, 1))
+        for suffix in ("png", "svg"):
+            fig.savefig(output / f"screen-change-{metric}.{suffix}", dpi=180, bbox_inches="tight")
+        plt.close(fig)
+
+
 def plot_comparison(result, output):
     import matplotlib
 
@@ -159,11 +218,25 @@ def write_report(result, output):
         lines.append(
             f"| {difficulty} | {values['questions']} | {values['answers_per_checkpoint']} | {' | '.join(scores)} |"
         )
+    intervals = result.get("paired_question_intervals")
+    if intervals is not None:
+        lines.extend([
+            "", "The following descriptive intervals resample matched questions within each difficulty.",
+            f"They use {intervals['resamples']:,} resamples with seed {intervals['seed']}.",
+            "They do not measure uncertainty across training seeds or isolate the cap contribution's causal effect.",
+            "", "| Difficulty | Metric | After minus before | 95% question-bootstrap interval |",
+            "|---|---|---:|---:|",
+        ])
+        for difficulty, estimates in intervals["by_difficulty"].items():
+            for metric, estimate in estimates.items():
+                lower, upper = estimate["paired_question_bootstrap_95_interval"]
+                lines.append(f"| {difficulty} | {metric.replace('_', ' ')} | {estimate['change']:.3f} | [{lower:.3f}, {upper:.3f}] |")
     lines.extend(
         [
             "",
             "One sampling run per checkpoint does not measure uncertainty across training seeds.",
-            "The plots are descriptive and have no inferential error bars.",
+            ("Per-question plots show observed values. Separate change plots show the question-bootstrap intervals."
+             if intervals is not None else "The plots are descriptive and have no inferential error bars."),
             "Easy questions were previously trained. Medium questions can enter this continuation.",
             "These scores do not measure held-out generalization. FOCS 2026 and STOC 2026 remain sealed.",
             "The judge was checked against assistant audits, without independent human calibration.",
@@ -186,11 +259,15 @@ def write_report(result, output):
     (output / "README.md").write_text("\n".join(lines))
 
 
-def write_comparison(before_directory, after_directory, output):
+def write_comparison(before_directory, after_directory, output, *, bootstrap_seed=None, bootstrap_resamples=None):
     summaries = [json.loads((before_directory / "screen-summary.json").read_text())]
     if after_directory:
         summaries.append(json.loads((after_directory / "screen-summary.json").read_text()))
     result = compare(*summaries)
+    if bootstrap_seed is not None or bootstrap_resamples is not None:
+        result["paired_question_intervals"] = paired_question_intervals(
+            result, seed=bootstrap_seed, resamples=bootstrap_resamples
+        )
     output.mkdir(parents=True, exist_ok=True)
     (output / "examples").mkdir(exist_ok=True)
     provenance = []
@@ -222,6 +299,8 @@ def write_comparison(before_directory, after_directory, output):
         writer.writeheader()
         writer.writerows(result["questions"])
     plot_comparison(result, output)
+    if "paired_question_intervals" in result:
+        plot_paired_intervals(result["paired_question_intervals"], output)
     write_report(result, output)
     return result
 
@@ -231,5 +310,9 @@ if __name__ == "__main__":
     parser.add_argument("--before", type=Path, required=True)
     parser.add_argument("--after", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--bootstrap-seed", type=int)
+    parser.add_argument("--bootstrap-resamples", type=int)
     cli = parser.parse_args()
-    print(json.dumps(write_comparison(cli.before, cli.after, cli.output), indent=2))
+    print(json.dumps(write_comparison(cli.before, cli.after, cli.output,
+                                     bootstrap_seed=cli.bootstrap_seed,
+                                     bootstrap_resamples=cli.bootstrap_resamples), indent=2))
