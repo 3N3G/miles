@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): RL job 584201 is PENDING Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Replacement584201 is PENDING with healthy managed supervision and scorer. All24 prelaunch artifacts are verified. Same CISPO recipe, source136 and a7h18m allocation cap. No replacement optimizer updat Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
+  Next: Monitor queue and helpers. Verify restored weights and first update, then supervise saving, archives, W&B and the fixed screen.
 
 ## Next / blocked
 

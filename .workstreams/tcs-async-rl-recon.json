@@ -1143,6 +1143,14 @@
     {
       "path": "experiments/tcs_async_rl/evidence/cap_scorer_recovery_20261202.json",
       "label": "Real scorer HTTP200 grade, bounded retry provenance and cumulative budget"
+    },
+    {
+      "path": "experiments/tcs_async_rl/OPERATIONS_CAP_REPAIR_20261202.md",
+      "label": "Replacement supervisor ownership, bounds, early failure checks and endpoint"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/cap_repair_prelaunch_archive_20261202.json",
+      "label": "All24 prelaunch/recovery artifacts verified in the immutable private archive"
     }
   ],
   "jobs": [
@@ -8867,15 +8875,22 @@
       "actor": "codex",
       "summary": "RL job 584201 is PENDING",
       "revision": 946
+    },
+    {
+      "id": "1043729e-459b-4148-a2b4-4210cedc9d74",
+      "at": "2026-12-02T14:56:08.113853Z",
+      "actor": "codex",
+      "summary": "Verified all24 repair prelaunch artifacts and the new managed supervisor; queued584201 remains under foreground observation with earlier producer-error checks.",
+      "revision": 947
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "RL job 584201 is PENDING",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "Replacement584201 is PENDING with healthy managed supervision and scorer. All24 prelaunch artifacts are verified. Same CISPO recipe, source136 and a7h18m allocation cap. No replacement optimizer update yet.",
+  "nextAction": "Monitor queue and helpers. Verify restored weights and first update, then supervise saving, archives, W&B and the fixed screen.",
   "owner": "Codex",
-  "revision": 946,
-  "updatedAt": "2026-12-02T14:41:17.560204Z"
+  "revision": 947,
+  "updatedAt": "2026-12-02T14:56:08.113853Z"
 }
