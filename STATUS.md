@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU584201 remains queued. All4 requested-partition nodes are occupied. Dec3 05:55UTC start is tentative. Fresh20:01UTC checks: helpers healthy,150.32GB scratch free, zero new updates. Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
-  Next: Monitor replacement queue, producer errors and helpers. Verify restored weights and first update, then supervise saving, archives, W&B and the fixed screen.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU584201 has queued7hours with zero updates. At21:42UTC, Slurm withdrew its start estimate. Helpers are healthy and AMD has149.77GB free. Usable checkpoint remains136. Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
+  Next: Keep foreground queue and producer-error checks. Verify restore and first update when allocated, then supervise saving, archives, W&B and the fixed screen.
 
 ## Next / blocked
 

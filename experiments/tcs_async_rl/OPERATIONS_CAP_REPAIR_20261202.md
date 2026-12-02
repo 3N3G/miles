@@ -45,6 +45,8 @@ A fresh metadata check found153073598464 free scratch bytes, above the9069645004
 The manager remained active with zero restarts. No optimizer update had started.
 At20:01UTC, a fresh UTC scheduler query confirmed the same05:55UTC forecast and Priority reason.
 All4 nodes in`mi3508x` were allocated. Scratch had150324269056 free bytes. Helpers remained healthy with zero updates.
+At21:42UTC, Slurm still reported PENDING/Priority but returned N/A for the start forecast.
+The earlier05:55UTC estimate no longer applies. Scratch had149766254592 free bytes. Helpers remained healthy with zero updates.
 
 ## Evidence and endpoint
 

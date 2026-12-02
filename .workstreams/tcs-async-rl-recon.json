@@ -8903,15 +8903,22 @@
       "actor": "codex",
       "summary": "Fresh scheduler check confirms all4 MI350 nodes occupied;584201 still awaits priority with a tentative05:55UTC start and healthy supervision.",
       "revision": 950
+    },
+    {
+      "id": "2c7a8d2d-275e-4df2-a7ed-dae090486647",
+      "at": "2026-12-02T21:43:17.976775Z",
+      "actor": "codex",
+      "summary": "Fresh584201 status: still queued after7hours, Slurm start forecast nowN/A, healthy helpers and149.77GB scratch free.",
+      "revision": 951
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "GPU584201 remains queued. All4 requested-partition nodes are occupied. Dec3 05:55UTC start is tentative. Fresh20:01UTC checks: helpers healthy,150.32GB scratch free, zero new updates.",
-  "nextAction": "Monitor replacement queue, producer errors and helpers. Verify restored weights and first update, then supervise saving, archives, W&B and the fixed screen.",
+  "summary": "GPU584201 has queued7hours with zero updates. At21:42UTC, Slurm withdrew its start estimate. Helpers are healthy and AMD has149.77GB free. Usable checkpoint remains136.",
+  "nextAction": "Keep foreground queue and producer-error checks. Verify restore and first update when allocated, then supervise saving, archives, W&B and the fixed screen.",
   "owner": "Codex",
-  "revision": 950,
-  "updatedAt": "2026-12-02T20:01:42.019134Z"
+  "revision": 951,
+  "updatedAt": "2026-12-02T21:43:17.976775Z"
 }
