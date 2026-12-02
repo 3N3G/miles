@@ -3,33 +3,35 @@
 The run ended on a judge-request error before saving a new checkpoint.
 It cannot answer whether the cap penalty improves completion or proof quality.
 
-We resumed Qwen3.5-4B from checkpoint136 on236 TCS tasks:20 easy and216 medium.
-Each update used four questions with32 answers each, a90000-token response cap, and the existing Luna/high seven-point rubric.
-The change added a centered0.05 cap cost after question-wise quality standardization.
-All other scientific settings stayed fixed.
+We resumed Qwen3.5-4B from checkpoint 136 on 236 TCS task variants: 20 easy and 216 medium.
+Each update used four questions, 32 answers per question, and a 90,000-token response cap.
+GPT-6 Luna, with high reasoning effort, graded the supplied seven-point rubrics.
+The change added a centered 0.05 cap cost after quality standardization.
+Other scientific settings stayed fixed.
 
-The allocation ran4h41m35s on eight MI350 GPUs.
-It completed14 optimizer updates and1792 answers on56 task variants.
-All recorded optimizer metrics were finite. Both measured update-direction probes favored positive-advantage answers.
-Scores varied within53/56 question groups under the frozen judge.
-These diagnostics show an active training signal, rather than a measured quality improvement.
+The allocation ran for 4h 41m 35s on eight MI350 GPUs.
+It completed 14 optimizer updates and 1,792 answers across 56 task variants.
+Recorded optimizer metrics were finite.
+Both probes measured positive objective gains on the optimizer’s own batch.
+Scores varied within 53/56 question groups under the fixed judge.
+These batches contained different questions, so their changing returns do not measure learning.
 
-There were467 capped answers out of1792 (26.1%).
-One [raw example](https://huggingface.co/datasets/3N3G/internalization-runs/blob/30e6d04651b1e4ad01270cb9e54af40b58b35545/miles/cap-penalty-236-v1/hourly-reviews/fullcredit-group-142-capped-case.json)
-proves the universal-hashing bound correctly, then repeats “I'll write the response”9391 times.
-It receives7/7 for the mathematics and negative cap advantage−0.0484375 for failed stopping.
-This illustrates why rubric quality and completion need separate measurements.
+There were 467 capped answers out of 1,792 (26.1%).
+One [raw answer](https://huggingface.co/datasets/3N3G/internalization-runs/blob/30e6d04651b1e4ad01270cb9e54af40b58b35545/miles/cap-penalty-236-v1/hourly-reviews/fullcredit-group-142-capped-case.json)
+derives the correct universal-hashing bound, then repeats “I'll write the response” 9,391 times.
+It received 7/7 for the mathematics and cap advantage −0.0484375 for failed stopping.
 
-A provider HTTP400 became a reward-service HTTP502 and ended the asynchronous producer.
-No infrastructure failure became a zero reward.
-The single-final-save policy had not saved the new model or optimizer state, so those14 updates cannot be resumed.
-The original checkpoint remains intact.
+One judge API request returned HTTP 400.
+The reward service returned 502, and the asynchronous producer stopped.
+The code did not substitute zero for the error.
+Saving was configured for the end of the allocation, and the failure occurred before that save.
+Those 14 updates cannot be resumed. The source checkpoint remains intact.
 
-The fixed-question after-training screen did not run.
-There is one training seed, no learning-effect interval, and no before/after quality conclusion.
-FOCS2026 and STOC2026 remain unread.
+The final screen on the fixed questions did not run.
+There is one training seed and no estimate of a learning effect.
+FOCS 2026 and STOC 2026 remain unread.
 
-The [bounded repair](CAP_INFERENCE_REPAIR_20261202.md) passed50 CPU tests and a real saved-answer scorer check.
-It adds bounded failed-request retries and opt-in saving of completed state after rollout failure.
-The replacement keeps the same scientific recipe and the original cumulative compute and judge limits.
-Detailed execution and archive evidence live in the [operational record](OPERATIONS_CAP_REPAIR_20261202.md).
+The [repair](CAP_INFERENCE_REPAIR_20261202.md) passed 50 CPU tests and a real saved-answer scorer check.
+It adds bounded failed-request retries and saving of completed state after rollout failure.
+The replacement preserves the scientific recipe and cumulative compute and judge limits.
+The [operational record](OPERATIONS_CAP_REPAIR_20261202.md) links execution and archive evidence.
