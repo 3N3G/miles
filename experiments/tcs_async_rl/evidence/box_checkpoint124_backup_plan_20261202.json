@@ -1,0 +1,26 @@
+{
+  "at_utc": "2026-12-02T05:55:30.199409+00:00",
+  "purpose": "Preserve the inactive iteration124 checkpoint in Box as AMD shared free space declines. Backup only. No local deletion.",
+  "authority": [
+    "also old checkpoints can go in huggingface and then deleted from vm",
+    "Oh nice let\u2019s use box is there cli access do i need to sign in somewhere"
+  ],
+  "source": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-medium-236-v1/checkpoints",
+  "source_iteration": 124,
+  "destination": "cmu-box:miles-checkpoints/easy-medium-236-v1/checkpoints",
+  "output": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/box-checkpoint124-backup-20261202-v1",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "active_training_job": "580308",
+  "active_training_source_iteration": 136,
+  "active_training_configuration_changed": false,
+  "new_gpu_jobs": 0,
+  "source_checkpoint_deleted": false,
+  "method": "Existing qualified box_checkpoint_backup.py. Stream from AMD through VM memory, pin source inventory, copy immutably, check every file with full download, verify unchanged source inventory, preserve receipt.",
+  "runtime_owner": "miles-box-checkpoint124-backup.service",
+  "acceptance": [
+    "Every pinned source file compares successfully against its full Box download",
+    "The source inventory remains unchanged",
+    "Proof receipt separately downloaded and hash-verified",
+    "Verification metadata uploaded to private HF results with immutable readback"
+  ]
+}

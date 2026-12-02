@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): After daemon recovery at Dec02 02:49UTC, GPU580308 is still PENDING. The managed supervisor and all helpers survived without restarting. Zero training GPU time and unchanged $11.5265/$25 ledger. Tenta Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
-  Next: Continue foreground supervision of the existing job. Validate its first cap-weighted update, then verify terminal checkpoint, result archives and W&B.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU580308 stays PENDING with healthy supervision. Prepare a second Box backup for inactive source124 as AMD free space falls to121.8GB. Backup only, retaining all local checkpoints. Active source136 a Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
+  Next: Stream and verify source124 in Box while continuing foreground monitoring of GPU580308. Validate its first cap-weighted update when allocated.
 
 ## Next / blocked
 

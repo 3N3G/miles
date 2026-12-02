@@ -8636,15 +8636,22 @@
       "actor": "codex",
       "summary": "Revalidated the queued job, managed supervisor, scorer and byte-identical ledger after Codex daemon restart.",
       "revision": 919
+    },
+    {
+      "id": "16ee1473-4003-4ae9-ab81-05cbe2036e8e",
+      "at": "2026-12-02T05:55:30.261262Z",
+      "actor": "codex",
+      "summary": "Prepare backup-only preservation of inactive iteration124 in Box; continue supervising the unchanged GPU run.",
+      "revision": 920
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "After daemon recovery at Dec02 02:49UTC, GPU580308 is still PENDING. The managed supervisor and all helpers survived without restarting. Zero training GPU time and unchanged $11.5265/$25 ledger. Tentative start: Dec02 03:36 Eastern, not reserved.",
-  "nextAction": "Continue foreground supervision of the existing job. Validate its first cap-weighted update, then verify terminal checkpoint, result archives and W&B.",
+  "summary": "GPU580308 stays PENDING with healthy supervision. Prepare a second Box backup for inactive source124 as AMD free space falls to121.8GB. Backup only, retaining all local checkpoints. Active source136 and the frozen training configuration stay intact.",
+  "nextAction": "Stream and verify source124 in Box while continuing foreground monitoring of GPU580308. Validate its first cap-weighted update when allocated.",
   "owner": "Codex",
-  "revision": 919,
-  "updatedAt": "2026-12-02T02:49:25.574035Z"
+  "revision": 920,
+  "updatedAt": "2026-12-02T05:55:30.261262Z"
 }
