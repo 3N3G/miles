@@ -8643,15 +8643,22 @@
       "actor": "codex",
       "summary": "Prepare backup-only preservation of inactive iteration124 in Box; continue supervising the unchanged GPU run.",
       "revision": 920
+    },
+    {
+      "id": "9ccd5025-5ae8-4ef7-a6cb-63ba83feff1f",
+      "at": "2026-12-02T05:57:24.996602Z",
+      "actor": "codex",
+      "summary": "GPU580308 stays queued and supervised; inactive checkpoint124 backs up45 files/61.96GB to Box without local deletion.",
+      "revision": 921
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "GPU580308 stays PENDING with healthy supervision. Prepare a second Box backup for inactive source124 as AMD free space falls to121.8GB. Backup only, retaining all local checkpoints. Active source136 and the frozen training configuration stay intact.",
-  "nextAction": "Stream and verify source124 in Box while continuing foreground monitoring of GPU580308. Validate its first cap-weighted update when allocated.",
+  "summary": "GPU580308 stays queued and supervised; inactive checkpoint124 backs up45 files/61.96GB to Box without local deletion.",
+  "nextAction": "Verify the complete Box readback while continuing foreground supervision of GPU580308. Validate its first cap-weighted update when allocated.",
   "owner": "Codex",
-  "revision": 920,
-  "updatedAt": "2026-12-02T05:55:30.261262Z"
+  "revision": 921,
+  "updatedAt": "2026-12-02T05:57:24.996602Z"
 }

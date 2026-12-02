@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU580308 stays PENDING with healthy supervision. Prepare a second Box backup for inactive source124 as AMD free space falls to121.8GB. Backup only, retaining all local checkpoints. Active source136 a Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
-  Next: Stream and verify source124 in Box while continuing foreground monitoring of GPU580308. Validate its first cap-weighted update when allocated.
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): GPU580308 stays queued and supervised; inactive checkpoint124 backs up45 files/61.96GB to Box without local deletion. Jobs: hpcfund/580308 PENDING; hpcfund/580685 COMPLETED
+  Next: Verify the complete Box readback while continuing foreground supervision of GPU580308. Validate its first cap-weighted update when allocated.
 
 ## Next / blocked
 
