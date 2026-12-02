@@ -14,6 +14,48 @@ import urllib.request
 from pathlib import Path
 
 PROVIDER_VARIABLES = {"OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY"}
+ERROR_TYPES = {
+    "invalid_request_error",
+    "authentication_error",
+    "permission_error",
+    "not_found_error",
+    "rate_limit_error",
+    "server_error",
+    "api_error",
+}
+ERROR_CODES = {
+    "context_length_exceeded",
+    "invalid_value",
+    "unsupported_value",
+    "unsupported_parameter",
+    "missing_required_parameter",
+    "model_not_found",
+    "invalid_api_key",
+    "insufficient_quota",
+    "rate_limit_exceeded",
+    "content_policy_violation",
+    "invalid_prompt",
+    "server_error",
+}
+
+
+def _error_fields(error, payload):
+    """Keep fixed diagnostic categories, without echoed text or unknown values."""
+    try:
+        body = json.loads(error.read(65536))
+    except (ValueError, OSError):
+        return {}
+    details = body.get("error") if isinstance(body, dict) else None
+    if not isinstance(details, dict):
+        return {}
+    fields = {}
+    for name, allowed in (("type", ERROR_TYPES), ("code", ERROR_CODES)):
+        value = details.get(name)
+        fields[name] = value if isinstance(value, str) and value in allowed else None
+    parameter = details.get("param")
+    root = re.split(r"[.\[]", parameter, maxsplit=1)[0] if isinstance(parameter, str) else None
+    fields["parameter"] = root if root in payload else None
+    return fields
 
 
 def load_credentials(path):
@@ -70,8 +112,13 @@ def request_chat(payload, *, key, endpoint="https://api.openai.com/v1/chat/compl
                 "request_id": response.headers.get("x-request-id"),
             }
     except urllib.error.HTTPError as error:
-        # Error bodies can echo inputs. Never log exception text or request headers.
-        return {"http_status": error.code, "request_id": error.headers.get("x-request-id")}
+        # Error messages can echo inputs or credentials. Retain only categories
+        # from fixed allowlists, never messages, headers or unknown field values.
+        return {
+            "http_status": error.code,
+            "request_id": error.headers.get("x-request-id"),
+            "provider_error": _error_fields(error, payload),
+        }
     except (urllib.error.URLError, TimeoutError) as error:
         return {"error_type": type(error).__name__}
 
