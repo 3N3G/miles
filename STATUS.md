@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Six finite updates through142, all verified in W&B. A targeted full-credit answer then loops9391 times to the cap. Its negative cap advantage is correct. Fixed-question quality change remains pending. Jobs: hpcfund/580308 RUNNING; hpcfund/583549 FAILED
+- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Eight finite updates through144, all verified in W&B. The latest blind audit disagrees on an implicit boundary case: local7/7 versus Luna5/7. The original grades remain fixed and paired quality measur Jobs: hpcfund/580308 RUNNING; hpcfund/583549 FAILED
   Next: Continue hourly proof and metric audits through final save, immutable archives, W&B verification and the approved matched screen.
 
 ## Next / blocked

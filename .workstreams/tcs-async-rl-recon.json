@@ -1119,6 +1119,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/cap_fullcredit_group_142_20261202.json",
       "label": "Full mathematical credit can coexist with a verified repetitive cap; nine artifacts archived"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/cap_hour03_20261202.json",
+      "label": "Third-hour health,104 W&B values and a preserved boundary-grading disagreement"
     }
   ],
   "jobs": [
@@ -8768,15 +8772,22 @@
       "actor": "codex",
       "summary": "Verified a correct7/7 easy proof and a full-credit answer with9391 repeated lines; actual cap gets the approved negative advantage.",
       "revision": 936
+    },
+    {
+      "id": "6294306e-4a51-4fe4-9a1a-4dd9126018ca",
+      "at": "2026-12-02T11:55:47.381642Z",
+      "actor": "codex",
+      "summary": "Third-hour review verifies8 updates and104 W&B values; preserves a prereveal7/7 versus Luna5/7 boundary ambiguity in10 verified archive files.",
+      "revision": 937
     }
   ],
   "projectId": "understanding",
   "title": "Run and supervise the TCS cap-penalty continuation",
   "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
   "state": "running",
-  "summary": "Six finite updates through142, all verified in W&B. A targeted full-credit answer then loops9391 times to the cap. Its negative cap advantage is correct. Fixed-question quality change remains pending.",
+  "summary": "Eight finite updates through144, all verified in W&B. The latest blind audit disagrees on an implicit boundary case: local7/7 versus Luna5/7. The original grades remain fixed and paired quality measurement is pending.",
   "nextAction": "Continue hourly proof and metric audits through final save, immutable archives, W&B verification and the approved matched screen.",
   "owner": "Codex",
-  "revision": 936,
-  "updatedAt": "2026-12-02T11:29:07.296095Z"
+  "revision": 937,
+  "updatedAt": "2026-12-02T11:55:47.381642Z"
 }

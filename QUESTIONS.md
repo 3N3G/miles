@@ -1,5 +1,14 @@
 # Open questions
 
+## 2026-12-02: Implicit singleton encoding in a protocol proof
+
+- Question: does a joint index encoding earn its two-point item when the same construction covers κ=1 without naming it separately?
+- Evidence: uniform sample4540 gives a joint integer encoding, the sharp ceiling and a local simulation. The local label was7/7 before reveal, with a possible5/7 boundary reading recorded. Luna assigns5/7 solely because the candidate does not explicitly name κ=1. With κ=1, its lexicographical encoding has one vector and its displayed bit count is zero.
+- Options: accept that singleton case as covered by the general construction, or require a separate explicit statement for this rubric item.
+- Recommendation: mark the two-point difference ambiguous. Do not treat it alone as a mathematical-quality difference. Preserve the frozen grade and both assessments.
+- Blocks: interpreting this item's score changes as proof improvement. It does not block the already approved cap continuation or fixed-grader screen. No prompt, reward, data or hyperparameter change was made.
+- Evidence record: [hour03 audit](experiments/tcs_async_rl/evidence/cap_hour03_20261202.json). The exact candidate, prereveal label and original provider receipt are preserved in its private archive.
+
 
 ## 2026-11-24: Implicit monotonicity in an auction proof
 
