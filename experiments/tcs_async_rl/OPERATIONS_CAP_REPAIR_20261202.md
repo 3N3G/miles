@@ -54,6 +54,18 @@ At23:42UTC, Slurm restored a provisional December3 05:56UTC forecast. The job re
 Scratch had148848103424 free bytes. The [requested full-history reconstruction](TCS_HISTORY_OPERATIONS_20261202.md)
 completed independently, without training, judge calls or changes to this allocation.
 
+## Superseded before allocation
+
+The user requested group8 and full sampling support on December2, replacing the queued group32 setup.
+Only owned pending job584201 was canceled, at2026-12-03T00:19:54UTC.
+Slurm reports zero allocation time. No new optimizer update, checkpoint or W&B training point exists.
+The manager/scorer/tunnel/guard all closed. The exact ledger remains15.5467973USD spent/reserved.
+Its main result archive is`db57566319f602ba461ab1a9022804a151993777`.
+The7 [final closure artifacts](https://huggingface.co/datasets/3N3G/internalization-runs/tree/d4c2f2d2fd5f73313bf04d806b41753cc9def2a5/miles/cap-penalty-236-v2-superseded-closure-20261202-v1)
+passed immutable verification. The [receipt](evidence/cap_replacement_superseded_20261202.json) preserves process, ledger and scheduler evidence.
+This cancellation does not test learning. Do not resubmit this superseded configuration or its old final screen.
+Continue with the [new group8 plan](GROUP8_FULL_SUPPORT_PLAN_20261202.md) after its two research choices are answered.
+
 ## Evidence and endpoint
 
 All24 prelaunch/recovery artifacts passed immutable verification:

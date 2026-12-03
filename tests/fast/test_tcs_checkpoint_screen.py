@@ -2,13 +2,15 @@ import ast
 import asyncio
 import hashlib
 import json
+import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import AsyncMock, Mock, patch
 
-from experiments.tcs_async_rl.checkpoint_screen import verify_publication
+from experiments.tcs_async_rl.checkpoint_screen import screen, verify_pretrained_publication, verify_publication
 from experiments.tcs_async_rl.regrade_live_screen import fingerprint, validation_receipts
 from experiments.tcs_async_rl.rl_inputs import question_set_key, read_bundle
 from experiments.tcs_async_rl.rl_smoke import validate_judge_qualification
@@ -16,6 +18,51 @@ from experiments.tcs_async_rl.screen_inputs import select_questions
 
 
 class CheckpointScreenTests(unittest.TestCase):
+    def test_fresh_screen_requires_the_resolved_hf_comparison_and_stops_on_failure(self):
+        for equality_enabled in [False, True]:
+            with self.subTest(equality_enabled=equality_enabled):
+                args = SimpleNamespace(reset_rollout_state=True, group_rm=False, load="base", debug_rollout_only=False,
+                                       start_rollout_id=None, check_weight_update_equal=equality_enabled)
+                actor = Mock()
+                executor = SimpleNamespace(eval=AsyncMock())
+
+                async def models(*_, run_args=args, run_actor=actor):
+                    run_args.start_rollout_id = 0
+                    return run_actor, None
+
+                check = AsyncMock(side_effect=ValueError("HF weights differ"))
+                initial = types.ModuleType("miles.backends.training_utils.weight_update.initial_check")
+                initial.check_initial_weight_update = check
+                placement = types.ModuleType("miles.ray.placement_group")
+                placement.create_rollout_components = AsyncMock(return_value=(Mock(), executor, None))
+                placement.create_training_models = models
+                placement.update_weights = AsyncMock()
+                orchestration = types.ModuleType("miles.utils.orchestration_utils")
+                orchestration.init_orchestration_script = Mock()
+                modules = {m.__name__: m for m in (initial, placement, orchestration)}
+                with patch.dict(sys.modules, modules), self.assertRaises(ValueError):
+                    asyncio.run(screen(args, disposer=Mock()))
+                actor.train.assert_not_called()
+                executor.eval.assert_not_awaited()
+                if equality_enabled:
+                    check.assert_awaited_once()
+                else:
+                    check.assert_not_awaited()
+
+    def test_fresh_model_publication_requires_one_matching_pre_update_broadcast(self):
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name) / "main.jsonl"
+            event = {"type": "inference_engine_weight_checksum", "rollout_id": -1,
+                     "engine_checksums": [{"w": 1}] * 3}
+            path.write_text(json.dumps(event) + "\n")
+            self.assertTrue(verify_pretrained_publication(path)["initial_hf_comparison_passed"])
+            for events in [[], [event, event], [{**event, "rollout_id": 0}],
+                           [{**event, "engine_checksums": [{"w": 1}, {"w": 2}, {"w": 1}]}],
+                           [{**event, "engine_checksums": [{}, {}, {}]}]]:
+                path.write_text("".join(json.dumps(row) + "\n" for row in events))
+                with self.assertRaises(ValueError):
+                    verify_pretrained_publication(path)
+
     def test_baseline_reuse_rejects_changed_or_unfinished_requests(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)

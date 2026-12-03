@@ -1167,6 +1167,18 @@
     {
       "path": "experiments/tcs_async_rl/TCS_HISTORY_OPERATIONS_20261202.md",
       "label": "Saved-history lineage, publication and independent verification"
+    },
+    {
+      "path": "experiments/tcs_async_rl/GROUP8_FULL_SUPPORT_PLAN_20261202.md",
+      "label": "Group8/full-support draft plan, pending initialization and budget"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/group8_cpu_preparation_20261202.json",
+      "label": "CPU launch/data checks and15 passing screen/comparison tests"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/cap_replacement_superseded_20261202.json",
+      "label": "Superseded584201 closed with zero GPU time and verified archives"
     }
   ],
   "jobs": [
@@ -8975,15 +8987,22 @@
       "actor": "codex",
       "summary": "RL job 584201 ended CANCELLED; acceptance False",
       "revision": 958
+    },
+    {
+      "id": "eabd6095-51ad-475c-a1da-daacc4b116ed",
+      "at": "2026-12-03T00:52:31.857304Z",
+      "actor": "codex",
+      "summary": "Completed group8 CPU preparation and fresh-model screen support:15 tests pass, both input contracts validated, superseded584201 closed and7 final artifacts verified.",
+      "revision": 959
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "RL job 584201 ended CANCELLED; acceptance False",
-  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
+  "summary": "Group8/global256/full-support proposals pass CPU config/data checks and15 tests. Superseded584201 is fully closed with zero GPU time. Awaiting starting weights and budget choices. Preparing the AMD code copy.",
+  "nextAction": "Stage tested code on AMD, then apply the two user choices and freeze actual configurations before baseline/training/final-screen submissions.",
   "owner": "Codex",
-  "revision": 958,
-  "updatedAt": "2026-12-03T00:20:37.299983Z"
+  "revision": 959,
+  "updatedAt": "2026-12-03T00:52:31.857304Z"
 }

@@ -63,8 +63,14 @@ def summarize(directory):
     sampling = {key: args[key] for key in sampling_keys}
     if any(sampling[key] != value for key, value in config["overrides"].items() if key in sampling):
         raise ValueError("Screen sampling differs from the frozen configuration")
-    if complete["checkpoint_rollout_id"] != config["resume"]["iteration"]:
+    expected_iteration = config["resume"]["iteration"] if config.get("resume") else -1
+    if complete["checkpoint_rollout_id"] != expected_iteration:
         raise ValueError("Screen restored a different checkpoint iteration than its frozen plan")
+    if expected_iteration == -1 and (
+        complete["publication"].get("source_kind") != "pretrained_hf"
+        or not complete["publication"].get("initial_hf_comparison_passed")
+    ):
+        raise ValueError("Fresh-model screening lacks its actual HF weight comparison")
     for key in questions:
         manifest = json.loads((directory / "judging" / key / "service-manifest.json").read_text())
         if (
@@ -161,7 +167,7 @@ def summarize(directory):
         "purpose": "Report fixed-question checkpoint scores. The frozen training configuration owns the training dataset.",
         "grade_method": "reference_guided",
         "judge_reasoning_effort": "high",
-        "limits": "One checkpoint and one sampling run. Assistant-audited grader, no independent human calibration. Easy questions were previously trained.",
+        "limits": "One policy and one sampling run. Assistant-audited grader, no independent human calibration. Training eligibility follows the frozen source configuration.",
     }
     if regrade is not None:
         result["source_responses_sha256"] = complete["responses_sha256"]

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 584201 ended CANCELLED; acceptance False Jobs: hpcfund/584201 CANCELLED; hpcfund/580308 FAILED
-  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Group8/global256/full-support proposals pass CPU config/data checks and15 tests. Superseded584201 is fully closed with zero GPU time. Awaiting starting weights and budget choices. Preparing the AMD co Jobs: hpcfund/584201 CANCELLED; hpcfund/580308 FAILED
+  Next: Stage tested code on AMD, then apply the two user choices and freeze actual configurations before baseline/training/final-screen submissions.
 
 ## Next / blocked
 

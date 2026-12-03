@@ -43,6 +43,20 @@ def verify_publication(source, current, *, rollout_id, restored_events, expected
     }
 
 
+def verify_pretrained_publication(current):
+    """Record a fresh-model broadcast after the controller's HF equality check."""
+    rows = [row for line in current.read_text().splitlines()
+            if (row := json.loads(line))["type"] == "inference_engine_weight_checksum"]
+    if len(rows) != 1 or rows[0]["rollout_id"] != -1:
+        raise ValueError("Fresh-model screening requires one pre-update publication")
+    engines = rows[0]["engine_checksums"]
+    if len(engines) != 3 or not engines[0] or any(engine != engines[0] for engine in engines):
+        raise ValueError("Fresh-model screening engines disagree or lack tensor identities")
+    return {"rollout_id": -1, "source_kind": "pretrained_hf", "engines": 3,
+            "matches_source": True, "initial_hf_comparison_passed": True,
+            "checked_tensor_records_per_engine": len(engines[0]), "new_publications_verified": 1}
+
+
 def export_screen(args):
     # Only the GPU allocation reads its own trusted torch snapshot.
     import torch
@@ -92,6 +106,10 @@ async def screen(args, *, disposer):
     disposer.add(controller, executor)
     actor, critic = await create_training_models(args, executor)
     disposer.add(critic, actor)
+    # Model loading resolves start_rollout_id. Check the actual resolved source,
+    # including callers that began with start_rollout_id=None.
+    if args.start_rollout_id == 0 and not args.check_weight_update_equal:
+        raise ValueError("Fresh-model screening requires actual HF weight equality checking")
     await update_weights(args, actor, executor, controller)
     await check_initial_weight_update(
         args,
@@ -100,13 +118,16 @@ async def screen(args, *, disposer):
     )
     root = Path(args.save_debug_rollout_data).parent.parent
     resolved = json.loads((root / "resolved-config.json").read_text())
-    resolved["source_publication_check"] = verify_publication(
-        Path(resolved["source_publication_file"]),
-        root / "events/main.jsonl",
-        rollout_id=args.start_rollout_id - 1,
-        restored_events=Path(args.load) / "rollout" / str(args.start_rollout_id - 1) / "debug_events/main.jsonl",
-        expected_publications=2 if args.check_weight_update_equal else 1,
-    )
+    if args.start_rollout_id == 0:
+        resolved["source_publication_check"] = verify_pretrained_publication(root / "events/main.jsonl")
+    else:
+        resolved["source_publication_check"] = verify_publication(
+            Path(resolved["source_publication_file"]),
+            root / "events/main.jsonl",
+            rollout_id=args.start_rollout_id - 1,
+            restored_events=Path(args.load) / "rollout" / str(args.start_rollout_id - 1) / "debug_events/main.jsonl",
+            expected_publications=2 if args.check_weight_update_equal else 1,
+        )
     _atomic_bytes(root / "resolved-config.json", (json.dumps(resolved, indent=2) + "\n").encode())
     await controller.prepare_eval()
     await executor.eval(args.start_rollout_id - 1)

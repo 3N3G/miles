@@ -1,0 +1,50 @@
+{
+  "checks": {
+    "rl_easy_medium_group8.proposed.json": {
+      "raw_config_sha256": "b93ffa42df911faf4cf2f2cd1b6fcaf30720659e6c3218580859e7a4f28bca2f",
+      "questions": 236,
+      "difficulty_counts": {
+        "medium": 216,
+        "easy": 20
+      },
+      "question_set_key": "3c6a5a7320e4c68929c7fe4e17516305aadc7697a09a06ef7aaa1dab8607c9d4",
+      "group_size": 8,
+      "global_batch_size": 256,
+      "problems_per_update": 32,
+      "sampling": {
+        "rollout_temperature": 1.0,
+        "rollout_top_p": 1.0,
+        "rollout_top_k": -1
+      },
+      "model_initialization": "proposed_fresh_hf_pending_choice"
+    },
+    "checkpoint_screen_group8_before.proposed.json": {
+      "raw_config_sha256": "41d8c1cfb5727d0f1dfece5ab3d00975c3aa36b25a4973670fb0aac2eb2158d5",
+      "questions": 12,
+      "difficulty_counts": {
+        "easy": 6,
+        "medium": 6
+      },
+      "question_set_key": "8cf953e027ac79f09e9e0487d0c86a8c371d94addc305518bfcfb65beb8b6220",
+      "group_size": 8,
+      "global_batch_size": 256,
+      "problems_per_update": 32,
+      "sampling": {
+        "rollout_temperature": 1.0,
+        "rollout_top_p": 1.0,
+        "rollout_top_k": -1
+      },
+      "model_initialization": "proposed_fresh_hf_pending_choice"
+    }
+  },
+  "actual_producer_admitted_groups": 12,
+  "sampling_support_replay_expected": false,
+  "sampling_support_basis": "miles/utils/arguments.py derives replay from top_p<1 or top_k>0; real GPU-native parser still awaits allocation.",
+  "screen_comparison_tests_passed": 15,
+  "ruff_passed": true,
+  "gpu_jobs_submitted": 0,
+  "optimizer_updates": 0,
+  "judge_calls": 0,
+  "held_out_content_reads": 0,
+  "limitations": "CPU config, data-contract and producer-capacity checks. No claim of GPU memory or actual generated rewards."
+}
