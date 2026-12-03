@@ -115,3 +115,12 @@ It preserves the exact budget/cache handoff, actual scorer controls, submitted c
 It also preserves the post-screen raw-proof review and an eviction receipt for219512845 bytes of duplicated VM answer caches.
 Only hash-verified VM copies were evicted. The combined384-answer trace, seeded examples, AMD originals and model checkpoints remain.
 The [standalone baseline report](RESULTS_GROUP8_BASELINE_20261203.md) separates inference results from training.
+
+
+Training attempt586577 failed after57 allocation seconds in argument validation, before any model load, generation or optimizer update.
+The failure-save guard accessed use_critic before the parser derived it. Its successor sourceb1330f389 moves the same guard after that assignment.
+The exact old error reproduces with a fresh namespace. All42 focused tests and Ruff pass; PPO actor/critic launches remain rejected.
+All2390 files/37652377 bytes of the failed attempt are verified at`e2e308d18b03c5051ec322897ff15c6d97652a23`. W&B has zero training points, and checkpoint inventory is empty.
+The [repair plan](GROUP8_PARSER_REPAIR_20261203.md) freezes the unchanged v3 experiment and parser-only devel validation.
+Devel job586768 was submitted fromb1330f389 with4 CPUs,0 requested GPUs and a10-minute cap. It starts no model or Ray cluster.
+The v3 full-collection scorer passes48 HTTP controls and is closed again before eventual supervised launch.

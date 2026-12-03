@@ -1,0 +1,26 @@
+{
+  "failed_job": "586577",
+  "failed_run": "easy-medium-group8-v2",
+  "source_commit": "c0781e5e4a18e765241753c8390e69fd8d3f1162",
+  "stage": "training-arguments",
+  "error": "AttributeError: 'Namespace' object has no attribute 'use_critic'",
+  "actual_guard": "save_on_rollout_failure",
+  "elapsed_seconds": 57,
+  "generated_answers": 0,
+  "optimizer_updates": 0,
+  "checkpoint_count": 0,
+  "wandb_verified_points": 0,
+  "repair_commit": "b1330f3891cf0358aef83d5a893c7b52f48554d8",
+  "repair": "Move the unchanged failure-save guard below the existing authoritative use_critic derivation. No new field, fallback or altered actor/critic restriction.",
+  "cpu_regression": "Fresh namespace reproduces old AttributeError. New GRPO case passes and PPO remains rejected.42 focused tests and Ruff pass.",
+  "parser_validation_job": "586768",
+  "parser_validation_partition": "devel",
+  "replacement_config": "rl_easy_medium_group8_v3.json",
+  "research_settings_changed": false,
+  "verified_terminal_archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/e2e308d18b03c5051ec322897ff15c6d97652a23",
+    "verified_files": 2390,
+    "verified_bytes": 37652377,
+    "verified": true
+  }
+}
