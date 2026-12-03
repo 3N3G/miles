@@ -8,7 +8,7 @@ Owner: Codex session `01a1ed24-1032-7731-910b-824f484f5f71`, VM directory `/home
 
 1. Before screen: [config](checkpoint_screen_group8_before_v2.json), run `easy-medium-group8-before-v2`.
    Two hours on8 MI350 GPUs,12 pinned questions and32 answers per question. Zero optimizer updates.
-2. Training: [config](rl_easy_medium_group8_v2.json), run `easy-medium-group8-v2`.
+2. Training: [config](rl_easy_medium_group8_v3.json), run `easy-medium-group8-v3`.
    Twelve hours on8 MI350 GPUs, original weights,32 questions ×8 answers per update.
 3. After screen: derive a new config from the before-screen only after verifying the actual saved checkpoint.
    Pin that real iteration and its publication event. Preserve all used configs. Two hours on8 MI350 GPUs.
@@ -124,3 +124,15 @@ All2390 files/37652377 bytes of the failed attempt are verified at`e2e308d18b03c
 The [repair plan](GROUP8_PARSER_REPAIR_20261203.md) freezes the unchanged v3 experiment and parser-only devel validation.
 Devel job586768 was submitted fromb1330f389 with4 CPUs,0 requested GPUs and a10-minute cap. It starts no model or Ray cluster.
 The v3 full-collection scorer passes48 HTTP controls and is closed again before eventual supervised launch.
+
+
+## Current replacement586789
+
+The parser-only diagnostic586768 passed the full native parser and both native-config tests, with zero model or optimizer work.
+Replacement586789 was submitted at2026-12-03T10:37:25UTC from frozen source`b1330f3891cf0358aef83d5a893c7b52f48554d8`.
+The v3 configuration preserves the same original weights and all mathematical training settings.
+The first monitor rejected a manually copied raw approval snapshot because it expects the resolved container metadata.
+Preserve that raw file and use existing `load_configs` output, as the normal launcher does. No GPU configuration changed.
+At10:41UTC, supervisor`miles-group8-v3-supervisor-r2.service`, PID3344493, and its scorer/tunnel/guard children were healthy.
+The scheduler reports PENDING/Priority. The local scorer matches protocol4, Luna/high and the236-question collection.
+See [monitor attachment evidence](evidence/group8_training_monitor_input_repair_20261203.json). Training memory and optimizer behavior remain unmeasured.
