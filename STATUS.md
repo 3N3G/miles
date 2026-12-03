@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Baseline586061 completed384 answers, zero updates. All6 medium questions have varied rewards. Training preflight passes48 controls. Jobs: hpcfund/586061 COMPLETED; hpcfund/585897 FAILED
-  Next: Submit approved12h original-weight group8/global256 run from frozen c0781e5e4 source, then supervise first update, final save, archives and W&B.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted original-weight group8 global256 TCS RL 586577 Jobs: hpcfund/586577 SUBMITTED; hpcfund/586061 COMPLETED
+  Next: Attach owned supervision, verify first256-answer update and monitor through final checkpoint, archives and W&B.
 
 ## Next / blocked
 

@@ -1203,6 +1203,11 @@
   ],
   "jobs": [
     {
+      "id": "586577",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "586061",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -9150,15 +9155,22 @@
       "actor": "codex",
       "summary": "Validated and archived384-answer original-weight baseline; training preflight passes",
       "revision": 977
+    },
+    {
+      "id": "a02026f2-0f39-4e9a-b715-a4e85b7dbacf",
+      "at": "2026-12-03T09:26:50.221230Z",
+      "actor": "codex",
+      "summary": "Submitted original-weight group8 global256 TCS RL 586577",
+      "revision": 978
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Baseline586061 completed384 answers, zero updates. All6 medium questions have varied rewards. Training preflight passes48 controls.",
-  "nextAction": "Submit approved12h original-weight group8/global256 run from frozen c0781e5e4 source, then supervise first update, final save, archives and W&B.",
+  "summary": "Submitted original-weight group8 global256 TCS RL 586577",
+  "nextAction": "Attach owned supervision, verify first256-answer update and monitor through final checkpoint, archives and W&B.",
   "owner": "Codex",
-  "revision": 977,
-  "updatedAt": "2026-12-03T09:25:26.151807Z"
+  "revision": 978,
+  "updatedAt": "2026-12-03T09:26:50.221230Z"
 }
