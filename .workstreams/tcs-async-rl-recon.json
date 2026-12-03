@@ -1205,7 +1205,7 @@
     {
       "id": "585897",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "FAILED"
     },
     {
       "id": "584201",
@@ -9068,15 +9068,22 @@
       "actor": "codex",
       "summary": "Baseline GPU startup passed native parsing and true original-HF weight equality across all3 engines. Generation is underway, with zero optimizer updates.",
       "revision": 966
+    },
+    {
+      "id": "170c0b09-a684-4d9a-8e8e-26c185d59df8",
+      "at": "2026-12-03T08:02:11.179329Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 585897 is FAILED",
+      "revision": 967
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Baseline585897 started early on8 MI350 GPUs. Actual native arguments confirm group8/global256 and full-support sampling. All3 engines match original HF weights across1416 tensor records. Generation is underway.",
-  "nextAction": "Watch the384-answer baseline, inspect scores and seeded raw proofs, verify its archive, then launch the approved12h training allocation.",
+  "summary": "Inference-only screen 585897 is FAILED",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 966,
-  "updatedAt": "2026-12-03T07:47:28.867261Z"
+  "revision": 967,
+  "updatedAt": "2026-12-03T08:02:11.179329Z"
 }
