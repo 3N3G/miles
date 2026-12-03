@@ -98,3 +98,13 @@ All12 seeded raw proofs and one seeded full-credit sensitivity proof were review
 The full236-question training scorer passes48 actual HTTP controls on all12 baseline questions under protocol4. This is a runtime smoke check; the older236-question static judge controls remain the qualification record.
 An unmanaged preflight child exited with its tool launcher before controls; no provider grade or GPU job was affected. A user-systemd unit fixed ownership, and it was closed after48 passing controls.
 Freeze GPU source at`c0781e5e4a18e765241753c8390e69fd8d3f1162`, preserve the used configs, and submit the approved12-hour training job next.
+
+
+Training job586577 was submitted at2026-12-03T09:26:50.058976UTC from the frozen c0781e5e4 source; the registry receipt is committed.
+It remains PENDING. The09:27UTC provisional forecast was12:01UTC, or07:01 Eastern.
+The first supervisor unit omitted the workstate/push-run executable directory. A first PATH retry omitted that same directory. Both failed before allocation and closed all owned children.
+The validated environment is`PATH=/home/ubuntu/dotfiles/bin:/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`.
+An actual user-systemd probe resolves workstate,uv,push-run,ssh,git. The live unit is`miles-group8-v2-supervisor-r3.service` with PID3335729.
+Its scorer,tunnel,guard PIDs are3335736,3335973,3335974. All belong to session01a1ed24-1032-7731-910b-824f484f5f71.
+Health matches the236-question set and protocol4. The corrected monitor committed and pushed the PENDING registry update. No GPU job was resubmitted.
+See[evidence](evidence/group8_supervision_repair_20261203.json). Never restart a monitor without this executable PATH and actual user-service environment check.
