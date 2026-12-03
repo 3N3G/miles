@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 586577 is RUNNING Jobs: hpcfund/586577 RUNNING; hpcfund/586061 COMPLETED
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 586577 is FAILED Jobs: hpcfund/586577 FAILED; hpcfund/586061 COMPLETED
   Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
