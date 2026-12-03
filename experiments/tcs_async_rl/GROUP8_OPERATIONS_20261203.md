@@ -78,3 +78,6 @@ Unknown/aborted inference and provider failures still raise. The completed empty
 Rerun the full384-answer screen with the same questions, source weights, seed, sampling and v5 judge using`checkpoint_screen_group8_before_v2.json`.
 Use`rl_easy_medium_group8_v2.json` for the later training phase after qualification. No used configuration was edited.
 The narrow v6 prompt remains an unselected diagnostic candidate. Generation repair does not depend on selecting it.
+
+Before replacement submission, the exact failed74971-token response passed the actual VM HTTP scorer under protocol4.
+All48 runtime controls pass, including both completed-empty and capped-empty cases. The new source remains`c0781e5e4`.

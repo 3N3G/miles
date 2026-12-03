@@ -32,7 +32,8 @@
   "validation": {
     "focused_cpu_tests_passed": 28,
     "ruff_passed": true,
-    "real_saved_sample_http_replay": "pending"
+    "real_saved_sample_http_replay": "Passed protocol4: actual cached empty rubric verdict0, generator_completed=true and generator_truncated=false. Full74971-token saved response retained.",
+    "runtime_controls_passed": 48
   },
   "closed_ledger": {
     "sha256": "c3b3c03bef89f2a2a2478bc54c288c945491abf2ec1f57463024d0fae3f24e93",

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Screen 585897 ended FAILED; acceptance False Jobs: hpcfund/585897 FAILED; hpcfund/584201 CANCELLED
-  Next: Review seeded raw proofs and per-question scores before the approved training phase.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Baseline585897 failed on a legitimate EOS without a final. Its217 outputs and1276 artifacts are preserved. Protocol4 repair passes28 tests,48 runtime controls and the exact saved-response HTTP replay. Jobs: hpcfund/585897 FAILED; hpcfund/584201 CANCELLED
+  Next: Submit and supervise the full repaired baseline. Complete the independent narrow judge-prompt regression check before selecting the training grader.
 
 ## Next / blocked
 

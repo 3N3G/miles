@@ -9082,15 +9082,22 @@
       "actor": "codex",
       "summary": "Screen 585897 ended FAILED; acceptance False",
       "revision": 968
+    },
+    {
+      "id": "268f482c-057a-4ffa-b5f3-d4a5715b494c",
+      "at": "2026-12-03T08:14:34.053195Z",
+      "actor": "codex",
+      "summary": "Diagnosed and validated normal-EOS empty-final handling. Preserve217 failed-baseline generations and verified archive. Prepare the authorized full-screen repair rerun without changing sampling or rewards.",
+      "revision": 969
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Screen 585897 ended FAILED; acceptance False",
-  "nextAction": "Review seeded raw proofs and per-question scores before the approved training phase.",
+  "summary": "Baseline585897 failed on a legitimate EOS without a final. Its217 outputs and1276 artifacts are preserved. Protocol4 repair passes28 tests,48 runtime controls and the exact saved-response HTTP replay.",
+  "nextAction": "Submit and supervise the full repaired baseline. Complete the independent narrow judge-prompt regression check before selecting the training grader.",
   "owner": "Codex",
-  "revision": 968,
-  "updatedAt": "2026-12-03T08:03:09.335364Z"
+  "revision": 969,
+  "updatedAt": "2026-12-03T08:14:34.053195Z"
 }
