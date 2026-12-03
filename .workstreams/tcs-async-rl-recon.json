@@ -9291,15 +9291,22 @@
       "actor": "codex",
       "summary": "Group8 job586789 remains queued ten hours; healthy services, zero optimizer updates",
       "revision": 995
+    },
+    {
+      "id": "f2195929-36b5-4dd0-ba8e-df0b96426893",
+      "at": "2026-12-03T20:44:39.104166Z",
+      "actor": "codex",
+      "summary": "RL job 586789 is PENDING",
+      "revision": 996
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Group8 job586789 remains queued ten hours; healthy services, zero optimizer updates",
-  "nextAction": "Keep foreground checks until allocation, audit first batch256 update, then verify final saving, W&B, immutable results and matched final screen.",
+  "summary": "RL job 586789 is PENDING",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 995,
-  "updatedAt": "2026-12-03T20:38:01.048143Z"
+  "revision": 996,
+  "updatedAt": "2026-12-03T20:44:39.104166Z"
 }
