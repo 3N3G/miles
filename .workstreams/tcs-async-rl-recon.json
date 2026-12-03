@@ -1203,6 +1203,11 @@
   ],
   "jobs": [
     {
+      "id": "586789",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "586768",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -9216,15 +9221,22 @@
       "actor": "codex",
       "summary": "AMD parser diagnostic586768 passed with zero model or optimizer work",
       "revision": 985
+    },
+    {
+      "id": "d2b1a9f2-12a3-416d-af5d-f5c42b5da349",
+      "at": "2026-12-03T10:37:25.394376Z",
+      "actor": "codex",
+      "summary": "Submitted parser-repaired original-weight group8 RL 586789",
+      "revision": 986
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "AMD parser diagnostic586768 passed with zero model or optimizer work",
-  "nextAction": "Submit approved group8 global256 v3 training from original weights, then supervise first update and final checkpoint.",
+  "summary": "Submitted parser-repaired original-weight group8 RL 586789",
+  "nextAction": "Attach managed supervision with verified PATH, audit first256-answer update, then final save, archives, W&B and matched screen.",
   "owner": "Codex",
-  "revision": 985,
-  "updatedAt": "2026-12-03T10:36:57.643380Z"
+  "revision": 986,
+  "updatedAt": "2026-12-03T10:37:25.394376Z"
 }
