@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Fresh-base baseline585897 is queued. All36 actual judge controls pass,149 prelaunch artifacts are verified, and scorer/tunnel/monitor are healthy. Training remains gated on baseline inspection. Jobs: hpcfund/585897 PENDING; hpcfund/584201 CANCELLED
-  Next: Watch baseline585897 through complete384-answer validation and archive. Inspect rewards and raw proofs, then submit the approved12h group8/global256 run.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 585897 is RUNNING Jobs: hpcfund/585897 RUNNING; hpcfund/584201 CANCELLED
+  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
 
 ## Next / blocked
 

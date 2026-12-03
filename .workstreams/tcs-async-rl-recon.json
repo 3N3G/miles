@@ -1201,7 +1201,7 @@
     {
       "id": "585897",
       "cluster": "hpcfund",
-      "status": "PENDING"
+      "status": "RUNNING"
     },
     {
       "id": "584201",
@@ -9050,15 +9050,22 @@
       "actor": "codex",
       "summary": "Verified managed baseline supervision,149 archived prelaunch files and full-support/group8 audit compatibility. Original-weight baseline is queued with zero optimizer updates.",
       "revision": 964
+    },
+    {
+      "id": "78aff6a2-68d8-4115-abfb-9a2306e91bff",
+      "at": "2026-12-03T07:41:45.388090Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 585897 is RUNNING",
+      "revision": 965
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Fresh-base baseline585897 is queued. All36 actual judge controls pass,149 prelaunch artifacts are verified, and scorer/tunnel/monitor are healthy. Training remains gated on baseline inspection.",
-  "nextAction": "Watch baseline585897 through complete384-answer validation and archive. Inspect rewards and raw proofs, then submit the approved12h group8/global256 run.",
+  "summary": "Inference-only screen 585897 is RUNNING",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 964,
-  "updatedAt": "2026-12-03T06:30:21.165963Z"
+  "revision": 965,
+  "updatedAt": "2026-12-03T07:41:45.388090Z"
 }
