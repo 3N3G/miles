@@ -1,0 +1,82 @@
+{
+  "at_utc": "2026-12-03T08:54:23.688205+00:00",
+  "result": {
+    "candidate_selected": false,
+    "comparison": {
+      "reference_v5": {
+        "answers": 40,
+        "exact_score_agreement": 0.85,
+        "case_balanced_item_agreement": 0.9583333333333334,
+        "mean_absolute_score_error": 0.325,
+        "clear_false_full_credit": 0,
+        "audit_false_full_credit": 0,
+        "passes_observed_gate": false
+      },
+      "reference_v6": {
+        "answers": 40,
+        "exact_score_agreement": 0.825,
+        "case_balanced_item_agreement": 0.9525,
+        "mean_absolute_score_error": 0.35,
+        "clear_false_full_credit": 0,
+        "audit_false_full_credit": 1,
+        "passes_observed_gate": false
+      }
+    },
+    "controls": 36,
+    "control_failures": 0,
+    "new_v5_calls": 0,
+    "new_solver_generations": 0,
+    "spent_plus_reserved_usd": 0.0712044,
+    "limits": "Assistant labels, not human labels.40 saved answers,12 development questions,one draw per prompt. Ambiguities retained."
+  },
+  "bootstrap": {
+    "unit": "question",
+    "questions": 12,
+    "draws": 10000,
+    "seed": 20261203,
+    "confidence": 0.95,
+    "descriptive_only": true,
+    "methods": {
+      "reference_v5": {
+        "exact_score_match": [
+          0.7297297297297297,
+          0.9512195121951219
+        ],
+        "item_agreement": [
+          0.9230769230769231,
+          0.9871794871794872
+        ],
+        "absolute_score_error": [
+          0.09302325581395349,
+          0.631578947368421
+        ]
+      },
+      "reference_v6": {
+        "exact_score_match": [
+          0.6842105263157895,
+          0.95
+        ],
+        "item_agreement": [
+          0.9051282051282051,
+          0.9875968992248062
+        ],
+        "absolute_score_error": [
+          0.07317073170731707,
+          0.7222222222222222
+        ]
+      }
+    },
+    "paired_v6_minus_v5_exact_agreement": [
+      -0.10810810810810811,
+      0.05128205128205132
+    ]
+  },
+  "archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/d8a76c0e4db96bebb0f715c12554b865fec7b279",
+    "verified_files": 261,
+    "verified_bytes": 8819404,
+    "verified": true
+  },
+  "selected_runtime": "judge_reference_v5_uncapped_20261203.json",
+  "reason": "Frozen v6 candidate failed the prespecified fresh check; prior explicitly accepted v5 remains selected. Neither recipe is claimed to have reached90% agreement on this new packet."
+}

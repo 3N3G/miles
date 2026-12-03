@@ -1,0 +1,100 @@
+{
+  "at_utc": "2026-12-03T08:52:46.914629+00:00",
+  "result": {
+    "candidate_passes_all_checks": false,
+    "comparison": {
+      "reference_v5": {
+        "answers": 40,
+        "exact_score_agreement": 0.85,
+        "case_balanced_item_agreement": 0.9616666666666667,
+        "mean_absolute_score_error": 0.275,
+        "clear_false_full_credit": 0,
+        "audit_false_full_credit": 0,
+        "passes_observed_gate": false
+      },
+      "reference_v6": {
+        "answers": 40,
+        "exact_score_agreement": 0.875,
+        "case_balanced_item_agreement": 0.9654166666666667,
+        "mean_absolute_score_error": 0.225,
+        "clear_false_full_credit": 0,
+        "audit_false_full_credit": 0,
+        "passes_observed_gate": false
+      }
+    },
+    "controls": 66,
+    "control_failures": 0,
+    "development_scores": [
+      {
+        "difficulty": "easy",
+        "actual": 7.0,
+        "candidate_items": [
+          {
+            "item": 1,
+            "satisfied": true,
+            "reason": "It gives the correct externality-payment formulas using the absent-bidder optima. Monotonicity bounds each remaining bidder's value by their value for all of \\(\\mathcal I\\), and the grand bundle is feasible when the other bidder is absent, so those optima equal the corresponding grand-bundle values."
+          },
+          {
+            "item": 2,
+            "satisfied": true,
+            "reason": "Substituting those absent-bidder optima into the displayed payment and efficient-branch surplus formulas gives total payments \\(v_1(\\mathcal I)+v_2(\\mathcal I)-W^*\\) and residual surplus \\(2W^*-v_1(\\mathcal I)-v_2(\\mathcal I)\\)."
+          },
+          {
+            "item": 3,
+            "satisfied": true,
+            "reason": "It correctly identifies the zero-payment residual surplus as \\(v_1(\\mathcal I)\\) or \\(v_2(\\mathcal I)\\) according to which bidder receives all items, and averages these outcomes uniformly."
+          },
+          {
+            "item": 4,
+            "satisfied": true,
+            "reason": "It averages the branches with probabilities \\(1/3\\) and \\(2/3\\), and its grand-bundle-value terms cancel to give the claimed \\(2W^*/3\\) lower bound. The absent-bidder optima equal the grand-bundle values, so the bound is in fact attained."
+          }
+        ]
+      },
+      {
+        "difficulty": "medium",
+        "actual": 4.0,
+        "candidate_items": [
+          {
+            "item": 1,
+            "satisfied": true,
+            "reason": "The fixed two-parallel-edge graph has competing paths, and the approximation guarantee forces opposite outputs in the regions where one edge is more than a factor \u03c1 cheaper than the other. This supplies a continuous weight family with an output change."
+          },
+          {
+            "item": 2,
+            "satisfied": true,
+            "reason": "It correctly shows that when w(e\u2081)>\u03c1w(e\u2082), the algorithm must choose e\u2082, and when w(e\u2082)>\u03c1w(e\u2081), it must choose e\u2081."
+          },
+          {
+            "item": 3,
+            "satisfied": true,
+            "reason": "The forced regions make the two output classes nonempty. Its connected-domain transition argument establishes arbitrarily close inputs with different outputs without requiring monotonicity."
+          },
+          {
+            "item": 4,
+            "satisfied": false,
+            "reason": "The divergence calculation assumes the algorithm chooses e\u2081 at (\u03c1,1), which the guarantee does not force. The generic transition discussion does not establish a nonvanishing weighted output gap for actual nearby outputs."
+          },
+          {
+            "item": 5,
+            "satisfied": false,
+            "reason": "Although it identifies one fixed graph and states the universal conclusion, the claimed unboundedness depends on the unproved output choice at (\u03c1,1), so the conclusion is not established."
+          }
+        ]
+      }
+    ],
+    "this_phase_spent_plus_reserved_usd": 0.08976640000000001,
+    "new_v5_calls": 0,
+    "new_solver_generations": 0,
+    "limits": "Reused40-case regression packet and assistant labels. Not independent validation or population accuracy."
+  },
+  "archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/ed8f17c0dd2f6c5183f3ca60d1cc1d085abdcdfa",
+    "verified_files": 318,
+    "verified_bytes": 9130849,
+    "verified": true
+  },
+  "first_client_deviation": "Archive cache eviction was overlooked.18 v5 calls were made before stopping our client. These rerolls are preserved but excluded from the comparison. Eight unknown reservations remain conservatively charged.",
+  "combined_conservative_usd": 0.1893424,
+  "selected_by_this_check": false
+}

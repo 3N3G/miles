@@ -81,3 +81,8 @@ The narrow v6 prompt remains an unselected diagnostic candidate. Generation repa
 
 Before replacement submission, the exact failed74971-token response passed the actual VM HTTP scorer under protocol4.
 All48 runtime controls pass, including both completed-empty and capped-empty cases. The new source remains`c0781e5e4`.
+
+
+Replacement baseline586061 started at2026-12-03T08:41:03UTC on AMD. The actual original HF comparison passes across3 engines and1416 tensor records per engine.
+The full-support native arguments remain unchanged. At08:53UTC,138/384 answers were graded and140 generated, with no optimizer update or monitor error.
+The [fresh40 judge check](GROUP8_JUDGE_FRESH_CHECK_20261203.md) did not select v6. Retain v5 for baseline and training; no offline regrade is needed.

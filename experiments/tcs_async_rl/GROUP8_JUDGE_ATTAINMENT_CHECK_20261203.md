@@ -29,4 +29,11 @@ A failed gate leaves v5 selected under its prior explicit user acceptance. Recor
 The comparison is descriptive. Report exact paired case changes and original-label ambiguities. Do not claim a population accuracy improvement from this reused packet.
 No new solver generation, data inclusion, held-out read, model change or training hyperparameter change is authorized by this diagnostic.
 
-Results are pending. Keep the completed baseline generation within its existing two-hour allocation.
+Results: v5 matched34/40 totals and96.1667% of items. V6 matched35/40 totals and96.5417% of items.
+Mean absolute score error fell from0.275 to0.225. No high-confidence false-full-credit case occurred. All66 v6 controls passed.
+The development auction changed from3 to7, and the medium answer stayed4. V6 missed the36/40 exact gate and remains unselected.
+The first client made18 unnecessary v5 regrades before its missing archived-cache assumption was found. Those rerolls are excluded.
+The recovered client reuses immutable original verdicts. Eight unsettled first-client calls retain conservative reservations.
+Combined recorded plus reserved cost is0.1893424USD.
+All318 files/9130849 bytes are [immutably verified](https://huggingface.co/datasets/3N3G/internalization-runs/tree/ed8f17c0dd2f6c5183f3ca60d1cc1d085abdcdfa/miles/group8-judge-regression-evidence-20261203).
+These are assistant labels on reused development cases, not independent human accuracy. See the separate fresh40 check before any prompt decision.

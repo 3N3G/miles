@@ -43,4 +43,15 @@ All98 original receipt, retry-provenance, service-manifest and score files were 
 The40 original request payloads and awarded grades match the selected texts, questions, v5 prompt and Luna/high settings.
 The client reuses33 identical v6 control caches and calls only the new v6 cases and missing controls.
 Validation:19 focused CPU checks passed with`pytest --noconftest`; the full repository fixture needs unavailable NumPy/Torch.
-No new solver generation or optimizer update belongs to this check. Results are pending.
+No new solver generation or optimizer update belongs to this check.
+
+Fresh results: v5 matches34/40 exact totals (85.0%), v6 matches33/40 (82.5%).
+Case-balanced item agreement is95.833% versus95.25%; mean absolute score error is0.325 versus0.350 out of7.
+The paired exact-agreement difference is−2.5 percentage points, descriptive95% question-cluster interval[−10.8,+5.1].
+All36 v6 controls pass. Neither meets the90% exact-total gate. V6 is not selected; the prior explicitly accepted v5 remains.
+No high-confidence false-full-credit case occurred. One medium-confidence case received7 from v6 against a prereveal4.
+All9 ambiguous labels and both methods' disagreements remain in the primary denominator and are unchanged after reveal.
+Forty-three new v6 requests settled at0.0712044USD. No new v5 call occurred.
+All261 files/8819404 bytes are [immutably verified](https://huggingface.co/datasets/3N3G/internalization-runs/tree/d8a76c0e4db96bebb0f715c12554b865fec7b279/miles/group8-judge-fresh40-evidence-20261203).
+The archive contains the plot, all raw cases and prereveal labels, exact original receipts, new receipts, bootstrap intervals and a seeded changed example.
+These assistant labels do not establish independent human accuracy. Current run controls pass, but rubric judgments remain imperfect.

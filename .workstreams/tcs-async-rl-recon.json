@@ -9122,15 +9122,22 @@
       "actor": "codex",
       "summary": "Froze all40 fresh mathematical labels before original-score reveal; replacement baseline is running",
       "revision": 973
+    },
+    {
+      "id": "9784c292-812a-443e-abc7-1ce2a5767565",
+      "at": "2026-12-03T08:54:23.768373Z",
+      "actor": "codex",
+      "summary": "Archived fresh40 judge comparison; retain v5 while original-weight baseline generates",
+      "revision": 974
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Repaired original-weight group8 baseline586061 is running. Forty fresh saved-answer labels are frozen before judge-score reveal.",
-  "nextAction": "Compare frozen v6 against immutable v5 receipts, supervise384-answer baseline, then launch approved12h RL from original weights.",
+  "summary": "AMD baseline586061 is running with verified original weights. Fresh40 prompt check favors keeping v5:34/40 exact versus33/40, both imperfect.",
+  "nextAction": "Finish and audit384-answer baseline, then submit approved original-weight group8/global256 RL and supervise through archives and W&B.",
   "owner": "Codex",
-  "revision": 973,
-  "updatedAt": "2026-12-03T08:45:53.011862Z"
+  "revision": 974,
+  "updatedAt": "2026-12-03T08:54:23.768373Z"
 }

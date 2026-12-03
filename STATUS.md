@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Repaired original-weight group8 baseline586061 is running. Forty fresh saved-answer labels are frozen before judge-score reveal. Jobs: hpcfund/586061 RUNNING; hpcfund/585897 FAILED
-  Next: Compare frozen v6 against immutable v5 receipts, supervise384-answer baseline, then launch approved12h RL from original weights.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): AMD baseline586061 is running with verified original weights. Fresh40 prompt check favors keeping v5:34/40 exact versus33/40, both imperfect. Jobs: hpcfund/586061 RUNNING; hpcfund/585897 FAILED
+  Next: Finish and audit384-answer baseline, then submit approved original-weight group8/global256 RL and supervise through archives and W&B.
 
 ## Next / blocked
 
