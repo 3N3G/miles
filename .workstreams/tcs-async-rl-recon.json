@@ -9190,15 +9190,22 @@
       "actor": "codex",
       "summary": "RL job 586577 is FAILED",
       "revision": 982
+    },
+    {
+      "id": "588b00e3-0fb4-4c40-a864-2e54cd349d27",
+      "at": "2026-12-03T10:26:49.246994Z",
+      "actor": "codex",
+      "summary": "RL job 586577 ended FAILED; acceptance False",
+      "revision": 983
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "RL job 586577 is FAILED",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "RL job 586577 ended FAILED; acceptance False",
+  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
   "owner": "Codex",
-  "revision": 982,
-  "updatedAt": "2026-12-03T10:26:28.965286Z"
+  "revision": 983,
+  "updatedAt": "2026-12-03T10:26:49.246994Z"
 }
