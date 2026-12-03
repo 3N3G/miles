@@ -1205,7 +1205,7 @@
     {
       "id": "586061",
       "cluster": "hpcfund",
-      "status": "PENDING"
+      "status": "RUNNING"
     },
     {
       "id": "585897",
@@ -9108,15 +9108,22 @@
       "actor": "codex",
       "summary": "Inference-only screen 586061 is PENDING",
       "revision": 971
+    },
+    {
+      "id": "c39f14e6-b40a-417c-b660-4dfb3d7ce967",
+      "at": "2026-12-03T08:41:32.348554Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 586061 is RUNNING",
+      "revision": 972
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Inference-only screen 586061 is PENDING",
+  "summary": "Inference-only screen 586061 is RUNNING",
   "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 971,
-  "updatedAt": "2026-12-03T08:14:58.770795Z"
+  "revision": 972,
+  "updatedAt": "2026-12-03T08:41:32.348554Z"
 }
