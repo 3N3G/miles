@@ -9075,15 +9075,22 @@
       "actor": "codex",
       "summary": "Inference-only screen 585897 is FAILED",
       "revision": 967
+    },
+    {
+      "id": "a7be3edb-9c39-43fe-885d-ab4939bbcb76",
+      "at": "2026-12-03T08:03:09.335364Z",
+      "actor": "codex",
+      "summary": "Screen 585897 ended FAILED; acceptance False",
+      "revision": 968
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Inference-only screen 585897 is FAILED",
-  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
+  "summary": "Screen 585897 ended FAILED; acceptance False",
+  "nextAction": "Review seeded raw proofs and per-question scores before the approved training phase.",
   "owner": "Codex",
-  "revision": 967,
-  "updatedAt": "2026-12-03T08:02:11.179329Z"
+  "revision": 968,
+  "updatedAt": "2026-12-03T08:03:09.335364Z"
 }

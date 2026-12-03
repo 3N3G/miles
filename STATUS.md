@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 585897 is FAILED Jobs: hpcfund/585897 FAILED; hpcfund/584201 CANCELLED
-  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Screen 585897 ended FAILED; acceptance False Jobs: hpcfund/585897 FAILED; hpcfund/584201 CANCELLED
+  Next: Review seeded raw proofs and per-question scores before the approved training phase.
 
 ## Next / blocked
 
