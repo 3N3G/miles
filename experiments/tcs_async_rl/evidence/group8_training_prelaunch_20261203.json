@@ -1,0 +1,30 @@
+{
+  "recorded_at_utc": "2026-12-03T09:36:06.468428+00:00",
+  "job_id": "586577",
+  "run": "easy-medium-group8-v2",
+  "archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/82720adc1001a66957272bda611b55eec1dffdf1",
+    "verified_files": 2375,
+    "verified_bytes": 37261561,
+    "verified": true
+  },
+  "original_weights": true,
+  "group_size": 8,
+  "problem_draws_per_update": 32,
+  "global_batch_size": 256,
+  "sampling": {
+    "temperature": 1,
+    "top_p": 1,
+    "top_k": -1
+  },
+  "training_hours": 12,
+  "gpu_count": 8,
+  "hard_included": false,
+  "baseline_job": "586061",
+  "baseline_answers": 384,
+  "baseline_optimizer_updates": 0,
+  "baseline_archive": "a4a39fc45566f8411ceb0c4ddb7d483aa0404672",
+  "monitor_unit": "miles-group8-v2-supervisor-r3.service",
+  "monitor_pid": 3335729,
+  "monitor_path_probe_passed": true
+}

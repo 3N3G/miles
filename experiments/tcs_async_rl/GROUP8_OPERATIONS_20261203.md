@@ -108,3 +108,10 @@ An actual user-systemd probe resolves workstate,uv,push-run,ssh,git. The live un
 Its scorer,tunnel,guard PIDs are3335736,3335973,3335974. All belong to session01a1ed24-1032-7731-910b-824f484f5f71.
 Health matches the236-question set and protocol4. The corrected monitor committed and pushed the PENDING registry update. No GPU job was resubmitted.
 See[evidence](evidence/group8_supervision_repair_20261203.json). Never restart a monitor without this executable PATH and actual user-service environment check.
+
+
+The [training prelaunch snapshot](https://huggingface.co/datasets/3N3G/internalization-runs/tree/82720adc1001a66957272bda611b55eec1dffdf1/miles/group8-training-prelaunch-20261203-v2) verifies2375 files/37261561 bytes.
+It preserves the exact budget/cache handoff, actual scorer controls, submitted configuration and all monitor-repair records.
+It also preserves the post-screen raw-proof review and an eviction receipt for219512845 bytes of duplicated VM answer caches.
+Only hash-verified VM copies were evicted. The combined384-answer trace, seeded examples, AMD originals and model checkpoints remain.
+The [standalone baseline report](RESULTS_GROUP8_BASELINE_20261203.md) separates inference results from training.
