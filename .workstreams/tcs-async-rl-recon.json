@@ -1195,6 +1195,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/group8_prelaunch_20261203.json",
       "label": "Thirty-six runtime controls and149 immutable prelaunch artifacts verified"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/group8_baseline_startup_20261203.json",
+      "label": "Actual GPU parser and original HF weights verified on all three engines"
     }
   ],
   "jobs": [
@@ -9057,15 +9061,22 @@
       "actor": "codex",
       "summary": "Inference-only screen 585897 is RUNNING",
       "revision": 965
+    },
+    {
+      "id": "6b25bb63-4f55-4b73-b78f-051874681650",
+      "at": "2026-12-03T07:47:28.867261Z",
+      "actor": "codex",
+      "summary": "Baseline GPU startup passed native parsing and true original-HF weight equality across all3 engines. Generation is underway, with zero optimizer updates.",
+      "revision": 966
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Inference-only screen 585897 is RUNNING",
-  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
+  "summary": "Baseline585897 started early on8 MI350 GPUs. Actual native arguments confirm group8/global256 and full-support sampling. All3 engines match original HF weights across1416 tensor records. Generation is underway.",
+  "nextAction": "Watch the384-answer baseline, inspect scores and seeded raw proofs, verify its archive, then launch the approved12h training allocation.",
   "owner": "Codex",
-  "revision": 965,
-  "updatedAt": "2026-12-03T07:41:45.388090Z"
+  "revision": 966,
+  "updatedAt": "2026-12-03T07:47:28.867261Z"
 }

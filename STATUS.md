@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 585897 is RUNNING Jobs: hpcfund/585897 RUNNING; hpcfund/584201 CANCELLED
-  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Baseline585897 started early on8 MI350 GPUs. Actual native arguments confirm group8/global256 and full-support sampling. All3 engines match original HF weights across1416 tensor records. Generation is Jobs: hpcfund/585897 RUNNING; hpcfund/584201 CANCELLED
+  Next: Watch the384-answer baseline, inspect scores and seeded raw proofs, verify its archive, then launch the approved12h training allocation.
 
 ## Next / blocked
 
