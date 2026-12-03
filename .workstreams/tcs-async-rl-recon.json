@@ -9305,15 +9305,22 @@
       "actor": "codex",
       "summary": "Group8 job586789 waits quietly; verified Codex start-notification hook armed",
       "revision": 997
+    },
+    {
+      "id": "9e1d1c2f-f3c1-4cf9-a075-556fa2ef87d5",
+      "at": "2026-12-03T20:46:24.791480Z",
+      "actor": "codex",
+      "summary": "Verified start-notification delivery wakes this same idle Codex task",
+      "revision": 998
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Group8 job586789 waits quietly; verified Codex start-notification hook armed",
-  "nextAction": "Let the existing supervisor wait without agent polling. Allocation or pre-start termination queues this same Codex thread with --resume. On wake audit the run and finish checkpoint, W&B, archive and matched screen.",
+  "summary": "Verified start-notification delivery wakes this same idle Codex task",
+  "nextAction": "Wait quietly for the real allocation notification. On wake, inspect actual run state and resume approved detailed supervision. No foreground queue polling.",
   "owner": "Codex",
-  "revision": 997,
-  "updatedAt": "2026-12-03T20:45:21.574157Z"
+  "revision": 998,
+  "updatedAt": "2026-12-03T20:46:24.791480Z"
 }

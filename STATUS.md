@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Group8 job586789 waits quietly; verified Codex start-notification hook armed Jobs: hpcfund/586789 PENDING; hpcfund/586768 COMPLETED
-  Next: Let the existing supervisor wait without agent polling. Allocation or pre-start termination queues this same Codex thread with --resume. On wake audit the run and finish checkpoint
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Verified start-notification delivery wakes this same idle Codex task Jobs: hpcfund/586789 PENDING; hpcfund/586768 COMPLETED
+  Next: Wait quietly for the real allocation notification. On wake, inspect actual run state and resume approved detailed supervision. No foreground queue polling.
 
 ## Next / blocked
 
