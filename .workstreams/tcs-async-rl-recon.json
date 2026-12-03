@@ -9009,15 +9009,22 @@
       "actor": "codex",
       "summary": "Verified clean AMD preparation copy and all11 immutable archive files. All independent preparation is complete. Await the two required research choices before new GPU or judge use.",
       "revision": 960
+    },
+    {
+      "id": "25c85fe3-3684-480d-91dc-95d6a1a529df",
+      "at": "2026-12-03T06:15:16.601903Z",
+      "actor": "codex",
+      "summary": "User authorized original weights, fresh compute as needed, and uncapped paid judging. Resume preparation for12h training plus before/after qualification.",
+      "revision": 961
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
-  "state": "needs-you",
-  "summary": "Group8/global256/full-support drafts pass15 CPU tests. The clean AMD copy and11 archived artifacts are verified. No new GPU job. Starting weights and budget choices are pending.",
-  "nextAction": "Apply the pending starting-weight and budget answers, freeze final configs, then run the baseline and supervised training with matched final evaluation.",
+  "state": "running",
+  "summary": "User selected original Qwen weights and a fresh budget with uncapped judging. Finalizing the12h RL allocation plus matched before/after screens on8 MI350 GPUs. No new TCS job yet.",
+  "nextAction": "Freeze fresh-base group8/global256 configs and uncapped judge accounting, stage source, then submit and supervise the baseline before training.",
   "owner": "Codex",
-  "revision": 960,
-  "updatedAt": "2026-12-03T01:00:28.309325Z"
+  "revision": 961,
+  "updatedAt": "2026-12-03T06:15:16.601903Z"
 }
