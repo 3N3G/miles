@@ -1205,7 +1205,7 @@
     {
       "id": "586061",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     },
     {
       "id": "585897",
@@ -9129,15 +9129,22 @@
       "actor": "codex",
       "summary": "Archived fresh40 judge comparison; retain v5 while original-weight baseline generates",
       "revision": 974
+    },
+    {
+      "id": "09174b92-ba43-412d-9356-a82433eb1d64",
+      "at": "2026-12-03T09:20:40.001559Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 586061 is COMPLETED",
+      "revision": 975
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "AMD baseline586061 is running with verified original weights. Fresh40 prompt check favors keeping v5:34/40 exact versus33/40, both imperfect.",
-  "nextAction": "Finish and audit384-answer baseline, then submit approved original-weight group8/global256 RL and supervise through archives and W&B.",
+  "summary": "Inference-only screen 586061 is COMPLETED",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 974,
-  "updatedAt": "2026-12-03T08:54:23.768373Z"
+  "revision": 975,
+  "updatedAt": "2026-12-03T09:20:40.001559Z"
 }

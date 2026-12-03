@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): AMD baseline586061 is running with verified original weights. Fresh40 prompt check favors keeping v5:34/40 exact versus33/40, both imperfect. Jobs: hpcfund/586061 RUNNING; hpcfund/585897 FAILED
-  Next: Finish and audit384-answer baseline, then submit approved original-weight group8/global256 RL and supervise through archives and W&B.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 586061 is COMPLETED Jobs: hpcfund/586061 COMPLETED; hpcfund/585897 FAILED
+  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
 
 ## Next / blocked
 
