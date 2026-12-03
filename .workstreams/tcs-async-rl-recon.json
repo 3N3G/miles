@@ -9115,15 +9115,22 @@
       "actor": "codex",
       "summary": "Inference-only screen 586061 is RUNNING",
       "revision": 972
+    },
+    {
+      "id": "31783f3c-c0ae-412d-ae3e-54b8dc54143a",
+      "at": "2026-12-03T08:45:53.011862Z",
+      "actor": "codex",
+      "summary": "Froze all40 fresh mathematical labels before original-score reveal; replacement baseline is running",
+      "revision": 973
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Inference-only screen 586061 is RUNNING",
-  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
+  "summary": "Repaired original-weight group8 baseline586061 is running. Forty fresh saved-answer labels are frozen before judge-score reveal.",
+  "nextAction": "Compare frozen v6 against immutable v5 receipts, supervise384-answer baseline, then launch approved12h RL from original weights.",
   "owner": "Codex",
-  "revision": 972,
-  "updatedAt": "2026-12-03T08:41:32.348554Z"
+  "revision": 973,
+  "updatedAt": "2026-12-03T08:45:53.011862Z"
 }

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 586061 is RUNNING Jobs: hpcfund/586061 RUNNING; hpcfund/585897 FAILED
-  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Repaired original-weight group8 baseline586061 is running. Forty fresh saved-answer labels are frozen before judge-score reveal. Jobs: hpcfund/586061 RUNNING; hpcfund/585897 FAILED
+  Next: Compare frozen v6 against immutable v5 receipts, supervise384-answer baseline, then launch approved12h RL from original weights.
 
 ## Next / blocked
 

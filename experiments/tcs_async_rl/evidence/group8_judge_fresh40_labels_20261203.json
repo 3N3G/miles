@@ -1,0 +1,14 @@
+{
+  "at_utc": "2026-12-03T08:45:45.278306+00:00",
+  "packet_sha256": "6f8dd396a14720c1ff059adec1f7fd4949f7d1db4c2f450df49250fd1620ba15",
+  "labels_sha256": "3f64ce8242fcfd1e34ce8fd0ff24540b24885921eb21d679a7832198aeebad29",
+  "case_count": 40,
+  "confidence_counts": {
+    "high": 31,
+    "medium": 9
+  },
+  "labels_before_original_v5_reveal_and_v6_calls": true,
+  "labels_kind": "assistant_not_human",
+  "directory": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/group8-judge-fresh40-20261203",
+  "readme": "All cases remain in primary metrics. Ambiguities are saved before grading. No new generator output or optimizer update."
+}
