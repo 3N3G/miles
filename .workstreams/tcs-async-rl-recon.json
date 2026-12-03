@@ -9169,15 +9169,22 @@
       "actor": "codex",
       "summary": "RL job 586577 is PENDING",
       "revision": 979
+    },
+    {
+      "id": "da9d6d79-4da7-4d29-a5f2-e198cb12fdd8",
+      "at": "2026-12-03T09:36:26.399405Z",
+      "actor": "codex",
+      "summary": "Archived group8 training prelaunch; job586577 remains PENDING",
+      "revision": 980
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "RL job 586577 is PENDING",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "Archived group8 training prelaunch; job586577 remains PENDING",
+  "nextAction": "Watch owned job and all helpers, audit first256-answer update, then supervise final checkpoint and matched after-screen.",
   "owner": "Codex",
-  "revision": 979,
-  "updatedAt": "2026-12-03T09:30:36.777464Z"
+  "revision": 980,
+  "updatedAt": "2026-12-03T09:36:26.399405Z"
 }
