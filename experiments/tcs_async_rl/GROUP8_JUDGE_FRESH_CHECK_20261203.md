@@ -12,7 +12,7 @@ No training hyperparameter, original rubric, reward weights, solver model, train
 Data: the previously completed checkpoint136 screen, archived at`442e9ce6dfdecf101bc23a6de19b7ce90489600f`.
 Its384 original answers cover the same12 development questions. Portable trace SHA256 is`cb3791f33b1c54acc6d628c5fc07b8b66ff41eaff17f4202bf4d40328e6a2fad`.
 These are saved texts, not new generation. The judge never receives the generator identity or checkpoint.
-Examples include the auction payment cancellation, two-edge weighted sensitivity, sparse tensor constructions and multiaccuracy correlation.
+Examples include auction payment cancellation, two-edge weighted sensitivity, cube-face ordering and multiaccuracy correlation.
 FOCS2026 and STOC2026 remain unread.
 
 Select40 nonempty final answers:20 easy and20 medium, from all12 questions.
@@ -37,4 +37,10 @@ Include one raw changed example and all disagreement paths. Do not present a sel
 If selected, prepare a new runtime/config snapshot and regrade the unchanged complete baseline before training.
 Preserve its original grades, text, tokens, sampling and weight proof. Do not change the already submitted GPU configuration.
 
-Results: preparation and prereveal labeling are pending. No new solver generation or optimizer update belongs to this check.
+Preparation is complete. All40 prereveal labels are frozen in commit9eb5f4048, with31 high-confidence and9 medium-confidence cases.
+Labels SHA256:`3f64ce8242fcfd1e34ce8fd0ff24540b24885921eb21d679a7832198aeebad29`.
+All98 original receipt, retry-provenance, service-manifest and score files were fetched from the immutable source and hash verified.
+The40 original request payloads and awarded grades match the selected texts, questions, v5 prompt and Luna/high settings.
+The client reuses33 identical v6 control caches and calls only the new v6 cases and missing controls.
+Validation:19 focused CPU checks passed with`pytest --noconftest`; the full repository fixture needs unavailable NumPy/Torch.
+No new solver generation or optimizer update belongs to this check. Results are pending.
