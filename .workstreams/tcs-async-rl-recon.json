@@ -1193,7 +1193,7 @@
     {
       "id": "585897",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "PENDING"
     },
     {
       "id": "584201",
@@ -9028,15 +9028,22 @@
       "actor": "codex",
       "summary": "Submitted fresh-base group8 baseline job585897; all36 runtime judge controls pass",
       "revision": 962
+    },
+    {
+      "id": "98fee2c0-e599-411c-b3ee-51c10b44cf2c",
+      "at": "2026-12-03T06:26:53.783032Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 585897 is PENDING",
+      "revision": 963
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Submitted fresh-base group8 baseline job585897; all36 runtime judge controls pass",
-  "nextAction": "Supervise the zero-update384-answer baseline, validate original-weight identity and inspect per-question rewards before training.",
+  "summary": "Inference-only screen 585897 is PENDING",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 962,
-  "updatedAt": "2026-12-03T06:21:14.918327Z"
+  "revision": 963,
+  "updatedAt": "2026-12-03T06:26:53.783032Z"
 }

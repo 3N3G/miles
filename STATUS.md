@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted fresh-base group8 baseline job585897; all36 runtime judge controls pass Jobs: hpcfund/585897 SUBMITTED; hpcfund/584201 CANCELLED
-  Next: Supervise the zero-update384-answer baseline, validate original-weight identity and inspect per-question rewards before training.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 585897 is PENDING Jobs: hpcfund/585897 PENDING; hpcfund/584201 CANCELLED
+  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
 
 ## Next / blocked
 
