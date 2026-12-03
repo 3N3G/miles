@@ -9242,15 +9242,22 @@
       "actor": "codex",
       "summary": "Group8 replacement586789 queued with verified scorer, tunnel controller and save guard",
       "revision": 988
+    },
+    {
+      "id": "0387244e-9df0-4657-b5ea-32f6d4dedb79",
+      "at": "2026-12-03T14:36:55.443420Z",
+      "actor": "codex",
+      "summary": "Original-weight group8 run586789 remains queued after four hours; monitor healthy",
+      "revision": 989
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Group8 replacement586789 queued with verified scorer, tunnel controller and save guard",
-  "nextAction": "Watch allocation and actual batch256 backward memory, first32 groups of8, weight publication, W&B, final checkpoint and matched screen.",
+  "summary": "Original-weight group8 run586789 remains queued after four hours; monitor healthy",
+  "nextAction": "Continue foreground checks through allocation, first batch256 backward pass, publication, final saving, W&B, archive and matched screen.",
   "owner": "Codex",
-  "revision": 988,
-  "updatedAt": "2026-12-03T10:42:51.650448Z"
+  "revision": 989,
+  "updatedAt": "2026-12-03T14:36:55.443420Z"
 }

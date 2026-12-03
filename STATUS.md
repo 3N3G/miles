@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Group8 replacement586789 queued with verified scorer, tunnel controller and save guard Jobs: hpcfund/586789 PENDING; hpcfund/586768 COMPLETED
-  Next: Watch allocation and actual batch256 backward memory, first32 groups of8, weight publication, W&B, final checkpoint and matched screen.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Original-weight group8 run586789 remains queued after four hours; monitor healthy Jobs: hpcfund/586789 PENDING; hpcfund/586768 COMPLETED
+  Next: Continue foreground checks through allocation, first batch256 backward pass, publication, final saving, W&B, archive and matched screen.
 
 ## Next / blocked
 
