@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted parser-repaired original-weight group8 RL 586789 Jobs: hpcfund/586789 SUBMITTED; hpcfund/586768 COMPLETED
-  Next: Attach managed supervision with verified PATH, audit first256-answer update, then final save, archives, W&B and matched screen.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 586789 is PENDING Jobs: hpcfund/586789 PENDING; hpcfund/586768 COMPLETED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 

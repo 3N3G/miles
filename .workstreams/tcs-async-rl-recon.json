@@ -1205,7 +1205,7 @@
     {
       "id": "586789",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "PENDING"
     },
     {
       "id": "586768",
@@ -9228,15 +9228,22 @@
       "actor": "codex",
       "summary": "Submitted parser-repaired original-weight group8 RL 586789",
       "revision": 986
+    },
+    {
+      "id": "a9fe1e47-dcbe-476a-9c93-7f0a41b24b6b",
+      "at": "2026-12-03T10:41:32.935773Z",
+      "actor": "codex",
+      "summary": "RL job 586789 is PENDING",
+      "revision": 987
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Submitted parser-repaired original-weight group8 RL 586789",
-  "nextAction": "Attach managed supervision with verified PATH, audit first256-answer update, then final save, archives, W&B and matched screen.",
+  "summary": "RL job 586789 is PENDING",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 986,
-  "updatedAt": "2026-12-03T10:37:25.394376Z"
+  "revision": 987,
+  "updatedAt": "2026-12-03T10:41:32.935773Z"
 }
