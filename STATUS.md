@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Baseline585897 failed on a legitimate EOS without a final. Its217 outputs and1276 artifacts are preserved. Protocol4 repair passes28 tests,48 runtime controls and the exact saved-response HTTP replay. Jobs: hpcfund/585897 FAILED; hpcfund/584201 CANCELLED
-  Next: Submit and supervise the full repaired baseline. Complete the independent narrow judge-prompt regression check before selecting the training grader.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted repaired baseline586061; exact EOS replay and48 controls pass Jobs: hpcfund/586061 SUBMITTED; hpcfund/585897 FAILED
+  Next: Supervise full384-answer generation, actual source equality and scoring. Preserve all earlier results and complete judge clarification checks.
 
 ## Next / blocked
 
