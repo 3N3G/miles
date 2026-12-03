@@ -755,3 +755,4 @@
 {"recorded_at_utc": "2026-12-03T09:29:54.341153+00:00", "job_id": "586577", "status": "PENDING", "phase": "monitoring"}
 {"recorded_at_utc": "2026-12-03T09:30:36.648450+00:00", "job_id": "586577", "status": "PENDING", "phase": "monitoring"}
 {"recorded_at_utc": "2026-12-03T09:36:26.270358+00:00", "job_id": "586577", "status": "PENDING", "phase": "prelaunch_archive_verified", "run": "easy-medium-group8-v2", "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71", "hf_results": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/82720adc1001a66957272bda611b55eec1dffdf1/miles/group8-training-prelaunch-20261203-v2", "verified_files": 2375, "verified_bytes": 37261561, "monitor_unit": "miles-group8-v2-supervisor-r3.service", "monitor_pid": 3335729}
+{"recorded_at_utc": "2026-12-03T10:25:23.928698+00:00", "job_id": "586577", "status": "RUNNING", "phase": "monitoring"}
