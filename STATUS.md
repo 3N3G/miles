@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted devel parser-only validation 586768 Jobs: hpcfund/586768 SUBMITTED; hpcfund/586577 FAILED
-  Next: Verify full native parser and original training settings, then submit the approved12h v3 replacement.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): AMD parser diagnostic586768 passed with zero model or optimizer work Jobs: hpcfund/586768 COMPLETED; hpcfund/586577 FAILED
+  Next: Submit approved group8 global256 v3 training from original weights, then supervise first update and final checkpoint.
 
 ## Next / blocked
 
