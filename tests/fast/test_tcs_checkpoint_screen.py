@@ -15,9 +15,42 @@ from experiments.tcs_async_rl.regrade_live_screen import fingerprint, validation
 from experiments.tcs_async_rl.rl_inputs import question_set_key, read_bundle
 from experiments.tcs_async_rl.rl_smoke import validate_judge_qualification
 from experiments.tcs_async_rl.screen_inputs import select_questions
+from experiments.tcs_async_rl.supervise_screen import close_helpers, screen_acceptance
 
 
 class CheckpointScreenTests(unittest.TestCase):
+    def test_screen_acceptance_rejects_training_or_checkpoint_side_effects(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / "training-finished.json").write_text("{}")
+            (root / "checkpoint-inventory.json").write_text(json.dumps({"iterations": []}))
+            evidence = {"valid_updates": []}
+            with patch("experiments.tcs_async_rl.supervise_screen.summarize", return_value={"answers": 384, "optimizer_updates": 0}) as summary, patch(
+                "experiments.tcs_async_rl.supervise_screen.run_training_evidence", return_value=evidence
+            ):
+                state = {"state": "COMPLETED", "exit_code": "0:0"}
+                self.assertTrue(screen_acceptance(root, state, expected_answers=384)["runtime_acceptance_passed"])
+                summary.reset_mock()
+                evidence["valid_updates"] = [[0, 0, 0]]
+                self.assertFalse(screen_acceptance(root, state, expected_answers=384)["runtime_acceptance_passed"])
+                summary.assert_not_called()
+                evidence["valid_updates"] = []
+                (root / "checkpoint-inventory.json").write_text(json.dumps({"iterations": [{"name": "iter_0"}]}))
+                self.assertFalse(screen_acceptance(root, state, expected_answers=384)["runtime_acceptance_passed"])
+                summary.assert_not_called()
+
+    def test_screen_closure_rejects_another_sessions_or_replaced_helper(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            path = root / "tunnel-controller-process.json"
+            for session, pid in [("other", "123"), ("mine", "456")]:
+                path.write_text(json.dumps({"session_uuid": session, "unit": "miles-owned.service", "pid": 123}))
+                with patch("experiments.tcs_async_rl.supervise_screen.subprocess.check_output", return_value=pid), patch(
+                    "experiments.tcs_async_rl.supervise_screen.subprocess.run"
+                ) as stop, self.assertRaises(ValueError):
+                    close_helpers(root, "mine")
+                stop.assert_not_called()
+
     def test_fresh_screen_requires_the_resolved_hf_comparison_and_stops_on_failure(self):
         for equality_enabled in [False, True]:
             with self.subTest(equality_enabled=equality_enabled):

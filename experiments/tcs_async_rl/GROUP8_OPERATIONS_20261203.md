@@ -43,3 +43,16 @@ trainer/rollout mismatch, clipping, effective sample size, staleness, dynamic mi
 Read seeded raw graded proofs, especially groups with constant rewards or large score gaps.
 The final screen uses the same input/sampling/grader fingerprints and paired question-bootstrap analysis as the baseline.
 Upload result artifacts with immutable hash readback. Keep model weights off the VM and preserve existing source136.
+
+## Baseline submission
+
+AMD job585897 was submitted at2026-12-03T06:21:14.752193UTC from source`ec7a9b347dd87a09ce25d6fbccd273ff6ef5b066`.
+All36 actual scorer controls passed, with0.0184962USD recorded and no unresolved reservations.
+The new ledger is independent of the closed previous experiment.
+At06:22UTC, the scheduler reported PENDING/Priority and estimated16:12UTC, or11:12a.m. Eastern on December3.
+This is a provisional forecast. No generator rollout or optimizer update had started.
+The149-file [prelaunch archive](https://huggingface.co/datasets/3N3G/internalization-runs/tree/75da45828dfab5a6d6a0ebb75cf19c856fa4cd73/miles/group8-prelaunch-20261203-v1)
+passed immutable checksum verification for all1717005 bytes.
+Scorer and tunnel units are `miles-group8-before-v1-scorer.service` and `miles-group8-before-v1-tunnel.service`.
+The additional `supervise_screen` monitor preserves a heartbeat, validates zero-update execution and closes owned helpers before archival.
+Its session/PID checks prevent stopping another process. The frozen GPU checkout remains unchanged.

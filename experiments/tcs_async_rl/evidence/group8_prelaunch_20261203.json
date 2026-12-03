@@ -1,0 +1,23 @@
+{
+  "at_utc": "2026-12-03T06:22:46.506977+00:00",
+  "source_commit": "ec7a9b347dd87a09ce25d6fbccd273ff6ef5b066",
+  "tests_passed": 72,
+  "ruff_passed": true,
+  "controls_passed": 36,
+  "control_failures": 0,
+  "budget_sha256": "d1cb3b83c16083203185974b972aacfb7403c17b9917690d9ef73578637378eb",
+  "spent_plus_reserved_usd": 0.0184962,
+  "new_gpu_job_id": "585897",
+  "optimizer_updates": 0,
+  "judge_usd_cap": null,
+  "source_checkouts": [
+    "/work1/aviralkumar/geney/tcs-async-rl/checkouts/easy-medium-group8-before-v1",
+    "/work1/aviralkumar/geney/tcs-async-rl/checkouts/easy-medium-group8-v1"
+  ],
+  "archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/75da45828dfab5a6d6a0ebb75cf19c856fa4cd73",
+    "verified_files": 149,
+    "verified_bytes": 1717005,
+    "verified": true
+  }
+}
