@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted original-weight group8 global256 TCS RL 586577 Jobs: hpcfund/586577 SUBMITTED; hpcfund/586061 COMPLETED
-  Next: Attach owned supervision, verify first256-answer update and monitor through final checkpoint, archives and W&B.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 586577 is PENDING Jobs: hpcfund/586577 PENDING; hpcfund/586061 COMPLETED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 
