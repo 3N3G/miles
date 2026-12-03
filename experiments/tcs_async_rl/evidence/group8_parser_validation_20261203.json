@@ -1,0 +1,36 @@
+{
+  "at_utc": "2026-12-03T10:36:26.216455+00:00",
+  "job_id": "586768",
+  "scheduler": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 177,
+  "native_config_tests_passed": 2,
+  "full_native_parser_passed": true,
+  "optimizer_updates": 0,
+  "model_loaded": false,
+  "ray_started": false,
+  "judge_calls": 0,
+  "source_commit": "b1330f3891cf0358aef83d5a893c7b52f48554d8",
+  "actual_arguments": {
+    "n_samples_per_prompt": 8,
+    "global_batch_size": 256,
+    "rollout_batch_size": 32,
+    "rollout_temperature": 1.0,
+    "rollout_top_p": 1.0,
+    "rollout_top_k": -1,
+    "num_rollout": 10000,
+    "use_critic": false,
+    "fully_async": true,
+    "save_on_rollout_failure": true,
+    "use_sampling_support_replay": false,
+    "apply_chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "load": "/work1/aviralkumar/geney/tcs-async-rl/models/Qwen3.5-4B-851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a_mtp1_tp2_pp1_cp1_torch_dist",
+    "ref_load": "/work1/aviralkumar/geney/tcs-async-rl/models/Qwen3.5-4B-851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a_mtp1_tp2_pp1_cp1_torch_dist",
+    "world_size": 2
+  },
+  "arguments_sha256": "40d14df4b6dafa5258664961aab4c4c0d931d4754a24e1f8f489d955c2ba580c",
+  "replacement_config": "rl_easy_medium_group8_v3.json",
+  "training_memory_verified": false
+}

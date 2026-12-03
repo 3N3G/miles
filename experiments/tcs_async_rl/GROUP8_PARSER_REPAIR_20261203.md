@@ -31,4 +31,9 @@ Transfer the exact closed new-experiment budget and cache after all failed-run h
 Use the verified managed-service PATH. Record every submission and monitor through final saving and archival.
 
 Authorization: the approved experiment and fresh compute budget cover its diagnostic repair and replacement.
-Results: parser-only validation and replacement submission are pending.
+Results: devel job586768 completed in177 seconds with exit0. Both native-config tests passed.
+The full native parser passed with batch256,32 draws,eight answers,p1/k−1/T1,thinking enabled,
+original load/ref-load,use_critic=False,failure saving enabled and10000 requested rollouts.
+No model, Ray cluster, solver generation, judge call or optimizer update occurred.
+See[evidence](evidence/group8_parser_validation_20261203.json). Batch256 training memory remains unverified.
+The unchanged v3 replacement is ready for submission.

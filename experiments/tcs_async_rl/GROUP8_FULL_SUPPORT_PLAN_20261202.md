@@ -59,8 +59,10 @@ The full [baseline archive](https://huggingface.co/datasets/3N3G/internalization
 contains2720 hash-verified files,500007303 bytes. Allocation used39m36s on8 GPUs.
 See the [raw-proof review and baseline evidence](evidence/group8_baseline_v2_20261203.json).
 The narrow prompt candidate failed its fresh check. Keep the accepted v5 prompt under the [recorded comparison](GROUP8_JUDGE_FRESH_CHECK_20261203.md).
-The training plan is unchanged: use[rl_easy_medium_group8_v2.json](rl_easy_medium_group8_v2.json), original weights and12 hours on8 MI350 GPUs.
-Batch256 training memory remains a first-update runtime check. No RL job has yet been submitted.
+Training attempt586577 failed during argument validation, before loading a model or generating an answer.
+The [parser repair](GROUP8_PARSER_REPAIR_20261203.md) passes42 focused tests and the full AMD native parser in diagnostic586768.
+Use[rl_easy_medium_group8_v3.json](rl_easy_medium_group8_v3.json), preserving original weights and12 hours on8 MI350 GPUs.
+Batch256 training memory remains a first-update runtime check. The failed used configuration stays preserved.
 
 ### Planned plots
 
