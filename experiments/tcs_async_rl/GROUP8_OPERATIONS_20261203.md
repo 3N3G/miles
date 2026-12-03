@@ -6,9 +6,9 @@ Owner: Codex session `01a1ed24-1032-7731-910b-824f484f5f71`, VM directory `/home
 
 ## Sequential phases
 
-1. Before screen: [config](checkpoint_screen_group8_before_v1.json), run `easy-medium-group8-before-v1`.
+1. Before screen: [config](checkpoint_screen_group8_before_v2.json), run `easy-medium-group8-before-v2`.
    Two hours on8 MI350 GPUs,12 pinned questions and32 answers per question. Zero optimizer updates.
-2. Training: [config](rl_easy_medium_group8_v1.json), run `easy-medium-group8-v1`.
+2. Training: [config](rl_easy_medium_group8_v2.json), run `easy-medium-group8-v2`.
    Twelve hours on8 MI350 GPUs, original weights,32 questions ×8 answers per update.
 3. After screen: derive a new config from the before-screen only after verifying the actual saved checkpoint.
    Pin that real iteration and its publication event. Preserve all used configs. Two hours on8 MI350 GPUs.
@@ -89,3 +89,12 @@ The [fresh40 judge check](GROUP8_JUDGE_FRESH_CHECK_20261203.md) did not select v
 
 At08:59UTC, protocol4 handled an actual normally completed empty final at20635 tokens (sample96) and continued generation.
 The [v2 startup receipt](evidence/group8_baseline_v2_startup_20261203.json) records the native8/256/32 grouping, p1/k−1/T1 settings and a full-support selected-logprob trace with no restricted-support mask.
+
+
+The replacement completed384/384 answers with zero optimizer updates and passed full source/receipt checks. All6 medium questions show varied positive rewards.
+All2720 files/500007303 bytes are verified at`a4a39fc45566f8411ceb0c4ddb7d483aa0404672`. The scorer/tunnel closed before exact ledger transfer.
+The new-experiment ledger is0.8716932USD, with622 reservations and622 settlements; no old pre-group8 budget was inherited.
+All12 seeded raw proofs and one seeded full-credit sensitivity proof were reviewed before submission. Partial-credit ambiguities are retained in the review.
+The full236-question training scorer passes48 actual HTTP controls on all12 baseline questions under protocol4. This is a runtime smoke check; the older236-question static judge controls remain the qualification record.
+An unmanaged preflight child exited with its tool launcher before controls; no provider grade or GPU job was affected. A user-systemd unit fixed ownership, and it was closed after48 passing controls.
+Freeze GPU source at`c0781e5e4a18e765241753c8390e69fd8d3f1162`, preserve the used configs, and submit the approved12-hour training job next.

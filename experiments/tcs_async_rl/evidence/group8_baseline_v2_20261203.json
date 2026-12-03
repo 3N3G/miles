@@ -1,0 +1,155 @@
+{
+  "at_utc": "2026-12-03T09:25:26.053241+00:00",
+  "job_id": "586061",
+  "runtime_acceptance_passed": true,
+  "optimizer_updates": 0,
+  "source_commit": "c0781e5e4a18e765241753c8390e69fd8d3f1162",
+  "original_hf_weight_check": {
+    "rollout_id": -1,
+    "source_kind": "pretrained_hf",
+    "engines": 3,
+    "matches_source": true,
+    "initial_hf_comparison_passed": true,
+    "checked_tensor_records_per_engine": 1416,
+    "new_publications_verified": 1
+  },
+  "allocated_seconds": 2376,
+  "allocated_gpu_hours": 5.28,
+  "baseline_summary_sha256": "4e0a893d4abc9b00036afa35cee8b23de4b68b28add84355593ff94682384512",
+  "generation_sha256": "8de65c734b90765c75338dd1404b338ddbd6d92afc17259941d7feb9979ec071",
+  "medium_questions_with_varied_positive_rewards": 6,
+  "by_difficulty": {
+    "easy": {
+      "questions": 6,
+      "answers": 192,
+      "mean_reward": 5.151041666666667,
+      "full_credit": 121,
+      "positive": 154,
+      "capped": 12,
+      "mean_response_tokens": 38413.791666666664,
+      "mean_within_question_population_variance_reward_divided_by_seven": 0.042247953869047616
+    },
+    "medium": {
+      "questions": 6,
+      "answers": 192,
+      "mean_reward": 1.9166666666666667,
+      "full_credit": 34,
+      "positive": 113,
+      "capped": 15,
+      "mean_response_tokens": 59627.78125,
+      "mean_within_question_population_variance_reward_divided_by_seven": 0.02863919005102041
+    }
+  },
+  "seeded_raw_reviews": [
+    {
+      "question_key": "773de4e3025c45202c9d38314e2abbe4381fe6c2c2cb9f819e0941771e44266f",
+      "difficulty": "easy",
+      "sample_index": 11,
+      "reward": 7.0,
+      "path": "seeded-examples/773de4e3025c45202c9d38314e2abbe4381fe6c2c2cb9f819e0941771e44266f.json",
+      "review": "Correct externality payments and exact branch cancellation; full credit is justified."
+    },
+    {
+      "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+      "difficulty": "easy",
+      "sample_index": 32,
+      "reward": 7.0,
+      "path": "seeded-examples/ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b.json",
+      "review": "Coordinate basis plus its negative sum gives every deletion a basis and all coefficients minus one; full credit justified."
+    },
+    {
+      "question_key": "3ab5d1672d62fae54db7a933fe8bce9954872224d06cadd92c2fd76a5ab0d99a",
+      "difficulty": "easy",
+      "sample_index": 66,
+      "reward": 7.0,
+      "path": "seeded-examples/3ab5d1672d62fae54db7a933fe8bce9954872224d06cadd92c2fd76a5ab0d99a.json",
+      "review": "Correct weighted packing average, tau at least lambda/2 and floor extraction; full credit justified."
+    },
+    {
+      "question_key": "2218f2201f7ab485623faa891b4166e3bf3b309c6b7c00afe84be3aa6ac23a92",
+      "difficulty": "easy",
+      "sample_index": 104,
+      "reward": 0.0,
+      "path": "seeded-examples/2218f2201f7ab485623faa891b4166e3bf3b309c6b7c00afe84be3aa6ac23a92.json",
+      "review": "Claims a false unrestricted theorem true and supplies no valid counterexample; zero is justified."
+    },
+    {
+      "question_key": "3b098eec6803db70a482f8673a35a307deaa5d06e3415f8b69e0c98584da2a40",
+      "difficulty": "easy",
+      "sample_index": 157,
+      "reward": 7.0,
+      "path": "seeded-examples/3b098eec6803db70a482f8673a35a307deaa5d06e3415f8b69e0c98584da2a40.json",
+      "review": "Correct difference-span kernel containment, affine dimension and boundary conventions; full credit justified."
+    },
+    {
+      "question_key": "8506388cfb6a45f077d850014c92f6490108bfaf0cc382555d68f06581c9fc9e",
+      "difficulty": "easy",
+      "sample_index": 191,
+      "reward": 6.0,
+      "path": "seeded-examples/8506388cfb6a45f077d850014c92f6490108bfaf0cc382555d68f06581c9fc9e.json",
+      "review": "Correct collective-selector reduction but no explicit kappa=1 check; six is consistent with this rubric."
+    },
+    {
+      "question_key": "3a06e4abc11d96e9190d25cc967a973ce313d002ca2955f87affd0cb5846bc2b",
+      "difficulty": "medium",
+      "sample_index": 202,
+      "reward": 3.0,
+      "path": "seeded-examples/3a06e4abc11d96e9190d25cc967a973ce313d002ca2955f87affd0cb5846bc2b.json",
+      "review": "Graph and forced regions correct; later analyzes one arbitrary switching rule. Three is defensible; connectedness component has a possible one-point ambiguity."
+    },
+    {
+      "question_key": "816fe102055f2126a1369bc50f8508eb6e038f0e5beb6135b37ae09574208354",
+      "difficulty": "medium",
+      "sample_index": 252,
+      "reward": 1.0,
+      "path": "seeded-examples/816fe102055f2126a1369bc50f8508eb6e038f0e5beb6135b37ae09574208354.json",
+      "review": "No spanning ordering is constructed; partial face-encoding credit is justified. A stricter or more generous reading of implicit adjacency can change one point."
+    },
+    {
+      "question_key": "ec185a92605b5a73007154a175f69d05c69d271ebef09d95ca7d36739017e512",
+      "difficulty": "medium",
+      "sample_index": 283,
+      "reward": 2.0,
+      "path": "seeded-examples/ec185a92605b5a73007154a175f69d05c69d271ebef09d95ca7d36739017e512.json",
+      "review": "Second moment and Markov product are correct, but the main exponential estimate and both tails are not proved; two is justified."
+    },
+    {
+      "question_key": "e94698d4e05fa442ff8ddc197302d6b9ee7e45c591185c5f07fcb4793fe4b5c3",
+      "difficulty": "medium",
+      "sample_index": 303,
+      "reward": 0.0,
+      "path": "seeded-examples/e94698d4e05fa442ff8ddc197302d6b9ee7e45c591185c5f07fcb4793fe4b5c3.json",
+      "review": "No quantitative conditional fluctuation decomposition or valid child induction; zero is justified."
+    },
+    {
+      "question_key": "b317cea6bf1082110992be2d1708dc8817aa42804117e732864bbc31e3453cf7",
+      "difficulty": "medium",
+      "sample_index": 324,
+      "reward": 0.0,
+      "path": "seeded-examples/b317cea6bf1082110992be2d1708dc8817aa42804117e732864bbc31e3453cf7.json",
+      "review": "Uses an unspecified external oracle and mistakes worst-case comparison depth for every execution; zero is justified."
+    },
+    {
+      "question_key": "979fa2d863673c313d1b62cd6e69eb0abd19654f9dcd13f633cd86f39b31ced5",
+      "difficulty": "medium",
+      "sample_index": 352,
+      "reward": 7.0,
+      "path": "seeded-examples/979fa2d863673c313d1b62cd6e69eb0abd19654f9dcd13f633cd86f39b31ced5.json",
+      "review": "Valid calibration/multiaccuracy proof; changing one displayed equality to the elementary triangle inequality recovers the bound; full credit justified."
+    }
+  ],
+  "targeted_full_credit_review": {
+    "sample_index": 198,
+    "reason": "Uniform among four full-credit sensitivity proofs, not representative. Its later connected ratio-interval argument repairs the earlier assumed boundary. Positive weights give a nonvanishing weighted gap at nearby differing outputs. Full credit is defensible.",
+    "path": "targeted-full-credit-review.json"
+  },
+  "archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/a4a39fc45566f8411ceb0c4ddb7d483aa0404672",
+    "verified_files": 2720,
+    "verified_bytes": 500007303,
+    "verified": true
+  },
+  "next_run": "easy-medium-group8-v2",
+  "next_config_sha256": "70abc29a104d8bbc81474ae255d5965b6e915897d34dc2624e53f183cd720c6f",
+  "limits": "Twelve training-eligible questions; one sampling run, no independent human grading calibration. These variances use32 answers per question and are not measured eight-answer training groups."
+}

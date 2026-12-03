@@ -51,14 +51,16 @@ Preserve source136 and all old checkpoints. Keep hard excluded.
 
 ## Results
 
-No new inference, optimizer update or judge call has occurred.
-The [approved training configuration](rl_easy_medium_group8_v1.json) and [approved before-screen configuration](checkpoint_screen_group8_before_v1.json)
-resolve on the CPU with the requested grouping and sampling flags. The [resource preflight](evidence/group8_resource_preflight_20261202.json)
-records measured old values separately from estimates. Fifteen screen/comparison CPU tests passed during preparation. The authorization change passes72 focused CPU tests, including capped/uncapped accounting and active storage/time stops. Ruff passes.
-Real batch256 GPU memory and startup remain unverified.
-The [preparation receipt](evidence/group8_preparation_archive_20261202.json) verifies the clean AMD source copy
-and all11 preparation artifacts in the immutable private archive. No new GPU job was submitted.
-Record each submission, first-batch validation, raw examples, actual consumed GPU time and exact final checkpoint here after execution.
+The repaired original-weight baseline completed384/384 answers on AMD job586061, with zero optimizer updates.
+All3 engines passed the original HF tensor comparison. The screen and receipt checks passed.
+Easy mean reward is5.151/7 (121/192 full credit); medium is1.917/7 (34/192 full credit).
+All6 medium questions have varied positive rewards. One early model stop with an empty final was actually graded and did not crash.
+The full [baseline archive](https://huggingface.co/datasets/3N3G/internalization-runs/tree/a4a39fc45566f8411ceb0c4ddb7d483aa0404672/miles/easy-medium-group8-before-v2)
+contains2720 hash-verified files,500007303 bytes. Allocation used39m36s on8 GPUs.
+See the [raw-proof review and baseline evidence](evidence/group8_baseline_v2_20261203.json).
+The narrow prompt candidate failed its fresh check. Keep the accepted v5 prompt under the [recorded comparison](GROUP8_JUDGE_FRESH_CHECK_20261203.md).
+The training plan is unchanged: use[rl_easy_medium_group8_v2.json](rl_easy_medium_group8_v2.json), original weights and12 hours on8 MI350 GPUs.
+Batch256 training memory remains a first-update runtime check. No RL job has yet been submitted.
 
 ### Planned plots
 

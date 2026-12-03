@@ -9143,15 +9143,22 @@
       "actor": "codex",
       "summary": "Screen 586061 ended COMPLETED; acceptance True",
       "revision": 976
+    },
+    {
+      "id": "b84cf7be-02ac-4b86-9fb4-6c48e07804e0",
+      "at": "2026-12-03T09:25:26.151807Z",
+      "actor": "codex",
+      "summary": "Validated and archived384-answer original-weight baseline; training preflight passes",
+      "revision": 977
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Screen 586061 ended COMPLETED; acceptance True",
-  "nextAction": "Review seeded raw proofs and per-question scores before the approved training phase.",
+  "summary": "Baseline586061 completed384 answers, zero updates. All6 medium questions have varied rewards. Training preflight passes48 controls.",
+  "nextAction": "Submit approved12h original-weight group8/global256 run from frozen c0781e5e4 source, then supervise first update, final save, archives and W&B.",
   "owner": "Codex",
-  "revision": 976,
-  "updatedAt": "2026-12-03T09:21:48.011772Z"
+  "revision": 977,
+  "updatedAt": "2026-12-03T09:25:26.151807Z"
 }
