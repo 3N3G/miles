@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted repaired baseline586061; exact EOS replay and48 controls pass Jobs: hpcfund/586061 SUBMITTED; hpcfund/585897 FAILED
-  Next: Supervise full384-answer generation, actual source equality and scoring. Preserve all earlier results and complete judge clarification checks.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 586061 is PENDING Jobs: hpcfund/586061 PENDING; hpcfund/585897 FAILED
+  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
 
 ## Next / blocked
 

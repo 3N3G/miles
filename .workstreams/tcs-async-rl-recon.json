@@ -1205,7 +1205,7 @@
     {
       "id": "586061",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "PENDING"
     },
     {
       "id": "585897",
@@ -9101,15 +9101,22 @@
       "actor": "codex",
       "summary": "Submitted repaired baseline586061; exact EOS replay and48 controls pass",
       "revision": 970
+    },
+    {
+      "id": "844ad632-df21-4205-a387-f22312525279",
+      "at": "2026-12-03T08:14:58.770795Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 586061 is PENDING",
+      "revision": 971
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Submitted repaired baseline586061; exact EOS replay and48 controls pass",
-  "nextAction": "Supervise full384-answer generation, actual source equality and scoring. Preserve all earlier results and complete judge clarification checks.",
+  "summary": "Inference-only screen 586061 is PENDING",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 970,
-  "updatedAt": "2026-12-03T08:14:37.488735Z"
+  "revision": 971,
+  "updatedAt": "2026-12-03T08:14:58.770795Z"
 }
