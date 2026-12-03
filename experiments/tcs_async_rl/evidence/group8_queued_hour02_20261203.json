@@ -1,0 +1,63 @@
+{
+  "at_utc": "2026-12-03T12:43:35.089574+00:00",
+  "job_id": "586789",
+  "handoff-state.json": {
+    "phase": "watching_rl",
+    "job_id": "586789",
+    "scheduler": {
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "start_cluster_time": "Unknown",
+      "end_cluster_time": "Unknown"
+    },
+    "observed_at_utc": "2026-12-03T12:42:41.671880+00:00",
+    "reward_service_alive": true,
+    "reward_tunnel_alive": true,
+    "monitor_pid": 3344493,
+    "vm_free_bytes": 7245369344,
+    "training": {
+      "valid_updates": 0,
+      "skipped_updates": 0,
+      "nonfinite_steps": []
+    }
+  },
+  "resource-guard-state.json": {
+    "at_utc": "2026-12-03T12:43:30.897857+00:00",
+    "scheduler": {
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "start_cluster_time": "Unknown",
+      "end_cluster_time": "Unknown"
+    },
+    "job_id": "586789"
+  },
+  "reward-tunnel-state.json": {
+    "state": "PENDING",
+    "exit_code": "0:0",
+    "elapsed": "00:00:00",
+    "start_cluster_time": "Unknown",
+    "end_cluster_time": "Unknown",
+    "checked_at": "2026-12-03T12:43:30.897718+00:00",
+    "job_id": "586789",
+    "tunnel_pid": null
+  },
+  "pids": {
+    "3344493": true,
+    "3344497": true,
+    "3344734": true,
+    "3344735": true
+  },
+  "health": {
+    "ready": true,
+    "protocol_version": 4,
+    "question_key": "3c6a5a7320e4c68929c7fe4e17516305aadc7697a09a06ef7aaa1dab8607c9d4",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "high"
+  },
+  "unit": "MainPID=3344493\nActiveState=active",
+  "errors": {},
+  "scheduler": "PENDING|0:00|2026-12-03T19:27:00|(Priority)",
+  "note": "Second queued-hour check. Scheduler still PENDING/Priority with zero allocation elapsed. Scorer, monitor, controller and save guard alive. No training metrics exist."
+}
