@@ -377,6 +377,10 @@
     {
       "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl?nw=vxq9u83ptle",
       "label": "Full TCS history:dedicated Return, Policy health and Generation view, updates1–137"
+    },
+    {
+      "url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/b0d5941323214aef05c6bafa268f7f2643d4e87e",
+      "label": "Group8 preparation: all11 files and2654889 bytes checksum-verified."
     }
   ],
   "evidence": [
@@ -1179,6 +1183,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/cap_replacement_superseded_20261202.json",
       "label": "Superseded584201 closed with zero GPU time and verified archives"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/group8_preparation_archive_20261202.json",
+      "label": "Eleven preparation artifacts and clean AMD source copy verified. No new GPU job."
     }
   ],
   "jobs": [
@@ -8994,15 +9002,22 @@
       "actor": "codex",
       "summary": "Completed group8 CPU preparation and fresh-model screen support:15 tests pass, both input contracts validated, superseded584201 closed and7 final artifacts verified.",
       "revision": 959
+    },
+    {
+      "id": "ac336793-96f0-4760-9cc2-1751e3ff12d0",
+      "at": "2026-12-03T01:00:28.309325Z",
+      "actor": "codex",
+      "summary": "Verified clean AMD preparation copy and all11 immutable archive files. All independent preparation is complete. Await the two required research choices before new GPU or judge use.",
+      "revision": 960
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
-  "state": "running",
-  "summary": "Group8/global256/full-support proposals pass CPU config/data checks and15 tests. Superseded584201 is fully closed with zero GPU time. Awaiting starting weights and budget choices. Preparing the AMD code copy.",
-  "nextAction": "Stage tested code on AMD, then apply the two user choices and freeze actual configurations before baseline/training/final-screen submissions.",
+  "state": "needs-you",
+  "summary": "Group8/global256/full-support drafts pass15 CPU tests. The clean AMD copy and11 archived artifacts are verified. No new GPU job. Starting weights and budget choices are pending.",
+  "nextAction": "Apply the pending starting-weight and budget answers, freeze final configs, then run the baseline and supervised training with matched final evaluation.",
   "owner": "Codex",
-  "revision": 959,
-  "updatedAt": "2026-12-03T00:52:31.857304Z"
+  "revision": 960,
+  "updatedAt": "2026-12-03T01:00:28.309325Z"
 }

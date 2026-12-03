@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Group8/global256/full-support proposals pass CPU config/data checks and15 tests. Superseded584201 is fully closed with zero GPU time. Awaiting starting weights and budget choices. Preparing the AMD co Jobs: hpcfund/584201 CANCELLED; hpcfund/580308 FAILED
-  Next: Stage tested code on AMD, then apply the two user choices and freeze actual configurations before baseline/training/final-screen submissions.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -13,7 +12,8 @@
 
 ## Waiting on user
 
-- Nothing recorded.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Group8/global256/full-support drafts pass15 CPU tests. The clean AMD copy and11 archived artifacts are verified. No new GPU job. Starting weights and budget choices are pending. Jobs: hpcfund/584201 CANCELLED; hpcfund/580308 FAILED
+  Next: Apply the pending starting-weight and budget answers, freeze final configs, then run the baseline and supervised training with matched final evaluation.
 
 ## Finished
 

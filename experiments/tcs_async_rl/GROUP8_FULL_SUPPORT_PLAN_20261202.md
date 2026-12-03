@@ -55,6 +55,8 @@ The [draft training configuration](rl_easy_medium_group8.proposed.json) and [dra
 resolve on the CPU with the requested grouping and sampling flags. The [resource preflight](evidence/group8_resource_preflight_20261202.json)
 records measured old values separately from estimates. Fifteen screen/comparison CPU tests and Ruff pass.
 Real batch256 GPU memory and startup remain unverified.
+The [preparation receipt](evidence/group8_preparation_archive_20261202.json) verifies the clean AMD source copy
+and all11 preparation artifacts in the immutable private archive. No new GPU job was submitted.
 Record each submission, first-batch validation, raw examples, actual consumed GPU time and exact final checkpoint here after execution.
 
 ### Planned plots
@@ -72,10 +74,9 @@ Not measured. The researcher owns interpretation. Any later agent interpretation
 
 ## Next steps
 
-1. Finish superseded-job closure and archive its ledger/process evidence.
-2. Finalize the two user choices, freeze configurations and validate the baseline/launch paths.
-3. Run and inspect the baseline, then train and supervise through final saving, archives and W&B verification.
-4. Complete the matched final screen within the selected bounds and report the measured differences.
+1. Finalize the two user choices, freeze configurations and validate the baseline/launch paths.
+2. Run and inspect the baseline, then train and supervise through final saving, archives and W&B verification.
+3. Complete the matched final screen within the selected bounds and report the measured differences.
 
 ## Questions
 
