@@ -142,3 +142,9 @@ Both MI300 eight-GPU nodes are allocated. All8 usable MI250 eight-GPU nodes are 
 No idle eight-GPU alternative was observed. Keep the submitted MI350 run unchanged.
 The scorer and monitor remain healthy, with no new ledger charges or optimizer updates.
 See [scheduler capacity](evidence/group8_scheduler_capacity_20261203.json).
+
+At18:07UTC, read-only Flame queries confirmed working SSH and no own jobs.
+All8 nodes shown as mixed already allocate all8 GPUs. The remaining29 preempt nodes are allocated.
+No idle eight-GPU alternative was observed. The checked Flame code paths are absent.
+The earlier toy operations also record basic MI300 Torch-kernel failures in both library modes.
+Keep the qualified MI350 run unchanged. See [alternative capacity](evidence/group8_alternative_capacity_20261203.json).

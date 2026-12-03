@@ -1,0 +1,27 @@
+{
+  "at_utc": "2026-12-03T18:07:43.169219+00:00",
+  "owner_session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "active_amd_job": "586789",
+  "flame": {
+    "ssh_reachable": true,
+    "own_jobs": 0,
+    "preempt_node_states": {
+      "mixed_with_flag": 5,
+      "mixed": 3,
+      "allocated": 29
+    },
+    "mixed_nodes_gres_used": "gpu:8 on all eight mixed nodes",
+    "observed_idle_eight_gpu_node": false,
+    "existing_code_paths_checked": [
+      "~/miles",
+      "~/miles-capabilities",
+      "~/tcs-async-rl"
+    ],
+    "checked_code_paths_exist": false
+  },
+  "amd_mi300_constraint": {
+    "source": "experiments/tcs_async_rl/OPERATIONS_TOY_EXPLORATION_20261129.md",
+    "finding": "Existing image previously failed basic Torch kernels in both library modes. No MI300 learning job should use that image without a repair qualification."
+  },
+  "action": "Retain AMD MI350 job unchanged. Read-only alternative-host queries only; no GPU job, code staging or credential change."
+}
