@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 586789 is PENDING Jobs: hpcfund/586789 PENDING; hpcfund/586768 COMPLETED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Group8 job586789 waits quietly; verified Codex start-notification hook armed Jobs: hpcfund/586789 PENDING; hpcfund/586768 COMPLETED
+  Next: Let the existing supervisor wait without agent polling. Allocation or pre-start termination queues this same Codex thread with --resume. On wake audit the run and finish checkpoint
 
 ## Next / blocked
 
