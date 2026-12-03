@@ -634,6 +634,13 @@ class DiagnosticTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(AssertionError):
                 trace_summary({**sample, **change}, sampling_support_replay=False)
 
+    def test_surprisal_summary_preserves_unmeasured_restricted_support(self):
+        row = {"optimizer_step": 0, "question_key": "q", "paper_id": "paper", "response_tokens": 2,
+               "mean_sampled_log_probability": -0.2, "tokens_with_support_size_one": None, "reward": 1}
+        result = summarize_sampled_entropy([row])
+        self.assertIsNone(result["groups"][0]["singleton_support_token_fraction"])
+        self.assertEqual(result["groups"][0]["token_weighted_sampled_surprisal_nats"], 0.2)
+
     def test_corrected_metrics_use_one_writer_and_a_separate_explicit_axis(self):
         run = Mock()
         publish_audit([{"optimizer_step": 3, "rollout/episode_raw_reward": 2.0}], run)

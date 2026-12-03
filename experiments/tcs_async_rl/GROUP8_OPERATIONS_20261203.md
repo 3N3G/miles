@@ -61,3 +61,6 @@ The pretraining audit found that `diagnose_rl.trace_summary` assumed restricted-
 The new audit explicitly accepts absent masks only for the recorded full-support launch.
 It still checks every selected-token log probability, loss mask and weight-version span. Missing old masks remain errors.
 All37 diagnostic/multigroup/screen tests pass. This changes analysis only, with no GPU-config or reward change.
+
+A complete CPU fixture now audits32 groups of8 under full-support sampling, including all256 trace rows and raw examples.
+Downstream summaries retain absent restricted-support measurements as null. All39 focused tests pass.

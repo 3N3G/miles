@@ -13,6 +13,7 @@ from experiments.tcs_async_rl.diagnose_rl import (
     per_question_steps,
     question_comparisons,
     save,
+    singleton_support_fraction,
     validate_group_metrics,
 )
 from experiments.tcs_async_rl.native_metrics import read_native_metrics
@@ -144,8 +145,7 @@ def summarize(directory, output):
         "capped_answers": len(caps),
         "capped_answers_with_positive_reward": sum(sample["reward"] > 0 for sample in caps),
         "capped_token_fraction": sum(sample["response_tokens"] for sample in caps) / tokens,
-        "tokens_with_singleton_support_fraction": sum(sample["tokens_with_support_size_one"] for sample in samples)
-        / tokens,
+        "tokens_with_singleton_support_fraction": singleton_support_fraction(samples),
         "judge_order_measurements": sum(sample["order_gap"] is not None for sample in samples),
         "judge_order_disagreements": sum(
             sample["order_gap"] > 0 for sample in samples if sample["order_gap"] is not None

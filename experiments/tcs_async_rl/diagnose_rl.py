@@ -379,6 +379,13 @@ def trace_summary(sample, *, sampling_support_replay=True):
     }
 
 
+def singleton_support_fraction(rows):
+    """Leave an absent restricted-support measurement unmeasured."""
+    if not rows or any(row["tokens_with_support_size_one"] is None for row in rows):
+        return None
+    return sum(row["tokens_with_support_size_one"] for row in rows) / sum(row["response_tokens"] for row in rows)
+
+
 def read_samples(directory, traces, output, *, optimizer_steps):
     questions = {question_key(q): q for q in json.loads((directory / "input.json").read_text())["questions"]}
     archive = json.loads((directory / "archive-index.json").read_text())
@@ -572,7 +579,7 @@ def analyze(directory, traces, output):
         "capped_token_fraction": sum(r["response_tokens"] for r in caps) / tokens,
         "final_response_character_fraction": sum(r["final_characters"] for r in rows)
         / sum(r["response_characters"] for r in rows),
-        "tokens_with_support_size_one_fraction": sum(r["tokens_with_support_size_one"] for r in rows) / tokens,
+        "tokens_with_support_size_one_fraction": singleton_support_fraction(rows),
         "active_loss_tokens": sum(r["active_loss_tokens"] for r in rows),
         "native_metrics": metric_summary,
         "limits": [

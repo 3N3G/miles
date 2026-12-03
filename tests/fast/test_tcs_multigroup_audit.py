@@ -17,6 +17,44 @@ from experiments.tcs_async_rl.reward_hook import question_key
 
 
 class MultiGroupAuditTests(unittest.TestCase):
+    def test_full_support_batch256_audits_all32_eight_answer_groups(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            traces, output = root / "traces", root / "audit"
+            (traces / "rollout_data").mkdir(parents=True)
+            output.mkdir()
+            questions = [{"problem": f"Q{g}", "answer": "reference", "rubric": "1. [7 pt] proof",
+                          "paper_id": f"paper{g}", "prompt_type": "proof", "difficulty": "medium"} for g in range(32)]
+            (root / "input.json").write_text(json.dumps({"questions": questions}))
+            (root / "resolved-config.json").write_text(json.dumps({"args": {
+                "global_batch_size": 256, "n_samples_per_prompt": 8,
+                "rollout_top_p": 1, "rollout_top_k": -1, "seed": 20261124}}))
+            source = traces / "rollout_data/rollout-0.jsonl.gz"
+            with gzip.open(source, "wt") as stream:
+                for g in range(32):
+                    for i in range(8):
+                        row = {"index": 8 * g + i, "group_index": g, "optimizer_rollout_id": 0,
+                               "metadata": {"question_key": question_key(questions[g])},
+                               "judge_identity": str(8 * g + i), "reward": {"reward": i % 2},
+                               "status": "completed", "response": "thinking</think>answer", "final_answer": "answer",
+                               "tokens": [99, 3], "response_length": 1, "rollout_log_probs": [-0.2],
+                               "loss_mask": [1], "rollout_sampling_mask": None,
+                               "weight_versions": [{"spans": [{"version": "0", "abs_start": 0, "abs_end": 1}]}]}
+                        stream.write(json.dumps(row) + "\n")
+            (root / "archive-index.json").write_text(json.dumps({"rollout_data/rollout-0.jsonl.gz": {
+                "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}}))
+            with patch("experiments.tcs_async_rl.diagnose_rl.judge_receipts", side_effect=lambda directory, question, sample: {
+                "order_scores": [sample["reward"]["reward"]], "reference_scores": [], "candidate_decisions": [[]]
+            }):
+                samples, groups = read_samples(root, traces, output, optimizer_steps=[0])
+            self.assertEqual(len(samples), 256)
+            self.assertEqual(len(groups), 32)
+            self.assertEqual([group["samples"] for group in groups], [8] * 32)
+            self.assertTrue(all(row["tokens_with_support_size_one"] is None for row in samples))
+            self.assertEqual(len(list(output.glob("example-*.json"))), 32)
+            validate_group_metrics(groups, [{"optimizer_step": 0, "rollout/episode_raw_reward": 0.5,
+                                            "rollout/response_lengths": 1}])
+
     def test_four_prompt_groups_remain_distinct_and_match_the_global_native_mean(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)

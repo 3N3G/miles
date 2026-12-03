@@ -11,6 +11,7 @@ import math
 import statistics
 from pathlib import Path
 
+from experiments.tcs_async_rl.diagnose_rl import singleton_support_fraction
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
 
 
@@ -37,7 +38,7 @@ def summarize(rows):
                 -r["mean_sampled_log_probability"] * r["response_tokens"] for r in samples
             )
             / tokens,
-            "singleton_support_token_fraction": sum(r["tokens_with_support_size_one"] for r in samples) / tokens,
+            "singleton_support_token_fraction": singleton_support_fraction(samples),
             "mean_reward": statistics.mean(r["reward"] for r in samples),
         }
         groups.append(group)
