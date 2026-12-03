@@ -1,0 +1,10 @@
+{
+  "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/7f1b3b19e2066818a17e05328291006f082db518",
+  "verified_files": 2381,
+  "verified_bytes": 36956339,
+  "verified": true,
+  "job_id": "586789",
+  "phase": "queued_launch_evidence",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "source_commit": "b1330f3891cf0358aef83d5a893c7b52f48554d8"
+}
