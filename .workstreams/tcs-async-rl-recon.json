@@ -8954,15 +8954,22 @@
       "actor": "codex",
       "summary": "Verified a separate full-history workspace with explicit one-based axes,7 curated charts, unchanged original workspace and4 immutable supplementary artifacts. GPU monitoring continues.",
       "revision": 955
+    },
+    {
+      "id": "1c2a771c-4c2b-4b38-8855-0c5a65fdf20f",
+      "at": "2026-12-03T00:18:56.937828Z",
+      "actor": "codex",
+      "summary": "Claim the user-requested group8/full-support experiment. Preserve all old runs and complete superseded-job closure before new submissions or ledger transfer.",
+      "revision": 956
     }
   ],
   "projectId": "understanding",
-  "title": "Run and supervise the TCS cap-penalty continuation",
-  "endpoint": "Supervise the approved cap-penalty run through scheduler termination, verify its final checkpoint and archives, verify W&B coordinates, and complete the approved fixed-question screen if budget permits.",
+  "title": "Prepare and supervise eight-answer TCS reinforcement learning",
+  "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Full TCS history is verified in W&B:137 saved updates,7 curated plots and unchanged source runs/workspace. Both exports are verified. GPU584201 remains queued with healthy supervision.",
-  "nextAction": "Continue foreground supervision of584201. Verify restore and updates when allocated, then final saving, archives, W&B and the approved fixed screen.",
+  "summary": "User requested8 rollouts per problem, full sampling support and easy+medium from the start. Target batch256 gives32 problems/update. Preparing config. Initialization and budget choices are pending.",
+  "nextAction": "Cancel only superseded pending584201, preserve its closure and ledger, then validate group8/batch256 and prepare baseline/training/final screens while awaiting the two research choices.",
   "owner": "Codex",
-  "revision": 955,
-  "updatedAt": "2026-12-02T23:47:06.870304Z"
+  "revision": 956,
+  "updatedAt": "2026-12-03T00:18:56.937828Z"
 }

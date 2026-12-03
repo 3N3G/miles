@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Run and supervise the TCS cap-penalty continuation](.workstreams/tcs-async-rl-recon.json): Full TCS history is verified in W&B:137 saved updates,7 curated plots and unchanged source runs/workspace. Both exports are verified. GPU584201 remains queued with healthy supervision. Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
-  Next: Continue foreground supervision of584201. Verify restore and updates when allocated, then final saving, archives, W&B and the approved fixed screen.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User requested8 rollouts per problem, full sampling support and easy+medium from the start. Target batch256 gives32 problems/update. Preparing config. Initialization and budget choices are pending. Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
+  Next: Cancel only superseded pending584201, preserve its closure and ledger, then validate group8/batch256 and prepare baseline/training/final screens while awaiting the two research cho
 
 ## Next / blocked
 
