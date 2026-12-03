@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 586577 ended FAILED; acceptance False Jobs: hpcfund/586577 FAILED; hpcfund/586061 COMPLETED
-  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted devel parser-only validation 586768 Jobs: hpcfund/586768 SUBMITTED; hpcfund/586577 FAILED
+  Next: Verify full native parser and original training settings, then submit the approved12h v3 replacement.
 
 ## Next / blocked
 

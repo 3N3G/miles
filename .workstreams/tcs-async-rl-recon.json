@@ -1203,6 +1203,11 @@
   ],
   "jobs": [
     {
+      "id": "586768",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "586577",
       "cluster": "hpcfund",
       "status": "FAILED"
@@ -9197,15 +9202,22 @@
       "actor": "codex",
       "summary": "RL job 586577 ended FAILED; acceptance False",
       "revision": 983
+    },
+    {
+      "id": "0167d495-1507-4404-b3d5-57ec074d1b1b",
+      "at": "2026-12-03T10:31:51.063888Z",
+      "actor": "codex",
+      "summary": "Submitted devel parser-only validation 586768",
+      "revision": 984
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "RL job 586577 ended FAILED; acceptance False",
-  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
+  "summary": "Submitted devel parser-only validation 586768",
+  "nextAction": "Verify full native parser and original training settings, then submit the approved12h v3 replacement.",
   "owner": "Codex",
-  "revision": 983,
-  "updatedAt": "2026-12-03T10:26:49.246994Z"
+  "revision": 984,
+  "updatedAt": "2026-12-03T10:31:51.063888Z"
 }
