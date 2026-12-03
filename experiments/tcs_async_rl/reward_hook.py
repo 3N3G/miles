@@ -8,7 +8,7 @@ import os
 from experiments.tcs_async_rl.group_inference import final_answer
 from experiments.tcs_async_rl.rl_artifacts import save_generated_sample, save_judge_outcome
 
-REWARD_PROTOCOL_VERSION = 3
+REWARD_PROTOCOL_VERSION = 4
 
 
 def question_key(row):
@@ -64,22 +64,30 @@ def validate_reward(result):
         if type(result["generator_truncated"]) is not bool:
             raise ValueError("Rubric service returned an invalid generator finish classification")
         output["generator_truncated"] = float(result["generator_truncated"])
+    if "generator_completed" in result:
+        if type(result["generator_completed"]) is not bool or (
+            result["generator_completed"] and result.get("generator_truncated", False)
+        ):
+            raise ValueError("Rubric service returned an invalid model-stop classification")
+        output["generator_completed"] = float(result["generator_completed"])
     return output
 
 
 def scoring_request(sample):
-    truncated = getattr(sample.status, "value", None) == "truncated"
+    status = getattr(sample.status, "value", None)
+    if status not in ("completed", "truncated"):
+        raise ValueError("TCS grading requires a recorded model stop or token limit, not an inference failure")
+    truncated = status == "truncated"
     candidate = final_answer(sample.response)
-    if candidate is None and not truncated:
-        raise ValueError("Unexpected unfinished thinking without a recorded model token limit")
     if not sample.metadata.get("question_key"):
         raise ValueError("TCS reward requires a pinned question identity")
     return {
         "question_key": sample.metadata["question_key"],
         # Full thinking remains in the generated artifact. The judge consumes
-        # only this exact extracted answer, including a recorded empty cap.
+        # only this exact extracted answer, including a recorded empty stop/cap.
         "final_answer": candidate or "",
         "generator_truncated": truncated,
+        "generator_completed": status == "completed",
     }
 
 

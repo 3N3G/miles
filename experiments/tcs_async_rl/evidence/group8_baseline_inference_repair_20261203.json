@@ -1,0 +1,44 @@
+{
+  "at_utc": "2026-12-03T08:12:27.798410+00:00",
+  "failed_job_id": "585897",
+  "scheduler": {
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "elapsed": "00:20:23",
+    "start_cluster_time": "2026-12-03T01:41:44",
+    "end_cluster_time": "2026-12-03T02:02:07"
+  },
+  "archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/00d2062d64fad68a8edcda53769295b33ad679a8",
+    "verified_files": 1276,
+    "verified_bytes": 115685388,
+    "verified": true
+  },
+  "generated_samples": 217,
+  "optimizer_updates": 0,
+  "checkpoint_saves": 0,
+  "failure": {
+    "exception": "ValueError: Unexpected unfinished thinking without a recorded model token limit",
+    "sample_index": 176,
+    "status": "completed",
+    "response_tokens": 74971,
+    "last_token_id": 248046,
+    "last_text": "Wait<|im_end|>",
+    "contains_think_close": false,
+    "portable_trace": "rollout_data/completed_samples/b4a6d0e934edd76b6dff77853ff49840c90721f870d1884e3f8d357b6e6cfb60.generated.json.gz",
+    "portable_trace_sha256": "f036e62e07b4b92d7cbc1d640eb0efec7233e5bf1045288b31d13792ca6a929c"
+  },
+  "repair": "Reward protocol4 permits empty final answers from a recorded completed model stop, as well as a recorded cap. Both use the actual unchanged empty-answer rubric judge. Provider errors, aborted samples and unknown statuses raise. Portable exports retain the empty-judge identity.",
+  "validation": {
+    "focused_cpu_tests_passed": 28,
+    "ruff_passed": true,
+    "real_saved_sample_http_replay": "pending"
+  },
+  "closed_ledger": {
+    "sha256": "c3b3c03bef89f2a2a2478bc54c288c945491abf2ec1f57463024d0fae3f24e93",
+    "bytes": 93188,
+    "spent_plus_reserved_usd": 0.3403152
+  },
+  "replacement_before_configuration": "checkpoint_screen_group8_before_v2.json",
+  "replacement_training_configuration": "rl_easy_medium_group8_v2.json"
+}

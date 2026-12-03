@@ -52,9 +52,12 @@ class ArtifactTests(unittest.TestCase):
             self.assertEqual(saved["final_answer"], "answer")
 
     def test_recorded_empty_model_answer_links_to_its_actual_empty_judge_receipt(self):
-        saved = portable_sample({**sample_dict(), "response": "Wait.", "status": "truncated"})
-        self.assertIsNone(saved["final_answer"])
-        self.assertEqual(saved["judge_identity"], "online-e3b0c44298fc1c149afbf4c8")
+        for status in ("completed", "truncated"):
+            saved = portable_sample({**sample_dict(), "response": "Wait.<|im_end|>", "status": status})
+            self.assertIsNone(saved["final_answer"])
+            self.assertEqual(saved["judge_identity"], "online-e3b0c44298fc1c149afbf4c8")
+        saved = portable_sample({**sample_dict(), "response": "Wait.", "status": "aborted"})
+        self.assertIsNone(saved["judge_identity"])
 
 
 class HookFailureEvidenceTests(unittest.IsolatedAsyncioTestCase):

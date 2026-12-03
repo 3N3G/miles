@@ -25,15 +25,23 @@ class RewardHookTests(unittest.TestCase):
         sample.response = " " * 4_671_119
         self.assertEqual(scoring_request(sample)["final_answer"], "")
 
-    def test_only_a_recorded_model_length_limit_allows_an_empty_final(self):
+    def test_only_a_recorded_model_stop_or_length_limit_allows_an_empty_final(self):
         sample = SimpleNamespace(
             status=SimpleNamespace(value="truncated"),
             response="Wait. Wait.",
             metadata={"question_key": "question"},
         )
         self.assertTrue(scoring_request(sample)["generator_truncated"])
+        sample.status.value = "completed"
+        sample.response += "<|im_end|>"
+        self.assertEqual(scoring_request(sample)["final_answer"], "")
+        self.assertFalse(scoring_request(sample)["generator_truncated"])
+        self.assertTrue(scoring_request(sample)["generator_completed"])
         sample.status.value = "aborted"
         with self.assertRaisesRegex(ValueError, "token limit"):
+            scoring_request(sample)
+        sample.response = "</think>Transport failure with partial text."
+        with self.assertRaisesRegex(ValueError, "inference failure"):
             scoring_request(sample)
 
     def test_actor_prompt_contains_no_solution_or_rubric(self):
@@ -110,6 +118,31 @@ class RewardServiceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(
                 validate_reward(result), {"reward": 0.0, "judge_presentations": 1.0, "generator_truncated": 1.0}
             )
+
+    async def test_normal_model_stop_without_a_final_is_actually_judged_and_transport_errors_still_raise(self):
+        from aiohttp.test_utils import TestClient, TestServer
+
+        with tempfile.TemporaryDirectory() as directory:
+            scorer = self.scorer(directory)
+            scorer.config = {"grading_method": "reference_guided"}
+            scorer.judge = {"primary_model": "test", "reasoning_effort": "high"}
+            sample = SimpleNamespace(status=SimpleNamespace(value="completed"),
+                                     response="Wait. Wait.<|im_end|>", metadata={"question_key": scorer.question_key})
+            with patch("experiments.tcs_async_rl.reward_service.grade_one", return_value={"candidate": {"score": 0}}) as grade:
+                async with TestClient(TestServer(make_app(scorer))) as client:
+                    response = await client.post("/score", json=scoring_request(sample))
+                    self.assertEqual(response.status, 200)
+                    result = validate_reward(await response.json())
+            self.assertEqual(result, {"reward": 0.0, "judge_presentations": 1.0,
+                                      "generator_truncated": 0.0, "generator_completed": 1.0})
+            self.assertEqual(grade.call_args.kwargs["candidate"], "")
+            scorer.in_flight.clear()
+            with patch("experiments.tcs_async_rl.reward_service.grade_one", side_effect=RuntimeError("provider failure")):
+                with self.assertRaisesRegex(RuntimeError, "provider failure"):
+                    await scorer.score(scoring_request(sample))
+            for change in ({"generator_completed": "yes"}, {"generator_truncated": True}):
+                with self.assertRaises(ValueError):
+                    await scorer.score({**scoring_request(sample), **change})
 
     async def test_final_only_transport_matches_legacy_grading_exactly(self):
         async def grade(**kwargs):

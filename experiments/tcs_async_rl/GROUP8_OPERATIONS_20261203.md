@@ -64,3 +64,17 @@ All37 diagnostic/multigroup/screen tests pass. This changes analysis only, with 
 
 A complete CPU fixture now audits32 groups of8 under full-support sampling, including all256 trace rows and raw examples.
 Downstream summaries retain absent restricted-support measurements as null. All39 focused tests pass.
+
+## First baseline failure and recorded-stop repair
+
+Job585897 failed after1223 allocation seconds, with217 preserved generations and zero optimizer updates.
+Sample176 emitted EOS token248046 at74971 tokens without closing its thinking block. Its status is completed, not truncated or aborted.
+The old hook rejected that legitimate empty final before any scoring request. This is a finish-handling bug, not a GPU or provider failure.
+All1276 artifacts/115685388 bytes passed immutable verification at`00d2062d64fad68a8edcda53769295b33ad679a8`.
+Scorer, tunnel and monitor closed under their exact recorded session/PIDs.
+The [repair evidence](evidence/group8_baseline_inference_repair_20261203.json) owns the exact failure and validation.
+Protocol4 distinguishes a recorded normal model stop from a cap. Empty finals from either receive actual rubric judgments.
+Unknown/aborted inference and provider failures still raise. The completed empty answer gets no cap cost because it did not reach the cap.
+Rerun the full384-answer screen with the same questions, source weights, seed, sampling and v5 judge using`checkpoint_screen_group8_before_v2.json`.
+Use`rl_easy_medium_group8_v2.json` for the later training phase after qualification. No used configuration was edited.
+The narrow v6 prompt remains an unselected diagnostic candidate. Generation repair does not depend on selecting it.

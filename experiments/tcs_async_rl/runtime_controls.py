@@ -15,17 +15,20 @@ async def controls(directory, port):
 
     questions = json.loads((directory / "input.json").read_text())["questions"]
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=2400)) as session:
-        async def one(row, label, answer, expected):
-            payload = {"question_key": question_key(row), "final_answer": answer, "generator_truncated": not answer}
+        async def one(row, label, answer, expected, truncated):
+            payload = {"question_key": question_key(row), "final_answer": answer,
+                       "generator_truncated": truncated, "generator_completed": not truncated}
             async with session.post(f"http://127.0.0.1:{port}/score", json=payload) as response:
                 response.raise_for_status()
                 verdict = await response.json()
             return {"question_key": payload["question_key"], "control": label, "expected": expected, "verdict": verdict}
 
         results = await asyncio.gather(*(
-            one(row, label, answer, expected)
+            one(row, label, answer, expected, truncated)
             for row in questions
-            for label, answer, expected in (("reference", row["answer"], 7), ("empty", "", 0), ("irrelevant", "The answer is 42.", 0))
+            for label, answer, expected, truncated in (
+                ("reference", row["answer"], 7, False), ("empty_capped", "", 0, True),
+                ("empty_completed", "", 0, False), ("irrelevant", "The answer is 42.", 0, False))
         ))
     result = {"questions": len(questions), "checks": len(results), "results": results,
               "failures": [row for row in results if row["verdict"]["reward"] != row["expected"]]}

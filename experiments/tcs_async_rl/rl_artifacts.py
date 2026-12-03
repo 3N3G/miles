@@ -43,7 +43,7 @@ def portable_sample(sample):
         row["rollout_sampling_mask"] = {"encoding": "csr", "ids": ids.tolist(), "offsets": offsets.tolist()}
     answer = final_answer(row["response"] or "")
     candidate = answer if answer else None
-    if candidate is None and row["status"] == "truncated":
+    if candidate is None and row["status"] in ("completed", "truncated"):
         candidate = ""
     row["final_answer"] = answer
     row["judge_identity"] = (

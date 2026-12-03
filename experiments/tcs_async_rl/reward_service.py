@@ -52,15 +52,17 @@ class Scorer:
         if request.get("question_key") != self.question_key:
             raise ValueError("Question differs from the approved smoke input")
         truncated = request.get("generator_truncated", False)
-        if type(truncated) is not bool:
+        completed = request.get("generator_completed", False)
+        if type(truncated) is not bool or type(completed) is not bool or (truncated and completed):
             raise ValueError("Generator finish classification must be Boolean")
-        # Protocol 3 transports the already extracted answer. Legacy diagnostic
+        # Protocol 4 also records a normal model stop with an empty final.
+        # Transport the extracted answer. Legacy diagnostic
         # clients can still send a delimited response, without changing grading.
         candidate = request["final_answer"] if supplied[0] == "final_answer" else final_answer(request["response"])
         if not candidate:
-            if not truncated:
-                raise ValueError("No completed final answer or recorded model token limit")
-            # A legitimate model length limit can leave the final answer empty.
+            if not truncated and not completed:
+                raise ValueError("No final answer or recorded model stop/token limit")
+            # A normal model stop or length limit can leave the final empty.
             # Send that empty answer to the same rubric judge. Provider failures still raise.
             candidate = ""
         identity = "online-" + hashlib.sha256(candidate.encode()).hexdigest()[:24]
@@ -68,7 +70,8 @@ class Scorer:
             self.in_flight[identity] = asyncio.create_task(self._score(identity, candidate))
         try:
             result = await asyncio.shield(self.in_flight[identity])
-            return {**result, "generator_truncated": truncated}
+            return {**result, "generator_truncated": truncated,
+                    **({"generator_completed": completed} if "generator_completed" in request else {})}
         except Exception:
             self.in_flight.pop(identity, None)
             raise
@@ -98,7 +101,7 @@ class Scorer:
         )
         scores = [grade["candidate"]["score"] for grade in grades]
         if not candidate and scores != [0] * len(orders):
-            raise ValueError("Empty-final rubric control failed; do not reward a truncated empty answer")
+            raise ValueError("Empty-final rubric control failed; do not reward an empty answer")
         result = {
             "reward": statistics.mean(scores),
             "scores": scores,
