@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Original-weight group8 run586789 remains queued after four hours; monitor healthy Jobs: hpcfund/586789 PENDING; hpcfund/586768 COMPLETED
-  Next: Continue foreground checks through allocation, first batch256 backward pass, publication, final saving, W&B, archive and matched screen.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Group8 job586789 queued five hours with no training GPU use or monitor error Jobs: hpcfund/586789 PENDING; hpcfund/586768 COMPLETED
+  Next: Continue foreground checks until allocation; validate actual first update and monitor through final checkpoint, W&B, archives and matched after-screen.
 
 ## Next / blocked
 

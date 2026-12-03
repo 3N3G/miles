@@ -9249,15 +9249,22 @@
       "actor": "codex",
       "summary": "Original-weight group8 run586789 remains queued after four hours; monitor healthy",
       "revision": 989
+    },
+    {
+      "id": "7d3a269c-c609-451c-8947-e8989442766e",
+      "at": "2026-12-03T15:37:13.728294Z",
+      "actor": "codex",
+      "summary": "Group8 job586789 queued five hours with no training GPU use or monitor error",
+      "revision": 990
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Original-weight group8 run586789 remains queued after four hours; monitor healthy",
-  "nextAction": "Continue foreground checks through allocation, first batch256 backward pass, publication, final saving, W&B, archive and matched screen.",
+  "summary": "Group8 job586789 queued five hours with no training GPU use or monitor error",
+  "nextAction": "Continue foreground checks until allocation; validate actual first update and monitor through final checkpoint, W&B, archives and matched after-screen.",
   "owner": "Codex",
-  "revision": 989,
-  "updatedAt": "2026-12-03T14:36:55.443420Z"
+  "revision": 990,
+  "updatedAt": "2026-12-03T15:37:13.728294Z"
 }
