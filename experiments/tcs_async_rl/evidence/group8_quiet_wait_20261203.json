@@ -51,5 +51,13 @@
   },
   "tests": "22 focused notification/checkpoint tests passed; Ruff passed",
   "gpu_job_resubmitted": false,
-  "gpu_configuration_changed": false
+  "gpu_configuration_changed": false,
+  "idle_thread_wake_confirmation": {
+    "confirmed_at_utc": "2026-12-03T20:46:23.011966+00:00",
+    "thread_id": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "queue_id": "01a23da2-912a-7883-9974-6456265a4dcb",
+    "verification": "After the installing turn ended, the exact queued delivery-test message arrived as a new turn in this same task. Idle-task wake-up is now observed, not just queue acceptance.",
+    "gpu_actions": [],
+    "foreground_queue_polling": false
+  }
 }
