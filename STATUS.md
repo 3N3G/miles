@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User selected original Qwen weights and a fresh budget with uncapped judging. Finalizing the12h RL allocation plus matched before/after screens on8 MI350 GPUs. No new TCS job yet. Jobs: hpcfund/584201 CANCELLED; hpcfund/580308 FAILED
-  Next: Freeze fresh-base group8/global256 configs and uncapped judge accounting, stage source, then submit and supervise the baseline before training.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted fresh-base group8 baseline job585897; all36 runtime judge controls pass Jobs: hpcfund/585897 SUBMITTED; hpcfund/584201 CANCELLED
+  Next: Supervise the zero-update384-answer baseline, validate original-weight identity and inspect per-question rewards before training.
 
 ## Next / blocked
 

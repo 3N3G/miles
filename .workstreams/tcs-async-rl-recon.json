@@ -1191,6 +1191,11 @@
   ],
   "jobs": [
     {
+      "id": "585897",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "584201",
       "cluster": "hpcfund",
       "status": "CANCELLED"
@@ -9016,15 +9021,22 @@
       "actor": "codex",
       "summary": "User authorized original weights, fresh compute as needed, and uncapped paid judging. Resume preparation for12h training plus before/after qualification.",
       "revision": 961
+    },
+    {
+      "id": "7e2f4150-5a8f-4b9e-8473-e0a3589cf6cd",
+      "at": "2026-12-03T06:21:14.918327Z",
+      "actor": "codex",
+      "summary": "Submitted fresh-base group8 baseline job585897; all36 runtime judge controls pass",
+      "revision": 962
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "User selected original Qwen weights and a fresh budget with uncapped judging. Finalizing the12h RL allocation plus matched before/after screens on8 MI350 GPUs. No new TCS job yet.",
-  "nextAction": "Freeze fresh-base group8/global256 configs and uncapped judge accounting, stage source, then submit and supervise the baseline before training.",
+  "summary": "Submitted fresh-base group8 baseline job585897; all36 runtime judge controls pass",
+  "nextAction": "Supervise the zero-update384-answer baseline, validate original-weight identity and inspect per-question rewards before training.",
   "owner": "Codex",
-  "revision": 961,
-  "updatedAt": "2026-12-03T06:15:16.601903Z"
+  "revision": 962,
+  "updatedAt": "2026-12-03T06:21:14.918327Z"
 }
