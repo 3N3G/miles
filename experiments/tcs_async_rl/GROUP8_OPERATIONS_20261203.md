@@ -148,3 +148,15 @@ All8 nodes shown as mixed already allocate all8 GPUs. The remaining29 preempt no
 No idle eight-GPU alternative was observed. The checked Flame code paths are absent.
 The earlier toy operations also record basic MI300 Torch-kernel failures in both library modes.
 Keep the qualified MI350 run unchanged. See [alternative capacity](evidence/group8_alternative_capacity_20261203.json).
+
+## Quiet waiting and start notification
+
+The user requested event-triggered wake-up instead of foreground queue polling on December3.
+The installed Codex CLI supports `codex queue --thread <owning-session> --message <text> --resume`.
+A live delivery test queued message01a23da2-912a-7883-9974-6456265a4dcb to this exact existing session, with no resume warning.
+The new opt-in `notify_thread` hook uses the existing supervisor scheduler observation. It adds no scheduler poll or GPU job.
+It stays silent while queued and sends one wake-up on RUNNING, or terminal state before startup.
+Durable intent and receipt files prevent duplicate messages after interruption. Uncertain delivery requires reconciliation.
+All22 notification/checkpoint checks pass, including quiet queued states, ownership, terminal-before-start and duplicate suppression.
+The GPU source and submitted training configuration stay unchanged. Restart only the owned VM supervisor while the job is still queued.
+After allocation, resume the approved detailed audit and finalization. The updated repository rule records this queued-phase exception.

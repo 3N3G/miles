@@ -1,0 +1,70 @@
+import json
+import subprocess
+from unittest.mock import Mock
+
+import pytest
+
+from experiments.tcs_async_rl.notify_thread import notify
+
+THREAD = "01a1ed24-1032-7731-910b-824f484f5f71"
+
+
+@pytest.fixture
+def directory(tmp_path):
+    (tmp_path / "submission.json").write_text(json.dumps({"job_id": "586789", "session_uuid": THREAD}))
+    (tmp_path / "thread-notification-config.json").write_text(json.dumps(
+        {"job_id": "586789", "session_uuid": THREAD, "thread_id": THREAD}))
+    return tmp_path
+
+
+def test_queue_wait_is_silent_and_start_wakes_exactly_once(directory):
+    run = Mock(return_value=subprocess.CompletedProcess([], 0, f"Queued message event-1 for thread {THREAD}.\n", ""))
+    for state in ("PENDING", "CONFIGURING", "REQUEUED", "UNKNOWN"):
+        assert notify(directory, {"state": state}, invoke=run) is None
+    run.assert_not_called()
+    result = notify(directory, {"state": "RUNNING"}, invoke=run)
+    assert result["status"] == "queued" and result["queue_id"] == "event-1"
+    assert run.call_args.args[0][:4] == ["codex", "queue", "--thread", THREAD]
+    assert run.call_args.args[0][-1] == "--resume"
+    assert notify(directory, {"state": "COMPLETED"}, invoke=run) == result
+    assert run.call_count == 1
+
+
+def test_terminal_before_start_also_wakes(directory):
+    run = Mock(return_value=subprocess.CompletedProcess([], 0, f"Queued message event-2 for thread {THREAD}.\n", ""))
+    assert notify(directory, {"state": "FAILED"}, invoke=run)["status"] == "queued"
+    assert "is FAILED" in run.call_args.args[0][-2]
+
+
+def test_reject_other_job_or_thread_before_any_delivery(directory):
+    path = directory / "thread-notification-config.json"
+    config = json.loads(path.read_text())
+    for change in ({"job_id": "other"}, {"thread_id": "other"}, {"session_uuid": "other"}):
+        path.write_text(json.dumps(config | change))
+        run = Mock()
+        with pytest.raises(ValueError, match="owning thread"):
+            notify(directory, {"state": "RUNNING"}, invoke=run)
+        run.assert_not_called()
+    assert not (directory / "thread-notification-intent.json").exists()
+
+
+@pytest.mark.parametrize("failure", ["timeout", "resume_warning", "bad_receipt"])
+def test_uncertain_delivery_never_requeues(directory, failure):
+    run = Mock(return_value=subprocess.CompletedProcess([], 0, f"Queued message event-3 for thread {THREAD}.\n", ""))
+    if failure == "timeout":
+        run.side_effect = subprocess.TimeoutExpired("codex", 30)
+    elif failure == "resume_warning":
+        run.return_value.stderr = "Warning: could not resume"
+    else:
+        run.return_value.stdout = ""
+    first = notify(directory, {"state": "RUNNING"}, invoke=run)
+    assert first["status"] in {"delivery_uncertain", "queued_with_resume_warning"}
+    assert notify(directory, {"state": "RUNNING"}, invoke=run) == first
+    assert run.call_count == 1
+
+
+def test_crash_after_intent_does_not_duplicate(directory):
+    (directory / "thread-notification-intent.json").write_text("{}")
+    run = Mock()
+    assert notify(directory, {"state": "RUNNING"}, invoke=run)["status"] == "delivery_uncertain"
+    run.assert_not_called()

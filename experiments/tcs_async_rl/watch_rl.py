@@ -19,6 +19,7 @@ from collections import Counter
 from urllib.parse import urlsplit
 
 from experiments.tcs_async_rl.amd_preflight import load_configs
+from experiments.tcs_async_rl.notify_thread import notify
 from experiments.tcs_async_rl.resource_guard import validated_stop
 from experiments.tcs_async_rl.rl_archive import (
     archive_chunks,
@@ -446,6 +447,10 @@ def watch(*, job_id, config_path, directory, remote_directory, checkout, state_r
             "nonfinite_steps": [step for step, row in progress["metrics"].items() if not row["finite"]],
         }
         save(directory / "handoff-state.json", status)
+        try:
+            notify(directory, state)
+        except (OSError, ValueError, KeyError) as error:
+            save(directory / "thread-notification-error.json", {"error_type": type(error).__name__})
         if state["state"] != previous:
             try:
                 record(

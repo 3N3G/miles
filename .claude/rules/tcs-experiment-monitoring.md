@@ -8,7 +8,9 @@ paths:
 
 The user requested supervision after a run reached its time limit and its monitor failed during finalization.
 
-- Keep foreground supervision through the scheduler's terminal state, checkpoint inspection, result upload and W&B verification.
+- While a job is queued, let its deterministic supervisor wait quietly. Use a verified state-change hook to wake the owning
+  Codex thread when allocation starts, or when the job terminates before starting. Do not keep the agent active to poll a queue.
+- After allocation starts, keep foreground supervision through the scheduler's terminal state, checkpoint inspection, result upload and W&B verification.
   A successful first optimizer step does not complete supervision. A background poller does not diagnose unknown training failures.
 - Check both the GPU job and its monitor: native optimizer progress, finite metrics, weight publication, service/tunnel health,
   disk space and the monitor heartbeat. Investigate failures within the already approved repair scope.
