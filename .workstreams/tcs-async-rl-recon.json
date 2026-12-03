@@ -1173,7 +1173,7 @@
     {
       "id": "584201",
       "cluster": "hpcfund",
-      "status": "PENDING"
+      "status": "CANCELLED"
     },
     {
       "id": "580308",
@@ -8961,15 +8961,22 @@
       "actor": "codex",
       "summary": "Claim the user-requested group8/full-support experiment. Preserve all old runs and complete superseded-job closure before new submissions or ledger transfer.",
       "revision": 956
+    },
+    {
+      "id": "2fa0641d-18aa-4000-98b7-9994861f9d3a",
+      "at": "2026-12-03T00:20:03.276517Z",
+      "actor": "codex",
+      "summary": "RL job 584201 is CANCELLED",
+      "revision": 957
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "User requested8 rollouts per problem, full sampling support and easy+medium from the start. Target batch256 gives32 problems/update. Preparing config. Initialization and budget choices are pending.",
-  "nextAction": "Cancel only superseded pending584201, preserve its closure and ledger, then validate group8/batch256 and prepare baseline/training/final screens while awaiting the two research choices.",
+  "summary": "RL job 584201 is CANCELLED",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 956,
-  "updatedAt": "2026-12-03T00:18:56.937828Z"
+  "revision": 957,
+  "updatedAt": "2026-12-03T00:20:03.276517Z"
 }

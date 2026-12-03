@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User requested8 rollouts per problem, full sampling support and easy+medium from the start. Target batch256 gives32 problems/update. Preparing config. Initialization and budget choices are pending. Jobs: hpcfund/584201 PENDING; hpcfund/580308 FAILED
-  Next: Cancel only superseded pending584201, preserve its closure and ledger, then validate group8/batch256 and prepare baseline/training/final screens while awaiting the two research cho
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 584201 is CANCELLED Jobs: hpcfund/584201 CANCELLED; hpcfund/580308 FAILED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 
