@@ -86,3 +86,6 @@ All48 runtime controls pass, including both completed-empty and capped-empty cas
 Replacement baseline586061 started at2026-12-03T08:41:03UTC on AMD. The actual original HF comparison passes across3 engines and1416 tensor records per engine.
 The full-support native arguments remain unchanged. At08:53UTC,138/384 answers were graded and140 generated, with no optimizer update or monitor error.
 The [fresh40 judge check](GROUP8_JUDGE_FRESH_CHECK_20261203.md) did not select v6. Retain v5 for baseline and training; no offline regrade is needed.
+
+At08:59UTC, protocol4 handled an actual normally completed empty final at20635 tokens (sample96) and continued generation.
+The [v2 startup receipt](evidence/group8_baseline_v2_startup_20261203.json) records the native8/256/32 grouping, p1/k−1/T1 settings and a full-support selected-logprob trace with no restricted-support mask.

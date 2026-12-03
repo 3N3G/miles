@@ -1,0 +1,56 @@
+{
+  "at_utc": "2026-12-03T09:00:02.855854+00:00",
+  "job_id": "586061",
+  "source_publication_check": {
+    "rollout_id": -1,
+    "source_kind": "pretrained_hf",
+    "engines": 3,
+    "matches_source": true,
+    "initial_hf_comparison_passed": true,
+    "checked_tensor_records_per_engine": 1416,
+    "new_publications_verified": 1
+  },
+  "actual_native_arguments": {
+    "n_samples_per_prompt": 8,
+    "global_batch_size": 256,
+    "rollout_batch_size": 32,
+    "rollout_top_p": 1.0,
+    "rollout_top_k": -1,
+    "rollout_temperature": 1.0,
+    "use_sampling_support_replay": false,
+    "load": "/work1/aviralkumar/geney/tcs-async-rl/models/Qwen3.5-4B-851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a_mtp1_tp2_pp1_cp1_torch_dist",
+    "ref_load": "/work1/aviralkumar/geney/tcs-async-rl/models/Qwen3.5-4B-851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a_mtp1_tp2_pp1_cp1_torch_dist",
+    "apply_chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "n_samples_per_eval_prompt": 32
+  },
+  "example_selected_logprob_trace": {
+    "response_tokens": 21888,
+    "active_loss_tokens": 21888,
+    "mean_sampled_log_probability": -0.4816983627974929,
+    "support_ids": null,
+    "tokens_with_support_size_one": null,
+    "decode_tokens_by_version": {
+      "0": 21888
+    },
+    "response_characters": 62778,
+    "final_characters": 4665
+  },
+  "protocol4_actual_empty_completed": {
+    "at_utc": "2026-12-03T08:59:25.279729+00:00",
+    "cases": [
+      {
+        "index": 96,
+        "response_tokens": 20635,
+        "status": "completed",
+        "final_answer": null,
+        "judge_identity": "online-e3b0c44298fc1c149afbf4c8",
+        "actual_score": 0.0,
+        "file": "rollout_data/completed_samples/393d760d0919bceb7917a421ff828a2c03edf71e4772dddc5690a7fb10e359ee.generated.json.gz"
+      }
+    ],
+    "protocol": 4,
+    "zero_optimizer_updates": true
+  }
+}
