@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 586789 is PENDING Jobs: hpcfund/586789 PENDING; hpcfund/586768 COMPLETED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Group8 replacement586789 queued with verified scorer, tunnel controller and save guard Jobs: hpcfund/586789 PENDING; hpcfund/586768 COMPLETED
+  Next: Watch allocation and actual batch256 backward memory, first32 groups of8, weight publication, W&B, final checkpoint and matched screen.
 
 ## Next / blocked
 

@@ -9235,15 +9235,22 @@
       "actor": "codex",
       "summary": "RL job 586789 is PENDING",
       "revision": 987
+    },
+    {
+      "id": "aa51d1cc-bc71-4c71-8771-1a1b89d58e4f",
+      "at": "2026-12-03T10:42:51.650448Z",
+      "actor": "codex",
+      "summary": "Group8 replacement586789 queued with verified scorer, tunnel controller and save guard",
+      "revision": 988
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "RL job 586789 is PENDING",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "Group8 replacement586789 queued with verified scorer, tunnel controller and save guard",
+  "nextAction": "Watch allocation and actual batch256 backward memory, first32 groups of8, weight publication, W&B, final checkpoint and matched screen.",
   "owner": "Codex",
-  "revision": 987,
-  "updatedAt": "2026-12-03T10:41:32.935773Z"
+  "revision": 988,
+  "updatedAt": "2026-12-03T10:42:51.650448Z"
 }
