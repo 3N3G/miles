@@ -9263,15 +9263,22 @@
       "actor": "codex",
       "summary": "Group8 job586789 remains queued six hours; services healthy and zero updates",
       "revision": 991
+    },
+    {
+      "id": "76f670d9-7ecd-4f52-8f6c-b705734e588e",
+      "at": "2026-12-03T17:38:05.631446Z",
+      "actor": "codex",
+      "summary": "Original-weight group8 job586789 queued seven hours; zero updates, healthy monitor",
+      "revision": 992
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Group8 job586789 remains queued six hours; services healthy and zero updates",
-  "nextAction": "Keep foreground supervision, verify first real optimizer update, final checkpoint, W&B and immutable artifacts, then run matched after-screen.",
+  "summary": "Original-weight group8 job586789 queued seven hours; zero updates, healthy monitor",
+  "nextAction": "Continue foreground allocation checks and first-update audit, then watch through final saving, W&B readback, immutable archives and matched after-screen.",
   "owner": "Codex",
-  "revision": 991,
-  "updatedAt": "2026-12-03T16:38:16.699519Z"
+  "revision": 992,
+  "updatedAt": "2026-12-03T17:38:05.631446Z"
 }

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Group8 job586789 remains queued six hours; services healthy and zero updates Jobs: hpcfund/586789 PENDING; hpcfund/586768 COMPLETED
-  Next: Keep foreground supervision, verify first real optimizer update, final checkpoint, W&B and immutable artifacts, then run matched after-screen.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Original-weight group8 job586789 queued seven hours; zero updates, healthy monitor Jobs: hpcfund/586789 PENDING; hpcfund/586768 COMPLETED
+  Next: Continue foreground allocation checks and first-update audit, then watch through final saving, W&B readback, immutable archives and matched after-screen.
 
 ## Next / blocked
 
