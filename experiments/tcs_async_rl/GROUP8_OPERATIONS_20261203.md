@@ -136,3 +136,9 @@ Preserve that raw file and use existing `load_configs` output, as the normal lau
 At10:41UTC, supervisor`miles-group8-v3-supervisor-r2.service`, PID3344493, and its scorer/tunnel/guard children were healthy.
 The scheduler reports PENDING/Priority. The local scorer matches protocol4, Luna/high and the236-question collection.
 See [monitor attachment evidence](evidence/group8_training_monitor_input_repair_20261203.json). Training memory and optimizer behavior remain unmeasured.
+
+At15:37UTC, job586789 remained queued after five hours. AMD reports3 MI350 nodes allocated and1 down.
+Both MI300 eight-GPU nodes are allocated. All8 usable MI250 eight-GPU nodes are allocated.
+No idle eight-GPU alternative was observed. Keep the submitted MI350 run unchanged.
+The scorer and monitor remain healthy, with no new ledger charges or optimizer updates.
+See [scheduler capacity](evidence/group8_scheduler_capacity_20261203.json).
