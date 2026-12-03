@@ -1,0 +1,55 @@
+{
+  "verified_at_utc": "2026-12-03T20:45:19.998060+00:00",
+  "job_id": "586789",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "unit": {
+    "recorded_at_utc": "2026-12-03T20:45:19.997754+00:00",
+    "unit": "miles-group8-v3-supervisor-r3.service",
+    "pid": 3432557,
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "monitor_source_commit": "2c713ed6012633041eb3641194777f937c369ea8",
+    "gpu_source_commit": "b1330f3891cf0358aef83d5a893c7b52f48554d8",
+    "notification_config": "thread-notification-config.json"
+  },
+  "supervisor": {
+    "pid": 3432557,
+    "job_id": "586789",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "children": [
+      3432559,
+      3432797,
+      3432798
+    ]
+  },
+  "health": {
+    "ready": true,
+    "protocol_version": 4,
+    "question_key": "3c6a5a7320e4c68929c7fe4e17516305aadc7697a09a06ef7aaa1dab8607c9d4",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "high"
+  },
+  "scheduler": {
+    "state": "PENDING",
+    "exit_code": "0:0",
+    "elapsed": "00:00:00",
+    "start_cluster_time": "Unknown",
+    "end_cluster_time": "Unknown"
+  },
+  "foreground_queue_polling": false,
+  "notification_armed": true,
+  "notification_attempts_while_pending": 0,
+  "delivery_test": {
+    "tested_at_utc": "2026-12-03T20:44:36.867726+00:00",
+    "thread_id": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "queue_id": "01a23da2-912a-7883-9974-6456265a4dcb",
+    "command": "codex queue --thread <this-thread> --message <delivery-test> --resume",
+    "returncode": 0,
+    "resume_warning": false,
+    "cli_version": "0.172.0",
+    "app_server_version": "0.173.0",
+    "verified": "Queue accepted for existing thread. Actual future idle-task wake remains event-dependent."
+  },
+  "tests": "22 focused notification/checkpoint tests passed; Ruff passed",
+  "gpu_job_resubmitted": false,
+  "gpu_configuration_changed": false
+}
