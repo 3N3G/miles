@@ -341,7 +341,7 @@ def judge_receipts(directory, question, sample):
     return {"order_scores": orders, "reference_scores": refs, "candidate_decisions": decisions}
 
 
-def trace_summary(sample):
+def trace_summary(sample, *, sampling_support_replay=True):
     length = sample["response_length"]
     tokens = sample["tokens"][-length:]
     assert length > 0 and len(tokens) == length
@@ -351,10 +351,16 @@ def trace_summary(sample):
     assert mask is None or (len(mask) == length and all(x in (0, 1) for x in mask))
     active = length if mask is None else sum(mask)
     support = sample["rollout_sampling_mask"]
-    assert support["encoding"] == "csr"
-    ids, offsets = support["ids"], support["offsets"]
-    assert len(offsets) == length + 1 and offsets[0] == 0 and offsets[-1] == len(ids)
-    assert all(a < b and token in ids[a:b] for token, a, b in zip(tokens, offsets, offsets[1:], strict=False))
+    support_ids = singleton_tokens = None
+    if sampling_support_replay:
+        assert support is not None and support["encoding"] == "csr"
+        ids, offsets = support["ids"], support["offsets"]
+        assert len(offsets) == length + 1 and offsets[0] == 0 and offsets[-1] == len(ids)
+        assert all(a < b and token in ids[a:b] for token, a, b in zip(tokens, offsets, offsets[1:], strict=False))
+        support_ids = len(ids)
+        singleton_tokens = sum(b - a == 1 for a, b in zip(offsets, offsets[1:], strict=False))
+    else:
+        assert support is None, "Full-support sampling must not carry a restricted replay mask"
     versions = collections.Counter()
     for call in sample["weight_versions"]:
         for span in call["spans"]:
@@ -365,8 +371,8 @@ def trace_summary(sample):
         "response_tokens": length,
         "active_loss_tokens": active,
         "mean_sampled_log_probability": statistics.mean(log_probs),
-        "support_ids": len(ids),
-        "tokens_with_support_size_one": sum(b - a == 1 for a, b in zip(offsets, offsets[1:], strict=False)),
+        "support_ids": support_ids,
+        "tokens_with_support_size_one": singleton_tokens,
         "decode_tokens_by_version": dict(versions),
         "response_characters": len(sample["response"]),
         "final_characters": len(sample["final_answer"] or ""),
@@ -378,6 +384,9 @@ def read_samples(directory, traces, output, *, optimizer_steps):
     archive = json.loads((directory / "archive-index.json").read_text())
     resolved = directory / "resolved-config.json"
     args = json.loads(resolved.read_text())["args"] if resolved.exists() else {}
+    # Audit the actual resolved launch request. Historical artifacts without
+    # sampling fields retain their original restricted-support contract.
+    full_support = args.get("rollout_top_p") == 1 and args.get("rollout_top_k", 20) <= 0
     group_size, batch_size = args.get("n_samples_per_prompt", 32), args.get("global_batch_size", 32)
     seed = args.get("seed", 20261118)
     rows, groups, judge_cache = [], [], {}
@@ -420,7 +429,7 @@ def read_samples(directory, traces, output, *, optimizer_steps):
                     "minimum_reference_score": min(judge["reference_scores"], default=None),
                     "status": sample["status"],
                     "judge_identity": sample["judge_identity"],
-                    **trace_summary(sample),
+                    **trace_summary(sample, sampling_support_replay=not full_support),
                 }
                 rows.append(row)
                 group = step_groups[group_index]

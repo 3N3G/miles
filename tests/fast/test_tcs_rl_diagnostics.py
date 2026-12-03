@@ -615,6 +615,25 @@ class DiagnosticTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             trace_summary(sample)
 
+    def test_full_support_audit_requires_logprobs_and_versions_without_fabricating_masks(self):
+        sample = {
+            "response_length": 2, "tokens": [99, 3, 4],
+            "rollout_log_probs": [-0.1, -0.5], "loss_mask": [1, 1],
+            "rollout_sampling_mask": None,
+            "weight_versions": [{"spans": [{"version": "0", "abs_start": 1, "abs_end": 3}]}],
+            "status": "completed", "response": "thinking</think>answer", "final_answer": "answer",
+        }
+        result = trace_summary(sample, sampling_support_replay=False)
+        self.assertEqual(result["response_tokens"], 2)
+        self.assertEqual(result["decode_tokens_by_version"], {0: 2})
+        self.assertIsNone(result["support_ids"])
+        self.assertIsNone(result["tokens_with_support_size_one"])
+        with self.assertRaises(AssertionError):
+            trace_summary(sample)
+        for change in ({"rollout_log_probs": [-0.1]}, {"weight_versions": []}, {"rollout_sampling_mask": {"encoding": "csr"}}):
+            with self.subTest(change=change), self.assertRaises(AssertionError):
+                trace_summary({**sample, **change}, sampling_support_replay=False)
+
     def test_corrected_metrics_use_one_writer_and_a_separate_explicit_axis(self):
         run = Mock()
         publish_audit([{"optimizer_step": 3, "rollout/episode_raw_reward": 2.0}], run)

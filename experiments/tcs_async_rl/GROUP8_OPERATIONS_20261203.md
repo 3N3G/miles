@@ -56,3 +56,8 @@ passed immutable checksum verification for all1717005 bytes.
 Scorer and tunnel units are `miles-group8-before-v1-scorer.service` and `miles-group8-before-v1-tunnel.service`.
 The additional `supervise_screen` monitor preserves a heartbeat, validates zero-update execution and closes owned helpers before archival.
 Its session/PID checks prevent stopping another process. The frozen GPU checkout remains unchanged.
+
+The pretraining audit found that `diagnose_rl.trace_summary` assumed restricted-support CSR masks.
+The new audit explicitly accepts absent masks only for the recorded full-support launch.
+It still checks every selected-token log probability, loss mask and weight-version span. Missing old masks remain errors.
+All37 diagnostic/multigroup/screen tests pass. This changes analysis only, with no GPU-config or reward change.

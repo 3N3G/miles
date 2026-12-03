@@ -79,7 +79,7 @@ class MultiGroupAuditTests(unittest.TestCase):
                 },
             ), patch(
                 "experiments.tcs_async_rl.diagnose_rl.trace_summary",
-                side_effect=lambda sample: {"response_tokens": 10 + sample["group_index"]},
+                side_effect=lambda sample, **_: {"response_tokens": 10 + sample["group_index"]},
             ):
                 samples, groups = read_samples(root, trace_dir, output, optimizer_steps=[109])
                 self.assertEqual(len(samples), 128)
