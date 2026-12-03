@@ -46,7 +46,7 @@ async def compare(cli):
     incoming = cli.output / "incoming-budget.jsonl"
     if (
         not incoming.is_file()
-        or not incoming.stat().st_size
+        or (not incoming.stat().st_size and config["usd_cap"] is not None)
         or not (cli.output / "judging/budget.jsonl").read_bytes().startswith(incoming.read_bytes())
     ):
         raise ValueError("The shared budget history must be transferred before calls")
