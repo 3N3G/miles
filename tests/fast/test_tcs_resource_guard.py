@@ -20,6 +20,35 @@ from experiments.tcs_async_rl.watch_rl import acceptance
 
 
 class ResourceGuardTests(unittest.TestCase):
+    def test_uncapped_judging_still_enforces_time_space_and_finite_accounting(self):
+        limits = {"elapsed_seconds": 39600, "spent_reserved_usd": None, "free_bytes": 100}
+        observed = {"elapsed_seconds": 10, "spent_reserved_usd": 1000, "free_bytes": 1000}
+        self.assertIsNone(stop_reason(limits, observed))
+        self.assertEqual(stop_reason(limits, {**observed, "elapsed_seconds": 39600}), "walltime_save_margin")
+        self.assertEqual(stop_reason(limits, {**observed, "free_bytes": 99}), "checkpoint_storage")
+        for change in ({"spent_reserved_usd": None}, {"spent_reserved_usd": float("inf")}, {"free_bytes": None}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                stop_reason(limits, {**observed, **change})
+
+    def test_uncapped_resource_policy_requires_matching_explicit_scorer_policy(self):
+        base = Path("experiments/tcs_async_rl")
+        config, training = load_configs(base / "rl_easy_medium_group8.proposed.json")
+        config["resource_stop"]["judge_stop_usd"] = None
+        remote = Path("/work1/aviralkumar/geney/tcs-async-rl/runs/easy-medium-group8-v1")
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            config["judge_config"] = "judge.json"
+            with patch("experiments.tcs_async_rl.resource_guard.model_inputs", return_value={"text_parameters": 1, "mtp_parameters": 1}):
+                for cap in (None, 25):
+                    (root / "judge.json").write_text(json.dumps({"usd_cap": cap}))
+                    if cap is None:
+                        result = resource_limits(config, training, root, remote)
+                        self.assertIsNone(result["spent_reserved_usd"])
+                        self.assertEqual(result["elapsed_seconds"], 39600)
+                    else:
+                        with self.assertRaises(ValueError):
+                            resource_limits(config, training, root, remote)
+
     def test_operational_reserve_can_only_save_earlier_for_the_same_frozen_run(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)

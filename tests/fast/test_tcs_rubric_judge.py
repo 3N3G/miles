@@ -152,6 +152,25 @@ class RubricJudgeTests(unittest.TestCase):
             budget.settle(0.8, 0.2, "first")
             self.assertAlmostEqual(Budget(Path(directory), config).total, 0.2)
 
+    def test_uncapped_accounting_preserves_reservations_and_settlement_after_restart(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            config = {"usd_cap": None}
+            Budget(root, config).reserve(30, "first")
+            second = Budget(root, config)
+            second.reserve(40, "second")
+            second.settle(30, 3, "first")
+            self.assertEqual(Budget(root, config).total, 43)
+            self.assertEqual(len(root.joinpath("budget.jsonl").read_text().splitlines()), 3)
+
+    def test_uncapped_accounting_requires_explicit_null(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for cap in (True, "unlimited", 0, -1, float("inf"), float("nan")):
+                with self.subTest(cap=cap), self.assertRaises(ValueError):
+                    Budget(Path(directory), {"usd_cap": cap})
+            with self.assertRaises(KeyError):
+                Budget(Path(directory), {})
+
     def test_bootstrap_keeps_same_question_answers_in_one_cluster(self):
         rows = [
             {

@@ -1,0 +1,29 @@
+{
+  "user_statement": "original weights. fresh budget of however much you want / need and yeah judging unlimited too",
+  "user_date": "2026-12-03",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "initialization": "original_pinned_Qwen3.5-4B_pretrained_weights",
+  "selected_compute": {
+    "training_hours": 12,
+    "before_screen_hours": 2,
+    "after_screen_hours": 2,
+    "gpus_per_allocation": 8,
+    "partition": "mi3508x"
+  },
+  "judge_usd_cap": null,
+  "prior_ledger_inherited": false,
+  "accounting_change": {
+    "old_file": "judge_reference_v5_20261125.json",
+    "old_sha256": "2b6e8a85b0b083cf2f872fe23775ddd8fdbffb16716ac7503ae96d8dbb9154a4",
+    "new_file": "judge_reference_v5_uncapped_20261203.json",
+    "new_sha256": "e8b30673abe66e09f39355b147023793a1f172f0543423e3ae668b6496b35dbb",
+    "changed_fields": {
+      "usd_cap": {
+        "old": 25,
+        "new": null
+      }
+    }
+  },
+  "unchanged_scientific_scope": "Pinned generator and dataset, labeled-reference v5 Luna/high grading, original rubric, easy/medium natural row mix, held-out split, CISPO optimizer and cap reward remain within the approved plan.",
+  "hard_questions_included": false
+}

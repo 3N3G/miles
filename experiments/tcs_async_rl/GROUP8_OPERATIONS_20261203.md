@@ -1,0 +1,45 @@
+# Eight-answer TCS run operations
+
+The [approved plan](GROUP8_FULL_SUPPORT_PLAN_20261202.md) owns the protocol.
+The [authorization](evidence/group8_authorization_20261203.json) records original weights, fresh compute and uncapped judging.
+Owner: Codex session `01a1ed24-1032-7731-910b-824f484f5f71`, VM directory `/home/ubuntu/miles`.
+
+## Sequential phases
+
+1. Before screen: [config](checkpoint_screen_group8_before_v1.json), run `easy-medium-group8-before-v1`.
+   Two hours on8 MI350 GPUs,12 pinned questions and32 answers per question. Zero optimizer updates.
+2. Training: [config](rl_easy_medium_group8_v1.json), run `easy-medium-group8-v1`.
+   Twelve hours on8 MI350 GPUs, original weights,32 questions ×8 answers per update.
+3. After screen: derive a new config from the before-screen only after verifying the actual saved checkpoint.
+   Pin that real iteration and its publication event. Preserve all used configs. Two hours on8 MI350 GPUs.
+
+VM run roots are `/home/ubuntu/.cache/miles/tcs-async-rl/runs/`.
+AMD run and frozen-checkout roots are `/work1/aviralkumar/geney/tcs-async-rl/runs/` and `checkouts/`.
+Use GitHub to stage each clean committed source revision. Register each submission immediately in `jobs.jsonl` through `rl_job_state.record`.
+Never duplicate a submission with an unresolved submission intent.
+
+## Scorer and supervision
+
+The [new scorer config](judge_reference_v5_uncapped_20261203.json) changes only the old dollar cap to explicit null.
+Pricing, model, high reasoning effort, prompt, rubric and retries remain identical.
+The ledger begins at zero. Do not copy the old experiment's ledger.
+Run `runtime_controls` against the actual local scorer before baseline generation.
+Inspect all reference/empty/irrelevant control receipts. Failure must stop submission pending diagnosis.
+Credentials remain inside the authorized VM client. Never copy credentials to AMD.
+
+Use owned user-systemd units for the scorer and allocation-specific tunnel during screening.
+Keep foreground checks through scheduler termination, publication equality,384 valid samples, archives and result validation.
+Close those units before ledger/cache transfer to the next phase.
+Use the existing managed `supervise` entrypoint for training. Verify its scorer, tunnel, guard and heartbeat.
+The guard retains the90.70GB save reserve and requests a final save after11 hours. Judging is measured without a dollar stop.
+An earlier operational save reserve may only shorten the allocation and requires exact run ownership.
+
+## Evidence checks
+
+Verify baseline HF tensor equality and three agreeing engine publications before accepting its scores.
+Validate the first training update contains32 groups of8 and256 real, trace-linked grades.
+Check finite losses and gradients, quality/cap advantage scales, normalized reward variance, entropy, reference KL,
+trainer/rollout mismatch, clipping, effective sample size, staleness, dynamic microbatch counts and actual weight publication.
+Read seeded raw graded proofs, especially groups with constant rewards or large score gaps.
+The final screen uses the same input/sampling/grader fingerprints and paired question-bootstrap analysis as the baseline.
+Upload result artifacts with immutable hash readback. Keep model weights off the VM and preserve existing source136.

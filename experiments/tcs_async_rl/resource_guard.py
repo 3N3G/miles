@@ -30,20 +30,23 @@ def resource_limits(config, training, config_dir, remote_directory):
     margin = settings["walltime_margin_seconds"]
     maximum = duration_seconds(config["allocation"]["walltime"])
     judge_config = json.loads((config_dir / config["judge_config"]).read_text())
+    judge_stop = settings["judge_stop_usd"]
+    judge_cap = judge_config["usd_cap"]
+    budget_valid = judge_stop is None and judge_cap is None
+    if type(judge_stop) in (int, float) and type(judge_cap) in (int, float):
+        budget_valid = math.isfinite(judge_stop) and math.isfinite(judge_cap) and 0 < judge_stop < judge_cap
     if (
         type(margin) is not int
-        or type(settings["judge_stop_usd"]) not in (int, float)
-        or not math.isfinite(settings["judge_stop_usd"])
+        or not budget_valid
         or not config["overrides"].get("stop_after_save_trigger")
         or config["overrides"]["save_trigger_sentinel"] != str(remote_directory / "checkpoint-request")
         or not 1800 <= margin < maximum
-        or not 0 < settings["judge_stop_usd"] < judge_config["usd_cap"]
     ):
         raise ValueError("Resource guard requires a scoped graceful-stop recipe and final-save reserves")
     inputs = model_inputs(training, base_dir=config_dir)
     return {
         "elapsed_seconds": maximum - margin,
-        "spent_reserved_usd": settings["judge_stop_usd"],
+        "spent_reserved_usd": judge_stop,
         "free_bytes": storage_required(
             config, remote_directory, inputs["text_parameters"] + inputs["mtp_parameters"]
         ),
@@ -51,7 +54,10 @@ def resource_limits(config, training, config_dir, remote_directory):
 
 
 def stop_reason(limits, observed):
-    for value in [*limits.values(), *observed.values()]:
+    # Only the configured spending threshold can be disabled. Spending itself
+    # remains measured, finite and auditable, even for an uncapped experiment.
+    checked_limits = [value for name, value in limits.items() if name != "spent_reserved_usd" or value is not None]
+    for value in [*checked_limits, *observed.values()]:
         if (
             isinstance(value, bool)
             or not isinstance(value, (float, int))
@@ -59,7 +65,7 @@ def stop_reason(limits, observed):
             or value < 0
         ):
             raise ValueError("Resource observations must be finite and nonnegative")
-    if observed["spent_reserved_usd"] >= limits["spent_reserved_usd"]:
+    if limits["spent_reserved_usd"] is not None and observed["spent_reserved_usd"] >= limits["spent_reserved_usd"]:
         return "judge_budget"
     if observed["elapsed_seconds"] >= limits["elapsed_seconds"]:
         return "walltime_save_margin"

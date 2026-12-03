@@ -1,13 +1,5 @@
 # Open questions
 
-## 2026-12-02: Initialization and budget for the eight-answer TCS experiment
-
-- Question: start from original Qwen3.5-4B weights or checkpoint136? Use a fresh12-hour RL budget and25USD of new judging, or the remaining existing allowances?
-- Options: fresh base weights versus checkpoint136. Fresh budget includes up to2 hours each for baseline and final screens on8 MI350 GPUs. Existing bounds leave7h18m of allocation time,2 hours of final screening and approximately9.45USD of judging.
-- Recommendation: original base weights, with a fresh budget. Start easy and medium together. Keep hard excluded until its within-question reward variation is measured.
-- Blocks: final initialization, ledger policy, allocation duration and new submissions. CPU preparation and closure of the superseded queued32-answer job continue.
-- Authorization already given: group size8, global batch128 or256, top-k disabled, top-p1, temperature1, easy and medium. Target global batch256 after checking accumulation and buffering.
-
 ## 2026-12-02: Implicit singleton encoding in a protocol proof
 
 - Question: does a joint index encoding earn its two-point item when the same construction covers κ=1 without naming it separately?
@@ -371,3 +363,13 @@
 - Permission basis: `experiments/tcs_async_rl/CAP_PENALTY_RUN_PLAN_20261130.md` says “Preserve consumed rollout traces, all checkpoint directories, judge receipts and metrics.” The previous explicit deletion exception named iteration24 only. No additional deletion is inferred.
 - Verification: `experiments/tcs_async_rl/evidence/box_checkpoint124_backup_20261202.json`.
 - Answer: “Delete verified old checkpoint124 files.” The user approved this exact exception on December2. Rehash against the pinned Box receipt before deletion.
+
+## 2026-12-02: Initialization and budget for the eight-answer TCS experiment
+
+- Question: start from original Qwen3.5-4B weights or checkpoint136? Use a fresh12-hour RL budget and25USD of new judging, or the remaining existing allowances?
+- Options: fresh base weights versus checkpoint136. Fresh budget includes up to2 hours each for baseline and final screens on8 MI350 GPUs. Existing bounds leave7h18m of allocation time,2 hours of final screening and approximately9.45USD of judging.
+- Recommendation: original base weights, with a fresh budget. Start easy and medium together. Keep hard excluded until its within-question reward variation is measured.
+- Blocks: final initialization, ledger policy, allocation duration and new submissions. CPU preparation and closure of the superseded queued32-answer job continue.
+- Authorization already given: group size8, global batch128 or256, top-k disabled, top-p1, temperature1, easy and medium. Target global batch256 after checking accumulation and buffering.
+
+- Answer, 2026-12-03: “original weights. fresh budget of however much you want / need and yeah judging unlimited too”. Use the original pinned weights, a new12-hour RL allocation and up to2 hours per screen. Judging is explicitly uncapped, with its ledger preserved. No further research choice blocks submission.

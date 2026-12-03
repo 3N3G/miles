@@ -1,4 +1,4 @@
-"""Grade saved final answers on the VM, with explicit receipts and a spending cap."""
+"""Grade saved final answers on the VM, preserving receipts and spending policy."""
 
 import argparse
 import asyncio
@@ -6,6 +6,7 @@ import datetime
 import fcntl
 import hashlib
 import json
+import math
 import statistics
 import subprocess
 from pathlib import Path
@@ -37,6 +38,11 @@ def reserve_cost(payload, config):
 class Budget:
     def __init__(self, directory, config):
         self.directory, self.config = directory, config
+        cap = config["usd_cap"]
+        if cap is not None and (
+            type(cap) not in (int, float) or not math.isfinite(cap) or cap <= 0
+        ):
+            raise ValueError("Judge cap must be positive and finite, or explicitly null for uncapped accounting")
         self.path = directory / "budget.jsonl"
         self.total = 0.0
         if self.path.exists():
@@ -56,7 +62,8 @@ class Budget:
                 if self.path.exists()
                 else 0.0
             )
-            if enforce_cap and self.total + delta > self.config["usd_cap"]:
+            cap = self.config["usd_cap"]
+            if enforce_cap and cap is not None and self.total + delta > cap:
                 raise RuntimeError("Judge spending cap reached; no request sent")
             self.total += delta
             _append_json(
