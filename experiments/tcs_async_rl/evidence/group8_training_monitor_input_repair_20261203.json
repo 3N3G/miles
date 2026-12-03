@@ -1,0 +1,27 @@
+{
+  "at_utc": "2026-12-03T10:41:30.730787+00:00",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "job_id": "586789",
+  "failure": "supervise rejects manually frozen raw configuration because load_configs resolves the pinned container metadata",
+  "repair": "Preserve raw approval snapshot and use the existing load_configs resolved result, matching auto_rl preparation. No submitted GPU configuration or training value changes.",
+  "preserved_raw_sha256": "a53dc500ca232c0be64e56cc5e601a14c1016bfe45d9872ca97545922e035907",
+  "resolved_sha256": "d47faae194d7ea43266fc4142c8ffd2337293ee788bab3bef6c7305678f42a14",
+  "supervisor": {
+    "pid": 3344493,
+    "job_id": "586789",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "children": [
+      3344497,
+      3344734,
+      3344735
+    ]
+  },
+  "health": {
+    "ready": true,
+    "protocol_version": 4,
+    "question_key": "3c6a5a7320e4c68929c7fe4e17516305aadc7697a09a06ef7aaa1dab8607c9d4",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "high"
+  },
+  "verified_at_utc": "2026-12-03T10:41:59.229424+00:00"
+}

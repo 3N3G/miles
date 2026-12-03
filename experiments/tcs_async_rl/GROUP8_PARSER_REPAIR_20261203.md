@@ -36,4 +36,8 @@ The full native parser passed with batch256,32 draws,eight answers,p1/k−1/T1,t
 original load/ref-load,use_critic=False,failure saving enabled and10000 requested rollouts.
 No model, Ray cluster, solver generation, judge call or optimizer update occurred.
 See[evidence](evidence/group8_parser_validation_20261203.json). Batch256 training memory remains unverified.
-The unchanged v3 replacement is ready for submission.
+The unchanged v3 replacement was submitted as job586789 at10:37:25UTC.
+The first monitor start rejected a raw snapshot because its contract expects resolved container metadata.
+The raw snapshot is preserved. Existing `load_configs` now supplies the resolved snapshot, matching `auto_rl`.
+No submitted configuration changed. Managed monitoring and all three helpers are healthy while queued.
+See [monitor repair evidence](evidence/group8_training_monitor_input_repair_20261203.json).
