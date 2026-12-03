@@ -19,6 +19,28 @@ from miles.utils.async_utils import eager_create_task
 
 
 class RolloutFailureCheckpointTests(unittest.IsolatedAsyncioTestCase):
+    def test_failure_save_validates_a_fresh_parser_namespace(self):
+        tree = ast.parse(Path("miles/utils/arguments.py").read_text())
+        validator = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "miles_validate_args")
+        # Preserve the real validator's order. A fresh parser namespace has no
+        # derived use_critic field until its authoritative assignment executes.
+        statements = [n for n in validator.body if
+                      (isinstance(n, ast.Assign) and any(ast.unparse(t) == "args.use_critic" for t in n.targets))
+                      or (isinstance(n, ast.If) and ast.unparse(n.test) == "args.save_on_rollout_failure")]
+        self.assertEqual(len(statements), 2)
+        code = compile(ast.fix_missing_locations(ast.Module(body=statements, type_ignores=[])),
+                       "failure-save-parser-order", "exec")
+        for estimator in ("grpo", "ppo"):
+            args = SimpleNamespace(save_on_rollout_failure=True, save="/work/output", fully_async=True,
+                                   colocate=False, advantage_estimator=estimator)
+            self.assertFalse(hasattr(args, "use_critic"))
+            if estimator == "ppo":
+                with self.assertRaisesRegex(AssertionError, "actor-only"):
+                    exec(code, {"args": args})
+            else:
+                exec(code, {"args": args})
+                self.assertFalse(args.use_critic)
+
     def test_opt_in_flag_defaults_off_and_rejects_unsupported_launches(self):
         tree = ast.parse(Path("miles/utils/arguments.py").read_text())
         call = next(n for n in ast.walk(tree) if isinstance(n, ast.Call) and n.args

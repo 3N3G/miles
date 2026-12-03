@@ -1,0 +1,24 @@
+{
+  "status": "approved_diagnostic_repair_zero_optimizer_updates",
+  "mode": "training_arguments",
+  "job_name": "tcs-g8-parse-check",
+  "host_python": "/usr/bin/python3.12",
+  "training_config": "config.luna_high_20261124.json",
+  "container_config": "qualification.proposed.json",
+  "rl_config": "rl_group8_parser_check_v1.json",
+  "allocation": {
+    "partition": "devel",
+    "account": "aviralkumar",
+    "qos": "alloc_aviralkumar_09082026_09302027",
+    "nodes": 1,
+    "gpus": 0,
+    "cpus_per_task": 4,
+    "walltime": "00:10:00"
+  },
+  "scope": {
+    "private_dataset_reads": false,
+    "judge_calls": 0,
+    "optimizer_updates": 0,
+    "purpose": "Real native parser and existing native-config CPU checks inside the cached ROCm image. No model is loaded and no launcher is started."
+  }
+}

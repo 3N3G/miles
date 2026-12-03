@@ -3783,12 +3783,6 @@ def miles_validate_args(args):
     if args.stop_after_save_trigger:
         assert args.save_trigger_sentinel is not None, "--stop-after-save-trigger requires --save-trigger-sentinel."
 
-    if args.save_on_rollout_failure:
-        assert args.save is not None, "--save-on-rollout-failure requires --save."
-        assert args.fully_async and not args.colocate and not args.use_critic, (
-            "--save-on-rollout-failure requires fully-async actor-only training with separate rollout GPUs."
-        )
-
     if args.single_checkpoint:
         assert args.train_backend == "megatron", "Single-checkpoint mode currently supports Megatron only."
         assert args.save is not None, "'--save' is required for a single checkpoint."
@@ -3890,6 +3884,12 @@ def miles_validate_args(args):
         )
 
     args.use_critic = args.advantage_estimator == "ppo"
+    if args.save_on_rollout_failure:
+        assert args.save is not None, "--save-on-rollout-failure requires --save."
+        assert args.fully_async and not args.colocate and not args.use_critic, (
+            "--save-on-rollout-failure requires fully-async actor-only training with separate rollout GPUs."
+        )
+
     if args.use_critic:
         assert not args.indep_dp, (
             "Shared Actor/Critic PPO hands the critic outputs to a single trainer cell as external data; "
