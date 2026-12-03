@@ -1,0 +1,16 @@
+{
+  "packet_sha256": "6f8dd396a14720c1ff059adec1f7fd4949f7d1db4c2f450df49250fd1620ba15",
+  "cases": 40,
+  "difficulty_counts": {
+    "medium": 20,
+    "easy": 20
+  },
+  "questions": 12,
+  "source_answers_sha256": "cb3791f33b1c54acc6d628c5fc07b8b66ff41eaff17f4202bf4d40328e6a2fad",
+  "v6_prompt_sha256": "25c4b62682e0c30c1ee10efff9f1711e585790818c5963dabb86118bfaf51c28",
+  "score_based_selection": false,
+  "new_solver_generations": 0,
+  "new_judge_calls": 0,
+  "heldout_reads": 0,
+  "exclusions_sha256": "c3f43534bd86d64234075812fd7b90f5b3286216dc255380fb3743d25276b81c"
+}
