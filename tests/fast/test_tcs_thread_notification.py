@@ -68,3 +68,26 @@ def test_crash_after_intent_does_not_duplicate(directory):
     run = Mock()
     assert notify(directory, {"state": "RUNNING"}, invoke=run)["status"] == "delivery_uncertain"
     run.assert_not_called()
+
+
+def test_completion_wake_is_separate_from_start_and_fires_only_once(directory):
+    path = directory / "thread-notification-config.json"
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"completion_enabled": True}))
+    run = Mock(return_value=subprocess.CompletedProcess([], 0, f"Queued message event-4 for thread {THREAD}.\n", ""))
+    for state in ("PENDING", "RUNNING", "COMPLETING", "UNKNOWN"):
+        assert notify(directory, {"state": state}, invoke=run, event="completion") is None
+    run.assert_not_called()
+    notify(directory, {"state": "RUNNING"}, invoke=run)
+    result = notify(directory, {"state": "COMPLETED"}, invoke=run, event="completion")
+    assert result["status"] == "queued"
+    assert "matched comparison" in run.call_args.args[0][-2]
+    assert notify(directory, {"state": "COMPLETED"}, invoke=run, event="completion") == result
+    assert run.call_count == 2
+    assert (directory / "thread-notification-receipt.json").exists()
+    assert (directory / "thread-completion-notification-receipt.json").exists()
+
+
+def test_completion_delivery_requires_its_explicit_opt_in(directory):
+    run = Mock()
+    assert notify(directory, {"state": "COMPLETED"}, invoke=run, event="completion") is None
+    run.assert_not_called()

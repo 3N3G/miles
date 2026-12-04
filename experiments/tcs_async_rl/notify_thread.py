@@ -19,15 +19,20 @@ def _write(path, value):
     _atomic_bytes(path, (json.dumps(value, indent=2) + "\n").encode())
 
 
-def notify(directory, scheduler, *, invoke=subprocess.run):
+def notify(directory, scheduler, *, invoke=subprocess.run, event="allocation"):
+    if event not in ("allocation", "completion"):
+        raise ValueError("Unknown notification event")
     config_path = directory / "thread-notification-config.json"
     state = scheduler["state"]
     if not config_path.exists() or state == "UNKNOWN" or (state in ACTIVE and state != "RUNNING"):
         return None
-    with (directory / "thread-notification.lock").open("a") as lock:
+    if event == "completion" and state in ACTIVE:
+        return None
+    stem = "thread-notification" if event == "allocation" else "thread-completion-notification"
+    with (directory / f"{stem}.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        receipt_path = directory / "thread-notification-receipt.json"
-        intent_path = directory / "thread-notification-intent.json"
+        receipt_path = directory / f"{stem}-receipt.json"
+        intent_path = directory / f"{stem}-intent.json"
         if receipt_path.exists():
             return json.loads(receipt_path.read_text())
         if intent_path.exists():
@@ -35,6 +40,8 @@ def notify(directory, scheduler, *, invoke=subprocess.run):
             # its queue ID manually rather than submitting a duplicate.
             return {"status": "delivery_uncertain", "intent": str(intent_path)}
         config = json.loads(config_path.read_text())
+        if event == "completion" and not config.get("completion_enabled", False):
+            return None
         submission = json.loads((directory / "submission.json").read_text())
         if (config["job_id"] != submission["job_id"]
                 or config["thread_id"] != submission["session_uuid"]
@@ -52,6 +59,18 @@ def notify(directory, scheduler, *, invoke=subprocess.run):
             "diagnose and finish checkpoint, archive and W&B verification. "
             "The user authorized this wake-up hook and quiet waiting while queued."
         )
+        if event == "completion":
+            message = (
+                f"Automatic evaluation completion notification: AMD job {submission['job_id']} is {state}. "
+                f"Resume tcs-async-rl-recon from {directory}/submission.json and matched-review-handoff.json. "
+                "The user explicitly requested this completion wake-up. Do not submit a duplicate GPU job "
+                "or restart healthy services. The existing screen supervisor owns final synchronization and "
+                "archiving. Verify its actual zero optimizer updates, restored source weights, real grades "
+                "and immutable archive. If failed, diagnose under the approved repair scope. If successful, "
+                "finish the already approved matched comparison with the original pretrained baseline, "
+                "including the frozen paired-question bootstrap, raw proof checks and uncertainty, "
+                "then report the result to the user."
+            )
         intent = {"at_utc": datetime.datetime.now(datetime.UTC).isoformat(),
                   "job_id": submission["job_id"], "thread_id": config["thread_id"],
                   "scheduler": scheduler, "message": message}
