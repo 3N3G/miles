@@ -9415,15 +9415,22 @@
       "actor": "codex",
       "summary": "Queued matched checkpoint22 evaluation592549; original-weight baseline already complete",
       "revision": 1012
+    },
+    {
+      "id": "a34d7700-7ab4-494d-ae68-a5118a8e92c9",
+      "at": "2026-12-04T15:34:36.537489Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 592549 is PENDING",
+      "revision": 1013
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Queued matched checkpoint22 evaluation592549; original-weight baseline already complete",
-  "nextAction": "Quietly monitor592549 with its owning-thread start hook and compatible-capacity watcher. Preserve training586789 finalizer and verify its remaining archives/W&B closure. Compare384 matched after answers with original pretrained baseline586061.",
+  "summary": "Inference-only screen 592549 is PENDING",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 1012,
-  "updatedAt": "2026-12-04T15:34:18.037585Z"
+  "revision": 1013,
+  "updatedAt": "2026-12-04T15:34:36.537489Z"
 }
