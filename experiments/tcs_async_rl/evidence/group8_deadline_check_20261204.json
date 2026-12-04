@@ -1,0 +1,36 @@
+{
+  "checked_at_utc": "2026-12-04T14:02:00.595123+00:00",
+  "job_id": "586789",
+  "slurm_end_utc": "2026-12-04T15:49:07Z",
+  "save_request_due_utc": "2026-12-04T14:49:07Z",
+  "guard": {
+    "at_utc": "2026-12-04T14:01:55.742031+00:00",
+    "scheduler": {
+      "state": "RUNNING",
+      "exit_code": "0:0",
+      "elapsed": "10:12:48",
+      "start_cluster_time": "2026-12-03T21:49:07",
+      "end_cluster_time": "Unknown"
+    },
+    "job_id": "586789",
+    "observed": {
+      "elapsed_seconds": 36768,
+      "spent_reserved_usd": 12.4088327,
+      "free_bytes": 124433002496
+    },
+    "limits": {
+      "elapsed_seconds": 39600,
+      "spent_reserved_usd": null,
+      "free_bytes": 90696450048
+    },
+    "reason": null
+  },
+  "latest_published_updates": 20,
+  "new_checkpoint_not_yet_verified": true,
+  "partition_live_max_time": "4-00:00:00",
+  "qos_max_wall_unset": true,
+  "running_job_extension_policy": "Only a privileged user can increase a running or suspended job TimeLimit.",
+  "source": "https://slurm.schedmd.com/scontrol.html",
+  "scheduler_limits_or_experiment_budget_changed": false,
+  "assessment": "The existing11-hour graceful-stop request leaves one hour before Slurm kills the allocation. The longest observed full training phase is2141.87seconds. Actual checkpoint durability remains to verify after saving."
+}
