@@ -1,0 +1,31 @@
+{
+  "labeled_at_utc": "2026-12-04T15:11:48.483312+00:00",
+  "job_id": "586789",
+  "native_optimizer_id": 22,
+  "sample_index": 5754,
+  "question_key": "3bec378a831b0cc6791c8d7314b6af9392197346daaa1836f31eda0cf974b102",
+  "final_sha256": "bbfbda30de104bf7d4e4cc2a1ce1030b6446be6aae5c0a96f3d4aeb25ed6103c",
+  "selection": {
+    "seed": 2026120412,
+    "eligible": 216,
+    "rule": "Uniform among all medium answers consumed at native optimizer22, with no score, length or completion filtering."
+  },
+  "grade_hidden_at_label_time": true,
+  "rubric_items": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "weights": [
+    1,
+    2,
+    2,
+    1,
+    1
+  ],
+  "expected_score": 7,
+  "confidence": "high",
+  "reason": "The candidate directly controls the sample-dependent heavy mass by the aggregate collision statistic, requiring no coordinate independence or union bound. It states the exact aggregate Haar moment2/(d+1) and explains its transfer by exact unitary2-design matching for any fixed normalized input. The pointwise inequality M_C<=epsilon^{-1}*sum_x p_C(x)^2 and expectation give3/n^(3k). Markov at n^(-k) gives3/n^(2k), at mostn^(-k) for all sufficiently large n. The plan composes these exact estimates coherently. Its loose later wording about asymptotic convergence and sufficient n conditions does not erase the initial exact identity or final valid sufficiently-large-n calculation."
+}
