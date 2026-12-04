@@ -25,7 +25,11 @@ def setup_paragraphs(directory):
     if method not in presentations:
         raise ValueError("Unknown judge presentation method")
     thinking = args["apply_chat_template_kwargs"]["enable_thinking"]
+    setup = directory / "setup/training-hyperparameters.json"
+    model = ([f"The generator is {json.loads(setup.read_text())['model']['repo_id']}."]
+             if setup.exists() else [])
     return [
+        *model,
         f"The saved checkpoint identity and runtime settings are in [the resolved configuration](resolved-config.json). "
         f"Thinking is {'enabled' if thinking else 'disabled'}, with a {args['rollout_max_response_len']:,}-token output limit.",
         f"{args['policy_loss_type'].upper()} uses {group_size} answers per problem and "

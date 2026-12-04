@@ -4,6 +4,10 @@ from experiments.tcs_async_rl.analyze_rl import setup_paragraphs
 
 
 def write_setup(directory, *, answers, effort, method):
+    (directory / "setup").mkdir(exist_ok=True)
+    (directory / "setup/training-hyperparameters.json").write_text(
+        json.dumps({"model": {"repo_id": "example/frozen-model"}})
+    )
     (directory / "resolved-config.json").write_text(json.dumps({
         "args": {"n_samples_per_prompt": answers, "global_batch_size": 256,
                  "policy_loss_type": "cispo", "actor_num_nodes": 1,
@@ -18,6 +22,7 @@ def write_setup(directory, *, answers, effort, method):
 def test_current_report_uses_actual_eight_answer_high_effort_reference_judge(tmp_path):
     write_setup(tmp_path, answers=8, effort="high", method="reference_guided")
     text = "\n".join(setup_paragraphs(tmp_path))
+    assert "The generator is example/frozen-model" in text
     assert "8 answers per problem and 32 problem draws" in text
     assert "gpt-6-luna at high effort" in text
     assert "one labeled-reference presentation" in text
