@@ -9319,15 +9319,22 @@
       "actor": "codex",
       "summary": "RL job 586789 is RUNNING",
       "revision": 999
+    },
+    {
+      "id": "b7cb33ba-fafa-4139-8985-62b443820604",
+      "at": "2026-12-04T03:50:16.810365Z",
+      "actor": "codex",
+      "summary": "Group8 run586789 allocated eight MI350 GPUs; start hook resumed supervision",
+      "revision": 1000
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "RL job 586789 is RUNNING",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "Group8 run586789 allocated eight MI350 GPUs; start hook resumed supervision",
+  "nextAction": "Audit actual native arguments and original weights, first256-answer update, memory and grades. Continue through final checkpoint, W&B, immutable archives and matched screen.",
   "owner": "Codex",
-  "revision": 999,
-  "updatedAt": "2026-12-04T03:49:09.335802Z"
+  "revision": 1000,
+  "updatedAt": "2026-12-04T03:50:16.810365Z"
 }

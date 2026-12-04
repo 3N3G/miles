@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 586789 is RUNNING Jobs: hpcfund/586789 RUNNING; hpcfund/586768 COMPLETED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Group8 run586789 allocated eight MI350 GPUs; start hook resumed supervision Jobs: hpcfund/586789 RUNNING; hpcfund/586768 COMPLETED
+  Next: Audit actual native arguments and original weights, first256-answer update, memory and grades. Continue through final checkpoint, W&B, immutable archives and matched screen.
 
 ## Next / blocked
 
