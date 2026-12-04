@@ -9422,15 +9422,22 @@
       "actor": "codex",
       "summary": "Inference-only screen 592549 is PENDING",
       "revision": 1013
+    },
+    {
+      "id": "95c6c699-db75-4bfb-b1c8-29ed7e24d29a",
+      "at": "2026-12-04T15:36:02.925773Z",
+      "actor": "codex",
+      "summary": "Matched evaluation592549 queued with controls and start hook verified; terminal archive needs directory sharding",
+      "revision": 1014
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Inference-only screen 592549 is PENDING",
-  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
+  "summary": "Matched evaluation592549 queued with controls and start hook verified; terminal archive needs directory sharding",
+  "nextAction": "Wait quietly for592549 allocation hook. At the existing15:37UTC review repair the recorded10000-file Hub directory limit without losing original-path/hash provenance, finish training archives and23-point W&B closure. Complete384-answer checkpoint22 comparison with original baseline586061.",
   "owner": "Codex",
-  "revision": 1013,
-  "updatedAt": "2026-12-04T15:34:36.537489Z"
+  "revision": 1014,
+  "updatedAt": "2026-12-04T15:36:02.925773Z"
 }

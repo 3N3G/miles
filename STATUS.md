@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 592549 is PENDING Jobs: hpcfund/592549 PENDING; hpcfund/586789 COMPLETED
-  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Matched evaluation592549 queued with controls and start hook verified; terminal archive needs directory sharding Jobs: hpcfund/592549 PENDING; hpcfund/586789 COMPLETED
+  Next: Wait quietly for592549 allocation hook. At the existing15:37UTC review repair the recorded10000-file Hub directory limit without losing original-path/hash provenance, finish traini
 
 ## Next / blocked
 
