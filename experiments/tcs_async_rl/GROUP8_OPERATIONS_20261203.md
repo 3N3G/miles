@@ -160,3 +160,15 @@ Durable intent and receipt files prevent duplicate messages after interruption. 
 All22 notification/checkpoint checks pass, including quiet queued states, ownership, terminal-before-start and duplicate suppression.
 The GPU source and submitted training configuration stay unchanged. Restart only the owned VM supervisor while the job is still queued.
 After allocation, resume the approved detailed audit and finalization. The updated repository rule records this queued-phase exception.
+
+## Actual allocation and initial source verification
+
+Job586789 started at2026-12-04T03:49:07UTC,22:49 Eastern on December3, after17h11m42s queued.
+The allocation-start hook automatically resumed this same Codex thread within seconds. No foreground queued-agent polling was needed.
+Native argument validation passed. The actual original load/ref-load,8 answers,32 draws,batch256,T1/p1/k−1 and thinking flags match the approved configuration.
+The initial HF equality check passed for all3 engines and1416 tensor records per engine. GPU source remainsb1330f389.
+Actual engine memory fraction0.612 is the framework-adjusted value of the requested0.72; it matches all baseline engines.
+Both baseline and training report the same PyTorch sampler, Triton linear attention and disabled FP32 LM head.
+Batch256 backward memory, first real grades and first optimizer metrics remain pending.
+The [startup evidence](evidence/group8_training_startup_20261204.json) also records the caught optional TileLang metadata timeout and nonfatal Ray free-percentage warning.
+The owned Ray dashboard reports200GB object-store capacity and zero startup usage; scratch free space remains above the90.70GB checkpoint reserve.
