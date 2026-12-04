@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Original weights verified on3 engines; early easy/medium groups vary, first update pending Jobs: hpcfund/586789 RUNNING; hpcfund/586768 COMPLETED
-  Next: Audit the full32-by8 consumed batch, first backward memory, normalized advantages, entropy/KL, publication and W&B. Keep supervising through final save, archives and matched screen
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): First32-by8 batch verified:28 varied groups and256 real grades; first update running Jobs: hpcfund/586789 RUNNING; hpcfund/586768 COMPLETED
+  Next: Verify first optimizer loss, gradient, entropy/KL, dynamic accumulation, actual memory and three-engine publication. Then W&B, hourly audits, final checkpoint, archives and matched
 
 ## Next / blocked
 

@@ -9333,15 +9333,22 @@
       "actor": "codex",
       "summary": "Original weights verified on3 engines; early easy/medium groups vary, first update pending",
       "revision": 1001
+    },
+    {
+      "id": "df0d1df9-f140-48d2-9952-d8b0912681d8",
+      "at": "2026-12-04T04:31:04.617026Z",
+      "actor": "codex",
+      "summary": "First32-by8 batch verified:28 varied groups and256 real grades; first update running",
+      "revision": 1002
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Original weights verified on3 engines; early easy/medium groups vary, first update pending",
-  "nextAction": "Audit the full32-by8 consumed batch, first backward memory, normalized advantages, entropy/KL, publication and W&B. Keep supervising through final save, archives and matched screen.",
+  "summary": "First32-by8 batch verified:28 varied groups and256 real grades; first update running",
+  "nextAction": "Verify first optimizer loss, gradient, entropy/KL, dynamic accumulation, actual memory and three-engine publication. Then W&B, hourly audits, final checkpoint, archives and matched screen.",
   "owner": "Codex",
-  "revision": 1001,
-  "updatedAt": "2026-12-04T04:07:57.013835Z"
+  "revision": 1002,
+  "updatedAt": "2026-12-04T04:31:04.617026Z"
 }
