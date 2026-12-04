@@ -1,0 +1,92 @@
+{
+  "at_utc": "2026-12-04T03:54:05.452951+00:00",
+  "job_id": "586789",
+  "source_publication_check": {
+    "rollout_id": -1,
+    "source_kind": "pretrained_hf",
+    "engines": 3,
+    "matches_source": true,
+    "initial_hf_comparison_passed": true,
+    "checked_tensor_records_per_engine": 1416,
+    "new_publications_verified": 1
+  },
+  "native_arguments": {
+    "n_samples_per_prompt": 8,
+    "rollout_batch_size": 32,
+    "global_batch_size": 256,
+    "load": "/work1/aviralkumar/geney/tcs-async-rl/models/Qwen3.5-4B-851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a_mtp1_tp2_pp1_cp1_torch_dist",
+    "ref_load": "/work1/aviralkumar/geney/tcs-async-rl/models/Qwen3.5-4B-851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a_mtp1_tp2_pp1_cp1_torch_dist",
+    "apply_chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "rollout_temperature": 1.0,
+    "rollout_top_p": 1.0,
+    "rollout_top_k": -1,
+    "fully_async": true,
+    "use_critic": false,
+    "save_on_rollout_failure": true,
+    "use_sampling_support_replay": false,
+    "rollout_max_response_len": 90000,
+    "rollout_max_context_len": 98304,
+    "max_tokens_per_gpu": 98304,
+    "lr": 1e-06,
+    "lm_head_logits_dtype": "model",
+    "log_probs_backend": "torch",
+    "observe_training_entropy": true,
+    "use_kl_loss": true,
+    "kl_loss_coef": 0.0,
+    "num_rollout": 10000,
+    "normalize_advantages": false,
+    "grpo_std_normalization": true,
+    "actor_num_gpus_per_node": 2,
+    "rollout_num_gpus": 6,
+    "async_max_concurrent_samples": 96
+  },
+  "inference_engines": [
+    {
+      "model_path": "/work1/aviralkumar/geney/tcs-async-rl/models/Qwen3.5-4B-851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "dtype": "auto",
+      "context_length": 98304,
+      "tp_size": 2,
+      "mem_fraction_static": 0.612,
+      "enable_fp32_lm_head": false,
+      "sampling_backend": "pytorch",
+      "random_seed": 20261125,
+      "kv_cache_dtype": "auto",
+      "linear_attn_backend": "triton"
+    },
+    {
+      "model_path": "/work1/aviralkumar/geney/tcs-async-rl/models/Qwen3.5-4B-851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "dtype": "auto",
+      "context_length": 98304,
+      "tp_size": 2,
+      "mem_fraction_static": 0.612,
+      "enable_fp32_lm_head": false,
+      "sampling_backend": "pytorch",
+      "random_seed": 20261124,
+      "kv_cache_dtype": "auto",
+      "linear_attn_backend": "triton"
+    },
+    {
+      "model_path": "/work1/aviralkumar/geney/tcs-async-rl/models/Qwen3.5-4B-851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "dtype": "auto",
+      "context_length": 98304,
+      "tp_size": 2,
+      "mem_fraction_static": 0.612,
+      "enable_fp32_lm_head": false,
+      "sampling_backend": "pytorch",
+      "random_seed": 20261126,
+      "kv_cache_dtype": "auto",
+      "linear_attn_backend": "triton"
+    }
+  ],
+  "formatted_prompt_sha256": "000ae029866b36eb1095010234dc7b14abeb88a8bde1a0fcb893425386134767",
+  "dataset_sha256": "d4b0169b64874a4cfd2389fc57575fff9787ffe5d7f9d76ed03906dd75f23631",
+  "question_count": 236,
+  "judge_prompt_sha256": "8a3f737f10d43655d2cf6b64b7990d3841b75b0d5f8b6ad88971a3c351610926",
+  "stage": "Initial publication passed before any optimizer update. Batch256 backward memory remains untested.",
+  "nonfatal_startup_notes": [
+    "Optional TileLang git-state probe timed out after10s and was caught. Modules continue from the frozen checkout.",
+    "Ray filesystem monitor warns about the percentage used. The owned Ray dashboard reports200GB object-store capacity with zero reported usage at startup; no spill failure observed."
+  ]
+}
