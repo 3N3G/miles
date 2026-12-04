@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Training completed cleanly:23 updates,5888 verified grades and saved checkpoint22; archive and matched evaluation remain Jobs: hpcfund/586789 COMPLETED; hpcfund/586768 COMPLETED
-  Next: At the existing15:37UTC wake, inspect the unchanged finalizer and128MiB terminal prefetch helper. Verify all archives,23W&Bpoints and finished state, scorer closure and exact stabl
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Queued matched checkpoint22 evaluation592549; original-weight baseline already complete Jobs: hpcfund/592549 PENDING; hpcfund/586789 COMPLETED
+  Next: Quietly monitor592549 with its owning-thread start hook and compatible-capacity watcher. Preserve training586789 finalizer and verify its remaining archives/W&B closure. Compare384
 
 ## Next / blocked
 

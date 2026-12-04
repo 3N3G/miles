@@ -1203,6 +1203,11 @@
   ],
   "jobs": [
     {
+      "id": "592549",
+      "cluster": "hpcfund",
+      "status": "PENDING"
+    },
+    {
       "id": "586789",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -9403,15 +9408,22 @@
       "actor": "codex",
       "summary": "Training completed cleanly:23 updates,5888 verified grades and saved checkpoint22; archive and matched evaluation remain",
       "revision": 1011
+    },
+    {
+      "id": "864b8abb-c8cb-409a-a975-6f9dc186b64d",
+      "at": "2026-12-04T15:34:18.037585Z",
+      "actor": "codex",
+      "summary": "Queued matched checkpoint22 evaluation592549; original-weight baseline already complete",
+      "revision": 1012
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Training completed cleanly:23 updates,5888 verified grades and saved checkpoint22; archive and matched evaluation remain",
-  "nextAction": "At the existing15:37UTC wake, inspect the unchanged finalizer and128MiB terminal prefetch helper. Verify all archives,23W&Bpoints and finished state, scorer closure and exact stable ledger. Then submit the approved checkpoint_screen_group8_after_v1 zero-update384-answer screen after comparing eligible queues. Arm its start hook and quiet queue-capacity rechecks. Finish paired-question results and raw-example report.",
+  "summary": "Queued matched checkpoint22 evaluation592549; original-weight baseline already complete",
+  "nextAction": "Quietly monitor592549 with its owning-thread start hook and compatible-capacity watcher. Preserve training586789 finalizer and verify its remaining archives/W&B closure. Compare384 matched after answers with original pretrained baseline586061.",
   "owner": "Codex",
-  "revision": 1011,
-  "updatedAt": "2026-12-04T15:16:50.574990Z"
+  "revision": 1012,
+  "updatedAt": "2026-12-04T15:34:18.037585Z"
 }
