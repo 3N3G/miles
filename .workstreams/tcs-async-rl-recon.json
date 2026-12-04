@@ -9361,15 +9361,22 @@
       "actor": "codex",
       "summary": "Two-hour audit:5 published updates,1024 new real grades verified, no numerical failure; next wake04:19Eastern",
       "revision": 1005
+    },
+    {
+      "id": "3834b540-2434-4079-8f97-730db2cec704",
+      "at": "2026-12-04T09:25:20.341855Z",
+      "actor": "codex",
+      "summary": "Two-hour audit:10 published updates and full corpus coverage; small descriptive score change, stable metrics",
+      "revision": 1006
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Two-hour audit:5 published updates,1024 new real grades verified, no numerical failure; next wake04:19Eastern",
-  "nextAction": "At09:19UTC review native optimizer5 onward, including its pending probe/publication and W&B point, every metric, real proofs, staleness, memory, storage and archive health. No clear performance improvement yet. Keep settings and healthy services unchanged. Arm successor wake if active; verify checkpoint, archive, W&B and approved matched final screen at terminal state.",
+  "summary": "Two-hour audit:10 published updates and full corpus coverage; small descriptive score change, stable metrics",
+  "nextAction": "At11:24UTC review native optimizer10 onward and all metrics, real proofs, publications, W&B, storage and archives. One conditional-credit ambiguity is recorded in QUESTIONS without blocking the fixed-judge run. Keep approved settings unchanged; rearm two-hour wake, then finalize actual checkpoint and matched screen after terminal state.",
   "owner": "Codex",
-  "revision": 1005,
-  "updatedAt": "2026-12-04T07:19:49.780083Z"
+  "revision": 1006,
+  "updatedAt": "2026-12-04T09:25:20.341855Z"
 }

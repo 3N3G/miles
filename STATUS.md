@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Two-hour audit:5 published updates,1024 new real grades verified, no numerical failure; next wake04:19Eastern Jobs: hpcfund/586789 RUNNING; hpcfund/586768 COMPLETED
-  Next: At09:19UTC review native optimizer5 onward, including its pending probe/publication and W&B point, every metric, real proofs, staleness, memory, storage and archive health. No clea
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Two-hour audit:10 published updates and full corpus coverage; small descriptive score change, stable metrics Jobs: hpcfund/586789 RUNNING; hpcfund/586768 COMPLETED
+  Next: At11:24UTC review native optimizer10 onward and all metrics, real proofs, publications, W&B, storage and archives. One conditional-credit ambiguity is recorded in QUESTIONS without
 
 ## Next / blocked
 
