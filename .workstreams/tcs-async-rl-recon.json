@@ -1203,14 +1203,14 @@
   ],
   "jobs": [
     {
-      "id": "592549",
-      "cluster": "hpcfund",
-      "status": "PENDING"
-    },
-    {
       "id": "586789",
       "cluster": "hpcfund",
       "status": "COMPLETED"
+    },
+    {
+      "id": "592549",
+      "cluster": "hpcfund",
+      "status": "PENDING"
     },
     {
       "id": "586768",
@@ -9429,15 +9429,22 @@
       "actor": "codex",
       "summary": "Matched evaluation592549 queued with controls and start hook verified; terminal archive needs directory sharding",
       "revision": 1014
+    },
+    {
+      "id": "7c452bd4-57f9-4e58-a57d-48ea12ea503e",
+      "at": "2026-12-04T15:47:46.951276Z",
+      "actor": "codex",
+      "summary": "Final23 W&B optimizer points verified and finished; sharded immutable training archive progressing",
+      "revision": 1015
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Matched evaluation592549 queued with controls and start hook verified; terminal archive needs directory sharding",
-  "nextAction": "Wait quietly for592549 allocation hook. At the existing15:37UTC review repair the recorded10000-file Hub directory limit without losing original-path/hash provenance, finish training archives and23-point W&B closure. Complete384-answer checkpoint22 comparison with original baseline586061.",
+  "summary": "Final23 W&B optimizer points verified and finished; sharded immutable training archive progressing",
+  "nextAction": "Finish immutable terminal archive and verify every old/new path receipt. Keep592549 queued under its healthy screen supervisor and start hook. Complete the matched384-answer before/after evaluation when allocated.",
   "owner": "Codex",
-  "revision": 1014,
-  "updatedAt": "2026-12-04T15:36:02.925773Z"
+  "revision": 1015,
+  "updatedAt": "2026-12-04T15:47:46.951276Z"
 }

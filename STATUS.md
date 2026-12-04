@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Matched evaluation592549 queued with controls and start hook verified; terminal archive needs directory sharding Jobs: hpcfund/592549 PENDING; hpcfund/586789 COMPLETED
-  Next: Wait quietly for592549 allocation hook. At the existing15:37UTC review repair the recorded10000-file Hub directory limit without losing original-path/hash provenance, finish traini
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Final23 W&B optimizer points verified and finished; sharded immutable training archive progressing Jobs: hpcfund/586789 COMPLETED; hpcfund/592549 PENDING
+  Next: Finish immutable terminal archive and verify every old/new path receipt. Keep592549 queued under its healthy screen supervisor and start hook. Complete the matched384-answer before
 
 ## Next / blocked
 
