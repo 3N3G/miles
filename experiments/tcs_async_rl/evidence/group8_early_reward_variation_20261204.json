@@ -1,0 +1,87 @@
+{
+  "graded_answers": 72,
+  "complete_groups": [
+    {
+      "group_index": 2,
+      "question_key": "ca496fcd86d689885af6921d7abaa7d826402296309b5adfa814e297665a5bf4",
+      "scores": [
+        7.0,
+        7.0,
+        7.0,
+        1.0,
+        5.0,
+        7.0,
+        7.0,
+        7.0
+      ],
+      "normalized_population_variance": 0.08163265306122448,
+      "varied": true,
+      "caps": 0
+    },
+    {
+      "group_index": 4,
+      "question_key": "bbd7b1ad36862f92d9380f99e9e117602805d1a91236aa2794c1780945dd56f9",
+      "scores": [
+        0.0,
+        2.0,
+        3.0,
+        4.0,
+        2.0,
+        0.0,
+        4.0,
+        0.0
+      ],
+      "normalized_population_variance": 0.053252551020408156,
+      "varied": true,
+      "caps": 0
+    },
+    {
+      "group_index": 5,
+      "question_key": "d3fc4130e172aa7d2f1fa213efdf22b77045e1f1af886643e530d4469b84a055",
+      "scores": [
+        5.0,
+        5.0,
+        3.0,
+        3.0,
+        7.0,
+        5.0,
+        1.0,
+        6.0
+      ],
+      "normalized_population_variance": 0.0660076530612245,
+      "varied": true,
+      "caps": 0
+    },
+    {
+      "group_index": 6,
+      "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+      "scores": [
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        6.0,
+        7.0,
+        7.0,
+        7.0
+      ],
+      "normalized_population_variance": 0.0022321428571428588,
+      "varied": true,
+      "caps": 0
+    }
+  ],
+  "incomplete_groups": {
+    "3": 4,
+    "8": 7,
+    "14": 2,
+    "7": 6,
+    "9": 5,
+    "0": 4,
+    "10": 7,
+    "11": 4,
+    "1": 1
+  },
+  "outcome_errors": [],
+  "at_utc": "2026-12-04T04:01:14.706067+00:00",
+  "scope": "Early completed groups only, not a complete optimizer batch or evidence of learning."
+}

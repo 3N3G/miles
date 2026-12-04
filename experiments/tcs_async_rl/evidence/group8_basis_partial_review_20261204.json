@@ -1,0 +1,39 @@
+{
+  "at_utc": "2026-12-04T04:03:59.881297+00:00",
+  "job_id": "586789",
+  "index": 52,
+  "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+  "actual_score": 6,
+  "review": "Targeted, score-aware inspection. The centered regular simplex is a valid construction principle. Its stated zero-sum relation gives the correct norm for every deletion. The answer asserts Gram positive-definiteness without a certification, and its added explicit coordinates e_k-1 do not lie in the claimed zero-sum subspace. Withholding the one-point independence item is defensible. Strategy-level acceptance of implicit elementary geometry remains a one-point interpretation limit.",
+  "confidence": "medium",
+  "blinded_calibration_example": false,
+  "judge_items": {
+    "candidate": [
+      {
+        "item": 1,
+        "satisfied": true,
+        "reason": "The plan explicitly requires both invertibility and the exact norm for every size-\u0000d subset, rather than relying on a single selected basis."
+      },
+      {
+        "item": 2,
+        "satisfied": true,
+        "reason": "A centered regular simplex is a precise, realizable family in every dimension, with the stated zero-sum dependence. The later coordinate formula is incorrect, but the simplex proposal independently supplies a viable construction principle."
+      },
+      {
+        "item": 3,
+        "satisfied": false,
+        "reason": "The argument asserts that every d vertices are independent and labels their Gram matrices positive definite, but does not derive either fact or give another actionable certification. The proposed u_k=e_k-1 coordinates also do not have the claimed zero-sum property."
+      },
+      {
+        "item": 4,
+        "satisfied": true,
+        "reason": "The zero-sum relation gives v_i=-sum_{j in S}v_j for every omitted vertex, hence a representation with all d coefficients -1 and norm sqrt(d). Once the selected rows are known to be a basis, these are the unique coefficients."
+      },
+      {
+        "item": 5,
+        "satisfied": true,
+        "reason": "The global dependence organizes the deletion checks and coefficient calculation, and the conclusion explains that this same example rules out a guarantee strictly below sqrt(d). The independence-certification gap is assessed separately in item 3."
+      }
+    ]
+  }
+}
