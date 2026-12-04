@@ -1,0 +1,68 @@
+{
+  "new_answers_verified": 768,
+  "native_optimizer_ids": [
+    20,
+    21,
+    22
+  ],
+  "batches": [
+    {
+      "optimizer_step": 20,
+      "answers": 256,
+      "groups": 32,
+      "sha256": "a37175e0af442b56525f017d68de5ddef38c1351b2a007a63a0dda7e0c6fffc9",
+      "mean_raw_reward": 2.66796875
+    },
+    {
+      "optimizer_step": 21,
+      "answers": 256,
+      "groups": 32,
+      "sha256": "730d2739021a7e6ad76406cc3871f48b771ead80bfe2933f46473b29e5f6cce6",
+      "mean_raw_reward": 2.30078125
+    },
+    {
+      "optimizer_step": 22,
+      "answers": 256,
+      "groups": 32,
+      "sha256": "de8b5bcd873c9ec35e782ec4b315f8e10b9a428edc77f25c757f1f3974049ff9",
+      "mean_raw_reward": 3.625
+    }
+  ],
+  "new_real_receipts_verified": true,
+  "logprobs_masks_versions_full_support_verified": true,
+  "all_training_answers_verified_across_reviews": 5888,
+  "successful_optimizer_updates": 23,
+  "verified_at_utc": "2026-12-04T15:16:49.181266+00:00",
+  "job_id": "586789",
+  "checkpoint_iteration": 22,
+  "checkpoint_total_bytes": 60577362928,
+  "final_three_engine_publication_verified": true,
+  "blind_final_proof": {
+    "sample_index": 5754,
+    "question_key": "3bec378a831b0cc6791c8d7314b6af9392197346daaa1836f31eda0cf974b102",
+    "assistant_score": 7,
+    "judge_score": 7.0,
+    "item_agreement": [
+      5,
+      5
+    ],
+    "frozen_label_commit": "5e42162f6",
+    "final_sha256": "bbfbda30de104bf7d4e4cc2a1ce1030b6446be6aae5c0a96f3d4aeb25ed6103c"
+  },
+  "archive_finalization_pending": true,
+  "wandb_terminal_verification_pending": true,
+  "terminal_prefetch": {
+    "at_utc": "2026-12-04T15:15:12.002408+00:00",
+    "job_id": "586789",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "unit": "miles-group8-terminal-prefetch.service",
+    "pid": 3628174,
+    "transport_batch_bytes": 134217728,
+    "vm_free_floor_bytes": 5637144576,
+    "archive_writer_unchanged": true,
+    "research_settings_unchanged": true
+  },
+  "matched_after_config": "experiments/tcs_async_rl/checkpoint_screen_group8_after_v1.json",
+  "matched_after_submitted": false,
+  "remaining_steps": "Let the existing archive writer drain all raw traces. Verify runtime acceptance and23W&Bpoints with finished state, helper closure and stable ledger. Compare eligible queue capacity, submit the already approved384-answer screen from saved22, arm its start hook and a quiet capacity watcher. Preserve original baseline586061 and compare with the planned paired-question bootstrap."
+}
