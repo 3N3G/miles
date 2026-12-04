@@ -196,3 +196,21 @@ The reference and pre-update direction-check passes finished before actor_train 
 MTP head detachment is enabled in the actual native arguments. Its auxiliary loss is configured to train the MTP layers rather than the main policy heads.
 The opt-in start-notification hook now also applies to the future matched screen supervisor. All18 notification/screen checks and Ruff pass.
 No final-screen configuration or GPU job has been created before the actual source checkpoint exists.
+
+## First successful optimizer update and W&B
+
+Optimizer0 finished at04:50:23UTC. The post-update direction probe and three-engine publication completed by04:54:19UTC.
+The actual256-answer update accumulated135 dynamically packed microbatches. Both optimizer learning rates are1e-6.
+Policy loss−0.00558435, gradient norm0.07510494 and full-policy entropy0.5939633nats are finite.
+The initialization divergence is numerical zero. Trainer–rollout sampled divergence is0.00036182, ESS ratio0.999275 and clipping fraction0.
+On the same consumed batch, the clipped surrogate gains0.000109855. Positive-advantage mean log probability rises0.00007021; negative-advantage falls0.00016013.
+This is an execution-direction check, not evidence of better fresh answers.
+All3 rollout engines agree on1416 tensor records.470 main language-model records changed from original weights.
+One-minute samples reached187.39GiB on288GiB cards. This is a sampled lower bound, not an allocator-exact peak.
+Actor backward/optimizer time is1137.04s. The complete training wrapper, including reference and direction probes, takes1845.02s.
+First rollout generation takes1795.17s. The next batch was already prefetched under version0 and has staleness1.
+Its5.56s ready-buffer delivery is not model decoding throughput.
+W&B API readback confirms exactly1 optimizer point at native ID0, with values matching the native events.
+The [dedicated group-eight view](https://forge.coreweave.com/wandb/geney/tcs-async-rl?nw=yfq4sob61sw) separates return, policy health, generation and coverage.
+All16 plotted metrics have finite values on audit/optimizer_step. Both prior workspaces and existing history remain intact.
+See [first-update evidence](evidence/group8_first_optimizer_20261204.json). Continue through terminal state, actual checkpoint and matched final screen.
