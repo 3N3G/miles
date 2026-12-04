@@ -115,7 +115,7 @@ def analyze(directory):
             fig, ax = plt.subplots(figsize=(7, 4))
             ax.plot([i for i, _ in observed], [extract(g) for _, g in observed], marker="o", color="#0072B2")
             ax.set(
-                xlabel="Optimizer rollout ID", ylabel=label, title="Observed training groups; the question mix varies"
+                xlabel="Optimizer rollout ID", ylabel=label, title="Observed optimizer batches; the question mix varies"
             )
             ax.set_ylim(bottom=0)
             fig.tight_layout()
@@ -167,7 +167,7 @@ def analyze(directory):
             xlabel="Provisional rubric points (0–7)",
             ylabel="Responses",
             xlim=(-0.5, 7.5),
-            title=f"Consumed group {index}: observed reward distribution",
+            title=f"Optimizer batch {index}: observed reward distribution",
         )
         ax.set_ylim(bottom=0)
         fig.tight_layout()
@@ -177,7 +177,7 @@ def analyze(directory):
         ax.hist(group["response_lengths"], bins=8, color="#0072B2")
         if output_limit is not None:
             ax.axvline(output_limit, color="#D55E00", linestyle="--", label="Output limit")
-        ax.set(xlabel="Generated tokens", ylabel="Responses", title=f"Consumed group {index}: generation cost")
+        ax.set(xlabel="Generated tokens", ylabel="Responses", title=f"Optimizer batch {index}: generation cost")
         ax.set_ylim(bottom=0)
         ax.legend()
         fig.tight_layout()
@@ -186,7 +186,7 @@ def analyze(directory):
         if len(groups) <= 2 or index == 0:
             paragraphs.extend(
                 [
-                    f"Group {index} consumed {group['samples']} answers. Score counts were {dict(scores)}.",
+                    f"Optimizer batch {index} consumed {group['samples']} answers. Score counts were {dict(scores)}.",
                     f"[Reward plot](consumed-{index}-rewards.png), [token-count plot](consumed-{index}-lengths.png),",
                     f"and [seed-selected raw answer with its reward]({group['example_file']}).\n",
                 ]
