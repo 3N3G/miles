@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): First group-eight update verified: finite gradients, correct direction, changed weights and W&B point Jobs: hpcfund/586789 RUNNING; hpcfund/586768 COMPLETED
-  Next: Supervise subsequent updates and real grades through terminal checkpoint, immutable archive, W&B closure and matched final screen.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User requested two-hour deep reviews; owning-thread timer armed and deterministic supervisor stays active Jobs: hpcfund/586789 RUNNING; hpcfund/586768 COMPLETED
+  Next: At07:12UTC review every metric since native optimizer0, proof samples, memory, publications, service/storage/archive health and W&B. Arm the next two-hour wake before quiet waiting
 
 ## Next / blocked
 

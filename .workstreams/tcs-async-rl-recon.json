@@ -9347,15 +9347,22 @@
       "actor": "codex",
       "summary": "First group-eight update verified: finite gradients, correct direction, changed weights and W&B point",
       "revision": 1003
+    },
+    {
+      "id": "ce0a0485-52f4-4920-88aa-f10a4bf7364c",
+      "at": "2026-12-04T05:12:55.358510Z",
+      "actor": "codex",
+      "summary": "User requested two-hour deep reviews; owning-thread timer armed and deterministic supervisor stays active",
+      "revision": 1004
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "First group-eight update verified: finite gradients, correct direction, changed weights and W&B point",
-  "nextAction": "Supervise subsequent updates and real grades through terminal checkpoint, immutable archive, W&B closure and matched final screen.",
+  "summary": "User requested two-hour deep reviews; owning-thread timer armed and deterministic supervisor stays active",
+  "nextAction": "At07:12UTC review every metric since native optimizer0, proof samples, memory, publications, service/storage/archive health and W&B. Arm the next two-hour wake before quiet waiting. Finish actual checkpoint, archive and matched screen after terminal state.",
   "owner": "Codex",
-  "revision": 1003,
-  "updatedAt": "2026-12-04T04:58:30.604609Z"
+  "revision": 1004,
+  "updatedAt": "2026-12-04T05:12:55.358510Z"
 }
