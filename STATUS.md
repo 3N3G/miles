@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 586789 ended COMPLETED; acceptance True Jobs: hpcfund/586789 COMPLETED; hpcfund/592549 PENDING
-  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Training finished: 23 updates, checkpoint 22, verified archive and W&B; matched evaluation 592549 is queued Jobs: hpcfund/592549 PENDING; hpcfund/586789 COMPLETED
+  Next: Wait quietly for the existing 592549 allocation hook. On startup verify checkpoint 22 against its source publication and zero new optimizer updates. Arm a two-hour active review if
 
 ## Next / blocked
 
