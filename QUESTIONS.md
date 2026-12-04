@@ -1,5 +1,14 @@
 # Open questions
 
+## 2026-12-04: Implicit elementary steps versus explicit strategy requirements
+
+- Question: should the proof-strategy grader accept an elementary independent-representative argument left implicit when the rubric asks for that construction and its current-span justification?
+- Evidence: seeded optimizer20 example5224 receives7/7. It states that prescribed full-span factors admit an independent tuple, without giving successive choices. The judge supplies the outside-current-span argument. A strict rubric reading suggests4/7, but the frozen v5 prompt explicitly permits implicit elementary linear algebra. This is a scoring-policy boundary, not a confirmed false-positive judgment. The score was visible during this audit.
+- Options: retain the existing elementary-consequence allowance, or require candidate evidence for explicitly requested construction steps and consistently regrade both stored matched screens afterward.
+- Recommendation: preserve the current matched grader and both readings. Do not interpret a small score gain as proof improvement without checking the changed answers.
+- Blocks: only interpretation of this example and a future stricter-grader comparison. It does not block the queued approved evaluation.
+- Evidence: [candidate, original decisions and prompt recheck](experiments/tcs_async_rl/evidence/group8_terminal_judge_counterexample_20261204.json).
+
 ## 2026-12-04: Credit for a conditional learning consequence
 
 - Question: does the final learning-guarantee item earn credit when its deterministic reduction is correct but the preceding correlation inequality remains unproved?

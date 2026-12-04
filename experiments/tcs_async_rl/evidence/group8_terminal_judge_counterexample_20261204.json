@@ -1,0 +1,103 @@
+{
+  "at_utc": "2026-12-04T15:49:38.150473+00:00",
+  "selection": "Preexisting seeded raw example for optimizer20, index5224. Grade was visible before this audit. This is not a blinded accuracy estimate.",
+  "native_optimizer_id": 20,
+  "sample_index": 5224,
+  "question_key": "88e813aa943e124376c1094414dd3a47917401ebe3e5d861d450dddc35d250d2",
+  "paper_id": "Generalized_GM-MDS_Polynomial_Codes_are_Higher_Order_MDS",
+  "final_sha256": "7ee2cce14203ac54e9a2825ced472ce95e73bc33d51728a4515cbb6168c3f9ac",
+  "raw_example": "raw-example-rollout-20.jsonl.json",
+  "candidate_final_answer": "The proof strategy relies on reducing the geometric condition of \"Maximum Distance Separability\" to an algebraic condition on the polynomial determinant $D$, and then relating this to the geometry of irreducible components.\n\n### 1. Preliminaries and Definitions\n\nWe assume $k \\ge 1$ and let $\\mathbb{F}$ be an algebraically closed field. $X \\subseteq \\mathbb{F}^k$ is an affine algebraic set with irreducible components $X_1, \\dots, X_m$.\nThe determinant function is $D(p_1, \\dots, p_k) = \\det(p_1 \\mid \\cdots \\mid p_k)$.\n\n*   **Background on Zariski Topology:** An open subset of an affine algebraic set $Y$ is dense if and only if it contains a point that is not contained in any algebraic subset of lower dimension (specifically, a non-empty open set). Equivalently, for an algebraic function $f$ on $Y$, the set $\\{y \\in Y \\mid f(y) \\ne 0\\}$ is dense in $Y$ if and only if $f$ is not identically zero on every irreducible component of $Y$.\n*   **Coordinate Rings:** The coordinate ring of the Cartesian product $X^k$ is associated with the tensor product of the coordinate rings of the components $k[X^k] \\cong k[X_1] \\otimes \\dots \\otimes k[X_k]$.\n\n### 2. Reducing MDS to Determinant Condition\n\nThe set of $k$-tuples with non-zero determinant is $S_D = \\{(p_1, \\dots, p_k) \\in X^k \\mid D(p_1, \\dots, p_k) \\neq 0\\}$.\nBy the property of Zariski density in the coordinate ring:\n$$S_D \\text{ is dense in } X^k \\quad \\Longleftrightarrow \\quad D \\text{ is not identically zero on any irreducible component of } X^k.$$\nSince $X = \\bigcup_{i=1}^m X_i$, the irreducible components of $X^k$ are precisely the products $\\prod_{r=1}^k X_{j_r}$ for tuples $j_1, \\dots, j_k \\in \\{1, \\dots, m\\}$.\nThus, $X$ is MDS if and only if for all $j_1, \\dots, j_k$, the polynomial $D$ does not vanish identically on $X_{j_1} \\times \\dots \\times X_{j_k}$.\n\n### 3. The \"If\" Direction: No Hyperplane Containment $\\implies$ MDS\n\nWe need to show that if no $X_i$ is contained in a hyperplane through the origin, then $D$ is not identically zero on any component $X_{j_1} \\times \\dots \\times X_{j_k}$.\n\n**Strategy:**\nWe invoke the equivalence between the geometric containment and linear algebra properties:\n*   **Claim:** An irreducible affine algebraic set $Y \\subseteq \\mathbb{F}^k$ is contained in a hyperplane through the origin (i.e., in some subspace of codimension 1) if and only if the linear span of $Y$, denoted $\\text{span}(Y)$, has dimension strictly less than $k$.\n\nIf no $X_i$ is contained in any hyperplane, then $\\text{span}(X_i) = \\mathbb{F}^k$. This means $X_i$ contains points that are not all contained in any $k-1$ dimensional subspace.\nWhen constructing a product $X_{j_1} \\times \\dots \\times X_{j_k}$, the polynomial $D(p_1, \\dots, p_k)$ measures the linear independence of a tuple.\nIf $\\text{span}(X_{j_r}) = \\mathbb{F}^k$ for all $r$, then $X_{j_r}$ contains $k$ linearly independent points (a stronger property than just spanning, derived from irreducibility and the non-containment in hyperplanes).\nSpecifically, the \"decisive\" step is a standard result from the theory of varieties: if variables $x \\in X_{j_1}, \\dots, x \\in X_{j_k}$ are required to be linearly dependent in all choices, and the spans of $X_{j_r}$ are full, this leads to a contradiction unless a specific algebraic constraint (like $\\det=0$) holds identically. However, with $\\text{span}(X_{j_r}) = \\mathbb{F}^k$, there exists at least one $k$-tuple independent point, so $D \\not\\equiv 0$.\n\n### 4. The \"Only If\" Direction: MDS $\\implies$ No Hyperplane Containment\n\nThis direction is more direct.\nSuppose $X$ is MDS. Then $S_D$ is dense in $X^k$.\nThis implies $D$ must not vanish identically on any irreducible component $C$ of $X^k$.\nIf there exists some $X_i$ contained in a hyperplane $H$ through the origin, then for any tuple $(p_1, \\dots, p_k)$ where $p_j \\in X_i$ for all $j$, we have $p_j \\in H$.\nSince $H$ is a subspace of codimension 1, any set of $k$ points in $H$ is linearly dependent (at least in terms of rank).\nThus $D(p_1, \\dots, p_k) = 0$ for all such tuples.\nThis implies $D$ vanishes identically on the irreducible component $X_i \\times \\dots \\times X_i$ of $X^k$ (where all components are $X_i$).\nSince $X_i \\times \\dots \\times X_i$ is a proper irreducible component of $X^k$, if $X$ is MDS, $D$ must not vanish identically on this component.\nContradiction. Therefore, no $X_i$ can be contained in a hyperplane through the origin.\n\n### 5. Summary of the Proof Strategy\n\n1.  **Decomposition:** Decompose $X$ into irreducible components $X_1, \\dots, X_m$. Decompose $X^k$ into products $X_{j_1} \\times \\dots \\times X_{j_k}$.\n2.  **Polynomial Condition:** The condition \"$X$ is MDS\" is equivalent to the polynomial $D$ being non-zero on the Zariski open set of independent tuples. Due to the algebraic topology of $\\mathbb{F}$, this is equivalent to $D$ not being the zero polynomial on any component $X_{j_1} \\times \\dots \\times X_{j_k}$.\n3.  **Vanishing Lemma:** Prove that $D \\equiv 0$ on $X_{j_1} \\times \\dots \\times X_{j_k}$ implies that there exists at least one factor $X_{j_r}$ which is contained in a hyperplane passing through the origin. (Conversely, if $X_{j_r}$ is contained in a hyperplane, $D \\equiv 0$).\n    *   *Justification:* If $X_{j_r} \\not\\subseteq H$, then $\\text{span}(X_{j_r}) = \\mathbb{F}^k$. If all $X_{j_r}$ satisfy this, then the variety product contains points capable of forming a basis for $\\mathbb{F}^k$, forcing $D \\neq 0$.\n4.  **Equivalence:**\n    *   If some $X_i \\subseteq H$, $D \\equiv 0$ on $X_i^k$, so $X$ is not MDS.\n    *   If no $X_i \\subseteq H$, then $D \\neq 0$ on all components, so $X$ is MDS.\n\nThis strategy covers both reducible $X$ and irregularities through the language of irreducible components and polynomial vanishing.\n\n### 6. Standard Results Cited\n\n*   **Affine Algebraic Sets:** $X^k$ has irreducible components $\\prod X_{j_i}$ and their closures.\n*   **Zariski Density:** A constructible set (where $D \\neq 0$) is dense iff it meets every dense open set generated by the components.\n*   **Linear Algebra on Varieties:** A variance $V$ lies in a hyperplane iff $\\text{dim}(\\text{span}(V)) < k$. (Used to link geometric containment to dimension).",
+  "rubric": "Total: 7 points\n\n1. [1 pt] Identify the conceptual bottleneck\n   Recognizes the need to control mixed products and distinguishes tuple-dependent linear dependence from a component-wide obstruction, or explains the equivalent challenge of selecting independent representatives from prescribed factors.\n2. [1 pt] Reduce genericity correctly\n   Connects density of the determinant nonvanishing locus with nonidentical vanishing on every irreducible component of $X^k$, rather than merely finding one independent tuple somewhere in $X^k$.\n3. [2 pt] Provide an actionable linear-algebra mechanism\n   Proposes a sound, sufficiently specific construction: for example, maximal nonvanishing minors followed by specialization and determinant expansion, or successive independent choices from prescribed spanning factors. Explains why the construction can actually be carried out without assuming the target.\n4. [1 pt] Justify uniformity and nondegeneracy\n   For an obstruction-based plan, explains why the extracted functional is fixed, nonzero, and vanishes on an entire factor. For a constructive plan, explains why every next factor contains a point outside the current proper span, including for mixed products.\n5. [1 pt] Establish both implications\n   Explains why a component contained in a hyperplane makes its repeated-component product singular, and how the proposed converse establishes the full characterization and the irreducible case.\n6. [1 pt] Order and compose the subgoals\n   Provides a coherent dependency order and explains how the algebraic and linear-algebraic ingredients combine. Handles or explicitly accounts for boundary cases relevant to the chosen construction.\n\nZero-credit items (common mistakes):\n  1. Show that $X$ spans $\\mathbb{F}^k$, choose one independent tuple from $X$, and conclude that $X$ is MDS.\n     Why wrong: For reducible $X$, this only witnesses nonvanishing on some product components. The union of the two coordinate axes in $\\mathbb{F}^2$ spans the ambient space, but the determinant vanishes identically on the product of either axis with itself.\n  2. For each singular tuple, choose an annihilating functional and conclude that one such functional annihilates an entire irreducible component.\n     Why wrong: The functional may vary with the tuple. Without a justified uniformization or specialization mechanism, pointwise dependence does not produce a fixed hyperplane obstruction.\n  3. Because each component spans the ambient space, every tuple selected from the components has independent columns.\n     Why wrong: Spanning permits suitable independent choices, not arbitrary ones. Repeated columns already contradict this claim when $k\\ge 2$, and the argument confuses generic independence with universal independence.",
+  "provider_grade": {
+    "order_scores": [
+      7.0
+    ],
+    "reference_scores": [],
+    "candidate_decisions": [
+      [
+        {
+          "item": 1,
+          "satisfied": true,
+          "reason": "It explicitly reduces the converse to controlling every mixed product of irreducible components and seeks an independent tuple from each prescribed product."
+        },
+        {
+          "item": 2,
+          "satisfied": true,
+          "reason": "It correctly states that the nonvanishing locus is dense exactly when the determinant is not identically zero on any irreducible component of the product, and identifies those product components."
+        },
+        {
+          "item": 3,
+          "satisfied": true,
+          "reason": "It uses the constructive linear-algebra fact that if each prescribed factor spans the ambient space, one can select one vector from each to form a basis; this is an elementary successive-choice argument."
+        },
+        {
+          "item": 4,
+          "satisfied": true,
+          "reason": "Each factor has full span, so it cannot lie in the current proper span; thus a point outside that span is available at every step, including for mixed products."
+        },
+        {
+          "item": 5,
+          "satisfied": true,
+          "reason": "It proves that a hyperplane-contained component makes its repeated product singular, and the full-span construction gives a nonzero determinant on every product component. The argument also applies when there is just one irreducible component."
+        },
+        {
+          "item": 6,
+          "satisfied": true,
+          "reason": "The proof order coherently reduces density to product components, handles the obstruction, and establishes the converse by independent choices. The argument includes k=1 through the same full-span reasoning."
+        }
+      ]
+    ]
+  },
+  "assistant_draft_items": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    true
+  ],
+  "weights": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+  ],
+  "assistant_draft_score": 4,
+  "confidence": "High that the candidate omits the explicit successive-choice step. Its scoring consequence is ambiguous under the frozen elementary-linear-algebra permission.",
+  "evidence": {
+    "missing_mechanism": "The candidate states that full-span prescribed factors yield an independent tuple but supplies neither successive choices nor another actionable mechanism.",
+    "judge_addition": "Judge item4 explicitly reasons that each factor has a point outside the current proper span. The candidate never states this step.",
+    "extra_false_claim": "The candidate also says that one factor contained in a hyperplane makes its mixed product singular. This is false: in dimension2 take that factor as the x-axis and the other as the full plane. Repeated-factor singularity, which the candidate also states, is the correct necessary-direction argument.",
+    "correct_parts": "The component-product density reduction and repeated-factor obstruction are correct. The valid full-span implication is elementary, but the rubric explicitly requires an actionable construction and explanation."
+  },
+  "current_run_action": "Preserve this counterexample. Do not alter the frozen v5 prompt or rubric while final screen592549 is queued. Treat the matched score difference as this judge-defined metric, with residual judge uncertainty.",
+  "future_options": [
+    "Tighten the no-repair rule and require candidate evidence spans for decisive rubric items, then regrade both fixed stored screens with the same candidate prompt.",
+    "Add independent blinded human labels to estimate this error rate before interpreting small score gains."
+  ],
+  "new_api_calls": 0,
+  "initial_assessment_preserved": {
+    "assistant_draft_items": [
+      true,
+      true,
+      false,
+      false,
+      true,
+      true
+    ],
+    "assistant_draft_score": 4,
+    "confidence": "High that item4 lacks the required explanation. Moderate on the exact4/7 total because this is a proof-strategy rubric."
+  },
+  "status": "Rubric/prompt boundary, not a confirmed judge failure",
+  "prompt_recheck": {
+    "at_utc": "2026-12-04T15:50:15.386216+00:00",
+    "frozen_prompt": "rubric_judge_reference_v5.txt",
+    "explicit_permission": "A concrete proof strategy may leave routine algebra or elementary linear algebra implicit. Accept a direct elementary consequence of stated assumptions and displayed steps.",
+    "tension": "The rubric explicitly asks for an actionable independent-representative construction and the outside-current-span explanation. The prompt allows elementary linear algebra to remain implicit. The judge supplies that simple successive-choice justification.",
+    "assessment": "The strict rubric reading suggests4/7; the frozen prompt permission can support7/7. Do not count this example as a confirmed false-positive grade or an agreement-rate failure. The candidate also states an unused false mixed-product converse, which its correct repeated-component direction does not use.",
+    "current_action": "Preserve both readings and the original grade. Keep the current matched grader fixed. A future stricter explicitness policy requires regrading both stored screens consistently."
+  }
+}
