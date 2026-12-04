@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Group8 run586789 allocated eight MI350 GPUs; start hook resumed supervision Jobs: hpcfund/586789 RUNNING; hpcfund/586768 COMPLETED
-  Next: Audit actual native arguments and original weights, first256-answer update, memory and grades. Continue through final checkpoint, W&B, immutable archives and matched screen.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Original weights verified on3 engines; early easy/medium groups vary, first update pending Jobs: hpcfund/586789 RUNNING; hpcfund/586768 COMPLETED
+  Next: Audit the full32-by8 consumed batch, first backward memory, normalized advantages, entropy/KL, publication and W&B. Keep supervising through final save, archives and matched screen
 
 ## Next / blocked
 

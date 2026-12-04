@@ -9326,15 +9326,22 @@
       "actor": "codex",
       "summary": "Group8 run586789 allocated eight MI350 GPUs; start hook resumed supervision",
       "revision": 1000
+    },
+    {
+      "id": "345a0efb-0729-495c-bb92-98e6f7aed8de",
+      "at": "2026-12-04T04:07:57.013835Z",
+      "actor": "codex",
+      "summary": "Original weights verified on3 engines; early easy/medium groups vary, first update pending",
+      "revision": 1001
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Group8 run586789 allocated eight MI350 GPUs; start hook resumed supervision",
-  "nextAction": "Audit actual native arguments and original weights, first256-answer update, memory and grades. Continue through final checkpoint, W&B, immutable archives and matched screen.",
+  "summary": "Original weights verified on3 engines; early easy/medium groups vary, first update pending",
+  "nextAction": "Audit the full32-by8 consumed batch, first backward memory, normalized advantages, entropy/KL, publication and W&B. Keep supervising through final save, archives and matched screen.",
   "owner": "Codex",
-  "revision": 1000,
-  "updatedAt": "2026-12-04T03:50:16.810365Z"
+  "revision": 1001,
+  "updatedAt": "2026-12-04T04:07:57.013835Z"
 }
