@@ -1,0 +1,36 @@
+{
+  "at_utc": "2026-12-04T15:33:43.208236+00:00",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "baseline_job_id": "586061",
+  "training_job_id": "586789",
+  "actual_checkpoint_iteration": 22,
+  "successful_optimizer_updates": 23,
+  "after_config": "checkpoint_screen_group8_after_v1.json",
+  "budget_transfer": {
+    "at_utc": "2026-12-04T15:29:25.943854+00:00",
+    "source_job_id": "586789",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "source_scorer_pid": 3432559,
+    "source_scorer_closed": true,
+    "source_archive_owner_unchanged": true,
+    "reason": "Training is terminal and every provider attempt has drained. Archive completion does not mutate the ledger. Close only the completed scorer to allow the approved screen to queue while archival continues.",
+    "ledger_sha256": "51f58092cdf2c784165ddb599ad998f994b0899b9dfd8b1fdb2814be2b816259",
+    "ledger_bytes": 2484632,
+    "target": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/easy-medium-group8-after-v1",
+    "source": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/easy-medium-group8-v3",
+    "research_settings_unchanged": true
+  },
+  "judge_controls": {
+    "checks": 48,
+    "failures": 0
+  },
+  "eligible_queue_comparison": {
+    "partition": "mi3508x",
+    "all_four_nodes_allocated": true,
+    "alternative_eligible_queues": [],
+    "reason": "The approved plan requires one node with eight qualified MI350 GPUs. mi3501x changes topology. Other architectures/images are unqualified for this screen."
+  },
+  "archive_concurrency": "The original sole training archive writer remains alive. The closed training scorer has no unsettled provider attempts. The new screen has its own run and archive paths.",
+  "monitoring_change": "The screen supervisor records eligible-node capacity every ten minutes while PENDING. It submits, cancels and modifies no jobs. Existing owning-thread allocation notifications remain active.",
+  "protocol_changed": false
+}

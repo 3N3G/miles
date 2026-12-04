@@ -13,6 +13,7 @@ from pathlib import Path
 from experiments.tcs_async_rl.amd_preflight import load_configs
 from experiments.tcs_async_rl.auto_rl import remote, save
 from experiments.tcs_async_rl.notify_thread import notify
+from experiments.tcs_async_rl.pending_capacity import review_pending_capacity
 from experiments.tcs_async_rl.rl_archive import archive_snapshot
 from experiments.tcs_async_rl.rl_job_state import record
 from experiments.tcs_async_rl.screen_results import summarize
@@ -76,6 +77,8 @@ def monitor(cli):
                 notify(cli.directory, scheduler)
             except (OSError, ValueError, KeyError) as error:
                 save(cli.directory / "thread-notification-error.json", {"error_type": type(error).__name__})
+            if scheduler["state"] == "PENDING" and config["allocation"]["partition"] == "mi3508x":
+                review_pending_capacity(cli.directory, config, receipt["job_id"])
             if scheduler["state"] != previous:
                 record(cli.state_repo, {**status, "phase": "screen_monitoring", "status": scheduler["state"]},
                        summary=f"Inference-only screen {receipt['job_id']} is {scheduler['state']}",
@@ -98,7 +101,9 @@ def monitor(cli):
                 save(cli.directory / "screen-monitor-complete.json", complete)
                 record(cli.state_repo, complete,
                        summary=f"Screen {receipt['job_id']} ended {scheduler['state']}; acceptance {result['runtime_acceptance_passed']}",
-                       next_action="Review seeded raw proofs and per-question scores before the approved training phase.")
+                       next_action=("Compare the matched before/after scores, review raw proofs and report uncertainty."
+                                    if config.get("resume") else
+                                    "Review seeded raw proofs and per-question scores before the approved training phase."))
                 return
         except (OSError, subprocess.SubprocessError, ValueError, RuntimeError, KeyError) as error:
             save(cli.directory / "screen-monitor-error.json", {
