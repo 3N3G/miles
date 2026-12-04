@@ -1,0 +1,12 @@
+{
+  "at_utc": "2026-12-04T03:58:20.434147+00:00",
+  "job_id": "586789",
+  "index": 55,
+  "selected_question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+  "wrong_lookup_question_key": "b50f9aeefaa6bd7017afd864e9037a76a50e81b4ceaa1290bdbff07644b4fdf2",
+  "preserved_wrong_packet_sha256": "9cf57a3836084e75e8965af50be57f7f8252f4b7815058e063d222ff378aa177",
+  "failure": "Paper/node lookup selected another variant. Identity assertion stopped label creation, but the following tool command revealed the score despite the failed freeze.",
+  "actual_revealed_score": 7,
+  "scientific_handling": "Preserve the failed packet and exclude this answer from blinded-agreement counts. Match future audit questions only with reward_hook.question_key and stop dependent commands on failure.",
+  "training_hook": "Already uses the exact full question hash; no runtime or reward change."
+}
