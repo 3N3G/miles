@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Final23 W&B optimizer points verified and finished; sharded immutable training archive progressing Jobs: hpcfund/586789 COMPLETED; hpcfund/592549 PENDING
-  Next: Finish immutable terminal archive and verify every old/new path receipt. Keep592549 queued under its healthy screen supervisor and start hook. Complete the matched384-answer before
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 586789 ended COMPLETED; acceptance True Jobs: hpcfund/586789 COMPLETED; hpcfund/592549 PENDING
+  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
 
 ## Next / blocked
 
