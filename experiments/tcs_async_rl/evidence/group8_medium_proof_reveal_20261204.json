@@ -1,0 +1,27 @@
+{
+  "revealed_at_utc": "2026-12-04T03:59:47.156474+00:00",
+  "job_id": "586789",
+  "index": 57,
+  "question_key": "da8e91fd2c64e201f022730935d283f77b6698f8e1c1101401e2363ce2af34c3",
+  "frozen_label_commit": "b14ef1550",
+  "expected_score": 1,
+  "actual_scores": [
+    1.0
+  ],
+  "receipts": [
+    {
+      "file": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-medium-group8-v3/rollout_data/completed_samples/f3a0b841b64f86a8024095680b78839d8b3dc1d629d63e3a89d91d1a46ab84fe.generated.json.judge-1796356738170256507.json",
+      "receipt": {
+        "generated_sample": "f3a0b841b64f86a8024095680b78839d8b3dc1d629d63e3a89d91d1a46ab84fe.generated.json.gz",
+        "result": {
+          "reward": 1.0,
+          "judge_presentations": 1.0,
+          "generator_truncated": 0.0,
+          "generator_completed": 1.0
+        },
+        "error_type": null
+      }
+    }
+  ],
+  "exact_score_agreement": true
+}
