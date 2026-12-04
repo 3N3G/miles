@@ -1,0 +1,365 @@
+{
+  "verified_at_utc": "2026-12-04T16:06:59.235539+00:00",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "training_job_id": "586789",
+  "training_status": "COMPLETED",
+  "exit_code": "0:0",
+  "successful_updates": 23,
+  "consumed_answers": 5888,
+  "checkpoint": {
+    "tracker": "22",
+    "iterations": [
+      {
+        "name": "iter_0000022",
+        "files": 4,
+        "bytes": 60577362928
+      }
+    ]
+  },
+  "checkpoint_total_bytes": 60577362928,
+  "runtime_acceptance_passed": true,
+  "runtime_acceptance_checks": {
+    "scheduler_completed": true,
+    "launcher_completed": true,
+    "optimizer_updates_recorded": true,
+    "no_skipped_updates": true,
+    "finite_step_metrics": true,
+    "consumed_groups_exported": true,
+    "real_reward_variation_in_consumed_groups": true,
+    "retained_checkpoints_exist": true,
+    "final_checkpoint_tracker": true,
+    "resource_stop_updates_contiguous": true
+  },
+  "approved_stop_reason": "walltime_save_margin",
+  "archive": {
+    "at_utc": "2026-12-04T16:04:55.268110+00:00",
+    "job_id": "586789",
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/86fd4a4333b7177f3f81a000af39adbd84102867",
+    "verified": true,
+    "local_snapshot_files": 27235,
+    "evicted_trace_files_verified_at_final_revision": 6228,
+    "all_original_paths": 33463,
+    "all_original_bytes": 8272254379,
+    "sharded_trace_files": 2565,
+    "git_blob_receipts": 0,
+    "verification": "Immutable LFS SHA256 or unchanged Git blob against its prior pre-eviction receipt. No full-byte re-download claim.",
+    "new_provider_calls": 0,
+    "new_gpu_submissions": 0,
+    "remote_deletions": 0
+  },
+  "wandb": {
+    "at_utc": "2026-12-04T15:46:25.880486+00:00",
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261204-035009-331-native",
+    "state": "finished",
+    "unique_optimizer_points": 23,
+    "rows_per_coordinate": {
+      "0": 2,
+      "1": 2,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 2,
+      "7": 2,
+      "8": 2,
+      "9": 2,
+      "10": 2,
+      "11": 2,
+      "12": 2,
+      "13": 2,
+      "14": 2,
+      "15": 2,
+      "16": 2,
+      "17": 2,
+      "18": 2,
+      "19": 2,
+      "20": 2,
+      "21": 2,
+      "22": 1
+    },
+    "native_scalar_values_verified": 4858,
+    "missing_values": [],
+    "conflicts": [],
+    "axis": "audit/optimizer_step",
+    "explanation": "The scan_history API returned identical duplicate coordinates for0\u201321 after resume. These are returned rows, not additional optimizer updates. This does not identify whether duplication occurs in storage or its read path.",
+    "returned_history_rows": 45,
+    "first_last_returned_coordinates": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        17,
+        17
+      ],
+      [
+        17,
+        17
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        19,
+        19
+      ],
+      [
+        19,
+        19
+      ],
+      [
+        20,
+        20
+      ],
+      [
+        20,
+        20
+      ],
+      [
+        21,
+        21
+      ],
+      [
+        21,
+        21
+      ],
+      [
+        22,
+        22
+      ]
+    ]
+  },
+  "wandb_history_crosscheck": {
+    "method": "run.history(samples=1000,pandas=False)",
+    "returned_rows": 23,
+    "unique_step": 23,
+    "coordinates": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "10": 1,
+      "11": 1,
+      "12": 1,
+      "13": 1,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "17": 1,
+      "18": 1,
+      "19": 1,
+      "20": 1,
+      "21": 1,
+      "22": 1
+    },
+    "state": "finished"
+  },
+  "archive_repair_process_closed": true,
+  "archive_repair_tests": "44 distinct targeted tests passed:34 existing transport/judge/supervisor tests,7 archive/publication tests and3 report setup tests. Ruff passed.",
+  "matched_after_screen": {
+    "submission": {
+      "job_id": "592549",
+      "submitted_at_utc": "2026-12-04T15:34:03.706829+00:00",
+      "source_commit": "fc54bfba65cf75d7d32bd92e9d4df116f30cd55e",
+      "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+      "remote_run_dir": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-medium-group8-after-v1",
+      "checkout": "/work1/aviralkumar/geney/tcs-async-rl/checkouts/easy-medium-group8-after-v1",
+      "config": "experiments/tcs_async_rl/checkpoint_screen_group8_after_v1.json"
+    },
+    "heartbeat": {
+      "observed_at_utc": "2026-12-04T16:06:31.115082+00:00",
+      "job_id": "592549",
+      "scheduler": {
+        "state": "PENDING",
+        "exit_code": "0:0",
+        "elapsed": "00:00:00",
+        "start_cluster_time": "Unknown",
+        "end_cluster_time": "Unknown"
+      },
+      "monitor_pid": 3632893,
+      "vm_free_bytes": 5975105536
+    },
+    "notification_configuration_verified": true,
+    "pending_capacity": {
+      "observed_at_utc": "2026-12-04T15:54:49.236741+00:00",
+      "job_id": "592549",
+      "eligible_partition": "mi3508x",
+      "compatible_alternative_queues": [],
+      "reason": "All qualified single-node eight-MI350 GPUs are in mi3508x. No compatible alternate queue is known.",
+      "scheduler_output": "             JOBID        STATE           START_TIME       NODELIST(REASON)\n            592549      PENDING  2026-12-04T21:01:06             (Priority)\nNODELIST STATE GRES\nk007-001 allocated (null)\nk007-002 allocated (null)\nk007-003 allocated (null)\nk007-004 allocated (null)\n             JOBID       TIME TIME_LIMIT               NODELIST\n            592552       5:36      30:00               k007-004\n            590109      24:29    3:00:00               k007-001\n            577268      23:44   11:30:00               k007-003\n            590311      23:58   12:00:00               k007-002\n",
+      "scheduler_stderr": "",
+      "job_mutations": 0
+    },
+    "optimizer_updates": 0,
+    "expected_answers": 384,
+    "baseline_run": "easy-medium-group8-before-v2",
+    "baseline_job_id": "586061"
+  },
+  "heldout_evaluation": "No FOCS/STOC2026 question was read. The12 screened development questions are training-eligible.",
+  "new_gpu_jobs_submitted_during_this_review": 0,
+  "remaining": "Wait quietly for592549 start notification. Audit restored checkpoint22 against its three-engine source publication and zero optimizer updates. At screen completion verify384 real grades, archive, compare paired question means with10000 bootstrap draws seed20261130, review raw examples and report uncertainty. Arm the next deep review two hours after active-screen startup if it is still running.",
+  "previous_archive_preserved": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/f29c23973cb2787a01d522feef3c65c5a8851728",
+    "verified_files": 27227,
+    "verified_bytes": 524534120,
+    "verified": true
+  },
+  "report_description_repair": {
+    "at_utc": "2026-12-04T16:03:12.042759+00:00",
+    "reason": "The old report generator hardcoded historical group32/easy-only/Luna-medium/anonymous-pair descriptions. Read actual saved setup instead.",
+    "previous_verified_archive": {
+      "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/f29c23973cb2787a01d522feef3c65c5a8851728",
+      "verified_files": 27227,
+      "verified_bytes": 524534120,
+      "verified": true
+    },
+    "previous_report_sha256": "8c7f091519ae026f5a53ae8a4abf7cbee5663698f040951948a79db233ac9381",
+    "corrected_report_sha256": "29e738c1b3228f52c0e4ce211d437241d30aa658549d8fa1e342428eb77c56bc",
+    "new_gpu_submissions": 0,
+    "new_inference_or_judge_calls": 0,
+    "validation": "Three focused report tests and Ruff pass; the actual regenerated text is asserted against the frozen runtime setup."
+  }
+}

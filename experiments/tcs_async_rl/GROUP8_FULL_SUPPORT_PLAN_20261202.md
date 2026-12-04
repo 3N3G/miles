@@ -64,6 +64,8 @@ The [parser repair](GROUP8_PARSER_REPAIR_20261203.md) passes42 focused tests and
 Use[rl_easy_medium_group8_v3.json](rl_easy_medium_group8_v3.json), preserving original weights and12 hours on8 MI350 GPUs.
 Batch256 training memory remains a first-update runtime check. The failed used configuration stays preserved.
 
+Training completed23 successful updates and5888 consumed answers. Actual checkpoint22 passed runtime acceptance under the approved walltime-save guard. The [terminal verification](evidence/group8_training_terminal_verification_20261204.json) records the complete immutable archive and finished23-point W&B history. Matched final evaluation592549 is queued. No fixed-policy improvement result is available yet.
+
 ### Planned plots
 
 - Before/after mean rubric score by difficulty, with paired-question95% intervals and one raw example per aggregate.

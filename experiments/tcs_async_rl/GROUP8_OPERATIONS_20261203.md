@@ -226,3 +226,14 @@ service and storage health, archive receipts, and W&B coordinates. The first rev
 The run-local scheduled-review.json owns the next timer, previous review cutoff, job/thread identity and full review message.
 The [cadence receipt](evidence/group8_review_cadence_20261204.json) preserves the initial timer's active state and next firing time.
 Terminal review still requires actual checkpoint verification, immutable archives, W&B closure and the approved matched final screen.
+
+
+## Terminal closure, December4 at16:05UTC
+
+Training586789 completed23 native updates, saved actual checkpoint22 and passed every runtime-acceptance check. The approved walltime-save guard stopped it after11:08:27. All5888 consumed grades were verified. W&B is finished with23 distinct optimizer coordinates and native scalar equality.
+
+The [final terminal verification](evidence/group8_training_terminal_verification_20261204.json) verifies33463 original artifact paths and8272254379 bytes at the [corrected immutable snapshot](https://huggingface.co/datasets/3N3G/internalization-runs/tree/86fd4a4333b7177f3f81a000af39adbd84102867/miles/easy-medium-group8-v3). This includes all6228 previously evicted traces at that same final revision. Existing remote objects, AMD originals and checkpoint22 remain. The initial f29c23973cb2787a01d522feef3c65c5a8851728 snapshot and the old report are preserved. The [archive repair](GROUP8_ARCHIVE_REPAIR_20261204.md) also records directory-limit and rate-limit handling. The report generator now derives group size, batching, model and judge settings from saved metadata. It previously printed historical defaults.
+
+Matched final evaluation592549 is PENDING from frozen sourcefc54bfba6, using[checkpoint22 screen configuration](checkpoint_screen_group8_after_v1.json). Its48 actual judge controls pass. Unitsmiles-group8-after-v1-scorer/tunnel/supervisor remain healthy. The supervisor refreshes eligible capacity every10 minutes and owns the verified allocation/terminal-before-start hook to this existing thread. No duplicate job was submitted.
+
+Training review timers have ended. Wait quietly for that screen hook. On allocation, verify the restored22 publication and zero new optimizer updates, inspect actual generation/grades and arm a two-hour deep review if still active. At termination, finish384 sampled answers and immutable receipts, then compare against original-weight baseline586061 using the planned paired-question bootstrap. Keep the frozen v5 judge despite the recorded[explicitness boundary](../../QUESTIONS.md). No held-out or multi-seed gain is claimed.
