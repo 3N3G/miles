@@ -9443,6 +9443,13 @@
       "actor": "codex",
       "summary": "RL job 586789 ended COMPLETED; acceptance True",
       "revision": 1016
+    },
+    {
+      "id": "cf82931c-778d-4460-a4e8-6850b0369e16",
+      "at": "2026-12-04T15:54:58.182067Z",
+      "actor": "codex",
+      "summary": "RL job 586789 ended COMPLETED; acceptance True",
+      "revision": 1017
     }
   ],
   "projectId": "understanding",
@@ -9452,6 +9459,6 @@
   "summary": "RL job 586789 ended COMPLETED; acceptance True",
   "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
   "owner": "Codex",
-  "revision": 1016,
-  "updatedAt": "2026-12-04T15:52:38.220769Z"
+  "revision": 1017,
+  "updatedAt": "2026-12-04T15:54:58.182067Z"
 }
