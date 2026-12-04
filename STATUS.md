@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Verified start-notification delivery wakes this same idle Codex task Jobs: hpcfund/586789 PENDING; hpcfund/586768 COMPLETED
-  Next: Wait quietly for the real allocation notification. On wake, inspect actual run state and resume approved detailed supervision. No foreground queue polling.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 586789 is RUNNING Jobs: hpcfund/586789 RUNNING; hpcfund/586768 COMPLETED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 

@@ -1205,7 +1205,7 @@
     {
       "id": "586789",
       "cluster": "hpcfund",
-      "status": "PENDING"
+      "status": "RUNNING"
     },
     {
       "id": "586768",
@@ -9312,15 +9312,22 @@
       "actor": "codex",
       "summary": "Verified start-notification delivery wakes this same idle Codex task",
       "revision": 998
+    },
+    {
+      "id": "117ff5c5-bdb0-41ed-b993-3eb3f9021898",
+      "at": "2026-12-04T03:49:09.335802Z",
+      "actor": "codex",
+      "summary": "RL job 586789 is RUNNING",
+      "revision": 999
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Verified start-notification delivery wakes this same idle Codex task",
-  "nextAction": "Wait quietly for the real allocation notification. On wake, inspect actual run state and resume approved detailed supervision. No foreground queue polling.",
+  "summary": "RL job 586789 is RUNNING",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 998,
-  "updatedAt": "2026-12-03T20:46:24.791480Z"
+  "revision": 999,
+  "updatedAt": "2026-12-04T03:49:09.335802Z"
 }
