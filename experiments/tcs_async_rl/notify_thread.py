@@ -45,8 +45,10 @@ def notify(directory, scheduler, *, invoke=subprocess.run):
             f"Resume the approved experiment from {directory}/submission.json and "
             "the tcs-async-rl-recon workstream. "
             "The deterministic supervisor remains responsible for monitoring and saving. "
-            "Do not submit a duplicate job. If running, audit startup, first optimizer "
-            "update, real grades, memory, weight publication and W&B. If terminal, "
+            "Do not submit a duplicate job. Follow the frozen run configuration. "
+            "For running training, audit startup, first optimizer update, real grades, "
+            "memory, weight publication and W&B. For a zero-update screen, verify "
+            "the pinned answers, source weights and zero optimizer updates. If terminal, "
             "diagnose and finish checkpoint, archive and W&B verification. "
             "The user authorized this wake-up hook and quiet waiting while queued."
         )

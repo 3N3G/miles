@@ -12,6 +12,7 @@ from pathlib import Path
 
 from experiments.tcs_async_rl.amd_preflight import load_configs
 from experiments.tcs_async_rl.auto_rl import remote, save
+from experiments.tcs_async_rl.notify_thread import notify
 from experiments.tcs_async_rl.rl_archive import archive_snapshot
 from experiments.tcs_async_rl.rl_job_state import record
 from experiments.tcs_async_rl.screen_results import summarize
@@ -71,6 +72,10 @@ def monitor(cli):
                       "job_id": receipt["job_id"], "scheduler": scheduler, "monitor_pid": os.getpid(),
                       "vm_free_bytes": shutil.disk_usage(cli.directory).free}
             save(cli.directory / "screen-monitor-heartbeat.json", status)
+            try:
+                notify(cli.directory, scheduler)
+            except (OSError, ValueError, KeyError) as error:
+                save(cli.directory / "thread-notification-error.json", {"error_type": type(error).__name__})
             if scheduler["state"] != previous:
                 record(cli.state_repo, {**status, "phase": "screen_monitoring", "status": scheduler["state"]},
                        summary=f"Inference-only screen {receipt['job_id']} is {scheduler['state']}",
