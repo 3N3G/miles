@@ -1,0 +1,25 @@
+{
+  "observer": {
+    "at_utc": "2026-12-04T16:11:55.063260+00:00",
+    "job_id": "592549",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "unit": "miles-group8-after-v1-completion-wake.service",
+    "pid": 3643772,
+    "authorization": "User explicitly requested: cool wakeup when that finishes. Only this task and evaluation592549.",
+    "source_commit": "a949e22434547a4d1869bc7a3966193ab48cde74",
+    "new_gpu_jobs": 0,
+    "healthy_services_restarted": 0,
+    "extra_scheduler_polling": false
+  },
+  "heartbeat": {
+    "observed_at_utc": "2026-12-04T16:11:55.162028+00:00",
+    "job_id": "592549",
+    "screen_monitor_observed_at_utc": "2026-12-04T16:11:49.461812+00:00",
+    "screen_scheduler_state": "PENDING",
+    "notification_status": "waiting",
+    "extra_scheduler_queries": 0
+  },
+  "systemd_active_state": "active",
+  "tests": "All9 notification tests and Ruff pass. Completion is silent during PENDING/RUNNING, separate from the allocation event, explicitly opted in, and exactly once after a recorded receipt.",
+  "delivery": "Same codex queue --thread UUID --message TEXT --resume route previously verified in this task. No test notification was sent to the user."
+}
