@@ -9476,15 +9476,22 @@
       "actor": "codex",
       "summary": "Link verified terminal results and preserve quiet matched-screen supervision",
       "revision": 1019
+    },
+    {
+      "id": "fd9cae1c-3fb5-444f-a80f-fb5457fb78e2",
+      "at": "2026-12-04T16:12:13.967291Z",
+      "actor": "codex",
+      "summary": "Evaluation 592549 remains queued; its one-shot completion wake is armed and verified",
+      "revision": 1020
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Training finished: 23 updates, checkpoint 22, verified archive and W&B; matched evaluation 592549 is queued",
-  "nextAction": "Wait quietly for the existing 592549 allocation hook. On startup verify checkpoint 22 against its source publication and zero new optimizer updates. Arm a two-hour active review if needed. Finish 384 grades, immutable screening archives and the paired comparison with original-weight baseline 586061.",
+  "summary": "Evaluation 592549 remains queued; its one-shot completion wake is armed and verified",
+  "nextAction": "Wait quietly. The allocation hook handles startup checks, and the new terminal hook wakes this existing task at completion or failure. Verify screen finalization and finish the approved matched before/after comparison before reporting results.",
   "owner": "Codex",
-  "revision": 1019,
-  "updatedAt": "2026-12-04T16:07:43.387069Z"
+  "revision": 1020,
+  "updatedAt": "2026-12-04T16:12:13.967291Z"
 }

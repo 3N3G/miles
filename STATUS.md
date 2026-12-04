@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Training finished: 23 updates, checkpoint 22, verified archive and W&B; matched evaluation 592549 is queued Jobs: hpcfund/592549 PENDING; hpcfund/586789 COMPLETED
-  Next: Wait quietly for the existing 592549 allocation hook. On startup verify checkpoint 22 against its source publication and zero new optimizer updates. Arm a two-hour active review if
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Evaluation 592549 remains queued; its one-shot completion wake is armed and verified Jobs: hpcfund/592549 PENDING; hpcfund/586789 COMPLETED
+  Next: Wait quietly. The allocation hook handles startup checks, and the new terminal hook wakes this existing task at completion or failure. Verify screen finalization and finish the app
 
 ## Next / blocked
 
