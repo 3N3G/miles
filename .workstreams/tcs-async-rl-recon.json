@@ -1205,7 +1205,7 @@
     {
       "id": "586789",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     },
     {
       "id": "586768",
@@ -9389,15 +9389,22 @@
       "actor": "codex",
       "summary": "Deadline check:9:49Eastern graceful-save request,10:49hard cutoff; no running-job extension permissions",
       "revision": 1009
+    },
+    {
+      "id": "8c4d1a38-de17-4c38-83fe-3513e87f7017",
+      "at": "2026-12-04T14:57:58.200273Z",
+      "actor": "codex",
+      "summary": "RL job 586789 is COMPLETED",
+      "revision": 1010
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Deadline check:9:49Eastern graceful-save request,10:49hard cutoff; no running-job extension permissions",
-  "nextAction": "Keep the already verified save guard and10:37Eastern owning-thread review. Verify the actual final checkpoint files, immutable archives and W&B closure, then run the approved matched final screen. No scheduler limit or experiment budget was changed; normal user cannot extend a running Slurm job.",
+  "summary": "RL job 586789 is COMPLETED",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 1009,
-  "updatedAt": "2026-12-04T14:02:18.033614Z"
+  "revision": 1010,
+  "updatedAt": "2026-12-04T14:57:58.200273Z"
 }

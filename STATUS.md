@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Deadline check:9:49Eastern graceful-save request,10:49hard cutoff; no running-job extension permissions Jobs: hpcfund/586789 RUNNING; hpcfund/586768 COMPLETED
-  Next: Keep the already verified save guard and10:37Eastern owning-thread review. Verify the actual final checkpoint files, immutable archives and W&B closure, then run the approved match
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 586789 is COMPLETED Jobs: hpcfund/586789 COMPLETED; hpcfund/586768 COMPLETED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 
