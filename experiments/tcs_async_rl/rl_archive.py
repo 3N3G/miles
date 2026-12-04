@@ -117,7 +117,9 @@ def verify_uploaded(directory, receipt, entries):
         ],
         capture_output=True,
         text=True,
-        timeout=180,
+        # Complete-run metadata can require a rate-limit reset before immutable
+        # verification. The reader honors bounded Retry-After delays.
+        timeout=600,
     )
     (directory / VERIFICATION_LOG).write_text(result.stdout + result.stderr)
     result.check_returncode()

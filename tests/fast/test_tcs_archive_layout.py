@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from experiments.tcs_async_rl.archive_layout import archive_paths, upload_view
-from experiments.tcs_async_rl.hf_artifacts import verify_files
+from experiments.tcs_async_rl.hf_artifacts import fetch_remote_files, verify_files
 from experiments.tcs_async_rl.rl_archive import artifact_entries, upload_run
 from experiments.tcs_async_rl.watch_rl import finish
 
@@ -110,3 +110,22 @@ def test_archive_failure_does_not_delay_terminal_metric_closure(tmp_path, monkey
                remote_directory=Path("/remote"), checkout=Path("/checkout"),
                scheduler={"state": "COMPLETED"}, state_repo=tmp_path)
     assert order == ["metrics", "archive"]
+
+
+def test_large_immutable_metadata_uses_one_tree_listing_and_honors_rate_limit():
+    calls, delays = [], []
+
+    class RateLimit(Exception):
+        response = SimpleNamespace(status_code=429, headers={"Retry-After": "28"})
+
+    def listing(repo, **kwargs):
+        calls.append((repo, kwargs))
+        if len(calls) == 1:
+            raise RateLimit()
+        return [SimpleNamespace(path=f"miles/run/{i}") for i in range(600)]
+
+    api = SimpleNamespace(list_repo_tree=listing)
+    paths = [f"miles/run/{i}" for i in range(513)]
+    items = fetch_remote_files(api, "owner/repo", "a" * 40, paths, prefix="miles/run", sleep=delays.append)
+    assert len(items) == 513 and delays == [28]
+    assert all(call[1]["revision"] == "a" * 40 and call[1]["recursive"] for call in calls)

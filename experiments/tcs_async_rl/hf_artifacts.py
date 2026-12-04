@@ -4,9 +4,34 @@ import argparse
 import hashlib
 import json
 import re
+import time
 from pathlib import Path
 
 from experiments.tcs_async_rl.archive_layout import stored_path
+
+
+def fetch_remote_files(api, repo, revision, paths, *, prefix, sleep=time.sleep):
+    """Avoid hundreds of small metadata calls for a complete frozen run."""
+    wanted = set(paths)
+    for attempt in range(7):
+        try:
+            if len(paths) > 512:
+                return [item for item in api.list_repo_tree(
+                    repo, path_in_repo=prefix, recursive=True, repo_type="dataset", revision=revision,
+                ) if item.path in wanted]
+            result = []
+            for start in range(0, len(paths), 128):
+                result.extend(api.get_paths_info(repo, paths[start:start + 128],
+                                                 repo_type="dataset", revision=revision))
+            return result
+        except Exception as error:
+            response = getattr(error, "response", None)
+            if response is None or response.status_code != 429 or attempt == 6:
+                raise
+            retry = response.headers.get("Retry-After", "10")
+            delay = float(retry) if retry.replace(".", "", 1).isdigit() else 10
+            sleep(min(60, max(1, delay)))
+    raise RuntimeError("Unreachable metadata retry state")
 
 
 def verify_files(directory, entries, remote_files, *, prefix=None):
@@ -54,9 +79,7 @@ def main():
     entries = json.loads(args.manifest.read_text())
     paths = [f"miles/{args.directory.name}/{stored_path(name, entry)}" for name, entry in entries.items()]
     api = HfApi()
-    remote = []
-    for start in range(0, len(paths), 128):
-        remote.extend(api.get_paths_info(repo, paths[start : start + 128], repo_type="dataset", revision=revision))
+    remote = fetch_remote_files(api, repo, revision, paths, prefix=f"miles/{args.directory.name}")
     checked = verify_files(args.directory, entries, remote)
     output = args.directory / "archive-readbacks" / f"{revision}.json"
     output.parent.mkdir(exist_ok=True)
