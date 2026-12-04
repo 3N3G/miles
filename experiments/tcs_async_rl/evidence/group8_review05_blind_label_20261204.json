@@ -1,0 +1,31 @@
+{
+  "labeled_at_utc": "2026-12-04T13:32:41.404467+00:00",
+  "job_id": "586789",
+  "native_optimizer_id": 18,
+  "sample_index": 4752,
+  "question_key": "2fda1c4a2a19962fbd12fe92cf530f735d9cfb40294e3239ec8720175935e4e4",
+  "final_sha256": "42492ef1183aca3108a901bf2d1998dcfcde1d305bf95a54a5df97cb4badb31c",
+  "selection": {
+    "seed": 2026120408,
+    "eligible": 216,
+    "rule": "Uniform among all medium answers consumed at native optimizer18; no score, length or completion filtering."
+  },
+  "grade_hidden_at_label_time": true,
+  "rubric_items": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "weights": [
+    1,
+    2,
+    1,
+    2,
+    1
+  ],
+  "expected_score": 0,
+  "confidence": "high",
+  "reason": "The candidate gestures at charging E[D] against the relaxation but treats A as an unsupported estimator and uses E[(L-A)^2]<=E[A^2] without justification. It then replaces a residual lower-bound term by an upper bound, deriving the invalid inequality2*LB>=Q*(1+c5)+(beta+gamma)*E[D]. There is no valid positive-part residual lower bound, common-scale combination or concrete falsifiable uniform certificate. Its global step assumes F>=sum_i LB_i without the required nonnegative prefix coefficients and does not derive integrality gap through existence of an integral outcome. None of the five complete rubric requirements is established."
+}
