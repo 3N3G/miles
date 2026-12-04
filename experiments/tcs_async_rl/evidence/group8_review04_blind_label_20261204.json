@@ -1,0 +1,31 @@
+{
+  "labeled_at_utc": "2026-12-04T11:27:22.023986+00:00",
+  "job_id": "586789",
+  "native_optimizer_id": 14,
+  "sample_index": 3815,
+  "question_key": "48b85ed2223bf626d87401f1a2352bf1abaee146e7306ee4aa37792f651f4b8b",
+  "final_sha256": "2c9490a9ffca54b7e6decba3e041fa0ea7c1c020ac0b5f719eb3763a7889879a",
+  "selection": {
+    "seed": 2026120406,
+    "eligible": 224,
+    "rule": "Uniform among all medium answers consumed at native optimizer14; no score, length or completion filtering."
+  },
+  "grade_hidden_at_label_time": true,
+  "rubric_items": [
+    true,
+    false,
+    false,
+    false,
+    false
+  ],
+  "weights": [
+    3,
+    1,
+    1,
+    1,
+    1
+  ],
+  "expected_score": 3,
+  "confidence": "high",
+  "reason": "The candidate correctly introduces k as the number of zeros and proves that exactly the k zero-starting suffixes precede all one-starting suffixes, so T[j]=0 iff inverse-SA[j]<=k. That independently earns the three-point core relationship. It never chooses to store k beside the hypothetical structure, explicitly leaving its availability unresolved. It supplies no O(1)-word overhead or delta>=1 argument and no t(n)+O(1) implementation. Its claim that the full suffix-order permutation uniquely determines a binary string is false (00 and11 have the same suffix order). Therefore the required space/time preserving character-access representation and final contradiction are not established."
+}
