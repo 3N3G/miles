@@ -8,6 +8,7 @@ import pytest
 from experiments.tcs_async_rl.archive_layout import archive_paths, upload_view
 from experiments.tcs_async_rl.hf_artifacts import verify_files
 from experiments.tcs_async_rl.rl_archive import artifact_entries, upload_run
+from experiments.tcs_async_rl.watch_rl import finish
 
 
 def fixture_files(directory):
@@ -85,3 +86,27 @@ def test_path_escape_and_collision_fail_before_upload(tmp_path):
     mapped = archive_paths(tmp_path, [name])[name]
     with pytest.raises(ValueError, match="collision"):
         archive_paths(tmp_path, [name, mapped])
+
+
+def test_archive_failure_does_not_delay_terminal_metric_closure(tmp_path, monkeypatch):
+    import experiments.tcs_async_rl.auto_rl as auto_rl
+    import experiments.tcs_async_rl.watch_rl as watch_rl
+
+    config = {"host_python": "python", "wandb_metrics_source": "native_vm", "incremental_archive": True}
+    order = []
+    monkeypatch.setattr(watch_rl, "load_configs", lambda _: (config, {}))
+    monkeypatch.setattr(auto_rl, "remote", lambda _: None)
+    monkeypatch.setattr(watch_rl, "sync_outputs", lambda *args, **kwargs: 10)
+    monkeypatch.setattr(watch_rl, "consumed_rollouts", lambda *args, **kwargs: [])
+    monkeypatch.setattr(watch_rl, "sync_native_wandb", lambda *args: order.append("metrics") or {})
+
+    def failed_archive(*args):
+        order.append("archive")
+        raise RuntimeError("Hub directory limit")
+
+    monkeypatch.setattr(watch_rl, "archive_chunks", failed_archive)
+    with pytest.raises(RuntimeError, match="directory limit"):
+        finish(job_id="123", config_path=tmp_path / "config.json", directory=tmp_path,
+               remote_directory=Path("/remote"), checkout=Path("/checkout"),
+               scheduler={"state": "COMPLETED"}, state_repo=tmp_path)
+    assert order == ["metrics", "archive"]

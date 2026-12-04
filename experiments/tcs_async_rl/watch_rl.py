@@ -300,8 +300,15 @@ def finish(*, job_id, config_path, directory, remote_directory, checkout, schedu
         )
     except subprocess.SubprocessError as error:
         save(directory / "checkpoint-audit-error.json", {"error_type": type(error).__name__})
+    uploads = []
+    native_vm_metrics = config.get("wandb_metrics_source") == "native_vm"
     while True:
         remaining = sync_outputs(remote_directory, directory, bounded=config.get("incremental_archive", False))
+        if native_vm_metrics and not uploads:
+            # A large terminal archive can take longer than W&B's heartbeat
+            # lease. Publish the final native point and drained judge status
+            # before archival, using the existing serialized online writer.
+            uploads.append({"source": "native_vm", **sync_native_wandb(directory, scheduler["state"])})
         if config.get("incremental_archive"):
             consumed_rollouts(directory, allow_pending=True)
             archive_chunks(directory)
@@ -340,10 +347,6 @@ def finish(*, job_id, config_path, directory, remote_directory, checkout, schedu
         timeout=180,
     )
     (directory / "analysis.log").write_text(plots.stdout + plots.stderr)
-    uploads = []
-    native_vm_metrics = config.get("wandb_metrics_source") == "native_vm"
-    if native_vm_metrics:
-        uploads.append({"source": "native_vm", **sync_native_wandb(directory, scheduler["state"])})
     # VM-native runs already have one authoritative online history. Retain
     # independent offline streams in the private archive without merging them.
     offline_streams = [] if native_vm_metrics else sorted((directory / "wandb").rglob("*.wandb"))
