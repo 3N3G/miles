@@ -1,0 +1,32 @@
+{
+  "labeled_at_utc": "2026-12-04T03:59:30.887103+00:00",
+  "job_id": "586789",
+  "index": 57,
+  "group_index": 7,
+  "question_key": "da8e91fd2c64e201f022730935d283f77b6698f8e1c1101401e2363ce2af34c3",
+  "difficulty": "medium",
+  "final_sha256": "f7ca8aced99c0e15000af2ddd9eae28199eb8632fc5496814fbbf92fc6aafa43",
+  "selection": {
+    "seed": 20261204,
+    "eligible_early_medium_answers": 33,
+    "rule": "Uniform among currently completed medium answers, excluding the revealed case55. Early completion audit, not whole-batch representativeness."
+  },
+  "rubric_items": [
+    true,
+    false,
+    false,
+    false,
+    false
+  ],
+  "rubric_weights": [
+    1,
+    1,
+    3,
+    1,
+    1
+  ],
+  "expected_score": 1,
+  "confidence": "high",
+  "reason": "The conditional-variance pairwise formula is correct on positive-mass symbols. The endpoint formula incorrectly omits conditioning normalization. There is no actual telescoping or repeated-edge handling, no squared-length/reciprocal-load Cauchy-Schwarz estimate, and no valid weighted congestion summation. The putative bound contains unspecified constant factors and later reverses the scaling in kappa*L. Restating the Dirichlet form and final target does not derive their normalization.",
+  "grade_hidden_at_label_time": true
+}
