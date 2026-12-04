@@ -172,3 +172,20 @@ Both baseline and training report the same PyTorch sampler, Triton linear attent
 Batch256 backward memory, first real grades and first optimizer metrics remain pending.
 The [startup evidence](evidence/group8_training_startup_20261204.json) also records the caught optional TileLang metadata timeout and nonfatal Ray free-percentage warning.
 The owned Ray dashboard reports200GB object-store capacity and zero startup usage; scratch free space remains above the90.70GB checkpoint reserve.
+
+## First consumed batch
+
+Rollout0 became ready at04:23UTC after1795.17 seconds of generation. Its256 samples form32 distinct question groups of8.
+All256 real judge receipts,12,801,684 selected-token log probabilities, binary loss masks and weight-version spans passed validation.
+All tokens use original weight version0. No restricted-support masks are present, as required by p1/k−1.
+The batch has3 easy and29 medium questions. Mean raw score is2.84375/7, with medium2.452586/7 and easy6.625/7.
+28/32 groups have varied quality scores. Normalized within-group population variance is0.03248565.
+There are14 caps, including11 empty capped finals, plus1 normally completed empty final. Each was actually graded.
+Quality advantage standard deviation is0.874999; combined standard deviation0.878244. Maximum absolute cap advantage is0.04375.
+The per-sample quality centering/standardization, centered cap term and their sum match the consumed metadata.
+The [first-batch evidence](evidence/group8_first_batch_20261204.json) contains every group and exact receipt/trace checks.
+The fresh blinded medium answer received1/7, matching all5 pre-labeled rubric decisions. Targeted6/7 and1-versus7 proof checks remain score-aware.
+A first audit selected a sibling variant by shared paper/node labels. Its failed freeze and accidental score reveal are preserved and excluded from blinded-agreement counts.
+All later audit lookups use the full question hash. The actual training reward hook already used that hash.
+One-minute GPU telemetry is running under`miles-group8-v3-gpu-telemetry.service`, PID3505114, and exits when the owned job terminates.
+At04:29UTC, no optimizer update had completed. Training memory and timing remain runtime checks.
