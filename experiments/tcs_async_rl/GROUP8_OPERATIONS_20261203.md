@@ -214,3 +214,15 @@ W&B API readback confirms exactly1 optimizer point at native ID0, with values ma
 The [dedicated group-eight view](https://forge.coreweave.com/wandb/geney/tcs-async-rl?nw=yfq4sob61sw) separates return, policy health, generation and coverage.
 All16 plotted metrics have finite values on audit/optimizer_step. Both prior workspaces and existing history remain intact.
 See [first-update evidence](evidence/group8_first_optimizer_20261204.json). Continue through terminal state, actual checkpoint and matched final screen.
+
+## Two-hour review cadence
+
+At05:12UTC on December4, the user changed agent supervision to a deep review every two hours.
+The deterministic supervisor and one-minute GPU telemetry remain active. No GPU job or healthy service was changed.
+The foreground per-update polling loop was stopped. A one-shot persistent user timer will wake this exact existing thread at07:12:37UTC,02:12:37Eastern.
+The verified Codex queue/resume mechanism already delivered both the benign test and this allocation's actual start notification.
+Each deep review must inspect all native optimizer metrics and publications since native optimizer0, current real proofs, question mix,
+service and storage health, archive receipts, and W&B coordinates. The first review must then arm its successor before ending quietly.
+The run-local scheduled-review.json owns the next timer, previous review cutoff, job/thread identity and full review message.
+The [cadence receipt](evidence/group8_review_cadence_20261204.json) preserves the initial timer's active state and next firing time.
+Terminal review still requires actual checkpoint verification, immutable archives, W&B closure and the approved matched final screen.

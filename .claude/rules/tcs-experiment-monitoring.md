@@ -10,7 +10,11 @@ The user requested supervision after a run reached its time limit and its monito
 
 - While a job is queued, let its deterministic supervisor wait quietly. Use a verified state-change hook to wake the owning
   Codex thread when allocation starts, or when the job terminates before starting. Do not keep the agent active to poll a queue.
-- After allocation starts, keep foreground supervision through the scheduler's terminal state, checkpoint inspection, result upload and W&B verification.
+- On December4, the user changed the active-run cadence to one deep agent review every two hours, rather than every update.
+  Keep the deterministic supervisor responsible for continuous monitoring and saving. Arm a verified owning-thread wake-up
+  before ending each review. Read all metrics since the preceding review, including native optimizer progress, real grades,
+  memory, weight publication and W&B. Investigate failures under the approved repair scope.
+  Continue scheduled reviews through the scheduler's terminal state, checkpoint inspection, result upload and W&B verification.
   A successful first optimizer step does not complete supervision. A background poller does not diagnose unknown training failures.
 - Check both the GPU job and its monitor: native optimizer progress, finite metrics, weight publication, service/tunnel health,
   disk space and the monitor heartbeat. Investigate failures within the already approved repair scope.
