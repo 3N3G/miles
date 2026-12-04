@@ -9382,15 +9382,22 @@
       "actor": "codex",
       "summary": "Two-hour audit:20 published updates, positive descriptive score change and verified final-save wiring",
       "revision": 1008
+    },
+    {
+      "id": "5cc7000c-26dc-4051-b1a7-f8eeb4ce6cd2",
+      "at": "2026-12-04T14:02:18.033614Z",
+      "actor": "codex",
+      "summary": "Deadline check:9:49Eastern graceful-save request,10:49hard cutoff; no running-job extension permissions",
+      "revision": 1009
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Two-hour audit:20 published updates, positive descriptive score change and verified final-save wiring",
-  "nextAction": "At2026-12-04T15:37:48.131503+00:00 review native optimizer20 onward and the final-save request. All three engines and W&B20points verify; no research setting changed. At terminal inspect actual checkpoint iteration/durability, close and drain scorer ledger, verify immutable archive and W&B, then run the already approved matched final screen against original baseline job586061. Use its start hook for quiet queued waiting.",
+  "summary": "Deadline check:9:49Eastern graceful-save request,10:49hard cutoff; no running-job extension permissions",
+  "nextAction": "Keep the already verified save guard and10:37Eastern owning-thread review. Verify the actual final checkpoint files, immutable archives and W&B closure, then run the approved matched final screen. No scheduler limit or experiment budget was changed; normal user cannot extend a running Slurm job.",
   "owner": "Codex",
-  "revision": 1008,
-  "updatedAt": "2026-12-04T13:38:13.862850Z"
+  "revision": 1009,
+  "updatedAt": "2026-12-04T14:02:18.033614Z"
 }

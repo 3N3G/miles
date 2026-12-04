@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Two-hour audit:20 published updates, positive descriptive score change and verified final-save wiring Jobs: hpcfund/586789 RUNNING; hpcfund/586768 COMPLETED
-  Next: At2026-12-04T15:37:48.131503+00:00 review native optimizer20 onward and the final-save request. All three engines and W&B20points verify; no research setting changed. At terminal i
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Deadline check:9:49Eastern graceful-save request,10:49hard cutoff; no running-job extension permissions Jobs: hpcfund/586789 RUNNING; hpcfund/586768 COMPLETED
+  Next: Keep the already verified save guard and10:37Eastern owning-thread review. Verify the actual final checkpoint files, immutable archives and W&B closure, then run the approved match
 
 ## Next / blocked
 
