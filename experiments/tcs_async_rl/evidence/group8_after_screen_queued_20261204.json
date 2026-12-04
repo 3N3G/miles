@@ -1,0 +1,52 @@
+{
+  "at_utc": "2026-12-04T15:36:01.398759+00:00",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "submission": {
+    "job_id": "592549",
+    "submitted_at_utc": "2026-12-04T15:34:03.706829+00:00",
+    "source_commit": "fc54bfba65cf75d7d32bd92e9d4df116f30cd55e",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "remote_run_dir": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-medium-group8-after-v1",
+    "checkout": "/work1/aviralkumar/geney/tcs-async-rl/checkouts/easy-medium-group8-after-v1",
+    "config": "experiments/tcs_async_rl/checkpoint_screen_group8_after_v1.json"
+  },
+  "monitor": {
+    "unit": "miles-group8-after-v1-supervisor.service",
+    "pid": 3632893,
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "job_id": "592549"
+  },
+  "heartbeat": {
+    "observed_at_utc": "2026-12-04T15:35:41.668275+00:00",
+    "job_id": "592549",
+    "scheduler": {
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "start_cluster_time": "Unknown",
+      "end_cluster_time": "Unknown"
+    },
+    "monitor_pid": 3632893,
+    "vm_free_bytes": 5862936576
+  },
+  "capacity": {
+    "observed_at_utc": "2026-12-04T15:34:35.600309+00:00",
+    "job_id": "592549",
+    "eligible_partition": "mi3508x",
+    "compatible_alternative_queues": [],
+    "reason": "All qualified single-node eight-MI350 GPUs are in mi3508x. No compatible alternate queue is known.",
+    "scheduler_output": "             JOBID        STATE           START_TIME       NODELIST(REASON)\n            592549      PENDING  2026-12-04T21:02:22             (Priority)\nNODELIST STATE GRES\nk007-001 allocated (null)\nk007-002 allocated (null)\nk007-003 allocated (null)\nk007-004 allocated (null)\n             JOBID       TIME TIME_LIMIT               NODELIST\n         580388_27      32:14   12:00:00               k007-004\n            590109       4:15    3:00:00               k007-001\n            577268       3:30   11:30:00               k007-003\n            590311       3:44   12:00:00               k007-002\n",
+    "scheduler_stderr": "",
+    "job_mutations": 0
+  },
+  "runtime_controls": {
+    "checks": 48,
+    "failures": 0
+  },
+  "training_archive_remaining_issue": {
+    "failure": "Hugging Face rejected an incremental commit because rollout_data/completed_samples exceeds its10000-files-per-directory limit in the accumulated remote tree.",
+    "originals": "AMD checkpoint22, generated traces and every grade receipt remain preserved. Failed commits have not authorized eviction.",
+    "repair_next": "Shard the immutable archival representation, preserve original-path/hash provenance and existing archive-index receipts, validate verification, then let one archive owner finish. Never change model/evaluation settings.",
+    "next_owning_thread_wake_utc": "2026-12-04T15:37:48.131503+00:00"
+  }
+}
