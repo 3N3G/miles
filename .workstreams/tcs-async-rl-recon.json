@@ -9340,15 +9340,22 @@
       "actor": "codex",
       "summary": "First32-by8 batch verified:28 varied groups and256 real grades; first update running",
       "revision": 1002
+    },
+    {
+      "id": "20a881f0-a44c-496b-9fe2-977f9f854bc3",
+      "at": "2026-12-04T04:58:30.604609Z",
+      "actor": "codex",
+      "summary": "First group-eight update verified: finite gradients, correct direction, changed weights and W&B point",
+      "revision": 1003
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "First32-by8 batch verified:28 varied groups and256 real grades; first update running",
-  "nextAction": "Verify first optimizer loss, gradient, entropy/KL, dynamic accumulation, actual memory and three-engine publication. Then W&B, hourly audits, final checkpoint, archives and matched screen.",
+  "summary": "First group-eight update verified: finite gradients, correct direction, changed weights and W&B point",
+  "nextAction": "Supervise subsequent updates and real grades through terminal checkpoint, immutable archive, W&B closure and matched final screen.",
   "owner": "Codex",
-  "revision": 1002,
-  "updatedAt": "2026-12-04T04:31:04.617026Z"
+  "revision": 1003,
+  "updatedAt": "2026-12-04T04:58:30.604609Z"
 }
