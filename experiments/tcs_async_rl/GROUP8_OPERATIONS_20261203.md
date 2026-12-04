@@ -189,3 +189,10 @@ A first audit selected a sibling variant by shared paper/node labels. Its failed
 All later audit lookups use the full question hash. The actual training reward hook already used that hash.
 One-minute GPU telemetry is running under`miles-group8-v3-gpu-telemetry.service`, PID3505114, and exits when the owned job terminates.
 At04:29UTC, no optimizer update had completed. Training memory and timing remain runtime checks.
+
+At04:33UTC, private W&B project access passed for geney/tcs-async-rl through the CoreWeave endpoint.
+The native single writer still correctly waits for a completed optimizer update and weight publication.
+The reference and pre-update direction-check passes finished before actor_train began at04:31:25UTC.
+MTP head detachment is enabled in the actual native arguments. Its auxiliary loss is configured to train the MTP layers rather than the main policy heads.
+The opt-in start-notification hook now also applies to the future matched screen supervisor. All18 notification/screen checks and Ruff pass.
+No final-screen configuration or GPU job has been created before the actual source checkpoint exists.
