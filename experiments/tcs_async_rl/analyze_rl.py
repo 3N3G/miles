@@ -8,6 +8,35 @@ from pathlib import Path
 from experiments.tcs_async_rl.rl_smoke import initial_optimizer_updates
 
 
+def setup_paragraphs(directory):
+    resolved = directory / "resolved-config.json"
+    if not resolved.exists():
+        return ["The resolved setup is unavailable. No model, sampling or judge setting is inferred."]
+    data = json.loads(resolved.read_text())
+    args, judge, runtime = data["args"], data["judge"], data["judge_runtime"]
+    group_size, batch_size = args["n_samples_per_prompt"], args["global_batch_size"]
+    if batch_size % group_size:
+        raise ValueError("Report requires complete prompt groups in each optimizer batch")
+    method = runtime["grading_method"]
+    presentations = {
+        "reference_guided": "one labeled-reference presentation per final answer",
+        "anonymous_pair": "both anonymous answer orders, averaged",
+    }
+    if method not in presentations:
+        raise ValueError("Unknown judge presentation method")
+    thinking = args["apply_chat_template_kwargs"]["enable_thinking"]
+    return [
+        f"The saved checkpoint identity and runtime settings are in [the resolved configuration](resolved-config.json). "
+        f"Thinking is {'enabled' if thinking else 'disabled'}, with a {args['rollout_max_response_len']:,}-token output limit.",
+        f"{args['policy_loss_type'].upper()} uses {group_size} answers per problem and "
+        f"{batch_size // group_size} problem draws per optimizer update, totaling {batch_size} answers. "
+        f"There are {args['actor_num_nodes'] * args['actor_num_gpus_per_node']} trainer GPUs "
+        f"and {args['rollout_num_gpus']} rollout GPUs.",
+        f"{judge['primary_model']} at {judge['reasoning_effort']} effort grades the supplied seven-point rubric, "
+        f"using {presentations[method]}.\n",
+    ]
+
+
 def analyze(directory):
     import matplotlib
 
@@ -23,6 +52,9 @@ def analyze(directory):
         else {"scope": {"optimizer_updates": 2, "prompt_count": 1}}
     )
     expected = config["scope"]["optimizer_updates"]
+    resolved_path = directory / "resolved-config.json"
+    output_limit = (json.loads(resolved_path.read_text())["args"]["rollout_max_response_len"]
+                    if resolved_path.exists() else None)
     initial_updates = initial_optimizer_updates(config)
     trained_ids = {row[0] for row in result.get("training", {}).get("valid_updates", [])}
     trajectories = {}
@@ -43,12 +75,10 @@ def analyze(directory):
             )
     (directory / "question-trajectories.json").write_text(json.dumps(trajectories, indent=2) + "\n")
     paragraphs = [
-        "# Initial easy-only training attempt\n" if expected > 2 else "# Asynchronous RL runtime check\n",
-        f"The approved limit is {expected} optimizer updates, with {config['scope']['prompt_count']} planned training questions.",
-        f"This attempt starts from a checkpoint retaining {initial_updates} earlier optimizer updates.",
-        "The setup uses Qwen3.5-4B with thinking enabled and a 90,000-token output limit.",
-        "CISPO trains on groups of 32 answers. Two MI350 GPUs train while six generate answers.",
-        "GPT-6 Luna at medium effort grades final answers against the supplied seven-point rubric in both anonymous orders.\n",
+        "# Observed asynchronous RL training\n",
+        f"The configured update ceiling is {expected}, with {config['scope']['prompt_count']} prepared training questions.",
+        f"The configuration restores {initial_updates} earlier RL optimizer updates.",
+        *setup_paragraphs(directory),
         (
             f"The run reached its approved time limit after {len(trained_ids)} of {expected} target updates."
             if result.get("stop_reason") == "walltime_limit"
@@ -56,7 +86,7 @@ def analyze(directory):
         ),
         f"Automated runtime acceptance passed: **{result['runtime_acceptance_passed']}**.",
         f"The saved evidence contains {len(result.get('training', {}).get('valid_updates', []))} valid optimizer-step records",
-        f"and {len(groups)} exported trainer-consumed groups. See [all checks](runtime-acceptance.json).\n",
+        f"and {len(groups)} exported trainer-consumed optimizer batches. See [all checks](runtime-acceptance.json).\n",
         f"Observed updates cover {len(trajectories)} distinct question identities. Prepared inputs alone do not imply training coverage.",
         "[Per-question visits and model versions](question-trajectories.json) distinguish early and later training observations.\n",
     ]
@@ -141,7 +171,8 @@ def analyze(directory):
         plt.close(fig)
         fig, ax = plt.subplots(figsize=(6, 4))
         ax.hist(group["response_lengths"], bins=8, color="#0072B2")
-        ax.axvline(90000, color="#D55E00", linestyle="--", label="Output limit")
+            if output_limit is not None:
+                ax.axvline(output_limit, color="#D55E00", linestyle="--", label="Output limit")
         ax.set(xlabel="Generated tokens", ylabel="Responses", title=f"Consumed group {index}: generation cost")
         ax.set_ylim(bottom=0)
         ax.legend()
@@ -163,7 +194,7 @@ def analyze(directory):
             "The plots describe individual responses, with no error bars or significance test.",
             "Human judge calibration and an independent-provider audit remain pending. Grade differences can include judge error.",
             "Inspect actual per-token weight versions before claiming generation used updated weights.",
-            "The next step is to review failed checks or inspect the completed runtime evidence before selecting a corpus training plan.",
+            "Use the planned matched fixed-question evaluation to assess learning, after verifying runtime checks and raw answers.",
         ]
     )
     (directory / "REPORT.md").write_text("\n".join(paragraphs) + "\n")
