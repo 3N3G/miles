@@ -1,0 +1,58 @@
+{
+  "verified_at_utc": "2026-12-04T15:08:03.019015+00:00",
+  "job_id": "586789",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "start_utc": "2026-12-04T03:49:07Z",
+  "end_utc": "2026-12-04T14:57:34Z",
+  "elapsed": "11:08:27",
+  "save_request": {
+    "at_utc": "2026-12-04T14:49:27.001169+00:00",
+    "scheduler": {
+      "state": "RUNNING",
+      "exit_code": "0:0",
+      "elapsed": "11:00:19",
+      "start_cluster_time": "2026-12-03T21:49:07",
+      "end_cluster_time": "Unknown"
+    },
+    "job_id": "586789",
+    "observed": {
+      "elapsed_seconds": 39619,
+      "spent_reserved_usd": 13.2734005,
+      "free_bytes": 121164349440
+    },
+    "limits": {
+      "elapsed_seconds": 39600,
+      "spent_reserved_usd": null,
+      "free_bytes": 90696450048
+    },
+    "reason": "walltime_save_margin",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "approved_config_sha256": "d47faae194d7ea43266fc4142c8ffd2337293ee788bab3bef6c7305678f42a14"
+  },
+  "checkpoint_inventory": {
+    "tracker": "22",
+    "iterations": [
+      {
+        "name": "iter_0000022",
+        "files": 4,
+        "bytes": 60577362928
+      }
+    ]
+  },
+  "saved_native_optimizer_id": 22,
+  "successful_updates": 23,
+  "samples_per_update": 256,
+  "trained_answers": 5888,
+  "checkpoint_files": {
+    ".metadata": 544955,
+    "__1_0.distcp": 30287995046,
+    "metadata.json": 63,
+    "__0_0.distcp": 30288822864
+  },
+  "three_engine_final_publication_verified": true,
+  "matched_screen_config": "experiments/tcs_async_rl/checkpoint_screen_group8_after_v1.json",
+  "final_archival_and_wandb_pending": true,
+  "final_publication_timestamp": "2026-12-04T14:57:17.355851Z",
+  "tensor_records_per_engine": 1416
+}
