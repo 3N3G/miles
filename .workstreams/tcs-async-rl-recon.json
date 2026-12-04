@@ -9396,15 +9396,22 @@
       "actor": "codex",
       "summary": "RL job 586789 is COMPLETED",
       "revision": 1010
+    },
+    {
+      "id": "a6365d4d-06ba-4d83-a985-d0190f81fa68",
+      "at": "2026-12-04T15:16:50.574990Z",
+      "actor": "codex",
+      "summary": "Training completed cleanly:23 updates,5888 verified grades and saved checkpoint22; archive and matched evaluation remain",
+      "revision": 1011
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "RL job 586789 is COMPLETED",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "Training completed cleanly:23 updates,5888 verified grades and saved checkpoint22; archive and matched evaluation remain",
+  "nextAction": "At the existing15:37UTC wake, inspect the unchanged finalizer and128MiB terminal prefetch helper. Verify all archives,23W&Bpoints and finished state, scorer closure and exact stable ledger. Then submit the approved checkpoint_screen_group8_after_v1 zero-update384-answer screen after comparing eligible queues. Arm its start hook and quiet queue-capacity rechecks. Finish paired-question results and raw-example report.",
   "owner": "Codex",
-  "revision": 1010,
-  "updatedAt": "2026-12-04T14:57:58.200273Z"
+  "revision": 1011,
+  "updatedAt": "2026-12-04T15:16:50.574990Z"
 }

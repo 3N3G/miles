@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 586789 is COMPLETED Jobs: hpcfund/586789 COMPLETED; hpcfund/586768 COMPLETED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Training completed cleanly:23 updates,5888 verified grades and saved checkpoint22; archive and matched evaluation remain Jobs: hpcfund/586789 COMPLETED; hpcfund/586768 COMPLETED
+  Next: At the existing15:37UTC wake, inspect the unchanged finalizer and128MiB terminal prefetch helper. Verify all archives,23W&Bpoints and finished state, scorer closure and exact stabl
 
 ## Next / blocked
 
