@@ -1,0 +1,224 @@
+{
+  "recorded_at_utc": "2026-12-04T04:52:33.437636+00:00",
+  "job_id": "586789",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "monitor_snapshot": {
+    "at_utc": "2026-12-04T04:52:32.463855+00:00",
+    "job_id": "586789",
+    "handoff-state.json": {
+      "phase": "watching_rl",
+      "job_id": "586789",
+      "scheduler": {
+        "state": "RUNNING",
+        "exit_code": "0:0",
+        "elapsed": "01:02:52",
+        "start_cluster_time": "2026-12-03T21:49:07",
+        "end_cluster_time": "Unknown"
+      },
+      "observed_at_utc": "2026-12-04T04:51:59.929748+00:00",
+      "reward_service_alive": true,
+      "reward_tunnel_alive": true,
+      "monitor_pid": 3432557,
+      "vm_free_bytes": 7059296256,
+      "training": {
+        "valid_updates": 1,
+        "skipped_updates": 0,
+        "nonfinite_steps": []
+      }
+    },
+    "resource-guard-state.json": {
+      "at_utc": "2026-12-04T04:52:28.069789+00:00",
+      "scheduler": {
+        "state": "RUNNING",
+        "exit_code": "0:0",
+        "elapsed": "01:03:21",
+        "start_cluster_time": "2026-12-03T21:49:07",
+        "end_cluster_time": "Unknown"
+      },
+      "job_id": "586789",
+      "observed": {
+        "elapsed_seconds": 3801,
+        "spent_reserved_usd": 2.0472373,
+        "free_bytes": 138478727168
+      },
+      "limits": {
+        "elapsed_seconds": 39600,
+        "spent_reserved_usd": null,
+        "free_bytes": 90696450048
+      },
+      "reason": null
+    },
+    "reward-tunnel-health.json": {
+      "checked_at": "2026-12-04T04:52:28.881862+00:00",
+      "target": "geney@k007-003",
+      "health": {
+        "ready": true,
+        "protocol_version": 4,
+        "question_key": "3c6a5a7320e4c68929c7fe4e17516305aadc7697a09a06ef7aaa1dab8607c9d4",
+        "model": "gpt-6-luna",
+        "reasoning_effort": "high"
+      }
+    },
+    "pids": {
+      "3432557": true,
+      "3432559": true,
+      "3432797": true,
+      "3432798": true
+    },
+    "health": {
+      "ready": true,
+      "protocol_version": 4,
+      "question_key": "3c6a5a7320e4c68929c7fe4e17516305aadc7697a09a06ef7aaa1dab8607c9d4",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high"
+    },
+    "errors": {},
+    "native_updates": 1,
+    "skipped_updates": 0,
+    "latest_metric": 0,
+    "nonfinite_steps": [],
+    "graded_answers": 568,
+    "grading_error_receipts": 0,
+    "judge_settled": 580,
+    "judge_spent_usd": 2.0494375,
+    "events": {
+      "actor_cell00000_rank00001.jsonl": {
+        "env_report": 4
+      },
+      "actor_cell00000_rank00000.jsonl": {
+        "env_report": 4,
+        "metric": 2
+      },
+      "inference_controller.jsonl": {
+        "env_report": 3,
+        "engine_env_report": 3
+      },
+      "rollout_executor.jsonl": {
+        "env_report": 3,
+        "metric": 2
+      },
+      "main.jsonl": {
+        "env_report": 3,
+        "inference_engine_weight_checksum": 1
+      },
+      "worker_manager.jsonl": {
+        "env_report": 3
+      },
+      "trainer_controller_actor.jsonl": {
+        "env_report": 3
+      }
+    },
+    "gpu_telemetry_latest": {
+      "at_utc": "2026-12-04T04:52:08.531591+00:00",
+      "job_id": "586789",
+      "scheduler": {
+        "state": "RUNNING",
+        "exit_code": "0:0",
+        "elapsed": "01:03:02",
+        "start_cluster_time": "2026-12-03T21:49:07",
+        "end_cluster_time": "Unknown"
+      },
+      "gpus": {
+        "card0": {
+          "Temperature (Sensor junction) (C)": "75.0",
+          "Temperature (Sensor memory) (C)": "63.0",
+          "Current Socket Graphics Package Power (W)": "734.0",
+          "GPU use (%)": "100",
+          "VRAM Total Memory (B)": "309220868096",
+          "VRAM Total Used Memory (B)": "200007729152"
+        },
+        "card1": {
+          "Temperature (Sensor junction) (C)": "58.0",
+          "Temperature (Sensor memory) (C)": "56.0",
+          "Current Socket Graphics Package Power (W)": "693.0",
+          "GPU use (%)": "100",
+          "VRAM Total Memory (B)": "309220868096",
+          "VRAM Total Used Memory (B)": "198200098816"
+        },
+        "card2": {
+          "Temperature (Sensor junction) (C)": "73.0",
+          "Temperature (Sensor memory) (C)": "67.0",
+          "Current Socket Graphics Package Power (W)": "756.0",
+          "GPU use (%)": "100",
+          "VRAM Total Memory (B)": "309220868096",
+          "VRAM Total Used Memory (B)": "198216876032"
+        },
+        "card3": {
+          "Temperature (Sensor junction) (C)": "63.0",
+          "Temperature (Sensor memory) (C)": "52.0",
+          "Current Socket Graphics Package Power (W)": "699.0",
+          "GPU use (%)": "100",
+          "VRAM Total Memory (B)": "309220868096",
+          "VRAM Total Used Memory (B)": "201180147712"
+        },
+        "card4": {
+          "Temperature (Sensor junction) (C)": "64.0",
+          "Temperature (Sensor memory) (C)": "59.0",
+          "Current Socket Graphics Package Power (W)": "628.0",
+          "GPU use (%)": "100",
+          "VRAM Total Memory (B)": "309220868096",
+          "VRAM Total Used Memory (B)": "198473310208"
+        },
+        "card5": {
+          "Temperature (Sensor junction) (C)": "71.0",
+          "Temperature (Sensor memory) (C)": "65.0",
+          "Current Socket Graphics Package Power (W)": "671.0",
+          "GPU use (%)": "100",
+          "VRAM Total Memory (B)": "309220868096",
+          "VRAM Total Used Memory (B)": "198833995776"
+        },
+        "card6": {
+          "Temperature (Sensor junction) (C)": "74.0",
+          "Temperature (Sensor memory) (C)": "71.0",
+          "Current Socket Graphics Package Power (W)": "683.0",
+          "GPU use (%)": "100",
+          "VRAM Total Memory (B)": "309220868096",
+          "VRAM Total Used Memory (B)": "198808829952"
+        },
+        "card7": {
+          "Temperature (Sensor junction) (C)": "60.0",
+          "Temperature (Sensor memory) (C)": "55.0",
+          "Current Socket Graphics Package Power (W)": "646.0",
+          "GPU use (%)": "100",
+          "VRAM Total Memory (B)": "309220868096",
+          "VRAM Total Used Memory (B)": "198448123904"
+        }
+      },
+      "shared_free_bytes": 138482929664,
+      "tmp_free_bytes": 312191123456,
+      "shm_free_bytes": 1622271287296,
+      "node": "k007-003"
+    },
+    "rollout_export_exists": true,
+    "consumed_summary_exists": true,
+    "scheduler": "RUNNING|1:03:26|2026-12-04T03:49:07|k007-003"
+  },
+  "sampled_peak_device_bytes": {
+    "card0": 200007729152,
+    "card1": 198200098816,
+    "card2": 198216876032,
+    "card3": 201180147712,
+    "card4": 198473310208,
+    "card5": 198833995776,
+    "card6": 198808829952,
+    "card7": 198448123904
+  },
+  "memory_limit_bytes": 309220868096,
+  "memory_scope": "One-minute device snapshots are a lower bound on peak usage. First whole optimizer step remains pending.",
+  "mtp_settings": {
+    "enable_mtp_training": true,
+    "mtp_loss_scaling_factor": 0.2,
+    "mtp_detach_heads": true,
+    "mtp_num_layers": 1
+  },
+  "first_batch_evidence": "experiments/tcs_async_rl/evidence/group8_first_batch_20261204.json",
+  "first_batch_runtime_scope": "28/32 varied groups and all256 real receipts verified before training. No learning-effect claim from those scores.",
+  "wandb_project_access": {
+    "verified_at_utc": "2026-12-04T04:33:22.332903+00:00",
+    "project": "tcs-async-rl",
+    "entity": "geney",
+    "base_url": "https://api.forge.coreweave.com",
+    "project_readback_passed": true,
+    "new_history_writer_started": false
+  }
+}
