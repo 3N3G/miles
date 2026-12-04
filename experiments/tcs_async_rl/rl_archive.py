@@ -13,6 +13,7 @@ import signal
 import subprocess
 from pathlib import Path
 
+from experiments.tcs_async_rl.archive_layout import LAYOUT_FILE, archive_paths, upload_view
 from experiments.tcs_async_rl.rl_artifacts import _atomic_bytes, file_sha256
 
 TRACE_BATCH_BYTES = 16 * 2**20
@@ -69,16 +70,17 @@ def upload_run(directory, *, log_name="upload.log", invoke=invoke_upload):
     if upload_cache.is_symlink() or directory.resolve() not in upload_cache.resolve().parents:
         raise ValueError("Upload cache must belong to this run")
     try:
-        result = invoke(
-            ["push-run", "miles", str(directory)],
-            capture_output=True,
-            text=True,
-            timeout=1800,
-            # The streamed Xet pipeline can split every live snapshot into
-            # several commits. Repeated snapshots exhausted the shared Hub
-            # commit rate limit. The SDK's ordinary upload path uses one commit.
-            env={**os.environ, "HF_XET_CACHE": str(upload_cache), "HF_HUB_DISABLE_XET": "1"},
-        )
+        entries = artifact_entries(directory) if (directory / LAYOUT_FILE).exists() else None
+        with upload_view(directory, entries) as view:
+            result = invoke(
+                ["push-run", "miles", str(view)],
+                capture_output=True,
+                text=True,
+                timeout=1800,
+                # The ordinary upload path uses one commit. An opted-in
+                # hardlink view changes only Hub paths, never original bytes.
+                env={**os.environ, "HF_XET_CACHE": str(upload_cache), "HF_HUB_DISABLE_XET": "1"},
+            )
     except subprocess.TimeoutExpired as error:
         (directory / log_name).write_text((error.stdout or "") + (error.stderr or ""))
         raise
@@ -136,6 +138,9 @@ def artifact_entries(directory, *, log_name="final-upload.log"):
         if path.suffix in excluded_suffixes:
             continue
         entries[str(relative)] = {"sha256": file_sha256(path), "bytes": path.stat().st_size}
+    for name, target in archive_paths(directory, entries).items():
+        if target != name:
+            entries[name]["archive_path"] = target
     return entries
 
 
@@ -155,6 +160,9 @@ def archive_chunks(directory, *, invoke=invoke_upload, verify=verify_uploaded):
     if not paths:
         return None
     entries = {str(p.relative_to(directory)): {"sha256": file_sha256(p), "bytes": p.stat().st_size} for p in paths}
+    for name, target in archive_paths(directory, entries).items():
+        if target != name:
+            entries[name]["archive_path"] = target
     receipt = upload_run(directory, log_name="incremental-upload.log", invoke=invoke)
     verify(directory, receipt, entries)
     index = read_index(directory)

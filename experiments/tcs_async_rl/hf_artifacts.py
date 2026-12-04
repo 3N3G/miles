@@ -6,6 +6,8 @@ import json
 import re
 from pathlib import Path
 
+from experiments.tcs_async_rl.archive_layout import stored_path
+
 
 def verify_files(directory, entries, remote_files, *, prefix=None):
     remote = {item.path: item for item in remote_files}
@@ -16,7 +18,8 @@ def verify_files(directory, entries, remote_files, *, prefix=None):
         if relative.is_absolute() or ".." in relative.parts:
             raise ValueError("Artifact escaped its run directory")
         path = directory / relative
-        item = remote.get(prefix + name)
+        remote_path = prefix + stored_path(name, expected)
+        item = remote.get(remote_path)
         if item is None or item.size != expected["bytes"] or path.stat().st_size != expected["bytes"]:
             raise ValueError(f"Uploaded artifact is missing or differs in size: {name}")
         sha = hashlib.sha256()
@@ -32,7 +35,7 @@ def verify_files(directory, entries, remote_files, *, prefix=None):
                 raise ValueError(f"Uploaded artifact SHA256 differs: {name}")
         elif item.blob_id != blob.hexdigest():
             raise ValueError(f"Uploaded artifact Git blob differs: {name}")
-        checked.append({"path": prefix + name, **expected})
+        checked.append({"path": remote_path, **expected})
     return checked
 
 
@@ -49,7 +52,7 @@ def main():
         raise ValueError("Verification requires an immutable dataset commit")
     repo, revision = match.groups()
     entries = json.loads(args.manifest.read_text())
-    paths = [f"miles/{args.directory.name}/{name}" for name in entries]
+    paths = [f"miles/{args.directory.name}/{stored_path(name, entry)}" for name, entry in entries.items()]
     api = HfApi()
     remote = []
     for start in range(0, len(paths), 128):
