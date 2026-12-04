@@ -1,5 +1,14 @@
 # Open questions
 
+## 2026-12-04: Credit for a conditional learning consequence
+
+- Question: does the final learning-guarantee item earn credit when its deterministic reduction is correct but the preceding correlation inequality remains unproved?
+- Evidence: the randomly selected medium answer2584 receives1/7. The assistant's label, frozen before reveal, gives2/7. Both assessments reject all four central proof items. The one-point difference concerns the output range, positive parameter regime and probability0.99 consequence. The assistant recorded medium confidence for this item before reveal.
+- Options: award independent credit for the correct conditional consequence, or require the preceding inequality before awarding this item's full guarantee.
+- Recommendation: retain both assessments and mark this boundary ambiguous. Preserve the accepted v5 judge throughout the matched experiment. Do not treat this point alone as a mathematical improvement.
+- Blocks: interpreting this item's one-point fluctuations. It does not block the current run, two-hour reviews or the approved final screen.
+- Evidence: [third review](experiments/tcs_async_rl/evidence/group8_review03_20261204.json) and [prereveal label](experiments/tcs_async_rl/evidence/group8_review03_blind_label_20261204.json). The exact final answer and provider receipt remain in the private run archive.
+
 ## 2026-12-02: Implicit singleton encoding in a protocol proof
 
 - Question: does a joint index encoding earn its two-point item when the same construction covers κ=1 without naming it separately?
