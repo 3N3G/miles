@@ -1,0 +1,33 @@
+{
+  "labeled_at_utc": "2026-12-04T07:14:55.189998+00:00",
+  "job_id": "586789",
+  "optimizer_step": 4,
+  "sample_index": 1181,
+  "question_key": "ff8eaf3c24ade15bf1afcbefc2ec4fee1999133df54c873f55d314fae473c710",
+  "final_sha256": "40cd6adf8667db32dd70eaf40045718984ba7b5bfce6aea73a85522987f97d4f",
+  "grade_hidden_at_label_time": true,
+  "selection_seed": 2026120402,
+  "selection_eligible": 232,
+  "rubric_items": [
+    false,
+    false,
+    true,
+    false,
+    false
+  ],
+  "weights": [
+    1,
+    2,
+    1,
+    2,
+    1
+  ],
+  "expected_score": 1,
+  "confidence": "medium",
+  "ambiguities": [
+    "Item1: recognizes residual log-width dependence, but does not explain why successful calls need not contract inside the stopping region. Qualitative large-width language could be read generously.",
+    "Item4: bag-count and per-call cost are explicit, but the number of stages is asserted without a proved recurrence contraction. Conditional cost accounting is correct.",
+    "Item5: the outline orders the tasks, but asserts unavoidable negative reporting when fhtw>omega, which the auxiliary guarantee does not promise."
+  ],
+  "reason": "The candidate initializes one bag and can compute widths by LP, propagates only an auxiliary negative output, and handles omega<1 correctly. It never proves a progress inequality above an absolute-constant threshold. The asserted iterated-log stage bound is unproved and its approximately-five universal bound is false. A valid strategy needs a margin such as C*omega*log(omega)*log(omega*W)<=W/2 above K*omega*log(omega)^2. Its claim that fhtw>omega forces negative reporting is stronger than the given either-or guarantee."
+}
