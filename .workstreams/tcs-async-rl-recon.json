@@ -381,6 +381,10 @@
     {
       "url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/b0d5941323214aef05c6bafa268f7f2643d4e87e",
       "label": "Group8 preparation: all11 files and2654889 bytes checksum-verified."
+    },
+    {
+      "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/86fd4a4333b7177f3f81a000af39adbd84102867/miles/easy-medium-group8-v3",
+      "label": "Verified final group8 training archive with corrected runtime report"
     }
   ],
   "evidence": [
@@ -1199,6 +1203,14 @@
     {
       "path": "experiments/tcs_async_rl/evidence/group8_baseline_startup_20261203.json",
       "label": "Actual GPU parser and original HF weights verified on all three engines"
+    },
+    {
+      "path": "experiments/tcs_async_rl/GROUP8_REVIEW_20261204_1538.md",
+      "label": "Final training metric review"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/group8_training_terminal_verification_20261204.json",
+      "label": "Verified terminal checkpoint, archive and matched-screen handoff"
     }
   ],
   "jobs": [
@@ -9457,6 +9469,13 @@
       "actor": "codex",
       "summary": "Training finished: 23 updates, checkpoint 22, verified archive and W&B; matched evaluation 592549 is queued",
       "revision": 1018
+    },
+    {
+      "id": "1641cd54-e9db-40e4-acb3-8b26d25b55b7",
+      "at": "2026-12-04T16:07:43.387069Z",
+      "actor": "codex",
+      "summary": "Link verified terminal results and preserve quiet matched-screen supervision",
+      "revision": 1019
     }
   ],
   "projectId": "understanding",
@@ -9466,6 +9485,6 @@
   "summary": "Training finished: 23 updates, checkpoint 22, verified archive and W&B; matched evaluation 592549 is queued",
   "nextAction": "Wait quietly for the existing 592549 allocation hook. On startup verify checkpoint 22 against its source publication and zero new optimizer updates. Arm a two-hour active review if needed. Finish 384 grades, immutable screening archives and the paired comparison with original-weight baseline 586061.",
   "owner": "Codex",
-  "revision": 1018,
-  "updatedAt": "2026-12-04T16:07:41.708587Z"
+  "revision": 1019,
+  "updatedAt": "2026-12-04T16:07:43.387069Z"
 }
