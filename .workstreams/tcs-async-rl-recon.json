@@ -393,6 +393,10 @@
     {
       "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/tcs-group8-matched-20261205",
       "label": "Verified two-point matched evaluation in W&B"
+    },
+    {
+      "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/c6a9085c5ee283bf5c61211f63589654a4ea9744/miles/group8-score-distributions-20261205",
+      "label": "Verified immutable rubric-score distributions"
     }
   ],
   "evidence": [
@@ -1227,6 +1231,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/group8_matched_comparison_20261205.json",
       "label": "Verified statistics, raw-proof audit, archives and W&B closure"
+    },
+    {
+      "path": "experiments/tcs_async_rl/figures/group8-score-distributions-20261205/README.md",
+      "label": "Before/after score distribution plot and exact counts"
     }
   ],
   "jobs": [
@@ -9555,15 +9563,22 @@
       "actor": "codex",
       "summary": "Verified and published all four requested before/after rubric-score distributions",
       "revision": 1028
+    },
+    {
+      "id": "ca585632-a1d6-492f-ab4a-ed76196bfe90",
+      "at": "2026-12-05T02:27:35.893727Z",
+      "actor": "codex",
+      "summary": "Finish requested exact score-distribution plots and verified publication",
+      "revision": 1029
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
-  "state": "running",
+  "state": "finished",
   "summary": "Verified and published all four requested before/after rubric-score distributions",
   "nextAction": "Review the figure and exact CSV. The approved matched experiment and this follow-up plot are complete.",
   "owner": "Codex",
-  "revision": 1028,
-  "updatedAt": "2026-12-05T02:27:34.506980Z"
+  "revision": 1029,
+  "updatedAt": "2026-12-05T02:27:35.893727Z"
 }
