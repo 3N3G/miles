@@ -9743,15 +9743,22 @@
       "actor": "codex",
       "summary": "Inference-only screen 593972 is COMPLETED",
       "revision": 1046
+    },
+    {
+      "id": "2edad325-8a82-4563-b447-61f3d310df80",
+      "at": "2026-12-05T11:19:21.179251Z",
+      "actor": "codex",
+      "summary": "Screen 593972 ended COMPLETED; acceptance True",
+      "revision": 1047
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Inference-only screen 593972 is COMPLETED",
-  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
+  "summary": "Screen 593972 ended COMPLETED; acceptance True",
+  "nextAction": "Finish the paired held-out evaluation and paper-cluster uncertainty. Do not use test outcomes for tuning.",
   "owner": "Codex",
-  "revision": 1046,
-  "updatedAt": "2026-12-05T11:16:31.207918Z"
+  "revision": 1047,
+  "updatedAt": "2026-12-05T11:19:21.179251Z"
 }
