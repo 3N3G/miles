@@ -1279,6 +1279,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/heldout120_after_first_grades_20261205.json",
       "label": "Trained checkpoint first17provider-verified grades and raw proof check"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/heldout120_before_terminal_20261205.json",
+      "label": "Complete960-answer original model validation and immutable archive"
     }
   ],
   "jobs": [
@@ -9750,15 +9754,22 @@
       "actor": "codex",
       "summary": "Screen 593972 ended COMPLETED; acceptance True",
       "revision": 1047
+    },
+    {
+      "id": "f1fe4990-ac51-40bf-859f-fc1f6d77520f",
+      "at": "2026-12-05T11:26:32.168233Z",
+      "actor": "codex",
+      "summary": "Verified complete original-model test and immutable archive; waiting for the trained matched arm",
+      "revision": 1048
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Screen 593972 ended COMPLETED; acceptance True",
-  "nextAction": "Finish the paired held-out evaluation and paper-cluster uncertainty. Do not use test outcomes for tuning.",
+  "summary": "Original held-out evaluation completed960answers:4.52%mean rubric credit,0full credit. Its immutable archive is verified. Trained evaluation continues under its existing supervisor.",
+  "nextAction": "On trained593973completion, verify its960answers and archive, package the frozen paper-cluster comparison, review raw proofs, archive results and publish the separate W&B evaluation. Existing06:51Eastern review remains active. No new RL.",
   "owner": "Codex",
-  "revision": 1047,
-  "updatedAt": "2026-12-05T11:19:21.179251Z"
+  "revision": 1048,
+  "updatedAt": "2026-12-05T11:26:32.168233Z"
 }

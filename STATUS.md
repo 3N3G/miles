@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Screen 593972 ended COMPLETED; acceptance True Jobs: hpcfund/593972 COMPLETED; hpcfund/593973 RUNNING
-  Next: Finish the paired held-out evaluation and paper-cluster uncertainty. Do not use test outcomes for tuning.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Original held-out evaluation completed960answers:4.52%mean rubric credit,0full credit. Its immutable archive is verified. Trained evaluation continues under its existing supervisor. Jobs: hpcfund/593972 COMPLETED; hpcfund/593973 RUNNING
+  Next: On trained593973completion, verify its960answers and archive, package the frozen paper-cluster comparison, review raw proofs, archive results and publish the separate W&B evaluatio
 
 ## Next / blocked
 

@@ -50,3 +50,13 @@ The frozen120-question analysis is now implemented in`heldout_comparison.py`, wi
 One verified paired-review timer is due11:51:36UTC,06:51:36Eastern. Its heartbeat-based hook adds no scheduler polling and skips when no evaluation is RUNNING. Start/completion hooks remain active. Each next active review must arm a successor. The new RL run remains deferred.
 
 [Original startup evidence and all48grade checks](evidence/heldout120_before_startup_20261205.json). [Checkpoint22startup evidence](evidence/heldout120_after_startup_20261205.json). [Verified two-hour timer and exact reviewed artifact inventories](evidence/heldout120_next_review_20261205.json).
+
+## Original-model completion
+
+Job593972completed successfully in1:36:09. Runtime acceptance verifies all960answers across120questions, zero optimizer updates and no checkpoint save. Original HF equality and all three engine publications passed. All owned baseline scorer, tunnel, supervisor and completion units have closed.
+
+Mean rubric credit is4.5238%, or0.316667/7. No answer earned7/7. Seventy-one answers reached the90kcap. Score counts0through7are735,160,54,8,3,0,0,0. These are the complete original-weight results, not a before/after comparison.
+
+The existing supervisor uploaded and verified5238files,1,552,090,465bytes, at immutable HF commit`2339cbff61e1e7e2ef8ebc28526023f0cf03127f`, prefix`miles/heldout120-4b-before-v1`. The trained arm remained RUNNING. Its existing completion hook and the06:51Eastern paired-review timer remain responsible for the next wake. No further GPU job was submitted.
+
+[Terminal validation and archive receipt](evidence/heldout120_before_terminal_20261205.json). The result packager and separate W&B publisher are prepared as`heldout_report.py`and`heldout_wandb.py`. Require both immutable arm archives before packaging. Inspect all16frozen raw examples, add a human report and raw-proof review, archive the comparison, then publish W&B and verify its two coordinates0and23. Do not report a matched difference from incomplete answers.
