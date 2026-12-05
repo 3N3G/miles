@@ -9798,15 +9798,22 @@
       "actor": "codex",
       "summary": "Completed approved held-out evaluation, raw audit, immutable archives and W&B readback. New RL remains deferred.",
       "revision": 1051
+    },
+    {
+      "id": "8c87b7d5-3c96-440a-a20a-0d097504318a",
+      "at": "2026-12-05T22:38:37.665650Z",
+      "actor": "codex",
+      "summary": "Claimed requested filtered easy/medium rerun preparation. User requested group saturation distribution before choosing cutoff.",
+      "revision": 1052
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
-  "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
-  "state": "finished",
-  "summary": "Held-out120 evaluation complete. Original4B4.52% to checkpoint22 5.33%rubric credit. Paired95%change[+0.34,+1.30]percentage points. Both0/960full-credit answers. All1920grades checked. Judge errors documented. Complete immutable archives and finished W&B verified. No new RL submitted.",
-  "nextAction": "User decides the next RL goal after reviewing the held-out result. Preserve this test and exclude entire FOCS/STOC2026cohorts from future training.",
+  "endpoint": "Prepare the requested easy/medium rerun with a static filter for initially saturated problems. Freeze the user-selected cutoff and run protocol before GPU submission. Preserve all held-out cohorts and prior results.",
+  "state": "running",
+  "summary": "User requests another easy/medium run excluding problems mostly scoring7/7. Preparing original-weight saturation evidence before selecting the cutoff. First64original-weight groups cover64questions. No new GPU job submitted.",
+  "nextAction": "Show the full-credit-count distribution per eight-answer group. User selects what mostly7/7means after reviewing it.",
   "owner": "Codex",
-  "revision": 1051,
-  "updatedAt": "2026-12-05T11:47:20.720901Z"
+  "revision": 1052,
+  "updatedAt": "2026-12-05T22:38:37.665650Z"
 }

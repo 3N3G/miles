@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User requests another easy/medium run excluding problems mostly scoring7/7. Preparing original-weight saturation evidence before selecting the cutoff. First64original-weight groups cover64questions. N Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: Show the full-credit-count distribution per eight-answer group. User selects what mostly7/7means after reviewing it.
 
 ## Next / blocked
 
@@ -16,6 +17,5 @@
 
 ## Finished
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Held-out120 evaluation complete. Original4B4.52% to checkpoint22 5.33%rubric credit. Paired95%change[+0.34,+1.30]percentage points. Both0/960full-credit answers. All1920grades checked. Judge errors do Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- 1 more records in `.workstreams/`.
+- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.
