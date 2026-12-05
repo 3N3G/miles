@@ -1259,6 +1259,11 @@
   ],
   "jobs": [
     {
+      "id": "593973",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "593972",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
@@ -9651,15 +9656,22 @@
       "actor": "codex",
       "summary": "Submitted approved before held-out4B evaluation 593972",
       "revision": 1037
+    },
+    {
+      "id": "1a68f3b5-b702-4b75-9e7c-3c3d3e9a31f5",
+      "at": "2026-12-05T05:25:11.441545Z",
+      "actor": "codex",
+      "summary": "Submitted approved after held-out4B evaluation 593973",
+      "revision": 1038
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Submitted approved before held-out4B evaluation 593972",
+  "summary": "Submitted approved after held-out4B evaluation 593973",
   "nextAction": "Verify allocation and zero-update evaluation. The separate new RL request is deferred.",
   "owner": "Codex",
-  "revision": 1037,
-  "updatedAt": "2026-12-05T05:25:07.170224Z"
+  "revision": 1038,
+  "updatedAt": "2026-12-05T05:25:11.441545Z"
 }
