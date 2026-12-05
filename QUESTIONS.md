@@ -1,5 +1,14 @@
 # Open questions
 
+## 2026-12-05: Static exclusion cutoff for initially saturated easy/medium problems
+
+- Question: what fraction of original-model answers scoring7/7counts as mostly perfect? Should unmeasured problems remain eligible, or receive a new baseline screen?
+- User response so far: requested the distribution over groups before choosing the cutoff.
+- Options: observed full-credit fraction at least75%, at least90%, or100%. Existing original-weight coverage reaches70of236questions. The166unmeasured questions cannot be classified.
+- Recommendation: review the distribution before selecting a cutoff. Preserve original weights and the previous training settings. Do not add category weighting implicitly.
+- Blocks: freezing the new training subset and submitting the rerun. Counts and plots do not require a new GPU job.
+- Evidence: [group distribution and provenance](experiments/tcs_async_rl/figures/initial-group-saturation-20261205/README.md).
+
 ## 2026-12-05: Conditional probability credit and literal newline formatting
 
 - Question: should a future validation protocol require the preceding moment bound before awarding its probability-conversion item? Should it normalize literal backslash-n separators in benchmark text?

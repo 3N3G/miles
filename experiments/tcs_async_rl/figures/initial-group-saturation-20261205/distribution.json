@@ -1,0 +1,1181 @@
+{
+  "scope": "Original-weight training groups only. No held-out questions or later trained scores.",
+  "groups": [
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "3a06e4abc11d96e9190d25cc967a973ce313d002ca2955f87affd0cb5846bc2b",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        4.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "380d79d3ceb3f12685ee378f53f92c509f723db07b8b3a9741221e378595085a",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        4.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "ca496fcd86d689885af6921d7abaa7d826402296309b5adfa814e297665a5bf4",
+      "difficulty": "easy",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 6,
+      "scores": [
+        7.0,
+        7.0,
+        7.0,
+        1.0,
+        5.0,
+        7.0,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "7d53100f4f0b353031d64eef2e71d2eacd1a7880bca8537656ed6509a4a81878",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "bbd7b1ad36862f92d9380f99e9e117602805d1a91236aa2794c1780945dd56f9",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        2.0,
+        3.0,
+        4.0,
+        2.0,
+        0.0,
+        4.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "d3fc4130e172aa7d2f1fa213efdf22b77045e1f1af886643e530d4469b84a055",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 1,
+      "scores": [
+        5.0,
+        5.0,
+        3.0,
+        3.0,
+        7.0,
+        5.0,
+        1.0,
+        6.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+      "difficulty": "easy",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 7,
+      "scores": [
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        6.0,
+        7.0,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "da8e91fd2c64e201f022730935d283f77b6698f8e1c1101401e2363ce2af34c3",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "f1b1554410fd59d0b90950ed8a97eb93d997bf341dc8bd923d95a83a2e3ec018",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        6.0,
+        6.0,
+        6.0,
+        2.0,
+        6.0,
+        3.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "7131cd853c6d2a3e2fcd15fafbc76c5f70d1cc8a128e948ce63db53dc8654ad3",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 4,
+      "scores": [
+        7.0,
+        7.0,
+        4.0,
+        7.0,
+        3.0,
+        2.0,
+        0.0,
+        7.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "bf561a70f86e2f184d05d0aeb94350dd9af34d2bb53d6acc6dee431dbc146205",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        5.0,
+        2.0,
+        4.0,
+        6.0,
+        5.0,
+        1.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "ebfd2630f084add9825784d937d19a6c3474d2b97f8af4af4309098a70d460dd",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        1.0,
+        6.0,
+        2.0,
+        2.0,
+        6.0,
+        4.0,
+        5.0,
+        2.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "98a015449fe3d28421c35485b0bf4c4ab8fc1a7141b47b80fd07067d45c34374",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "4c6d22c3eefb3e9ed4a273ecb29ac042ac575d31d005fab2a1a66353d99f491c",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "e292a5c0f11a8cb7de75fcf5d12a9a73e7fdb2e6298e1dc048b2ebba03b9bde0",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 8,
+      "scores": [
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "4c9533e83b87d24edd6e7beec5d32f82f3ea4191d22c2ea7b2e28229c49d439b",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 6,
+      "scores": [
+        4.0,
+        7.0,
+        7.0,
+        3.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "dd2c86811a20323fdf755892c494cc29b0322e0f99b870a1fed63d5cd21e60c6",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "d1ddfa5993a4109a603b7a877cd687c32fad385da0ff0b3748b83d45ae7a42c0",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "59d21f877fd50416a26724f0882e503c2dda4a2e84700ab8739da909466e9ec0",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "d1250e78621aa591f1b03255d336545e18dcee5ac4713d484169a077564fac1d",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "3ab5d1672d62fae54db7a933fe8bce9954872224d06cadd92c2fd76a5ab0d99a",
+      "difficulty": "easy",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 8,
+      "scores": [
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "679367eaad117ea9146b83a4fba3d6f1a6df88f213795487f9a3379b639e7aad",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        2.0,
+        0.0,
+        2.0,
+        2.0,
+        0.0,
+        0.0,
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "bbbce1742cebdcd9725363d68e624174a11d46ed05d29f1d171611cdcbbdcd5f",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        2.0,
+        4.0,
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "3eb8762556ce06edb573f262b5bbaabce3df551a2135a96027812d67d738ec9a",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "e12b04ed021a8deb842331306953301cc2fabd0754e9bd67cc4c4cd2a226ce45",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        2.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "88f33f98b79373d5732289b4b0caeeabb49aae6ba407a36f3f31fe92abf3d0c3",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "2569c0ea202450535372ba1b9e52779c9558269e8545f35703c4849d1b4353e8",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        4.0,
+        3.0,
+        5.0,
+        4.0,
+        6.0,
+        4.0,
+        3.0,
+        5.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "13745978464cc0879c38b38f58d27e0da272f2ee12c1f80d08d30fbe35256f5b",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "c52646f690840942f0713a4639f7affd1cdfdc35414990d38a946ee22dc10529",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "3c4b699d846437051d971572f6badac8f419876876d65e79daafdc2082b4faf2",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 8,
+      "scores": [
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "bdd74c4326237d2993ea135bb8dfe6fdce7634c3adedcea3740158bf52e5fd77",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        6.0,
+        6.0,
+        3.0,
+        2.0,
+        2.0,
+        4.0,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "source": "rollout-0.jsonl.gz",
+      "question_key": "98afcc06f055b6935b8ea061545e14c343f653e6987d127569ff5186ad7aa5b1",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        4.0,
+        0.0,
+        5.0,
+        4.0,
+        5.0,
+        4.0,
+        5.0,
+        4.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "df03b8ff445c2610adf916685fa884632b5d99f9be907189777a6da51191e5ce",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        3.0,
+        2.0,
+        2.0,
+        2.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "a8d568680db2a8b6b034db885d7f2ff6206224553426550389e422deb0858357",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "b50f9aeefaa6bd7017afd864e9037a76a50e81b4ceaa1290bdbff07644b4fdf2",
+      "difficulty": "easy",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 6,
+      "scores": [
+        7.0,
+        6.0,
+        7.0,
+        7.0,
+        7.0,
+        0.0,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "1459d0847456fd49bc89028d0e152895f5439a311a3d28ece88a94a64b32e6e7",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        3.0,
+        0.0,
+        3.0,
+        1.0,
+        5.0,
+        3.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "19b19fca60096fe9fe5fa79707e0f249060307bb6e638f5351468ec3f29ef3bc",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        3.0,
+        1.0,
+        2.0,
+        2.0,
+        2.0,
+        1.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "1655ec7048847c1dc98f6a855ec78058d782ec306e2130e73facef92845d30c3",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "b9e66cd84b99c89f4baeecfde46b4e7472ec92ca60e3fc088d414f4176619b9e",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 2,
+      "scores": [
+        5.0,
+        5.0,
+        7.0,
+        7.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "f94beec1a871f931f6dfbbe3225bc2cf5de70d5be96f00c1ed6b4658a1a5f4c9",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 2,
+      "scores": [
+        4.0,
+        7.0,
+        4.0,
+        4.0,
+        3.0,
+        3.0,
+        4.0,
+        7.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "cef35d6dea45992c2efa39ff0b4662f9bbcf096297378d9b9c87cb7a74811242",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "489742084a79b6c7b4f4e590273e0ee54141dfc4ea7f79082112663690455eff",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 3,
+      "scores": [
+        7.0,
+        7.0,
+        0.0,
+        0.0,
+        7.0,
+        2.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "716711d431e7a9679630a3fc0513e724cc3762ac8c560992f3675590852c8f0b",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "a69416b7c130f81e13b990017668bd9edc02baa461d74800a56c91ca2d086776",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        3.0,
+        5.0,
+        2.0,
+        4.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "e9a88d3feef710ba6fe4406d8ba62f5cb8fd7c5e96df627478829c88cc15a052",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "f119098e100ad87a6a03bcf7620ab5555f42def29260d0451ca9db823ae8bb7d",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "46532f10c3c50d1b7b53bc7bb19d5cd85e8a7fa3f4d0fb4c1bd928760cab5b93",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "cb7fa50770f670e8bd75d12944ad48becede61b6476b2ff292183cb59c477274",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "5026a9971c03df221447e773a633d935a7baa056381b1aaea3cbcaaff85d8c16",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "1bdeedcad3b65cb707b80a320a8234c3206167ea158776bee71854ef3c7fade8",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "8506388cfb6a45f077d850014c92f6490108bfaf0cc382555d68f06581c9fc9e",
+      "difficulty": "easy",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        4.0,
+        0.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "361b3c2cc21015be9abf1de90f85668825242e57a6accb8d8b9e3027ea5a15d6",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "24d2a742ed9efba873c83e3a0b5def587034e3b86cd7002810d7b2fa085c6f33",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 2,
+      "scores": [
+        7.0,
+        6.0,
+        5.0,
+        0.0,
+        6.0,
+        7.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "2218f2201f7ab485623faa891b4166e3bf3b309c6b7c00afe84be3aa6ac23a92",
+      "difficulty": "easy",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "05ca7dbd64bbc4084509c3a6905461622caff35330b5acba735d9cb3b81e4f57",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        4.0,
+        4.0,
+        5.0,
+        4.0,
+        3.0,
+        5.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "79fd38a92db6c4a86470d9869dc8fcda1231302e371bddec4fe7552f83567708",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        2.0,
+        2.0,
+        5.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "773de4e3025c45202c9d38314e2abbe4381fe6c2c2cb9f819e0941771e44266f",
+      "difficulty": "easy",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 7,
+      "scores": [
+        7.0,
+        7.0,
+        1.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "0fa677f95cf0e9291a23b449d2df7f9fee42c2bfc77581cdcb6d5bac1847fc2f",
+      "difficulty": "easy",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 4,
+      "scores": [
+        5.0,
+        0.0,
+        7.0,
+        2.0,
+        7.0,
+        7.0,
+        0.0,
+        7.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "9236772c4596903c38e8affa5816abbe4598ca27871c5d456fdd2c8116f2213a",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 7,
+      "scores": [
+        7.0,
+        7.0,
+        7.0,
+        4.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "9f67383905efb6dd57ff21e09d489628a9201101bbbc565096f6e818cc94dfb6",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "a4b0303dcd8f9b19d4e54bc16ccf108967a2ad2cfc9dc790ab6b889ba3bfa442",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 3,
+      "scores": [
+        3.0,
+        5.0,
+        5.0,
+        7.0,
+        5.0,
+        7.0,
+        7.0,
+        3.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "a7ebbf67fb0e706e6870a2c6628387b2496fb6903282a7a523478c0bcfb91bf8",
+      "difficulty": "medium",
+      "prompt_type": "proof_strategy",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "9eefd6275a8b849ddf5df5ea1832756fe0968cd40ea1e3e7bd4db51f450512f7",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "rollout-1.jsonl.gz",
+      "question_key": "4af59058557ca2d7d17bc90364c27ef700063eccdc4bed21792abd14c2505436",
+      "difficulty": "medium",
+      "prompt_type": "proof_writing",
+      "full_credit_answers": 0,
+      "scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "group_histogram": {
+    "0": 47,
+    "1": 1,
+    "2": 3,
+    "3": 2,
+    "4": 2,
+    "5": 0,
+    "6": 3,
+    "7": 3,
+    "8": 3
+  },
+  "eligible_questions": 236,
+  "original_group_questions": 64,
+  "source_cache_sha256": "f590aefb5d4313dae5dd5013466546317067f65f70824d305702bb5f421553ba",
+  "source_rollout_sha256": {
+    "rollout-0.jsonl.gz": "23efd9a94dfafb7180cda2fcbbb6c27d6d46770a3be19902025edfceceba3b05",
+    "rollout-1.jsonl.gz": "88aaa3098c9424981c4e1fe05937faa454ca6efef7cb897a0aa2266d2a660e5f"
+  },
+  "supplementary_original_screen_sha256": "4e0a893d4abc9b00036afa35cee8b23de4b68b28add84355593ff94682384512",
+  "supplementary_screen_answers_per_question": 32,
+  "combined_original_question_coverage": 70,
+  "unmeasured_questions": 166,
+  "candidate_cutoffs_using_all_available_original_answers": {
+    "0.75": {
+      "excluded_questions": [
+        "ca496fcd86d689885af6921d7abaa7d826402296309b5adfa814e297665a5bf4",
+        "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "e292a5c0f11a8cb7de75fcf5d12a9a73e7fdb2e6298e1dc048b2ebba03b9bde0",
+        "4c9533e83b87d24edd6e7beec5d32f82f3ea4191d22c2ea7b2e28229c49d439b",
+        "3ab5d1672d62fae54db7a933fe8bce9954872224d06cadd92c2fd76a5ab0d99a",
+        "3c4b699d846437051d971572f6badac8f419876876d65e79daafdc2082b4faf2",
+        "b50f9aeefaa6bd7017afd864e9037a76a50e81b4ceaa1290bdbff07644b4fdf2",
+        "773de4e3025c45202c9d38314e2abbe4381fe6c2c2cb9f819e0941771e44266f",
+        "9236772c4596903c38e8affa5816abbe4598ca27871c5d456fdd2c8116f2213a",
+        "3b098eec6803db70a482f8673a35a307deaa5d06e3415f8b69e0c98584da2a40",
+        "979fa2d863673c313d1b62cd6e69eb0abd19654f9dcd13f633cd86f39b31ced5"
+      ],
+      "count": 11,
+      "excluded_by_type": {
+        "proof_writing": 6,
+        "proof_strategy": 5
+      }
+    },
+    "0.875": {
+      "excluded_questions": [
+        "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "e292a5c0f11a8cb7de75fcf5d12a9a73e7fdb2e6298e1dc048b2ebba03b9bde0",
+        "3ab5d1672d62fae54db7a933fe8bce9954872224d06cadd92c2fd76a5ab0d99a",
+        "3c4b699d846437051d971572f6badac8f419876876d65e79daafdc2082b4faf2",
+        "9236772c4596903c38e8affa5816abbe4598ca27871c5d456fdd2c8116f2213a",
+        "3b098eec6803db70a482f8673a35a307deaa5d06e3415f8b69e0c98584da2a40",
+        "979fa2d863673c313d1b62cd6e69eb0abd19654f9dcd13f633cd86f39b31ced5"
+      ],
+      "count": 7,
+      "excluded_by_type": {
+        "proof_strategy": 5,
+        "proof_writing": 2
+      }
+    },
+    "0.9": {
+      "excluded_questions": [
+        "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "e292a5c0f11a8cb7de75fcf5d12a9a73e7fdb2e6298e1dc048b2ebba03b9bde0",
+        "3ab5d1672d62fae54db7a933fe8bce9954872224d06cadd92c2fd76a5ab0d99a",
+        "3c4b699d846437051d971572f6badac8f419876876d65e79daafdc2082b4faf2",
+        "3b098eec6803db70a482f8673a35a307deaa5d06e3415f8b69e0c98584da2a40",
+        "979fa2d863673c313d1b62cd6e69eb0abd19654f9dcd13f633cd86f39b31ced5"
+      ],
+      "count": 6,
+      "excluded_by_type": {
+        "proof_strategy": 4,
+        "proof_writing": 2
+      }
+    },
+    "1.0": {
+      "excluded_questions": [
+        "e292a5c0f11a8cb7de75fcf5d12a9a73e7fdb2e6298e1dc048b2ebba03b9bde0",
+        "3ab5d1672d62fae54db7a933fe8bce9954872224d06cadd92c2fd76a5ab0d99a",
+        "3c4b699d846437051d971572f6badac8f419876876d65e79daafdc2082b4faf2"
+      ],
+      "count": 3,
+      "excluded_by_type": {
+        "proof_writing": 1,
+        "proof_strategy": 2
+      }
+    }
+  },
+  "limits": "Early groups have8answers each. Supplementary screen has32per question. Coverage is incomplete. Cutoffs describe observed proportions, not known solve probabilities. No filter selected."
+}

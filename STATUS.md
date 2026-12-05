@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User requests another easy/medium run excluding problems mostly scoring7/7. Preparing original-weight saturation evidence before selecting the cutoff. First64original-weight groups cover64questions. N Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: Show the full-credit-count distribution per eight-answer group. User selects what mostly7/7means after reviewing it.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -13,7 +12,8 @@
 
 ## Waiting on user
 
-- Nothing recorded.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Prepared requested easy/medium saturation evidence. Original64groups have0–8full-credit counts47,1,3,2,2,0,3,3,3. A75%cutoff flags9groups. Existing original screen expands coverage to70/236questions a Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: User chooses the full-credit cutoff and whether to screen166unmeasured problems before freezing the filtered rerun plan.
 
 ## Finished
 

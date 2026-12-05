@@ -1299,6 +1299,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/heldout120_publication_complete_20261205.json",
       "label": "Both terminal jobs, complete archives, exact W&B history and attachment verification."
+    },
+    {
+      "path": "experiments/tcs_async_rl/figures/initial-group-saturation-20261205/README.md",
+      "label": "Original-weight full-credit distribution.64groups and70-question total initial coverage. Cutoff not selected."
     }
   ],
   "jobs": [
@@ -9805,15 +9809,22 @@
       "actor": "codex",
       "summary": "Claimed requested filtered easy/medium rerun preparation. User requested group saturation distribution before choosing cutoff.",
       "revision": 1052
+    },
+    {
+      "id": "ab21270a-d34d-49bb-91a2-954d34e4b20c",
+      "at": "2026-12-05T22:40:49.941238Z",
+      "actor": "codex",
+      "summary": "Published requested original-weight saturation distribution. Awaiting researcher cutoff and unmeasured-problem policy.",
+      "revision": 1053
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Prepare the requested easy/medium rerun with a static filter for initially saturated problems. Freeze the user-selected cutoff and run protocol before GPU submission. Preserve all held-out cohorts and prior results.",
-  "state": "running",
-  "summary": "User requests another easy/medium run excluding problems mostly scoring7/7. Preparing original-weight saturation evidence before selecting the cutoff. First64original-weight groups cover64questions. No new GPU job submitted.",
-  "nextAction": "Show the full-credit-count distribution per eight-answer group. User selects what mostly7/7means after reviewing it.",
+  "state": "needs-you",
+  "summary": "Prepared requested easy/medium saturation evidence. Original64groups have0–8full-credit counts47,1,3,2,2,0,3,3,3. A75%cutoff flags9groups. Existing original screen expands coverage to70/236questions and flags11at75%. Filtering barely changes writing/strategy counts. No cutoff or new job selected.",
+  "nextAction": "User chooses the full-credit cutoff and whether to screen166unmeasured problems before freezing the filtered rerun plan.",
   "owner": "Codex",
-  "revision": 1052,
-  "updatedAt": "2026-12-05T22:38:37.665650Z"
+  "revision": 1053,
+  "updatedAt": "2026-12-05T22:40:49.941238Z"
 }
