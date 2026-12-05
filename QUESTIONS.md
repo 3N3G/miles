@@ -1,6 +1,14 @@
 # Open questions
 
-## 2026-12-05: Static exclusion cutoff for initially saturated easy/medium problems
+## 2026-12-05: Extra attempts for initially all-zero medium/hard groups
+
+- Question: should the newly requested medium/hard run use adaptive8→16→32answers on an all-zero problem, fixed8and advance, or fixed16for every problem?
+- User clarification: “I don't necessarily just mean replacing all-zero groups I mean like maybe something like sampling more if its all-zero?”
+- Recommendation: consider bounded8→16→32, retain every attempt in rescued groups, and measure extra-token cost. This changes the fixed-group implementation and training distribution. It is not a proven efficiency improvement.
+- Blocks: freezing the sampling design and GPU submission. The user authorized the medium/hard dataset. Old easy-inclusive filtering is superseded.
+- Evidence: [concrete proposed plan and code audit](experiments/tcs_async_rl/PLAN_MEDIUM_HARD_ADAPTIVE_20261205.md).
+
+## Superseded 2026-12-05: Static exclusion cutoff for initially saturated easy/medium problems
 
 - Question: what fraction of original-model answers scoring7/7counts as mostly perfect? Should unmeasured problems remain eligible, or receive a new baseline screen?
 - User response so far: requested the distribution over groups before choosing the cutoff.

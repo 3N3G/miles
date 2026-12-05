@@ -12,8 +12,8 @@
 
 ## Waiting on user
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Prepared requested easy/medium saturation evidence. Original64groups have0–8full-credit counts47,1,3,2,2,0,3,3,3. A75%cutoff flags9groups. Existing original screen expands coverage to70/236questions a Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: User chooses the full-credit cutoff and whether to screen166unmeasured problems before freezing the filtered rerun plan.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User replaced easy-inclusive rerun with all216medium and2283hard problems. Clarified extra sampling on an all-zero problem. Proposed bounded8→16→32with all attempts retained. Native async drain curren Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: User selects adaptive8→16→32, fixed8or fixed16. Then freeze unresolved details and implement the approved sampler with group-aware batching.
 
 ## Finished
 
