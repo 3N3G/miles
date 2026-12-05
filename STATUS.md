@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Plotting the requested rubric-score distribution for easy and medium before and after training. Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
-  Next: Verify all four192-answer histograms against the saved per-question counts, render the figure and CSV, preserve the result and finish. No new inference.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Verified and published all four requested before/after rubric-score distributions Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
+  Next: Review the figure and exact CSV. The approved matched experiment and this follow-up plot are complete.
 
 ## Next / blocked
 

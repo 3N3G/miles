@@ -9548,15 +9548,22 @@
       "actor": "codex",
       "summary": "Prepare requested before/after rubric-score distributions from the frozen matched answers",
       "revision": 1027
+    },
+    {
+      "id": "f4fd8c2d-8c79-4e94-9bd0-23c2779e437a",
+      "at": "2026-12-05T02:27:34.506980Z",
+      "actor": "codex",
+      "summary": "Verified and published all four requested before/after rubric-score distributions",
+      "revision": 1028
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Plotting the requested rubric-score distribution for easy and medium before and after training.",
-  "nextAction": "Verify all four192-answer histograms against the saved per-question counts, render the figure and CSV, preserve the result and finish. No new inference.",
+  "summary": "Verified and published all four requested before/after rubric-score distributions",
+  "nextAction": "Review the figure and exact CSV. The approved matched experiment and this follow-up plot are complete.",
   "owner": "Codex",
-  "revision": 1027,
-  "updatedAt": "2026-12-05T02:22:20.382399Z"
+  "revision": 1028,
+  "updatedAt": "2026-12-05T02:27:34.506980Z"
 }
