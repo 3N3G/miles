@@ -1315,6 +1315,10 @@
     {
       "path": "experiments/tcs_async_rl/MEDIUM_HARD_RESEARCH_20261205.md",
       "label": "Primary-source research on partial-credit learning, online filtering and adaptive allocation. New audited signal counts."
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/medium_hard_five_point_filter_20261205.json",
+      "label": "User5+sampling threshold. Partial1–4classification pending.46versus17retained original medium groups."
     }
   ],
   "jobs": [
@@ -9849,15 +9853,22 @@
       "actor": "codex",
       "summary": "Added primary-source literature review and exact partial-credit signal audit without changing the pending experiment.",
       "revision": 1056
+    },
+    {
+      "id": "bee02a61-302e-454e-9412-aacfef5277db",
+      "at": "2026-12-05T23:14:21.865785Z",
+      "actor": "codex",
+      "summary": "Recorded researcher5+success proposal and measured consequences of unresolved1–4classification.",
+      "revision": 1057
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Implement and supervise the user-requested medium/hard RL run after freezing its all-zero extra-attempt rule, batch packing, evaluation and allocations. Preserve entire FOCS/STOC2026exclusion.",
   "state": "needs-you",
-  "summary": "Medium/hard run remains pending its sampler decision. Literature supports online constant-group filtering and adaptive budget allocation, not a universal8→16→32rule. New audit:47/56original medium groups varied.55/120mostly-hard test groups varied despite0full-credit answers. Judge-error and sampling-selection limits recorded. No new GPU job.",
-  "nextAction": "User selects adaptive8→16→32, fixed8or fixed16. Then freeze unresolved details and implement the approved sampler with group-aware batching.",
+  "summary": "User proposes5/7as sampling success,0/7as failure, excluding7+/8successes or8/8failures. Scores1–4are unresolved. In56original medium groups, literal all-zero rejection retains46; binary below5rejection retains17. Training reward remains0–7. No sampler implemented or GPU job submitted.",
+  "nextAction": "User clarifies1–4scores and whether all-incorrect groups receive bounded extra attempts before final rejection. Then freeze and implement the launch plan.",
   "owner": "Codex",
-  "revision": 1056,
-  "updatedAt": "2026-12-05T23:07:28.421588Z"
+  "revision": 1057,
+  "updatedAt": "2026-12-05T23:14:21.865785Z"
 }

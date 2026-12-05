@@ -1,5 +1,14 @@
 # Open questions
 
+## 2026-12-05: Handling1–4point answers in the medium/hard group filter
+
+- User proposal: treat5/7and above as correct and0/7as incorrect. Exclude groups with at least7/8correct or8/8incorrect.
+- Question: do scores1–4count as incorrect, or remain partial credit so only eight exact zeros trigger the lower filter?
+- Evidence: among56original medium groups, both interpretations reject4near-saturated groups. Exact-zero filtering rejects6lower groups and retains46. Treating every score below5as incorrect rejects35lower groups and retains17. The difference includes28groups with varied partial-credit scores.
+- Recommendation: use the threshold for sampling labels only, preserving0–7training rewards. Prefer retaining genuine partial-credit variation unless the researcher intentionally chooses a stricter competence curriculum. A5/7sampling label is not independent verification of a complete proof.
+- Blocks: freezing the lower group-rejection predicate. The extra-attempt schedule remains unselected. No new GPU job submitted.
+- Evidence: [exact rule comparison](experiments/tcs_async_rl/evidence/medium_hard_five_point_filter_20261205.json).
+
 ## 2026-12-05: Extra attempts for initially all-zero medium/hard groups
 
 - Question: should the newly requested medium/hard run use adaptive8→16→32answers on an all-zero problem, fixed8and advance, or fixed16for every problem?

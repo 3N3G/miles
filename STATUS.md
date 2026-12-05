@@ -12,8 +12,8 @@
 
 ## Waiting on user
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Medium/hard run remains pending its sampler decision. Literature supports online constant-group filtering and adaptive budget allocation, not a universal8→16→32rule. New audit:47/56original medium gro Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: User selects adaptive8→16→32, fixed8or fixed16. Then freeze unresolved details and implement the approved sampler with group-aware batching.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User proposes5/7as sampling success,0/7as failure, excluding7+/8successes or8/8failures. Scores1–4are unresolved. In56original medium groups, literal all-zero rejection retains46; binary below5rejecti Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: User clarifies1–4scores and whether all-incorrect groups receive bounded extra attempts before final rejection. Then freeze and implement the launch plan.
 
 ## Finished
 

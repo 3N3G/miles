@@ -1,0 +1,25 @@
+{
+  "user_proposal": "5/7or more is correct.0/7is incorrect. Exclude groups with7/8or more correct or8/8incorrect.",
+  "interpretation_pending": "Scores1\u20134not classified. Original0\u20137training rewards stay unchanged. No adaptive retry choice inferred.",
+  "source_cache_sha256": "f590aefb5d4313dae5dd5013466546317067f65f70824d305702bb5f421553ba",
+  "conditions": {
+    "all_initial_easy_medium": {
+      "groups": 64,
+      "reject_7plus_scores_at_least5": 9,
+      "reject_all_exact_zero": 6,
+      "reject_all_below5": 36,
+      "retained_exact_zero_rule": 49,
+      "retained_below5_rule": 19,
+      "varied_partial_groups_rejected_only_by_below5_rule": 29
+    },
+    "initial_medium": {
+      "groups": 56,
+      "reject_7plus_scores_at_least5": 4,
+      "reject_all_exact_zero": 6,
+      "reject_all_below5": 35,
+      "retained_exact_zero_rule": 46,
+      "retained_below5_rule": 17,
+      "varied_partial_groups_rejected_only_by_below5_rule": 28
+    }
+  }
+}
