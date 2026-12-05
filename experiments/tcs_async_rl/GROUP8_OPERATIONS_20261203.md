@@ -240,3 +240,12 @@ Training review timers have ended. Wait quietly for that screen hook. On allocat
 
 
 The user requested a completion wake on December4. The [completion observer](evidence/group8_completion_wake_20261204.json) is active for592549 in this same thread. It reads the existing screen heartbeat and sends one separately receipted terminal wake, including failures. It adds no Slurm polling, job submission or healthy-service restart. The existing allocation hook remains for startup checks.
+
+
+## Matched evaluation startup, December4 at20:08 Eastern
+
+Evaluation592549 started at01:02:12UTC on December5. Frozen GPU source remainsfc54bfba6. All three engines match saved checkpoint22 across1416 tensor records, including two verified transfers. No new optimizer update occurred. The first22 actual grade receipts verify, with scores6 and7. These available early easy responses are a runtime smoke check, not an improvement estimate. The selected raw simplex construction and its actual judge receipt remain in `startup-graded-example.json` inside the run archive.
+
+One scheduler SSH timeout had killed the tunnel while queued. Only that failed unit was restarted. Its PID receipt was updated. The VM controller now retries that transient failure without connecting from an unknown allocation state. All4 targeted tunnel tests pass. Healthy scorer/screen/completion services were not restarted, and the GPU job was not changed.
+
+The [startup evidence](evidence/group8_after_startup_20261205.json) records matching inputs, sampler, grader, weight publications, real receipts and sampled GPU memory. Maximum sampled memory is184.96GiB on a287.98GiB card. Shared scratch has43.73GB free. Its95%-full Ray warning is recorded, with no observed allocation failure. The completion hook stays armed. A conditional review timer is verified for03:06:36UTC and stays silent after a terminal heartbeat.
