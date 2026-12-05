@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Clearing verified VM duplicates and launching the two held-out evaluations. Preparing a filtered easy/medium/hard RL run with all held-out questions excluded. Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
+  Next: Finish approved cache eviction and submit both frozen evaluations. Resolve perfect-score filtering and initialization while preparing the full training-only corpus.
 
 ## Next / blocked
 
@@ -12,8 +13,7 @@
 
 ## Waiting on user
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Both original/final120-question evaluations are staged on AMD,49CPU tests pass. Awaiting approval to evict1.41GB of verified VM cache copies. Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
-  Next: Approve the exact verified-cache clearance recorded in QUESTIONS.md, then run service controls and submit the two prepared zero-update evaluations.
+- Nothing recorded.
 
 ## Finished
 

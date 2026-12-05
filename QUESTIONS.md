@@ -1,15 +1,5 @@
 # Open questions
 
-## 2026-12-04: VM cache clearance before the requested held-out evaluation
-
-- Question: may the agent evict verified VM cache copies from the completed original-weight screen, training run and final screen, and use the same verified-cache policy for the two new evaluations?
-- Evidence: 29,647 selected trace/provider-receipt files total1,407,374,373bytes. Every selected copy matches its immutable Hugging Face archive by checksum. The verification-only pass deleted nothing. VM free space is about4.38GB, below the existing5GiBstartup guard. Eviction would raise it to about5.78GB. Original AMD artifacts, protected checkpoint22, reports, scores and immutable archives remain preserved.
-- Options: approve this verified-copy eviction, or provide additional VM storage before submitting either evaluation.
-- Recommendation: approve verified-copy eviction, retaining the per-file hash and immutable restore receipt.
-- Blocks: submission of the two prepared120-question,960-answer evaluation jobs. Code, inputs and CPU checks are complete.
-- Permission source: automatic approval review rejected execution, stating: “This executes a script that deletes many local rollout and judging artifacts from completed runs; despite archive checks, the user did not authorize this broader irreversible cache eviction.” This is an approval-review requirement, not a new scientific choice.
-- Evidence: [exact verified cache plan](experiments/tcs_async_rl/evidence/group8_verified_cache_plan_20261205.json), [evaluation plan](experiments/tcs_async_rl/PLAN_HELDOUT_4B_20261205.md), and [CPU validation](experiments/tcs_async_rl/evidence/heldout120_cpu_validation_20261205.json).
-
 ## 2026-12-04: Implicit elementary steps versus explicit strategy requirements
 
 - Question: should the proof-strategy grader accept an elementary independent-representative argument left implicit when the rubric asks for that construction and its current-span justification?
@@ -401,3 +391,15 @@
 - Authorization already given: group size8, global batch128 or256, top-k disabled, top-p1, temperature1, easy and medium. Target global batch256 after checking accumulation and buffering.
 
 - Answer, 2026-12-03: “original weights. fresh budget of however much you want / need and yeah judging unlimited too”. Use the original pinned weights, a new12-hour RL allocation and up to2 hours per screen. Judging is explicitly uncapped, with its ledger preserved. No further research choice blocks submission.
+
+## 2026-12-04: VM cache clearance before the requested held-out evaluation
+
+- Question: may the agent evict verified VM cache copies from the completed original-weight screen, training run and final screen, and use the same verified-cache policy for the two new evaluations?
+- Evidence: 29,647 selected trace/provider-receipt files total1,407,374,373bytes. Every selected copy matches its immutable Hugging Face archive by checksum. The verification-only pass deleted nothing. VM free space is about4.38GB, below the existing5GiBstartup guard. Eviction would raise it to about5.78GB. Original AMD artifacts, protected checkpoint22, reports, scores and immutable archives remain preserved.
+- Options: approve this verified-copy eviction, or provide additional VM storage before submitting either evaluation.
+- Recommendation: approve verified-copy eviction, retaining the per-file hash and immutable restore receipt.
+- Blocks: submission of the two prepared120-question,960-answer evaluation jobs. Code, inputs and CPU checks are complete.
+- Permission source: automatic approval review rejected execution, stating: “This executes a script that deletes many local rollout and judging artifacts from completed runs; despite archive checks, the user did not authorize this broader irreversible cache eviction.” This is an approval-review requirement, not a new scientific choice.
+- Evidence: [exact verified cache plan](experiments/tcs_async_rl/evidence/group8_verified_cache_plan_20261205.json), [evaluation plan](experiments/tcs_async_rl/PLAN_HELDOUT_4B_20261205.md), and [CPU validation](experiments/tcs_async_rl/evidence/heldout120_cpu_validation_20261205.json).
+
+- Answer on December5: “Yeah evict from vm is ok if a copy is anywhere else. This includes box remember.” Verified surviving copies authorize VM eviction.

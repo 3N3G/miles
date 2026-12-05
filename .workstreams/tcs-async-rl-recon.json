@@ -9625,15 +9625,22 @@
       "actor": "codex",
       "summary": "Verified both frozen AMD evaluation checkouts and the pinned input hash without submission",
       "revision": 1034
+    },
+    {
+      "id": "8402647e-bc11-494e-b080-1f1cf27e2e32",
+      "at": "2026-12-05T05:14:30.296261Z",
+      "actor": "codex",
+      "summary": "User approved verified-copy VM eviction, both evaluations and a new filtered RL run including hard training problems",
+      "revision": 1035
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
-  "state": "needs-you",
-  "summary": "Both original/final120-question evaluations are staged on AMD,49CPU tests pass. Awaiting approval to evict1.41GB of verified VM cache copies.",
-  "nextAction": "Approve the exact verified-cache clearance recorded in QUESTIONS.md, then run service controls and submit the two prepared zero-update evaluations.",
+  "state": "running",
+  "summary": "Clearing verified VM duplicates and launching the two held-out evaluations. Preparing a filtered easy/medium/hard RL run with all held-out questions excluded.",
+  "nextAction": "Finish approved cache eviction and submit both frozen evaluations. Resolve perfect-score filtering and initialization while preparing the full training-only corpus.",
   "owner": "Codex",
-  "revision": 1034,
-  "updatedAt": "2026-12-05T04:40:47.893237Z"
+  "revision": 1035,
+  "updatedAt": "2026-12-05T05:14:30.296261Z"
 }
