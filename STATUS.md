@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Both held-out evaluations are RUNNING with matched source weights and zero new updates. Audited48original and17trained startup grades. Existing06:51Eastern review remains active. Jobs: hpcfund/593973 RUNNING; hpcfund/593972 RUNNING
-  Next: Wait for the verified paired review or completion hooks. Continue frozen evaluations, archive both960-answer results and compare them. New RL remains deferred.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 593972 is COMPLETED Jobs: hpcfund/593972 COMPLETED; hpcfund/593973 RUNNING
+  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
 
 ## Next / blocked
 

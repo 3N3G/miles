@@ -1283,12 +1283,12 @@
   ],
   "jobs": [
     {
-      "id": "593973",
+      "id": "593972",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     },
     {
-      "id": "593972",
+      "id": "593973",
       "cluster": "hpcfund",
       "status": "RUNNING"
     },
@@ -9736,15 +9736,22 @@
       "actor": "codex",
       "summary": "Verified the trained checkpoint first17real grades and retained the already active paired review",
       "revision": 1045
+    },
+    {
+      "id": "73ca7c0c-4305-49d2-a687-471b27eac4f7",
+      "at": "2026-12-05T11:16:31.207918Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 593972 is COMPLETED",
+      "revision": 1046
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Both held-out evaluations are RUNNING with matched source weights and zero new updates. Audited48original and17trained startup grades. Existing06:51Eastern review remains active.",
-  "nextAction": "Wait for the verified paired review or completion hooks. Continue frozen evaluations, archive both960-answer results and compare them. New RL remains deferred.",
+  "summary": "Inference-only screen 593972 is COMPLETED",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 1045,
-  "updatedAt": "2026-12-05T09:54:05.475257Z"
+  "revision": 1046,
+  "updatedAt": "2026-12-05T11:16:31.207918Z"
 }
