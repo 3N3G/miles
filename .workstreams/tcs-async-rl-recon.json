@@ -385,6 +385,14 @@
     {
       "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/86fd4a4333b7177f3f81a000af39adbd84102867/miles/easy-medium-group8-v3",
       "label": "Verified final group8 training archive with corrected runtime report"
+    },
+    {
+      "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/8ff74adff1bbf6858f3d8094a4f342ae887bb19e/miles/group8-matched-comparison-20261205",
+      "label": "Immutable matched comparison with all raw examples"
+    },
+    {
+      "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/tcs-group8-matched-20261205",
+      "label": "Verified two-point matched evaluation in W&B"
     }
   ],
   "evidence": [
@@ -1211,6 +1219,14 @@
     {
       "path": "experiments/tcs_async_rl/evidence/group8_training_terminal_verification_20261204.json",
       "label": "Verified terminal checkpoint, archive and matched-screen handoff"
+    },
+    {
+      "path": "experiments/tcs_async_rl/RESULTS_GROUP8_MATCHED_20261205.md",
+      "label": "Completed matched original-versus-trained result"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/group8_matched_comparison_20261205.json",
+      "label": "Verified statistics, raw-proof audit, archives and W&B closure"
     }
   ],
   "jobs": [
@@ -9518,15 +9534,22 @@
       "actor": "codex",
       "summary": "Matched evaluation complete: scores rose 0.41 easy and 0.36 medium; 7/7 answers stayed 155/384",
       "revision": 1025
+    },
+    {
+      "id": "dbbae3d5-2946-48ff-b8b6-e4ebae083c46",
+      "at": "2026-12-05T01:54:03.333071Z",
+      "actor": "codex",
+      "summary": "Finished approved group8 experiment, matched analysis, immutable archives and W&B publication",
+      "revision": 1026
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
-  "state": "running",
+  "state": "finished",
   "summary": "Matched evaluation complete: scores rose 0.41 easy and 0.36 medium; 7/7 answers stayed 155/384",
   "nextAction": "Review the completed report and choose any follow-up experiment. Checkpoints, exact configurations, all raw grades, immutable archives and W&B results are preserved.",
   "owner": "Codex",
-  "revision": 1025,
-  "updatedAt": "2026-12-05T01:54:01.922152Z"
+  "revision": 1026,
+  "updatedAt": "2026-12-05T01:54:03.333071Z"
 }
