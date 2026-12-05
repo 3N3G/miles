@@ -1,0 +1,50 @@
+{
+  "at_utc": "2026-12-05T01:05:50.260884+00:00",
+  "job_id": "592549",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "baseline_job_id": "586061",
+  "byte_identical_input": true,
+  "dataset_sha256": "4ecded3e9db2947b19eb13ca8f1589a239b206f6607c684eae88f04da8fbbea0",
+  "questions": 12,
+  "by_difficulty": {
+    "easy": 6,
+    "medium": 6
+  },
+  "answers_per_question": 32,
+  "matched_sampling": {
+    "seed": 20261124,
+    "rollout_seed": 20261124,
+    "eval_temperature": 1.0,
+    "eval_top_p": 1.0,
+    "eval_top_k": -1,
+    "eval_max_response_len": 90000,
+    "n_samples_per_eval_prompt": 32
+  },
+  "judge_recipe_matches": true,
+  "intended_checkpoint": 22,
+  "optimizer_updates": 0,
+  "tunnel_repair": {
+    "at_utc": "2026-12-05T01:04:17.904028+00:00",
+    "job_id": "592549",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "failure": "The tunnel controller exited on one40-second sacct SSH timeout during PENDING at2026-12-04T18:46UTC. The screen supervisor itself retried and stayed active.",
+    "repair": "Catch transient scheduler-query OS/subprocess errors, preserve the owned controller and retry after30seconds without opening a connection from an unknown allocation. Restart only the already-failed tunnel unit and update its owned PID receipt.",
+    "tests": "4 targeted tunnel tests and Ruff pass.",
+    "healthy_services_restarted": 0,
+    "gpu_job_mutations": 0,
+    "source_commit": "59e250daf"
+  },
+  "tunnel_health": {
+    "checked_at": "2026-12-05T01:05:26.217500+00:00",
+    "target": "geney@k007-002",
+    "health": {
+      "ready": true,
+      "protocol_version": 4,
+      "question_key": "8cf953e027ac79f09e9e0487d0c86a8c371d94addc305518bfcfb65beb8b6220",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high"
+    }
+  },
+  "source_publication_check_pending": true,
+  "gpu_job_mutations": 0
+}
