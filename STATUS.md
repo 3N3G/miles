@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Launching only the two held-out evaluations. User deferred the new hard-inclusive RL run and specified static exclusion of previously perfect-start problems. Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
-  Next: Run frozen scorer controls and queue the original and checkpoint22 evaluations. Preserve the new RL request for a later decision.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted approved before held-out4B evaluation 593972 Jobs: hpcfund/593972 SUBMITTED; hpcfund/592549 COMPLETED
+  Next: Verify allocation and zero-update evaluation. The separate new RL request is deferred.
 
 ## Next / blocked
 

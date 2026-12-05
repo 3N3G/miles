@@ -1259,6 +1259,11 @@
   ],
   "jobs": [
     {
+      "id": "593972",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "592549",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -9639,15 +9644,22 @@
       "actor": "codex",
       "summary": "User clarified static7/7problem exclusion and deferred new RL decisions until after evaluation",
       "revision": 1036
+    },
+    {
+      "id": "d34e86ab-79fc-48d4-a509-2c0c34d0d569",
+      "at": "2026-12-05T05:25:07.170224Z",
+      "actor": "codex",
+      "summary": "Submitted approved before held-out4B evaluation 593972",
+      "revision": 1037
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Launching only the two held-out evaluations. User deferred the new hard-inclusive RL run and specified static exclusion of previously perfect-start problems.",
-  "nextAction": "Run frozen scorer controls and queue the original and checkpoint22 evaluations. Preserve the new RL request for a later decision.",
+  "summary": "Submitted approved before held-out4B evaluation 593972",
+  "nextAction": "Verify allocation and zero-update evaluation. The separate new RL request is deferred.",
   "owner": "Codex",
-  "revision": 1036,
-  "updatedAt": "2026-12-05T05:17:03.042206Z"
+  "revision": 1037,
+  "updatedAt": "2026-12-05T05:25:07.170224Z"
 }
