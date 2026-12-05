@@ -16,12 +16,28 @@ from experiments.tcs_async_rl.regrade_live_screen import fingerprint, validation
 from experiments.tcs_async_rl.rl_inputs import is_heldout_screen, question_set_key, read_bundle
 from experiments.tcs_async_rl.heldout_inputs import DATASET, REVISION, freeze_rows
 from experiments.tcs_async_rl.heldout_controls import controls
+from experiments.tcs_async_rl.heldout_submit import start_owned
 from experiments.tcs_async_rl.rl_smoke import validate_judge_qualification
 from experiments.tcs_async_rl.screen_inputs import select_questions
 from experiments.tcs_async_rl.supervise_screen import close_helpers, screen_acceptance
 
 
 class CheckpointScreenTests(unittest.TestCase):
+    def test_background_monitor_receives_the_callers_executable_path_without_replacing_a_live_owner(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            with patch("experiments.tcs_async_rl.heldout_submit.unit_pid", side_effect=[0, 123]), patch(
+                "experiments.tcs_async_rl.heldout_submit.subprocess.run"
+            ) as invoke, patch.dict("os.environ", {"PATH": "/home/ubuntu/dotfiles/bin:/home/ubuntu/.local/bin:/usr/bin"}):
+                receipt = start_owned(root, "supervisor", "owned.monitor", [], job_id="123")
+            argv = invoke.call_args.args[0]
+            self.assertIn("--setenv=PATH=/home/ubuntu/dotfiles/bin:/home/ubuntu/.local/bin:/usr/bin", argv)
+            with patch("experiments.tcs_async_rl.heldout_submit.unit_pid", return_value=123), patch(
+                "experiments.tcs_async_rl.heldout_submit.subprocess.run"
+            ) as invoke:
+                self.assertEqual(start_owned(root, "supervisor", "owned.monitor", [], job_id="123"), receipt)
+                invoke.assert_not_called()
+
     def test_reference_warning_preserves_partial_grade_but_negative_and_schema_failures_still_block(self):
         rows = [{"cohort": conf, "prompt_type": kind, "problem": f"{conf}-{kind}-{i}",
                  "answer": "reference", "rubric": "1. [7 pts] proof"}

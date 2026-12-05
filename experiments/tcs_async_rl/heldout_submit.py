@@ -7,6 +7,7 @@ resubmitting. This helper never starts training or changes an existing GPU job.
 import argparse
 import concurrent.futures
 import json
+import os
 import shutil
 import subprocess
 import time
@@ -48,8 +49,8 @@ def unit_pid(unit):
     return int(result.stdout.strip() or "0")
 
 
-def start_owned(directory, role, module, argv, *, job_id=None):
-    unit = f"miles-{directory.name}-{role}.service"
+def start_owned(directory, role, module, argv, *, job_id=None, unit_suffix=""):
+    unit = f"miles-{directory.name}-{role}{unit_suffix}.service"
     filename = {"scorer": "reward-service-process.json", "tunnel": "tunnel-controller-process.json",
                 "supervisor": "screen-supervisor-process.json", "completion": "completion-observer-process.json"}[role]
     receipt = directory / filename
@@ -63,6 +64,7 @@ def start_owned(directory, role, module, argv, *, job_id=None):
         return previous
     command = ["systemd-run", "--user", "--quiet", "--unit", unit,
                "--working-directory", str(FROZEN), "--property=Type=exec", "--property=KillMode=control-group",
+               "--setenv=PATH=" + os.environ["PATH"],
                "--property=Restart=no", f"--property=StandardOutput=append:{directory / (role + '.log')}",
                f"--property=StandardError=append:{directory / (role + '.log')}",
                str(PYTHON), "-m", module, *map(str, argv)]
