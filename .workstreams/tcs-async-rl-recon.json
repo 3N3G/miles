@@ -1287,14 +1287,14 @@
   ],
   "jobs": [
     {
-      "id": "593972",
+      "id": "593973",
       "cluster": "hpcfund",
       "status": "COMPLETED"
     },
     {
-      "id": "593973",
+      "id": "593972",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     },
     {
       "id": "592549",
@@ -9761,15 +9761,22 @@
       "actor": "codex",
       "summary": "Verified complete original-model test and immutable archive; waiting for the trained matched arm",
       "revision": 1048
+    },
+    {
+      "id": "2341211d-3dd4-4c13-a16b-660abbe7644e",
+      "at": "2026-12-05T11:26:40.700204Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 593973 is COMPLETED",
+      "revision": 1049
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Original held-out evaluation completed960answers:4.52%mean rubric credit,0full credit. Its immutable archive is verified. Trained evaluation continues under its existing supervisor.",
-  "nextAction": "On trained593973completion, verify its960answers and archive, package the frozen paper-cluster comparison, review raw proofs, archive results and publish the separate W&B evaluation. Existing06:51Eastern review remains active. No new RL.",
+  "summary": "Inference-only screen 593973 is COMPLETED",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 1048,
-  "updatedAt": "2026-12-05T11:26:32.168233Z"
+  "revision": 1049,
+  "updatedAt": "2026-12-05T11:26:40.700204Z"
 }
