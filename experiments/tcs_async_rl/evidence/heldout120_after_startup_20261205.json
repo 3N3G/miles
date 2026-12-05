@@ -1,0 +1,78 @@
+{
+  "observed_at_utc": "2026-12-05T09:50:46.741786+00:00",
+  "job_id": "593973",
+  "phase": "checkpoint22_startup",
+  "dataset_sha256": "cd715fddb79df4eb7e5c00a998cdac25145923e616f825259f0184b2cbc1896c",
+  "source_commit": "92321935e1cac1e668e7f027f89dd7fc2d975f25",
+  "questions": 120,
+  "planned_answers": 960,
+  "restored_source_updates": 23,
+  "new_optimizer_updates_observed": 0,
+  "publication": {
+    "rollout_id": 22,
+    "engines": 3,
+    "matches_source": true,
+    "checked_tensor_records_per_engine": 1416,
+    "new_publications_verified": 2,
+    "restored_event_prefix_bytes": 8359339
+  },
+  "verified_grade_count": 0,
+  "startup_score_counts": {},
+  "verified_samples": [],
+  "generated_waiting_for_judge": [],
+  "judge_errors": [],
+  "gpu_memory": {
+    "card0": {
+      "GPU use (%)": "0",
+      "VRAM Total Memory (B)": "309220868096",
+      "VRAM Total Used Memory (B)": "47171366912"
+    },
+    "card1": {
+      "GPU use (%)": "100",
+      "VRAM Total Memory (B)": "309220868096",
+      "VRAM Total Used Memory (B)": "198857773056"
+    },
+    "card2": {
+      "GPU use (%)": "100",
+      "VRAM Total Memory (B)": "309220868096",
+      "VRAM Total Used Memory (B)": "198874550272"
+    },
+    "card3": {
+      "GPU use (%)": "0",
+      "VRAM Total Memory (B)": "309220868096",
+      "VRAM Total Used Memory (B)": "48446558208"
+    },
+    "card4": {
+      "GPU use (%)": "100",
+      "VRAM Total Memory (B)": "309220868096",
+      "VRAM Total Used Memory (B)": "198799044608"
+    },
+    "card5": {
+      "GPU use (%)": "100",
+      "VRAM Total Memory (B)": "309220868096",
+      "VRAM Total Used Memory (B)": "198819987456"
+    },
+    "card6": {
+      "GPU use (%)": "100",
+      "VRAM Total Memory (B)": "309220868096",
+      "VRAM Total Used Memory (B)": "198794825728"
+    },
+    "card7": {
+      "GPU use (%)": "100",
+      "VRAM Total Memory (B)": "309220868096",
+      "VRAM Total Used Memory (B)": "198773886976"
+    }
+  },
+  "tunnel_health": {
+    "checked_at": "2026-12-05T09:50:22.134163+00:00",
+    "target": "geney@k007-001",
+    "health": {
+      "ready": true,
+      "protocol_version": 4,
+      "question_key": "74861b56945e28da9b746fef798fc26193f4d3a29243636e5c542e6928ac3a00",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high"
+    }
+  },
+  "limits": "Partial completions only. Preserve the frozen reference-control warning and grading recipe. No training or new checkpoint save is authorized in this screen."
+}

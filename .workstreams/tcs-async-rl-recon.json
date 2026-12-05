@@ -1263,6 +1263,18 @@
     {
       "path": "experiments/tcs_async_rl/evidence/heldout120_queue_supervision_20261205.json",
       "label": "Verified original593972and checkpoint22593973 monitors and hooks"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/heldout120_before_startup_20261205.json",
+      "label": "Original HF weights,48real grades, zero updates and GPU memory"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/heldout120_after_startup_20261205.json",
+      "label": "Actual checkpoint22 restored and published with zero new updates"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/heldout120_next_review_20261205.json",
+      "label": "Verified paired review timer due11:51:36UTC"
     }
   ],
   "jobs": [
@@ -9706,15 +9718,22 @@
       "actor": "codex",
       "summary": "Inference-only screen 593973 is RUNNING",
       "revision": 1043
+    },
+    {
+      "id": "c411e1c0-a6a7-4563-a00f-4bc6a558bab0",
+      "at": "2026-12-05T09:52:33.706576Z",
+      "actor": "codex",
+      "summary": "Audited both evaluation startups and armed the verified two-hour paired review",
+      "revision": 1044
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Inference-only screen 593973 is RUNNING",
-  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
+  "summary": "Both held-out evaluations are RUNNING. Original HF and actual checkpoint22 weights match all3engines. Zero new optimizer updates. First48original grades verified.",
+  "nextAction": "Deep paired review at11:51:36UTC(06:51Eastern), or on completion notification. Preserve frozen grading and the reference warning, finish both960-answer archives and paper-cluster comparison. New RL remains deferred.",
   "owner": "Codex",
-  "revision": 1043,
-  "updatedAt": "2026-12-05T09:46:14.199288Z"
+  "revision": 1044,
+  "updatedAt": "2026-12-05T09:52:33.706576Z"
 }

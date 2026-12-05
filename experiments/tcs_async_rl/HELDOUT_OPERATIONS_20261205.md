@@ -36,3 +36,17 @@ At termination, let the existing supervisor finish synchronization, zero-update/
 Once both arms finish, implement the frozen[120-question comparison](PLAN_HELDOUT_4B_20261205.md). The old`compare_screens.py`requires12development questions and **does not implement this test**. Use the paired paper-cluster bootstrap stratified by conference,10000draws,seed20261205. Report mean normalized credit, full-credit answer rate, any-full-credit question fraction, mean best-of-eight credit, caps and lengths. Preserve the reference-control warning in the report. Review seeded raw examples and publish a separate evaluation run in`geney/tcs-async-rl`, with completed-training-update coordinates0and23. Keep the completed training history unchanged.
 
 [Live queue/service verification](evidence/heldout120_queue_supervision_20261205.json). [PATH repair](evidence/heldout120_monitor_path_repair_20261205.json). [Reference-control audit](evidence/heldout120_reference_control_audit_20261205.json). [Storage receipts](evidence/group8_verified_cache_eviction_20261205.json). [User authorization and RL deferral](evidence/heldout120_and_filtered_rl_authorization_20261205.json).
+
+## Allocation startup review,09:49–09:52UTC
+
+Both jobs are RUNNING. Original weights passed the actual HF comparison across three engines,1416tensor records per engine. The trained arm restored actual checkpoint22, with two verified publications matching the source and its8,359,339-byte inherited event prefix. Neither arm recorded any new optimizer update.
+
+The first48completed original-weight answers were each checked against their actual provider receipts. Thirty-two scored0and16scored1, across nine questions. There were no judge transport errors. These completion-biased startup counts are not a test-performance estimate. A seeded startup proof received0for incorrectly claiming that bounded VCdimension bounds the fractional hitting-set optimum. Its actual verdict matches the supplied common-mistake rubric. The trained-arm snapshot preceded its first completed answer.
+
+The six original rollout GPUs used about199GBof309GBper device. Startup warnings were traced to a timed-out tilelang git metadata probe, optional SGLang garbage-collector warmup requests before listeners were ready, and Ray's shared-filesystem fullness warning. Subsequent actual weight checks and decoded/graded answers establish that model startup continued. Shared scratch was only113.8MBabove the conservative allocation guard, so continue disk checks. Do not weaken that guard or restart healthy engines.
+
+The frozen120-question analysis is now implemented in`heldout_comparison.py`, with four CPU tests for paired paper blocks, conference strata, question weighting and corrupt-summary rejection. Its outputs have not been used to tune the test. The separate native training W&B logger remains disabled as planned for zero-update screens. Publish the paired evaluation after completion.
+
+One verified paired-review timer is due11:51:36UTC,06:51:36Eastern. Its heartbeat-based hook adds no scheduler polling and skips when no evaluation is RUNNING. Start/completion hooks remain active. Each next active review must arm a successor. The new RL run remains deferred.
+
+[Original startup evidence and all48grade checks](evidence/heldout120_before_startup_20261205.json). [Checkpoint22startup evidence](evidence/heldout120_after_startup_20261205.json). [Verified two-hour timer and exact reviewed artifact inventories](evidence/heldout120_next_review_20261205.json).

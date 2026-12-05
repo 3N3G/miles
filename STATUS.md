@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 593973 is RUNNING Jobs: hpcfund/593973 RUNNING; hpcfund/593972 RUNNING
-  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Both held-out evaluations are RUNNING. Original HF and actual checkpoint22 weights match all3engines. Zero new optimizer updates. First48original grades verified. Jobs: hpcfund/593973 RUNNING; hpcfund/593972 RUNNING
+  Next: Deep paired review at11:51:36UTC(06:51Eastern), or on completion notification. Preserve frozen grading and the reference warning, finish both960-answer archives and paper-cluster c
 
 ## Next / blocked
 
