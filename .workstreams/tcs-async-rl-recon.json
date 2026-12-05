@@ -9570,15 +9570,22 @@
       "actor": "codex",
       "summary": "Finish requested exact score-distribution plots and verified publication",
       "revision": 1029
+    },
+    {
+      "id": "67ffb94e-d8fe-4807-b713-e1d64117bf0e",
+      "at": "2026-12-05T04:01:37.413402Z",
+      "actor": "codex",
+      "summary": "Inspect the requested existing 9B benchmark scores against the completed 4B development evaluation",
+      "revision": 1030
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
-  "state": "finished",
-  "summary": "Verified and published all four requested before/after rubric-score distributions",
-  "nextAction": "Review the figure and exact CSV. The approved matched experiment and this follow-up plot are complete.",
+  "state": "running",
+  "summary": "Checking existing 9B benchmark scores and comparison limits against the 4B development screen.",
+  "nextAction": "Verify normalized scores from the pinned dataset metadata without inspecting held-out problem or reference text.",
   "owner": "Codex",
-  "revision": 1029,
-  "updatedAt": "2026-12-05T02:27:35.893727Z"
+  "revision": 1030,
+  "updatedAt": "2026-12-05T04:01:37.413402Z"
 }
