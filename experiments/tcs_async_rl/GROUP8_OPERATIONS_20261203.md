@@ -249,3 +249,12 @@ Evaluation592549 started at01:02:12UTC on December5. Frozen GPU source remainsfc
 One scheduler SSH timeout had killed the tunnel while queued. Only that failed unit was restarted. Its PID receipt was updated. The VM controller now retries that transient failure without connecting from an unknown allocation state. All4 targeted tunnel tests pass. Healthy scorer/screen/completion services were not restarted, and the GPU job was not changed.
 
 The [startup evidence](evidence/group8_after_startup_20261205.json) records matching inputs, sampler, grader, weight publications, real receipts and sampled GPU memory. Maximum sampled memory is184.96GiB on a287.98GiB card. Shared scratch has43.73GB free. Its95%-full Ray warning is recorded, with no observed allocation failure. The completion hook stays armed. A conditional review timer is verified for03:06:36UTC and stays silent after a terminal heartbeat.
+
+
+## Matched comparison closed, December4
+
+Evaluation592549 completed384 answers in35:46, with exit0:0, zero optimizer updates and no new checkpoint. Its841187693-byte archive verifies22757 files at`638527962578f2954131738343e4d8984a05f676`. Source checkpoint22 and all three restored engine publications match. The owned scorer/tunnel/completion helpers exited, and the obsolete03:06UTC review timer is stopped.
+
+The comparison verifies all768 grades and preserves24 seeded raw examples. Its45,650,522-byte immutable archive verifies47 files at`8ff74adff1bbf6858f3d8094a4f342ae887bb19e`. The [result report](RESULTS_GROUP8_MATCHED_20261205.md) links the actual archive and dedicated W&B evaluation run. W&B has two verified points on completed training updates0 and23. The original training history stays at23 unchanged points and finished state. The [complete evidence](evidence/group8_matched_comparison_20261205.json) includes paired bootstrap intervals, item-level counts, actual archive receipts and the summary-only cross-link proof. Final shared judge ledger is14.0074194USD. The analysis made no new provider call or GPU submission.
+
+The approved experiment and its result publication are complete. Further training or changed settings require a new research decision. Existing original weights and all protected checkpoints remain.

@@ -537,6 +537,176 @@
       "verified": true
     }
   },
-  "analysis_archive_pending": true,
-  "wandb_comparison_pending": true
+  "analysis_archive_pending": false,
+  "wandb_comparison_pending": false,
+  "comparison_archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/8ff74adff1bbf6858f3d8094a4f342ae887bb19e",
+    "verified_files": 47,
+    "verified_bytes": 45650522,
+    "verified": true
+  },
+  "wandb_comparison": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/tcs-group8-matched-20261205",
+    "state": "finished",
+    "verified_history_points": 2,
+    "axis": "evaluation/completed_training_updates",
+    "expected_history": [
+      {
+        "evaluation/completed_training_updates": 0,
+        "evaluation/easy_mean_score": 5.151041666666667,
+        "evaluation/easy_full_credit_fraction": 0.6302083333333334,
+        "evaluation/easy_cap_fraction": 0.0625,
+        "evaluation/easy_mean_tokens": 38413.791666666664,
+        "evaluation/medium_mean_score": 1.9166666666666667,
+        "evaluation/medium_full_credit_fraction": 0.17708333333333334,
+        "evaluation/medium_cap_fraction": 0.078125,
+        "evaluation/medium_mean_tokens": 59627.78125
+      },
+      {
+        "evaluation/completed_training_updates": 23,
+        "evaluation/easy_mean_score": 5.5625,
+        "evaluation/easy_full_credit_fraction": 0.6354166666666666,
+        "evaluation/easy_cap_fraction": 0.0,
+        "evaluation/easy_mean_tokens": 31499.598958333332,
+        "evaluation/medium_mean_score": 2.28125,
+        "evaluation/medium_full_credit_fraction": 0.171875,
+        "evaluation/medium_cap_fraction": 0.03125,
+        "evaluation/medium_mean_tokens": 53423.005208333336
+      }
+    ],
+    "training_url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261204-035009-331-native",
+    "training_history_unchanged": true,
+    "training_state_preserved": "finished",
+    "training_points": 23,
+    "comparison_archive": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/8ff74adff1bbf6858f3d8094a4f342ae887bb19e",
+    "publisher_source": "98dcb30b3f68217a9080d31674b171ee1353a92f"
+  },
+  "verified_at_utc": "2026-12-05T01:53:14.850757+00:00",
+  "grade_details": {
+    "before": {
+      "easy": {
+        "answers": 192,
+        "mean_score": 5.151041666666667,
+        "full_credit": 121,
+        "zero": 38,
+        "empty_final": 13,
+        "capped": 12,
+        "mean_tokens": 38413.791666666664,
+        "completed": {
+          "answers": 180,
+          "mean_score": 5.4944444444444445,
+          "full_credit": 121,
+          "zero": 26,
+          "empty_final": 1,
+          "capped": 0,
+          "mean_tokens": 34974.71111111111
+        },
+        "capped_outcomes": {
+          "answers": 12,
+          "mean_score": 0.0,
+          "full_credit": 0,
+          "zero": 12,
+          "empty_final": 12,
+          "capped": 12,
+          "mean_tokens": 90000
+        },
+        "mean_completed_only_question_score": 5.516666666666667,
+        "mean_within_question_variance_max_reward_one": 0.042247953869047616
+      },
+      "medium": {
+        "answers": 192,
+        "mean_score": 1.9166666666666667,
+        "full_credit": 34,
+        "zero": 79,
+        "empty_final": 10,
+        "capped": 15,
+        "mean_tokens": 59627.78125,
+        "completed": {
+          "answers": 177,
+          "mean_score": 2.062146892655367,
+          "full_credit": 34,
+          "zero": 67,
+          "empty_final": 1,
+          "capped": 0,
+          "mean_tokens": 57053.86440677966
+        },
+        "capped_outcomes": {
+          "answers": 15,
+          "mean_score": 0.2,
+          "full_credit": 0,
+          "zero": 12,
+          "empty_final": 9,
+          "capped": 15,
+          "mean_tokens": 90000
+        },
+        "mean_completed_only_question_score": 1.974590455840456,
+        "mean_within_question_variance_max_reward_one": 0.02863919005102041
+      }
+    },
+    "after": {
+      "easy": {
+        "answers": 192,
+        "mean_score": 5.5625,
+        "full_credit": 122,
+        "zero": 24,
+        "empty_final": 1,
+        "capped": 0,
+        "mean_tokens": 31499.598958333332,
+        "completed": {
+          "answers": 192,
+          "mean_score": 5.5625,
+          "full_credit": 122,
+          "zero": 24,
+          "empty_final": 1,
+          "capped": 0,
+          "mean_tokens": 31499.598958333332
+        },
+        "capped_outcomes": {
+          "answers": 0,
+          "mean_score": null,
+          "full_credit": 0,
+          "zero": 0,
+          "empty_final": 0,
+          "capped": 0,
+          "mean_tokens": null
+        },
+        "mean_completed_only_question_score": 5.5625,
+        "mean_within_question_variance_max_reward_one": 0.01112749787414966
+      },
+      "medium": {
+        "answers": 192,
+        "mean_score": 2.28125,
+        "full_credit": 33,
+        "zero": 51,
+        "empty_final": 1,
+        "capped": 6,
+        "mean_tokens": 53423.005208333336,
+        "completed": {
+          "answers": 186,
+          "mean_score": 2.317204301075269,
+          "full_credit": 33,
+          "zero": 50,
+          "empty_final": 0,
+          "capped": 0,
+          "mean_tokens": 52243.102150537634
+        },
+        "capped_outcomes": {
+          "answers": 6,
+          "mean_score": 1.1666666666666667,
+          "full_credit": 0,
+          "zero": 1,
+          "empty_final": 1,
+          "capped": 6,
+          "mean_tokens": 90000
+        },
+        "mean_completed_only_question_score": 2.288978494623656,
+        "mean_within_question_variance_max_reward_one": 0.02486580569727891
+      }
+    }
+  },
+  "obsolete_review_timer_closed": {
+    "unit": "miles-group8-after-v1-review-20261205-030636.timer",
+    "state": "inactive"
+  },
+  "final_judge_ledger_usd": 14.0074194
 }

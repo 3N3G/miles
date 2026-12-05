@@ -1,6 +1,6 @@
 # Original weights versus 23 asynchronous RL updates
 
-Mean rubric scores increased. The number of 7/7 answers stayed **155/384**.
+In this matched screen, mean rubric scores increased. The number of 7/7 answers stayed **155/384**.
 
 We trained Qwen3.5-4B from its original weights on 20 easy and 216 medium TCS tasks. The run completed 23 asynchronous CISPO updates in 11 hours 8 minutes on eight MI350 GPUs. Each update used 32 problem draws and eight answers per problem. Evaluation sampled 32 answers on each of the same six easy and six medium questions before and after training. Thinking was enabled, with temperature 1, top-p 1, top-k disabled and a 90,000-token limit. GPT-6 Luna/high used the same labeled references and weighted Boolean rubrics in both screens.
 
@@ -17,4 +17,6 @@ Raw checks included a valid affine-offset proof scored 7/7 before and after, and
 
 Intervals use 10,000 paired-question bootstrap draws, seed 20261130. They describe six question means per difficulty. They are pointwise, with no training-seed or judge-error uncertainty. A prior assistant judge check matched 34/40 totals. These questions were training-eligible. FOCS 2026 and STOC 2026 remain sealed.
 
-[Full methods and all 24 seeded raw answers](evidence/group8_matched_comparison_20261205.json). [Every rubric item and capped-answer breakdown](evidence/group8_matched_comparison_20261205.json). [Raw-proof review](evidence/group8_matched_comparison_20261205.json). [Source fingerprints](evidence/group8_matched_comparison_20261205.json).
+[Full methods and all 24 seeded raw answers](https://huggingface.co/datasets/3N3G/internalization-runs/tree/8ff74adff1bbf6858f3d8094a4f342ae887bb19e/miles/group8-matched-comparison-20261205/DETAILS.md). [Every rubric item and capped-answer breakdown](https://huggingface.co/datasets/3N3G/internalization-runs/tree/8ff74adff1bbf6858f3d8094a4f342ae887bb19e/miles/group8-matched-comparison-20261205/answer-audit.json). [Raw-proof review](https://huggingface.co/datasets/3N3G/internalization-runs/tree/8ff74adff1bbf6858f3d8094a4f342ae887bb19e/miles/group8-matched-comparison-20261205/raw-proof-review.json). [Source fingerprints](https://huggingface.co/datasets/3N3G/internalization-runs/tree/8ff74adff1bbf6858f3d8094a4f342ae887bb19e/miles/group8-matched-comparison-20261205/comparison-provenance.json).
+
+[W&B comparison](https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/tcs-group8-matched-20261205). [Per-question plot](https://huggingface.co/datasets/3N3G/internalization-runs/tree/8ff74adff1bbf6858f3d8094a4f342ae887bb19e/miles/group8-matched-comparison-20261205/screen-mean_reward.png).
