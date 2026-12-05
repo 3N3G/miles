@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Screen 592549 ended COMPLETED; acceptance True Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
-  Next: Compare the matched before/after scores, review raw proofs and report uncertainty.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Matched evaluation complete: scores rose 0.41 easy and 0.36 medium; 7/7 answers stayed 155/384 Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
+  Next: Review the completed report and choose any follow-up experiment. Checkpoints, exact configurations, all raw grades, immutable archives and W&B results are preserved.
 
 ## Next / blocked
 

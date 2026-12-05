@@ -9511,15 +9511,22 @@
       "actor": "codex",
       "summary": "Screen 592549 ended COMPLETED; acceptance True",
       "revision": 1024
+    },
+    {
+      "id": "8ebb014d-6c43-4940-ae4d-bd8329b2453d",
+      "at": "2026-12-05T01:54:01.922152Z",
+      "actor": "codex",
+      "summary": "Matched evaluation complete: scores rose 0.41 easy and 0.36 medium; 7/7 answers stayed 155/384",
+      "revision": 1025
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Screen 592549 ended COMPLETED; acceptance True",
-  "nextAction": "Compare the matched before/after scores, review raw proofs and report uncertainty.",
+  "summary": "Matched evaluation complete: scores rose 0.41 easy and 0.36 medium; 7/7 answers stayed 155/384",
+  "nextAction": "Review the completed report and choose any follow-up experiment. Checkpoints, exact configurations, all raw grades, immutable archives and W&B results are preserved.",
   "owner": "Codex",
-  "revision": 1024,
-  "updatedAt": "2026-12-05T01:40:41.877302Z"
+  "revision": 1025,
+  "updatedAt": "2026-12-05T01:54:01.922152Z"
 }
