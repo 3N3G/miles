@@ -50,8 +50,11 @@ def plot(audit_path, before_path, after_path, output):
             bars = ax.bar([score + offset for score in range(8)],
                           [counts[phase, difficulty][score] for score in range(8)],
                           width=0.36, color=color, label=label, zorder=3)
-            ax.bar_label(bars, labels=[str(int(bar.get_height())) if bar.get_height() else "" for bar in bars],
-                         padding=3, fontsize=9)
+            annotations = ax.bar_label(bars, labels=[str(int(bar.get_height())) if bar.get_height() else "" for bar in bars],
+                                       padding=3, fontsize=9)
+            for bar, annotation in zip(bars, annotations, strict=True):
+                if phase == "after" and bar.get_height() >= 100:
+                    annotation.set_position((0, 14))
         ax.set(title=difficulty.title() + " (192 answers per checkpoint)", xlabel="Rubric score (0–7)", xticks=list(range(8)),
                xlim=(-0.65, 7.65), ylim=(0, 140), yticks=list(range(0, 141, 20)))
         ax.grid(axis="y", color="#E5E5E5", zorder=0)
