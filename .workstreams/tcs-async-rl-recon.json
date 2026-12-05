@@ -1311,6 +1311,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/medium_hard_policy_gradient_research_20261205.json",
       "label": "Policy-gradient literature and measured hard-task signal.54/119original groups vary despite0full-credit solutions. Adaptive rule remains unselected."
+    },
+    {
+      "path": "experiments/tcs_async_rl/MEDIUM_HARD_RESEARCH_20261205.md",
+      "label": "Primary-source research on partial-credit learning, online filtering and adaptive allocation. New audited signal counts."
     }
   ],
   "jobs": [
@@ -9838,15 +9842,22 @@
       "actor": "codex",
       "summary": "Reviewed primary rubric-reward and adaptive-allocation research. Corrected zero-full-credit versus zero-learning-signal distinction. Protocol unchanged.",
       "revision": 1055
+    },
+    {
+      "id": "a403fb3a-a6ee-45fd-975e-540c39ddde4b",
+      "at": "2026-12-05T23:07:28.421588Z",
+      "actor": "codex",
+      "summary": "Added primary-source literature review and exact partial-credit signal audit without changing the pending experiment.",
+      "revision": 1056
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Implement and supervise the user-requested medium/hard RL run after freezing its all-zero extra-attempt rule, batch packing, evaluation and allocations. Preserve entire FOCS/STOC2026exclusion.",
   "state": "needs-you",
-  "summary": "Medium/hard run remains pending group-rule selection. Literature audit finds ordinary policy-gradient learning plausible with partial credit. Existing hard test has223/952positive answers and54/119varied groups. No universal success threshold or proof8→16→32is optimal. Judge fidelity remains a key limit. No new GPU job submitted.",
+  "summary": "Medium/hard run remains pending its sampler decision. Literature supports online constant-group filtering and adaptive budget allocation, not a universal8→16→32rule. New audit:47/56original medium groups varied.55/120mostly-hard test groups varied despite0full-credit answers. Judge-error and sampling-selection limits recorded. No new GPU job.",
   "nextAction": "User selects adaptive8→16→32, fixed8or fixed16. Then freeze unresolved details and implement the approved sampler with group-aware batching.",
   "owner": "Codex",
-  "revision": 1055,
-  "updatedAt": "2026-12-05T22:53:49.611438Z"
+  "revision": 1056,
+  "updatedAt": "2026-12-05T23:07:28.421588Z"
 }

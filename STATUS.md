@@ -12,7 +12,7 @@
 
 ## Waiting on user
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Medium/hard run remains pending group-rule selection. Literature audit finds ordinary policy-gradient learning plausible with partial credit. Existing hard test has223/952positive answers and54/119var Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Medium/hard run remains pending its sampler decision. Literature supports online constant-group filtering and adaptive budget allocation, not a universal8→16→32rule. New audit:47/56original medium gro Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
   Next: User selects adaptive8→16→32, fixed8or fixed16. Then freeze unresolved details and implement the approved sampler with group-aware batching.
 
 ## Finished

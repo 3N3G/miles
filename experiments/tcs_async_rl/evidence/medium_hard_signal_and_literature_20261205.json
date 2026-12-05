@@ -1,0 +1,23 @@
+{
+  "original_medium_training": {
+    "groups": 56,
+    "answers_per_group": 8,
+    "all_zero_groups": 6,
+    "constant_groups": 9,
+    "varied_groups": 47,
+    "full_credit_answers": 46,
+    "answers": 448,
+    "source_cache_sha256": "f590aefb5d4313dae5dd5013466546317067f65f70824d305702bb5f421553ba"
+  },
+  "original_heldout_screen": {
+    "groups": 120,
+    "composition": "119hard and1medium. This selected benchmark is not a random sample of2283eligible hard training problems.",
+    "answers_per_group": 8,
+    "all_zero_groups": 62,
+    "constant_groups": 65,
+    "varied_groups": 55,
+    "full_credit_answers": 0,
+    "source_comparison_sha256": "10dd0616b2b7bb2b49269cf7d058cc1ec77d2885bf94aef7a4499ebea5cfb59f"
+  },
+  "scope": "New descriptive audit of already completed results. No new model generation, judge calls, GPU job, prompt or sampler change."
+}
