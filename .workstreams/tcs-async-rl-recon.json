@@ -9490,15 +9490,22 @@
       "actor": "codex",
       "summary": "Inference-only screen 592549 is RUNNING",
       "revision": 1021
+    },
+    {
+      "id": "ac0ef621-e7c4-49af-958a-032f3b85c5c4",
+      "at": "2026-12-05T01:12:45.091980Z",
+      "actor": "codex",
+      "summary": "Matched evaluation 592549 is running with checkpoint 22, zero updates and verified real grades",
+      "revision": 1022
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Inference-only screen 592549 is RUNNING",
-  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
+  "summary": "Matched evaluation 592549 is running with checkpoint 22, zero updates and verified real grades",
+  "nextAction": "Wait quietly for the existing completion hook. The conditional review timer is verified for 03:06 UTC and stays silent if the job is terminal. At completion verify 384 real grades, source weights, no optimizer updates and immutable archives. Compare with original-weight baseline 586061 using the frozen paired-question bootstrap and raw proof review.",
   "owner": "Codex",
-  "revision": 1021,
-  "updatedAt": "2026-12-05T01:02:35.577668Z"
+  "revision": 1022,
+  "updatedAt": "2026-12-05T01:12:45.091980Z"
 }

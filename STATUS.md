@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 592549 is RUNNING Jobs: hpcfund/592549 RUNNING; hpcfund/586789 COMPLETED
-  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Matched evaluation 592549 is running with checkpoint 22, zero updates and verified real grades Jobs: hpcfund/592549 RUNNING; hpcfund/586789 COMPLETED
+  Next: Wait quietly for the existing completion hook. The conditional review timer is verified for 03:06 UTC and stays silent if the job is terminal. At completion verify 384 real grades,
 
 ## Next / blocked
 
