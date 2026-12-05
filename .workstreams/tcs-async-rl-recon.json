@@ -1267,12 +1267,12 @@
   ],
   "jobs": [
     {
-      "id": "593973",
+      "id": "593972",
       "cluster": "hpcfund",
-      "status": "PENDING"
+      "status": "RUNNING"
     },
     {
-      "id": "593972",
+      "id": "593973",
       "cluster": "hpcfund",
       "status": "PENDING"
     },
@@ -9692,15 +9692,22 @@
       "actor": "codex",
       "summary": "Both held-out evaluations are queued with verified repaired supervisors and owning-thread wake hooks",
       "revision": 1041
+    },
+    {
+      "id": "f41383b0-f172-4da2-a44a-14eae370c325",
+      "at": "2026-12-05T09:40:24.601811Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 593972 is RUNNING",
+      "revision": 1042
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Original4B593972and checkpoint22593973are queued. Each evaluates120held-out questions with eight answers. Supervisors and start/completion hooks are verified. New RL remains deferred.",
-  "nextAction": "Wait quietly for owning-thread allocation/completion notifications. Audit actual weights and zero updates, then archive and compare both960-answer screens with frozen paper-cluster uncertainty. Ask no new RL decision until the user is ready.",
+  "summary": "Inference-only screen 593972 is RUNNING",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 1041,
-  "updatedAt": "2026-12-05T05:30:33.029282Z"
+  "revision": 1042,
+  "updatedAt": "2026-12-05T09:40:24.601811Z"
 }
