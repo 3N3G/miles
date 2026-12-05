@@ -6,8 +6,10 @@
   "new_rl_scope": {
     "include_hard": true,
     "exclude_all_held_out_questions": true,
-    "perfect_score_filter": "Clarification pending",
-    "initialization_and_duration": "Clarification pending"
+    "perfect_score_filter": "Static exclusion of problems that started at7/7 in the previous run, per user clarification. No individual-answer or live-group filtering was selected.",
+    "initialization_and_duration": "User deferred decision until after evaluation",
+    "submission_allowed_now": false,
+    "user_clarification": "do the eval first let me think about the goal of the rl run"
   },
   "new_gpu_submissions_at_authorization": 0
 }

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Clearing verified VM duplicates and launching the two held-out evaluations. Preparing a filtered easy/medium/hard RL run with all held-out questions excluded. Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
-  Next: Finish approved cache eviction and submit both frozen evaluations. Resolve perfect-score filtering and initialization while preparing the full training-only corpus.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Launching only the two held-out evaluations. User deferred the new hard-inclusive RL run and specified static exclusion of previously perfect-start problems. Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
+  Next: Run frozen scorer controls and queue the original and checkpoint22 evaluations. Preserve the new RL request for a later decision.
 
 ## Next / blocked
 

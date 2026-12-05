@@ -9632,15 +9632,22 @@
       "actor": "codex",
       "summary": "User approved verified-copy VM eviction, both evaluations and a new filtered RL run including hard training problems",
       "revision": 1035
+    },
+    {
+      "id": "80dde947-70f0-44ee-b7fd-c53c53ff0164",
+      "at": "2026-12-05T05:17:03.042206Z",
+      "actor": "codex",
+      "summary": "User clarified static7/7problem exclusion and deferred new RL decisions until after evaluation",
+      "revision": 1036
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Clearing verified VM duplicates and launching the two held-out evaluations. Preparing a filtered easy/medium/hard RL run with all held-out questions excluded.",
-  "nextAction": "Finish approved cache eviction and submit both frozen evaluations. Resolve perfect-score filtering and initialization while preparing the full training-only corpus.",
+  "summary": "Launching only the two held-out evaluations. User deferred the new hard-inclusive RL run and specified static exclusion of previously perfect-start problems.",
+  "nextAction": "Run frozen scorer controls and queue the original and checkpoint22 evaluations. Preserve the new RL request for a later decision.",
   "owner": "Codex",
-  "revision": 1035,
-  "updatedAt": "2026-12-05T05:14:30.296261Z"
+  "revision": 1036,
+  "updatedAt": "2026-12-05T05:17:03.042206Z"
 }
