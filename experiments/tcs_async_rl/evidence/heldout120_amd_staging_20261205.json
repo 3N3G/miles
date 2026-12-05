@@ -1,0 +1,32 @@
+{
+  "source_commit": "92321935e1cac1e668e7f027f89dd7fc2d975f25",
+  "dataset_sha256": "cd715fddb79df4eb7e5c00a998cdac25145923e616f825259f0184b2cbc1896c",
+  "remote_dataset": "/work1/aviralkumar/geney/tcs-async-rl/inputs/heldout-120-bundle-v1.json",
+  "arms": [
+    {
+      "phase": "before",
+      "checkout": "/work1/aviralkumar/geney/tcs-async-rl/checkouts/heldout120-4b-before-v1",
+      "config": "experiments/tcs_async_rl/checkpoint_screen_heldout120_before_v1.json",
+      "future_remote_run_directory": "/work1/aviralkumar/geney/tcs-async-rl/runs/heldout120-4b-before-v1",
+      "vm_reward_port": 18521,
+      "questions": 120,
+      "answers": 960,
+      "new_optimizer_updates": 0
+    },
+    {
+      "phase": "after",
+      "checkout": "/work1/aviralkumar/geney/tcs-async-rl/checkouts/heldout120-4b-after-v1",
+      "config": "experiments/tcs_async_rl/checkpoint_screen_heldout120_after_v1.json",
+      "future_remote_run_directory": "/work1/aviralkumar/geney/tcs-async-rl/runs/heldout120-4b-after-v1",
+      "vm_reward_port": 18522,
+      "questions": 120,
+      "answers": 960,
+      "new_optimizer_updates": 0
+    }
+  ],
+  "new_gpu_submissions": 0,
+  "new_paid_calls": 0,
+  "code_and_input_staged": true,
+  "readiness": "Only explicit VM cache-clearance approval remains before service controls and GPU submission. Retain the five-GiB startup guard.",
+  "supervision": "Reuse supervise_screen, owned systemd scorer/tunnel receipts and allocation/completion hooks to existing session01a1ed24-1032-7731-910b-824f484f5f71. Use a separate matched-review-handoff.json for these120-question evaluations. Do not invoke the old twelve-question comparator."
+}

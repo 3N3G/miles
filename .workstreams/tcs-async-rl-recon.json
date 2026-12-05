@@ -1251,6 +1251,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/group8_verified_cache_plan_20261205.json",
       "label": "Verified1.41GB cache eviction awaits explicit approval"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/heldout120_amd_staging_20261205.json",
+      "label": "Exact AMD checkouts, frozen input hash and future run paths"
     }
   ],
   "jobs": [
@@ -9614,15 +9618,22 @@
       "actor": "codex",
       "summary": "Prepared both requested held-out evaluations; only explicit VM cache clearance remains",
       "revision": 1033
+    },
+    {
+      "id": "665039da-360b-4374-a7fd-d0168628041c",
+      "at": "2026-12-05T04:40:47.893237Z",
+      "actor": "codex",
+      "summary": "Verified both frozen AMD evaluation checkouts and the pinned input hash without submission",
+      "revision": 1034
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "needs-you",
-  "summary": "Both120-question held-out evaluations are prepared and validated. Automatic review requires approval for verified VM cache eviction before submission.",
-  "nextAction": "Obtain explicit cache-eviction approval, reclaim1.41GB from verified VM duplicates, then submit only the frozen original and checkpoint22 zero-update evaluations.",
+  "summary": "Both original/final120-question evaluations are staged on AMD,49CPU tests pass. Awaiting approval to evict1.41GB of verified VM cache copies.",
+  "nextAction": "Approve the exact verified-cache clearance recorded in QUESTIONS.md, then run service controls and submit the two prepared zero-update evaluations.",
   "owner": "Codex",
-  "revision": 1033,
-  "updatedAt": "2026-12-05T04:39:20.215616Z"
+  "revision": 1034,
+  "updatedAt": "2026-12-05T04:40:47.893237Z"
 }

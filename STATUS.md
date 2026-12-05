@@ -12,8 +12,8 @@
 
 ## Waiting on user
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Both120-question held-out evaluations are prepared and validated. Automatic review requires approval for verified VM cache eviction before submission. Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
-  Next: Obtain explicit cache-eviction approval, reclaim1.41GB from verified VM duplicates, then submit only the frozen original and checkpoint22 zero-update evaluations.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Both original/final120-question evaluations are staged on AMD,49CPU tests pass. Awaiting approval to evict1.41GB of verified VM cache copies. Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
+  Next: Approve the exact verified-cache clearance recorded in QUESTIONS.md, then run service controls and submit the two prepared zero-update evaluations.
 
 ## Finished
 
