@@ -107,7 +107,18 @@ def watch(*, job_id, expected_name, expected_user, run_dir, expected_health, por
     try:
         with (run_dir / "reward-tunnel.log").open("a") as log:
             while True:
-                state = remote_state(job_id)
+                try:
+                    state = remote_state(job_id)
+                except (OSError, subprocess.SubprocessError) as error:
+                    # Scheduler SSH can time out during a long queue wait.
+                    # Keep this owned controller alive without opening a new
+                    # compute-node connection from an unknown allocation state.
+                    (run_dir / "reward-tunnel-query-retry.json").write_text(json.dumps({
+                        "checked_at": datetime.datetime.now(datetime.UTC).isoformat(),
+                        "job_id": job_id, "error_type": type(error).__name__,
+                    }, indent=2) + "\n")
+                    time.sleep(30)
+                    continue
                 status = {
                     **state,
                     "checked_at": datetime.datetime.now(datetime.UTC).isoformat(),

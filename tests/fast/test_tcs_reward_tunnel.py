@@ -1,11 +1,27 @@
 import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
-from experiments.tcs_async_rl.reward_tunnel import allocation, ssh_command
+from experiments.tcs_async_rl.reward_tunnel import allocation, ssh_command, watch
 
 
 class RewardTunnelTests(unittest.TestCase):
+    def test_scheduler_timeout_retries_without_connecting_to_an_unknown_allocation(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            with patch("experiments.tcs_async_rl.reward_tunnel.remote_state", side_effect=[
+                subprocess.TimeoutExpired("ssh", 40), {"state": "COMPLETED"},
+            ]), patch("experiments.tcs_async_rl.reward_tunnel.time.sleep") as sleep, patch(
+                "experiments.tcs_async_rl.reward_tunnel.allocation"
+            ) as lookup:
+                watch(job_id="123", expected_name="screen", expected_user="geney", run_dir=root,
+                      expected_health={}, port=18500)
+            sleep.assert_called_once_with(30)
+            lookup.assert_not_called()
+            self.assertIn("TimeoutExpired", (root / "reward-tunnel-query-retry.json").read_text())
+
     def test_foreign_job_and_multiple_nodes_are_rejected(self):
         for row in (
             "other|tcs-rl-smoke-v1|RUNNING|k007-003",
