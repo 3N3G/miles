@@ -9541,15 +9541,22 @@
       "actor": "codex",
       "summary": "Finished approved group8 experiment, matched analysis, immutable archives and W&B publication",
       "revision": 1026
+    },
+    {
+      "id": "e6e8c916-4e72-48f0-a2cd-ecc41d662c4e",
+      "at": "2026-12-05T02:22:20.382399Z",
+      "actor": "codex",
+      "summary": "Prepare requested before/after rubric-score distributions from the frozen matched answers",
+      "revision": 1027
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
-  "state": "finished",
-  "summary": "Matched evaluation complete: scores rose 0.41 easy and 0.36 medium; 7/7 answers stayed 155/384",
-  "nextAction": "Review the completed report and choose any follow-up experiment. Checkpoints, exact configurations, all raw grades, immutable archives and W&B results are preserved.",
+  "state": "running",
+  "summary": "Plotting the requested rubric-score distribution for easy and medium before and after training.",
+  "nextAction": "Verify all four192-answer histograms against the saved per-question counts, render the figure and CSV, preserve the result and finish. No new inference.",
   "owner": "Codex",
-  "revision": 1026,
-  "updatedAt": "2026-12-05T01:54:03.333071Z"
+  "revision": 1027,
+  "updatedAt": "2026-12-05T02:22:20.382399Z"
 }
