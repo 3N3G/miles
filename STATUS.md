@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Evaluation 592549 remains queued; its one-shot completion wake is armed and verified Jobs: hpcfund/592549 PENDING; hpcfund/586789 COMPLETED
-  Next: Wait quietly. The allocation hook handles startup checks, and the new terminal hook wakes this existing task at completion or failure. Verify screen finalization and finish the app
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 592549 is RUNNING Jobs: hpcfund/592549 RUNNING; hpcfund/586789 COMPLETED
+  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
 
 ## Next / blocked
 

@@ -1217,7 +1217,7 @@
     {
       "id": "592549",
       "cluster": "hpcfund",
-      "status": "PENDING"
+      "status": "RUNNING"
     },
     {
       "id": "586789",
@@ -9483,15 +9483,22 @@
       "actor": "codex",
       "summary": "Evaluation 592549 remains queued; its one-shot completion wake is armed and verified",
       "revision": 1020
+    },
+    {
+      "id": "f2f36665-7211-4528-bfed-13d294d1d3cf",
+      "at": "2026-12-05T01:02:35.577668Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 592549 is RUNNING",
+      "revision": 1021
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Evaluation 592549 remains queued; its one-shot completion wake is armed and verified",
-  "nextAction": "Wait quietly. The allocation hook handles startup checks, and the new terminal hook wakes this existing task at completion or failure. Verify screen finalization and finish the approved matched before/after comparison before reporting results.",
+  "summary": "Inference-only screen 592549 is RUNNING",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 1020,
-  "updatedAt": "2026-12-04T16:12:13.967291Z"
+  "revision": 1021,
+  "updatedAt": "2026-12-05T01:02:35.577668Z"
 }
