@@ -223,7 +223,7 @@ def write_report(result, output):
         lines.extend([
             "", "The following descriptive intervals resample matched questions within each difficulty.",
             f"They use {intervals['resamples']:,} resamples with seed {intervals['seed']}.",
-            "They do not measure uncertainty across training seeds or isolate the cap contribution's causal effect.",
+            "They do not measure uncertainty across training seeds or isolate any individual training setting's causal effect.",
             "", "| Difficulty | Metric | After minus before | 95% question-bootstrap interval |",
             "|---|---|---:|---:|",
         ])
@@ -237,7 +237,7 @@ def write_report(result, output):
             "One sampling run per checkpoint does not measure uncertainty across training seeds.",
             ("Per-question plots show observed values. Separate change plots show the question-bootstrap intervals."
              if intervals is not None else "The plots are descriptive and have no inferential error bars."),
-            "Easy questions were previously trained. Medium questions can enter this continuation.",
+            "These are training-eligible development questions. Source configurations record actual training exposure.",
             "These scores do not measure held-out generalization. FOCS 2026 and STOC 2026 remain sealed.",
             "The judge was checked against assistant audits, without independent human calibration.",
             "",
