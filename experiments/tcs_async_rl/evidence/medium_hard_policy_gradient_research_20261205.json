@@ -1,0 +1,88 @@
+{
+  "reviewed_at_utc": "2026-12-05T22:53:49.548048+00:00",
+  "question": "Research implications of ordinary policy-gradient training at our medium/hard score regime",
+  "actual_hard_task_evidence": {
+    "before": {
+      "hard_questions": 119,
+      "answers": 952,
+      "nonzero_answers": 223,
+      "full_credit_answers": 0,
+      "groups_with_quality_variation": 54,
+      "all_zero_groups": 62,
+      "other_constant_groups": 3,
+      "mean_normalized_credit": 0.04471788715486194
+    },
+    "after": {
+      "hard_questions": 119,
+      "answers": 952,
+      "nonzero_answers": 265,
+      "full_credit_answers": 0,
+      "groups_with_quality_variation": 69,
+      "all_zero_groups": 49,
+      "other_constant_groups": 1,
+      "mean_normalized_credit": 0.052821128451380546
+    }
+  },
+  "actual_data_source": "Held-out120screen includes119hard questions. It is not a screen of the2283new hard training problems. No new test-based tuning performed.",
+  "answer_audit_sha256": "143da99c3cbfb60c3d60c1fc9c9694a1905c7f3c31a794bc02e1e19b98041c52",
+  "source_archive": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/bb3a92aa06ba33f9371a858adcd72b54f67a4642/miles/heldout120-4b-matched-20261205",
+  "sources": [
+    {
+      "title": "Rubrics as Rewards: Reinforcement Learning Beyond Verifiable Domains",
+      "venue": "ICLR2026",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/cfd7bee7a651ee9af525098ef67a9e45-Paper-Conference.pdf",
+      "finding": "On-policy GRPO with structured rubric rewards improves medicine/science benchmarks over scalar Likert judge baselines. The study uses300training steps and16rollouts per prompt.",
+      "limit": "Does not validate our TCS judge, low-credit regime or90kproof setting."
+    },
+    {
+      "title": "Adaptive Rollout Allocation for Online Reinforcement Learning with Verifiable Rewards",
+      "venue": "ICLR2026",
+      "url": "https://zhaoyuzhi.github.io/files/2026-Adaptive-Rollout-Allocation-for-Online-Reinforcement-Learning-with-Verifiable-Rewards.pdf",
+      "finding": "VIP predicts per-prompt success probabilities and allocates a fixed rollout budget to reduce gradient variance. AppendixEextends the formal allocation setup to continuous rewards under its assumptions.",
+      "limit": "Does not prove blind retry of every zero group is optimal. Main theoretical assumptions and reward regime differ from our noisy rubric-standardized async CISPO."
+    },
+    {
+      "title": "Bayes-Adaptive MDPs for Rollout Allocation to Enhance GRPO Training",
+      "venue": "arXiv preprint,2026-10-27",
+      "url": "https://arxiv.org/abs/2610.37429",
+      "finding": "AdaRoll-GRPO treats rollout allocation as a sequential decision problem and reports improvements at the same total rollout budget.",
+      "limit": "Recent preprint. It is not validation of our proposed8→16→32rule."
+    },
+    {
+      "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+      "venue": "NeurIPS2025",
+      "url": "https://papers.nips.cc/paper_files/paper/2025/file/537d5aa768c2d534016a4d06f87bc8fb-Paper-Conference.pdf",
+      "finding": "In the evaluated regimes, RL often improves low-k success while base-model large-kcoverage remains broader. This supports testing whether rewarding paths are discoverable.",
+      "limit": "Finite-sampling empirical result, not a theorem that no observed success means zero probability or that RL cannot generalize."
+    },
+    {
+      "title": "ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models",
+      "venue": "NeurIPS2025",
+      "url": "https://papers.nips.cc/paper_files/paper/2025/file/1a22b912945fb7c0bdd079e792b31b6f-Paper-Conference.pdf",
+      "finding": "Prolonged RL with KL control, reference resetting and diverse tasks improves sampled reasoning coverage in some regimes, including problems unsolved by the base within tested budgets.",
+      "limit": "Not a guarantee for our model,90kproofs,judge or12-hour budget. Provides counterevidence to universal bounded-by-observed-base claims."
+    },
+    {
+      "title": "Understanding R1-Zero-Like Training: A Critical Perspective",
+      "venue": "arXiv2503.20783v2",
+      "url": "https://arxiv.org/html/2503.20783v2",
+      "finding": "Analyzes per-question reward-standard-deviation weighting and response-length normalization biases. Dr.GRPO removes both normalization factors.",
+      "limit": "Changing normalization would be a new research choice. No configuration was changed."
+    },
+    {
+      "title": "Reinforcement Learning with Verifiable yet Noisy Rewards under Imperfect Verifiers",
+      "venue": "arXiv2510.00915v5",
+      "url": "https://arxiv.org/abs/2510.00915",
+      "finding": "Studies asymmetric binary verifier errors and correction methods for policy-gradient learning under an explicit stochastic-noise model.",
+      "limit": "Our weighted rubric errors can depend on content, so its binary correction guarantees cannot be imported directly."
+    }
+  ],
+  "own_synthesis": [
+    "No universal minimum mean score or full-solve rate guarantees or precludes policy-gradient learning with partial-credit rewards.",
+    "Our original hard screen has54/119groups with varying raw rubric scores despite zero complete solutions. I previously put too much weight on zero full-credit answers as evidence of absent learning signal.",
+    "Useful gradient depends on reward differences tracking actual mathematical progress. Introductory rubric credit and judge inconsistency need not lead to complete proofs.",
+    "The proposed8→16→32schedule remains a heuristic, not a literature-qualified optimum. Score-dependent stopping changes sampling, even if all unsuccessful attempts are retained.",
+    "Compare useful groups and genuine progress per generated token or GPU-hour. Variable90kresponses make rollout count alone a weak compute control.",
+    "No new sampler, normalization, reward, optimizer setting or GPU job has been applied. User selection remains pending."
+  ]
+}

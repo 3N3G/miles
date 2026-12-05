@@ -12,7 +12,7 @@
 
 ## Waiting on user
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User replaced easy-inclusive rerun with all216medium and2283hard problems. Clarified extra sampling on an all-zero problem. Proposed bounded8→16→32with all attempts retained. Native async drain curren Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Medium/hard run remains pending group-rule selection. Literature audit finds ordinary policy-gradient learning plausible with partial credit. Existing hard test has223/952positive answers and54/119var Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
   Next: User selects adaptive8→16→32, fixed8or fixed16. Then freeze unresolved details and implement the approved sampler with group-aware batching.
 
 ## Finished

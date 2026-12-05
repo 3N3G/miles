@@ -44,3 +44,10 @@ Pending measurements and researcher interpretation. Extra draws increase discove
 ## Questions
 
 The owning-thread selection question asks whether to use adaptive8→16→32, fixed8or fixed16. The previous easy/medium75%static-cutoff question is superseded by the user’s medium/hard request. The new design is not launched while the group rule remains unselected.
+
+
+## Literature audit before protocol selection
+
+The [source-backed research audit](evidence/medium_hard_policy_gradient_research_20261205.json) distinguishes sparse full-proof success from useful partial-credit variation. In the existing original-model screen,223of952answers on119hard questions earned nonzero credit, and54of119groups had varying quality scores. No answer earned full credit. These are held-out results, not a screen of the new2283hard training problems. They do not authorize test-based prompt or parameter tuning.
+
+Rubric-reward and adaptive-allocation papers support investigating this regime, but do not validate the particular8→16→32heuristic or our judge. Published allocation methods optimize a fixed budget using estimates of informativeness rather than automatically spending most on every zero group. The simple proposed rule remains a researcher-selected variant, not an established optimum. Retaining failed attempts does not remove outcome-dependent stopping bias. Measure token and GPU-hour costs, not only generated answer counts. No sampling or optimizer setting changed during the review.

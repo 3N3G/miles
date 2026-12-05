@@ -1307,6 +1307,10 @@
     {
       "path": "experiments/tcs_async_rl/PLAN_MEDIUM_HARD_ADAPTIVE_20261205.md",
       "label": "User-requested medium/hard run. Adaptive extra-attempt choice pending. No GPU submission."
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/medium_hard_policy_gradient_research_20261205.json",
+      "label": "Policy-gradient literature and measured hard-task signal.54/119original groups vary despite0full-credit solutions. Adaptive rule remains unselected."
     }
   ],
   "jobs": [
@@ -9827,15 +9831,22 @@
       "actor": "codex",
       "summary": "Recorded medium/hard launch request and extra-sampling clarification. Prepared concrete sampler proposal and implementation audit.",
       "revision": 1054
+    },
+    {
+      "id": "3021b2d5-53ba-4a49-a6b1-47b43a30f8c7",
+      "at": "2026-12-05T22:53:49.611438Z",
+      "actor": "codex",
+      "summary": "Reviewed primary rubric-reward and adaptive-allocation research. Corrected zero-full-credit versus zero-learning-signal distinction. Protocol unchanged.",
+      "revision": 1055
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Implement and supervise the user-requested medium/hard RL run after freezing its all-zero extra-attempt rule, batch packing, evaluation and allocations. Preserve entire FOCS/STOC2026exclusion.",
   "state": "needs-you",
-  "summary": "User replaced easy-inclusive rerun with all216medium and2283hard problems. Clarified extra sampling on an all-zero problem. Proposed bounded8→16→32with all attempts retained. Native async drain currently requires fixed groups. Group-rule selection is pending. No new GPU job submitted.",
+  "summary": "Medium/hard run remains pending group-rule selection. Literature audit finds ordinary policy-gradient learning plausible with partial credit. Existing hard test has223/952positive answers and54/119varied groups. No universal success threshold or proof8→16→32is optimal. Judge fidelity remains a key limit. No new GPU job submitted.",
   "nextAction": "User selects adaptive8→16→32, fixed8or fixed16. Then freeze unresolved details and implement the approved sampler with group-aware batching.",
   "owner": "Codex",
-  "revision": 1054,
-  "updatedAt": "2026-12-05T22:49:14.775333Z"
+  "revision": 1055,
+  "updatedAt": "2026-12-05T22:53:49.611438Z"
 }
