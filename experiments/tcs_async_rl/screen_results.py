@@ -169,6 +169,13 @@ def summarize(directory):
         "judge_reasoning_effort": "high",
         "limits": "One policy and one sampling run. Assistant-audited grader, no independent human calibration. Training eligibility follows the frozen source configuration.",
     }
+    heldout = config.get("dataset_contract", {}).get("heldout_evaluation")
+    if heldout:
+        result.update(
+            evaluation_split="held_out_test", dataset_repo_id=heldout["repo_id"],
+            dataset_revision=heldout["revision"],
+            limits="One training seed and one sampling run per checkpoint. Frozen assistant-audited grader, no independent human calibration. Held-out test questions never enter optimizer updates.",
+        )
     if regrade is not None:
         result["source_responses_sha256"] = complete["responses_sha256"]
         result["grading_provenance"] = (

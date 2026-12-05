@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Preparing the requested original-weight and checkpoint22 evaluations on all120 held-out TCSBench2026 questions. Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
-  Next: Freeze the matched evaluation plan, validate held-out-only loading and variable rubric totals, then submit the approved evaluations.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -13,7 +12,8 @@
 
 ## Waiting on user
 
-- Nothing recorded.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Both120-question held-out evaluations are prepared and validated. Automatic review requires approval for verified VM cache eviction before submission. Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
+  Next: Obtain explicit cache-eviction approval, reclaim1.41GB from verified VM duplicates, then submit only the frozen original and checkpoint22 zero-update evaluations.
 
 ## Finished
 

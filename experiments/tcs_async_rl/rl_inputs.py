@@ -17,19 +17,39 @@ def question_set_key(rows):
     return hashlib.sha256(json.dumps(keys, separators=(",", ":")).encode()).hexdigest()
 
 
-def read_bundle(path, *, expected_sha256, training, contract=None):
+def is_heldout_screen(config):
+    """A held-out contract can only belong to an explicit zero-update screen."""
+    heldout = config.get("dataset_contract", {}).get("heldout_evaluation")
+    if not heldout:
+        return False
+    if (config.get("evaluation_only") is not True or config.get("execution") != "checkpoint_screen"
+            or type(config.get("scope", {}).get("optimizer_updates")) is not int
+            or config["scope"]["optimizer_updates"] != 0
+            or heldout.get("repo_id") != "ian-and-friends/TCSBench_2026_eval"):
+        raise ValueError("Held-out questions require an explicit zero-update checkpoint screen")
+    return True
+
+
+def read_bundle(path, *, expected_sha256, training, contract=None, evaluation_only=False):
     if hashlib.sha256(path.read_bytes()).hexdigest() != expected_sha256:
         raise ValueError("Easy training bundle differs from the frozen input")
     bundle = json.loads(path.read_text())
     rows = bundle["questions"]
     contract = contract or {"questions": 20, "difficulties": ["easy"]}
-    if len(rows) != contract["questions"] or bundle["dataset_revision"] != training["data"]["revision"]:
+    heldout = contract.get("heldout_evaluation")
+    if heldout and (evaluation_only is not True or heldout.get("repo_id") != "ian-and-friends/TCSBench_2026_eval"):
+        raise ValueError("Held-out questions require explicit inference-only evaluation")
+    revision = heldout["revision"] if heldout else training["data"]["revision"]
+    cohorts = training["data"]["held_out_configs"] if heldout else training["data"]["eligible_configs"]
+    if len(rows) != contract["questions"] or bundle["dataset_revision"] != revision:
         raise ValueError("Expected the approved question count and dataset revision")
+    if heldout and bundle.get("dataset_repo_id") != heldout["repo_id"]:
+        raise ValueError("Held-out dataset source differs")
     for row in rows:
         if (
             row["difficulty"] not in contract["difficulties"]
-            or row["cohort"] not in training["data"]["eligible_configs"]
-            or row["cohort"] in training["data"].get("held_out_configs", [])
+            or row["cohort"] not in cohorts
+            or (not heldout and row["cohort"] in training["data"].get("held_out_configs", []))
         ):
             raise ValueError("Training contains an ineligible question")
         rubric_items(row["rubric"])

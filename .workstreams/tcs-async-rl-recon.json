@@ -1239,6 +1239,18 @@
     {
       "path": "experiments/tcs_async_rl/COMPARISON_4B_9B_20261205.md",
       "label": "Existing 4B and 9B scores with unmatched-set limits"
+    },
+    {
+      "path": "experiments/tcs_async_rl/PLAN_HELDOUT_4B_20261205.md",
+      "label": "Requested original and final4B held-out evaluation plan"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/heldout120_cpu_validation_20261205.json",
+      "label": "Both960-answer configs and49CPU tests validated"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/group8_verified_cache_plan_20261205.json",
+      "label": "Verified1.41GB cache eviction awaits explicit approval"
     }
   ],
   "jobs": [
@@ -9595,15 +9607,22 @@
       "actor": "codex",
       "summary": "User requested matched original and final 4B evaluation on the 120-question held-out dataset",
       "revision": 1032
+    },
+    {
+      "id": "213f04b6-b3eb-4f1c-9346-31d2bd2d8b7f",
+      "at": "2026-12-05T04:39:20.215616Z",
+      "actor": "codex",
+      "summary": "Prepared both requested held-out evaluations; only explicit VM cache clearance remains",
+      "revision": 1033
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
-  "state": "running",
-  "summary": "Preparing the requested original-weight and checkpoint22 evaluations on all120 held-out TCSBench2026 questions.",
-  "nextAction": "Freeze the matched evaluation plan, validate held-out-only loading and variable rubric totals, then submit the approved evaluations.",
+  "state": "needs-you",
+  "summary": "Both120-question held-out evaluations are prepared and validated. Automatic review requires approval for verified VM cache eviction before submission.",
+  "nextAction": "Obtain explicit cache-eviction approval, reclaim1.41GB from verified VM duplicates, then submit only the frozen original and checkpoint22 zero-update evaluations.",
   "owner": "Codex",
-  "revision": 1032,
-  "updatedAt": "2026-12-05T04:25:55.242655Z"
+  "revision": 1033,
+  "updatedAt": "2026-12-05T04:39:20.215616Z"
 }

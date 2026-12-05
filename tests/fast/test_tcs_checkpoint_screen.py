@@ -12,13 +12,71 @@ from unittest.mock import AsyncMock, Mock, patch
 
 from experiments.tcs_async_rl.checkpoint_screen import screen, verify_pretrained_publication, verify_publication
 from experiments.tcs_async_rl.regrade_live_screen import fingerprint, validation_receipts
-from experiments.tcs_async_rl.rl_inputs import question_set_key, read_bundle
+from experiments.tcs_async_rl.rl_inputs import is_heldout_screen, question_set_key, read_bundle
+from experiments.tcs_async_rl.heldout_inputs import DATASET, REVISION, freeze_rows
 from experiments.tcs_async_rl.rl_smoke import validate_judge_qualification
 from experiments.tcs_async_rl.screen_inputs import select_questions
 from experiments.tcs_async_rl.supervise_screen import close_helpers, screen_acceptance
 
 
 class CheckpointScreenTests(unittest.TestCase):
+    def test_heldout_contract_cannot_enter_training_or_restore_a_different_dataset(self):
+        row = {"problem": "q", "answer": "a", "rubric": "1. [7 pts] proof",
+               "difficulty": "hard", "cohort": "FOCS_2026"}
+        training = {"data": {"revision": "training", "eligible_configs": ["SODA_2023"],
+                             "held_out_configs": ["FOCS_2026", "STOC_2026"]}}
+        contract = {"questions": 1, "difficulties": ["hard"],
+                    "heldout_evaluation": {"repo_id": DATASET, "revision": REVISION}}
+        config = {"dataset_contract": contract, "evaluation_only": True,
+                  "execution": "checkpoint_screen", "scope": {"optimizer_updates": 0}}
+        self.assertTrue(is_heldout_screen(config))
+        for change in ({"evaluation_only": False}, {"execution": "train"},
+                       {"scope": {"optimizer_updates": 1}}, {"scope": {"optimizer_updates": False}}):
+            with self.assertRaises(ValueError):
+                is_heldout_screen({**config, **change})
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name) / "bundle.json"
+            bundle = {"dataset_repo_id": DATASET, "dataset_revision": REVISION,
+                      "questions": [row], "question_set_key": question_set_key([row])}
+            def read(evaluation_only):
+                path.write_text(json.dumps(bundle))
+                return read_bundle(path, expected_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                                   training=training, contract=contract, evaluation_only=evaluation_only)
+            with self.assertRaises(ValueError):
+                read(False)
+            self.assertEqual(read(True)[0], [row])
+            bundle["dataset_repo_id"] = "different/source"
+            with self.assertRaises(ValueError):
+                read(True)
+            bundle["dataset_repo_id"] = DATASET
+            bundle["dataset_revision"] = "different-revision"
+            with self.assertRaises(ValueError):
+                read(True)
+
+    def test_full_heldout_freeze_excludes_screen_scores_and_rejects_overlap_and_context_overflow(self):
+        rows = []
+        for conf in ("FOCS_2026", "STOC_2026"):
+            for kind in ("proof_writing", "proof_strategy"):
+                for index in range(30):
+                    key = f"{conf}-{kind}-{index}"
+                    rows.append({"problem_id": key, "paper_id": key, "node_id": key, "problem": key,
+                                 "answer": "reference", "rubric": "1. [7 pts] proof", "difficulty": "hard",
+                                 "prompt_type": kind, "target_level": "", "title": key, "topic_tags": "",
+                                 "conf": conf, "screen_mean": 0.1, "screen_scores": [0.1] * 8})
+        tokenizer = SimpleNamespace(apply_chat_template=lambda messages, **_: messages[0]["content"],
+                                    encode=lambda text, **_: list(range(len(text))))
+        frozen = freeze_rows(rows, tokenizer=tokenizer, training_rows=[])
+        self.assertEqual(len(frozen["questions"]), 120)
+        self.assertTrue(all("screen_scores" not in row and "screen_mean" not in row
+                            for row in frozen["questions"]))
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            freeze_rows(rows, tokenizer=tokenizer, training_rows=[rows[0]])
+        with self.assertRaisesRegex(ValueError, "composition"):
+            freeze_rows([{**rows[0], "conf": "SODA_2026"}, *rows[1:]], tokenizer=tokenizer, training_rows=[])
+        tokenizer.encode = lambda *_, **__: range(8305)
+        with self.assertRaisesRegex(ValueError, "output budget"):
+            freeze_rows(rows, tokenizer=tokenizer, training_rows=[])
+
     def test_screen_acceptance_rejects_training_or_checkpoint_side_effects(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -175,6 +233,14 @@ class CheckpointScreenTests(unittest.TestCase):
             config["scope"]["prompt_count"] = 20
             with self.assertRaisesRegex(ValueError, "scope"):
                 validate_judge_qualification(config, root)
+            config.update(evaluation_only=True, execution="checkpoint_screen",
+                          scope={"prompt_count": 120, "optimizer_updates": 0},
+                          dataset_contract={"heldout_evaluation": {"repo_id": DATASET, "revision": REVISION}})
+            self.assertEqual(validate_judge_qualification(config, root), root / "selection.json")
+            config["scope"]["optimizer_updates"] = 1
+            with self.assertRaisesRegex(ValueError, "zero-update"):
+                validate_judge_qualification(config, root)
+            config["scope"]["optimizer_updates"] = 0
             config["scope"]["prompt_count"] = 236
             (root / "prompt.txt").write_text("changed prompt")
             with self.assertRaises(ValueError):

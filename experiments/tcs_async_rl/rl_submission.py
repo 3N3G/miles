@@ -17,7 +17,7 @@ from experiments.tcs_async_rl.amd_preflight import load_configs, render_job
 from experiments.tcs_async_rl.checkpoint_policy import check_storage
 from experiments.tcs_async_rl.group_inference import load_input, sampling_parameters
 from experiments.tcs_async_rl.resource_estimate import model_inputs
-from experiments.tcs_async_rl.rl_inputs import read_bundle
+from experiments.tcs_async_rl.rl_inputs import is_heldout_screen, read_bundle
 from experiments.tcs_async_rl.rl_smoke import (
     initial_optimizer_updates,
     validate_group_gate,
@@ -87,6 +87,7 @@ def prepare(*, config_path, run_dir, work_dir, expected_commit):
             expected_sha256=config["dataset_sha256"],
             training=training,
             contract=config.get("dataset_contract"),
+            evaluation_only=is_heldout_screen(config),
         )
     if config.get("resume"):
         source = Path(config["resume"]["checkpoint_root"]).resolve()

@@ -1,5 +1,15 @@
 # Open questions
 
+## 2026-12-04: VM cache clearance before the requested held-out evaluation
+
+- Question: may the agent evict verified VM cache copies from the completed original-weight screen, training run and final screen, and use the same verified-cache policy for the two new evaluations?
+- Evidence: 29,647 selected trace/provider-receipt files total1,407,374,373bytes. Every selected copy matches its immutable Hugging Face archive by checksum. The verification-only pass deleted nothing. VM free space is about4.38GB, below the existing5GiBstartup guard. Eviction would raise it to about5.78GB. Original AMD artifacts, protected checkpoint22, reports, scores and immutable archives remain preserved.
+- Options: approve this verified-copy eviction, or provide additional VM storage before submitting either evaluation.
+- Recommendation: approve verified-copy eviction, retaining the per-file hash and immutable restore receipt.
+- Blocks: submission of the two prepared120-question,960-answer evaluation jobs. Code, inputs and CPU checks are complete.
+- Permission source: automatic approval review rejected execution, stating: “This executes a script that deletes many local rollout and judging artifacts from completed runs; despite archive checks, the user did not authorize this broader irreversible cache eviction.” This is an approval-review requirement, not a new scientific choice.
+- Evidence: [exact verified cache plan](experiments/tcs_async_rl/evidence/group8_verified_cache_plan_20261205.json), [evaluation plan](experiments/tcs_async_rl/PLAN_HELDOUT_4B_20261205.md), and [CPU validation](experiments/tcs_async_rl/evidence/heldout120_cpu_validation_20261205.json).
+
 ## 2026-12-04: Implicit elementary steps versus explicit strategy requirements
 
 - Question: should the proof-strategy grader accept an elementary independent-representative argument left implicit when the rubric asks for that construction and its current-span justification?

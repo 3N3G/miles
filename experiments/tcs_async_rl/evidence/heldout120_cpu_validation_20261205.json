@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "phase": "before",
+      "questions": 120,
+      "answers": 960,
+      "optimizer_updates": 0,
+      "source_iteration": -1,
+      "question_set_key": "74861b56945e28da9b746fef798fc26193f4d3a29243636e5c542e6928ac3a00",
+      "frozen_judge_qualified": true,
+      "resolved_args_complete": true,
+      "batch_rendered": true
+    },
+    {
+      "phase": "after",
+      "questions": 120,
+      "answers": 960,
+      "optimizer_updates": 0,
+      "source_iteration": 22,
+      "question_set_key": "74861b56945e28da9b746fef798fc26193f4d3a29243636e5c542e6928ac3a00",
+      "frozen_judge_qualified": true,
+      "resolved_args_complete": true,
+      "batch_rendered": true
+    }
+  ],
+  "cpu_unit_tests": 49,
+  "ruff": "pass",
+  "gpu_submissions": 0,
+  "new_paid_calls": 0,
+  "runtime_weight_checks": "Pending allocation",
+  "storage_clearance": "Awaiting explicit approval after automatic review rejected cache eviction"
+}

@@ -1,0 +1,33 @@
+{
+  "at_utc": "2026-12-05T04:33:22.466851+00:00",
+  "reason": "Completed matched comparison is archived. Restore the VM startup reserve before held-out evaluation.",
+  "free_before": 4374704128,
+  "eviction_requested": false,
+  "runs": [
+    {
+      "run": "easy-medium-group8-after-v1",
+      "immutable_archive": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/638527962578f2954131738343e4d8984a05f676",
+      "verified_files": 14780,
+      "verified_bytes": 784862124,
+      "reclaimed_bytes": 0,
+      "plan": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/easy-medium-group8-after-v1/cold-cache-eviction-plan-20261205.json"
+    },
+    {
+      "run": "easy-medium-group8-before-v2",
+      "immutable_archive": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/a4a39fc45566f8411ceb0c4ddb7d483aa0404672",
+      "verified_files": 1244,
+      "verified_bytes": 250665302,
+      "reclaimed_bytes": 0,
+      "plan": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/easy-medium-group8-before-v2/cold-cache-eviction-plan-20261205.json"
+    },
+    {
+      "run": "easy-medium-group8-v3",
+      "immutable_archive": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/86fd4a4333b7177f3f81a000af39adbd84102867",
+      "verified_files": 13623,
+      "verified_bytes": 371846947,
+      "reclaimed_bytes": 0,
+      "plan": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/easy-medium-group8-v3/cold-cache-eviction-plan-20261205.json"
+    }
+  ],
+  "free_after": 4377210880
+}

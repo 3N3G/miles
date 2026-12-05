@@ -1,0 +1,146 @@
+{
+  "status": "user_requested_heldout_evaluation_prepared_awaiting_vm_cache_clearance",
+  "mode": "rl_smoke",
+  "job_name": "tcs-test4b-after",
+  "host_python": "/usr/bin/python3.12",
+  "training_config": "config.luna_high_20261124.json",
+  "container_config": "qualification.proposed.json",
+  "allocation": {
+    "partition": "mi3508x",
+    "account": "aviralkumar",
+    "qos": "alloc_aviralkumar_09082026_09302027",
+    "nodes": 1,
+    "gpus": 8,
+    "cpus_per_task": 64,
+    "walltime": "04:00:00"
+  },
+  "overrides": {
+    "rollout_batch_size": 32,
+    "global_batch_size": 256,
+    "async_max_concurrent_samples": 96,
+    "rollout_skip_special_tokens": false,
+    "save_interval": 5,
+    "seed": 20261124,
+    "max_position_embeddings": 98304,
+    "custom_rm_path": "experiments.tcs_async_rl.reward_hook.reward",
+    "rm_url": "http://127.0.0.1:18522/score",
+    "use_wandb": false,
+    "wandb_mode": "offline",
+    "wandb_project": "tcs-async-rl",
+    "disable_wandb_random_suffix": true,
+    "wandb_always_use_train_step": true,
+    "use_tensorboard": false,
+    "check_weight_update_equal": true,
+    "wandb_team": "geney",
+    "custom_rollout_log_function_path": "experiments.tcs_async_rl.rl_artifacts.log_rollout",
+    "check_weight_update_skip_list": [
+      "visual."
+    ],
+    "observe_training_entropy": true,
+    "use_kl_loss": true,
+    "kl_loss_coef": 0.0,
+    "kl_loss_type": "low_var_kl",
+    "observe_update_direction_steps": [
+      65,
+      66,
+      70,
+      80,
+      90,
+      100
+    ],
+    "use_checkpoint_opt_param_scheduler": true,
+    "save_trigger_sentinel": "/work1/aviralkumar/geney/tcs-async-rl/runs/heldout120-4b-after-v1/checkpoint-request",
+    "single_checkpoint": false,
+    "rollout_seed": 20261124,
+    "reset_rollout_state": true,
+    "eval_interval": 1,
+    "eval_prompt_data": [
+      "tcsbench_2026_test",
+      "/work1/aviralkumar/geney/tcs-async-rl/runs/heldout120-4b-after-v1/input.jsonl"
+    ],
+    "n_samples_per_eval_prompt": 8,
+    "eval_temperature": 1.0,
+    "eval_top_p": 1.0,
+    "eval_top_k": -1,
+    "eval_max_response_len": 90000,
+    "sglang_server_concurrency": 32,
+    "log_inference_engine_weight_checksums": true,
+    "n_samples_per_prompt": 8,
+    "num_rollout": 1,
+    "rollout_temperature": 1.0,
+    "rollout_top_p": 1.0,
+    "rollout_top_k": -1
+  },
+  "scope": {
+    "purpose": "User-requested complete120-question held-out evaluation of actual saved checkpoint22 after23updates. Eight sampled answers per question, zero new optimizer updates, unchanged Luna/high v5 grading.",
+    "prompt_count": 120,
+    "optimizer_updates": 0,
+    "heldout_reads": 120,
+    "maximum_gpu_hours": 32,
+    "judge_usd_cap": null,
+    "retained_checkpoints": 0,
+    "budget_note": "One bounded4-hour allocation on8qualified MI350 GPUs for this arm. Both arms together reserve at most64GPU hours. No training. Existing uncapped judging authorization remains accounted in separate per-arm ledgers."
+  },
+  "dataset_file": "/work1/aviralkumar/geney/tcs-async-rl/inputs/heldout-120-bundle-v1.json",
+  "dataset_sha256": "cd715fddb79df4eb7e5c00a998cdac25145923e616f825259f0184b2cbc1896c",
+  "artifact_compression": "gzip",
+  "incremental_archive": true,
+  "judge_config": "judge_reference_v5_uncapped_20261203.json",
+  "wandb_metrics_source": "native_vm",
+  "archive_interval_seconds": 600,
+  "execution": "checkpoint_screen",
+  "dataset_contract": {
+    "questions": 120,
+    "difficulties": [
+      "medium",
+      "hard"
+    ],
+    "difficulty_counts": {
+      "hard": 119,
+      "medium": 1
+    },
+    "heldout_evaluation": {
+      "repo_id": "ian-and-friends/TCSBench_2026_eval",
+      "revision": "7e457d1f7ecdba6f840e2b7171d15e229410142e"
+    }
+  },
+  "judge_qualification": {
+    "selection": {
+      "file": "evidence/long236_judge_selection_20261125.json",
+      "sha256": "0d72c85b0d81799d22641f2c365c1c845272224b2c18979c6cff7ed859abb4c8"
+    },
+    "comparison": {
+      "file": "evidence/long236_judge_comparison_20261125.json",
+      "sha256": "588332738a41584c7ca66b0f3790236dccd45e6ae3660dfa7e8a04bacb4e981b"
+    },
+    "controls": {
+      "file": "evidence/long236_judge_controls_20261125.json",
+      "sha256": "4ce3adb7856fab1ef33bdbbd362617bcbf51fe9a23a9fd32a10ffc70622fe35f"
+    },
+    "user_acceptance": {
+      "file": "evidence/final12_v5_judge_acceptance_20261126.json",
+      "sha256": "5949cff59f478f3ed551f6fce20cf9b5295231b5a789ffdde657f697293da69c"
+    },
+    "runtime_config_sha256": "e8b30673abe66e09f39355b147023793a1f172f0543423e3ae668b6496b35dbb",
+    "training_config_sha256": "2344da3a1dc6b08dd73e9ac8be86ad092ab6a1417ba62ed073d47c2f3a177427",
+    "prompt_sha256": "8a3f737f10d43655d2cf6b64b7990d3841b75b0d5f8b6ad88971a3c351610926"
+  },
+  "evaluation_only": true,
+  "inference_repair": {
+    "protocol": "recorded_model_stop_or_cap_final_only_v4",
+    "source_configuration": "checkpoint_screen_group8_before_v1.json",
+    "reason": "A real EOS at74971 tokens without </think> is an empty model answer. Aborted/unknown inference remains an error. Same original rubric and zero-substitution prohibition."
+  },
+  "resume": {
+    "checkpoint_root": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-medium-group8-v3/checkpoints",
+    "iteration": 22,
+    "source_run": "easy-medium-group8-v3"
+  },
+  "source_publication_file": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-medium-group8-v3/events/main.jsonl",
+  "heldout_evaluation_authorization": {
+    "user_statement": "Can we first evaluate the 4B initial model and final checkpoint on this eval dataset?",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "plan": "PLAN_HELDOUT_4B_20261205.md",
+    "no_test_based_prompt_or_model_tuning": true
+  }
+}

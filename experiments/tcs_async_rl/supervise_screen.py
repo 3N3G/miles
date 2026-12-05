@@ -101,7 +101,9 @@ def monitor(cli):
                 save(cli.directory / "screen-monitor-complete.json", complete)
                 record(cli.state_repo, complete,
                        summary=f"Screen {receipt['job_id']} ended {scheduler['state']}; acceptance {result['runtime_acceptance_passed']}",
-                       next_action=("Compare the matched before/after scores, review raw proofs and report uncertainty."
+                       next_action=("Finish the paired held-out evaluation and paper-cluster uncertainty. Do not use test outcomes for tuning."
+                                    if config.get("dataset_contract", {}).get("heldout_evaluation") else
+                                    "Compare the matched before/after scores, review raw proofs and report uncertainty."
                                     if config.get("resume") else
                                     "Review seeded raw proofs and per-question scores before the approved training phase."))
                 return

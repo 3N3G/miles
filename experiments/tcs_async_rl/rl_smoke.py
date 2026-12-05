@@ -25,7 +25,7 @@ from experiments.tcs_async_rl.judge_comparison import judge_settings
 from experiments.tcs_async_rl.resource_estimate import model_inputs
 from experiments.tcs_async_rl.reward_hook import REWARD_PROTOCOL_VERSION, prepare_smoke_row, question_key
 from experiments.tcs_async_rl.rl_artifacts import export_rollouts
-from experiments.tcs_async_rl.rl_inputs import read_bundle
+from experiments.tcs_async_rl.rl_inputs import is_heldout_screen, read_bundle
 from experiments.tcs_async_rl.run_setup import freeze_judge_setup
 
 
@@ -164,7 +164,8 @@ def validate_judge_qualification(config, config_dir):
             and decision.get("prompt_sha256") == qualification["prompt_sha256"]
             and decision.get("judge_model") == runtime_judge["primary_model"]
             and decision.get("reasoning_effort") == runtime_judge["reasoning_effort"]
-            and decision.get("questions") == config["scope"]["prompt_count"]
+            and (decision.get("questions") == config["scope"]["prompt_count"]
+                 or is_heldout_screen(config))
             and bool(decision.get("user_statement"))
         )
         if not accepted:
@@ -284,6 +285,7 @@ def main():
             expected_sha256=config["dataset_sha256"],
             training=training,
             contract=config.get("dataset_contract"),
+            evaluation_only=is_heldout_screen(config),
         )
         (cli.run_dir / "input.json").write_bytes(Path(config["dataset_file"]).read_bytes())
     for item in rows:

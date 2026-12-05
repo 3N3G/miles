@@ -1,0 +1,19 @@
+{
+  "dataset_repo_id": "ian-and-friends/TCSBench_2026_eval",
+  "dataset_revision": "7e457d1f7ecdba6f840e2b7171d15e229410142e",
+  "parquet_sha256": "0e3e22824e2ee20a2cc134a58afbac3c369fe7d911006887f40f99d5bc9c4c89",
+  "bundle_sha256": "cd715fddb79df4eb7e5c00a998cdac25145923e616f825259f0184b2cbc1896c",
+  "question_set_key": "74861b56945e28da9b746fef798fc26193f4d3a29243636e5c542e6928ac3a00",
+  "questions": 120,
+  "max_prompt_tokens": 2518,
+  "difficulty_counts": {
+    "hard": 119,
+    "medium": 1
+  },
+  "training_question_overlap": 0,
+  "training_paper_overlap": 0,
+  "selection_screen_scores_used": false,
+  "heldout_reads": 120,
+  "model_generations": 0,
+  "optimizer_updates": 0
+}
