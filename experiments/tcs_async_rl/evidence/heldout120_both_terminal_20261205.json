@@ -1,0 +1,64 @@
+{
+  "observed_at_utc": "2026-12-05T11:40:06.312977+00:00",
+  "arms": {
+    "before": {
+      "checks": {
+        "scheduler_completed": true,
+        "launcher_completed": true,
+        "no_optimizer_updates": true,
+        "no_checkpoint_save": true,
+        "all_pinned_samples_verified": true
+      },
+      "optimizer_updates": 0,
+      "scheduler": {
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "01:36:09",
+        "start_cluster_time": "2026-12-05T03:40:13",
+        "end_cluster_time": "2026-12-05T05:16:22"
+      },
+      "archive": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/2339cbff61e1e7e2ef8ebc28526023f0cf03127f",
+        "verified_files": 5238,
+        "verified_bytes": 1552090465,
+        "verified": true
+      },
+      "units": {
+        "miles-heldout120-4b-before-v1-tunnel.service": "MainPID=0\nActiveState=inactive\nSubState=dead",
+        "miles-heldout120-4b-before-v1-completion-path-v2.service": "MainPID=0\nActiveState=inactive\nSubState=dead",
+        "miles-heldout120-4b-before-v1-scorer.service": "MainPID=0\nActiveState=inactive\nSubState=dead",
+        "miles-heldout120-4b-before-v1-supervisor-path-v2.service": "MainPID=0\nActiveState=inactive\nSubState=dead"
+      }
+    },
+    "after": {
+      "checks": {
+        "scheduler_completed": true,
+        "launcher_completed": true,
+        "no_optimizer_updates": true,
+        "no_checkpoint_save": true,
+        "all_pinned_samples_verified": true
+      },
+      "optimizer_updates": 0,
+      "scheduler": {
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "01:40:39",
+        "start_cluster_time": "2026-12-05T03:45:52",
+        "end_cluster_time": "2026-12-05T05:26:31"
+      },
+      "archive": {
+        "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/841a67332d53368578c13ee43174a5fbb7be4cf7",
+        "verified_files": 5265,
+        "verified_bytes": 1631337177,
+        "verified": true
+      },
+      "units": {
+        "miles-heldout120-4b-after-v1-tunnel.service": "MainPID=0\nActiveState=inactive\nSubState=dead",
+        "miles-heldout120-4b-after-v1-completion-path-v2.service": "MainPID=0\nActiveState=inactive\nSubState=dead",
+        "miles-heldout120-4b-after-v1-scorer.service": "MainPID=0\nActiveState=inactive\nSubState=dead",
+        "miles-heldout120-4b-after-v1-supervisor-path-v2.service": "MainPID=0\nActiveState=inactive\nSubState=dead"
+      }
+    }
+  },
+  "no_new_gpu_job": true
+}

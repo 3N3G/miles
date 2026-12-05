@@ -1,0 +1,7 @@
+{
+  "at_utc": "2026-12-05T11:28:32.169508+00:00",
+  "unit": "miles-heldout120-review-20261205-115136.timer",
+  "state": "inactive",
+  "reason": "Both authorized evaluation GPU jobs are terminal. Their existing supervisors own archive finalization. No further active-run review is needed.",
+  "gpu_jobs_changed": 0
+}

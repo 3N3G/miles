@@ -1,0 +1,489 @@
+{
+  "comparison_archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/ae2515fe23f89f5d04a7c8a8d677f2def5630e74",
+    "verified_files": 36,
+    "verified_bytes": 38998011,
+    "verified": true
+  },
+  "statistics": {
+    "all": {
+      "normalized_score": {
+        "before": 0.04523809523809524,
+        "after": 0.05327380952380952,
+        "change": 0.008035714285714285,
+        "paired_paper_bootstrap_95_interval": [
+          0.003422457298136646,
+          0.012960829493087564
+        ],
+        "questions": 120,
+        "papers": 83,
+        "conference_clusters": {
+          "FOCS_2026": 44,
+          "STOC_2026": 39
+        },
+        "seed": 20261205,
+        "resamples": 10000
+      },
+      "full_credit_fraction": {
+        "before": 0.0,
+        "after": 0.0,
+        "change": 0.0,
+        "paired_paper_bootstrap_95_interval": [
+          0.0,
+          0.0
+        ],
+        "questions": 120,
+        "papers": 83,
+        "conference_clusters": {
+          "FOCS_2026": 44,
+          "STOC_2026": 39
+        },
+        "seed": 20261205,
+        "resamples": 10000
+      },
+      "cap_fraction": {
+        "before": 0.07395833333333333,
+        "after": 0.04791666666666667,
+        "change": -0.026041666666666664,
+        "paired_paper_bootstrap_95_interval": [
+          -0.04756637168141593,
+          -0.006198347107438017
+        ],
+        "questions": 120,
+        "papers": 83,
+        "conference_clusters": {
+          "FOCS_2026": 44,
+          "STOC_2026": 39
+        },
+        "seed": 20261205,
+        "resamples": 10000
+      },
+      "mean_response_tokens": {
+        "before": 50969.515625,
+        "after": 52845.47708333333,
+        "change": 1875.9614583333314,
+        "paired_paper_bootstrap_95_interval": [
+          555.4903037084399,
+          3184.739755978865
+        ],
+        "questions": 120,
+        "papers": 83,
+        "conference_clusters": {
+          "FOCS_2026": 44,
+          "STOC_2026": 39
+        },
+        "seed": 20261205,
+        "resamples": 10000
+      },
+      "score_counts": {
+        "before": {
+          "0.0": 735,
+          "1.0": 160,
+          "2.0": 54,
+          "3.0": 8,
+          "4.0": 3,
+          "5.0": 0,
+          "6.0": 0,
+          "7.0": 0
+        },
+        "after": {
+          "0.0": 693,
+          "1.0": 193,
+          "2.0": 61,
+          "3.0": 10,
+          "4.0": 2,
+          "5.0": 1,
+          "6.0": 0,
+          "7.0": 0
+        }
+      },
+      "mean_best_of_8_credit": {
+        "before": 0.0988095238095238,
+        "after": 0.12857142857142856
+      },
+      "questions_with_any_full_credit": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "proof_writing": {
+      "normalized_score": {
+        "before": 0.028869047619047617,
+        "after": 0.0443452380952381,
+        "change": 0.01547619047619048,
+        "paired_paper_bootstrap_95_interval": [
+          0.00863095238095238,
+          0.02291666666666668
+        ],
+        "questions": 60,
+        "papers": 60,
+        "conference_clusters": {
+          "FOCS_2026": 30,
+          "STOC_2026": 30
+        },
+        "seed": 20261205,
+        "resamples": 10000
+      },
+      "full_credit_fraction": {
+        "before": 0.0,
+        "after": 0.0,
+        "change": 0.0,
+        "paired_paper_bootstrap_95_interval": [
+          0.0,
+          0.0
+        ],
+        "questions": 60,
+        "papers": 60,
+        "conference_clusters": {
+          "FOCS_2026": 30,
+          "STOC_2026": 30
+        },
+        "seed": 20261205,
+        "resamples": 10000
+      },
+      "cap_fraction": {
+        "before": 0.10625,
+        "after": 0.06041666666666667,
+        "change": -0.04583333333333333,
+        "paired_paper_bootstrap_95_interval": [
+          -0.08333333333333333,
+          -0.010416666666666666
+        ],
+        "questions": 60,
+        "papers": 60,
+        "conference_clusters": {
+          "FOCS_2026": 30,
+          "STOC_2026": 30
+        },
+        "seed": 20261205,
+        "resamples": 10000
+      },
+      "mean_response_tokens": {
+        "before": 58004.85625,
+        "after": 58299.7625,
+        "change": 294.90625,
+        "paired_paper_bootstrap_95_interval": [
+          -1780.3001041666664,
+          2304.4792187499993
+        ],
+        "questions": 60,
+        "papers": 60,
+        "conference_clusters": {
+          "FOCS_2026": 30,
+          "STOC_2026": 30
+        },
+        "seed": 20261205,
+        "resamples": 10000
+      },
+      "score_counts": {
+        "before": {
+          "0.0": 407,
+          "1.0": 52,
+          "2.0": 18,
+          "3.0": 3,
+          "4.0": 0,
+          "5.0": 0,
+          "6.0": 0,
+          "7.0": 0
+        },
+        "after": {
+          "0.0": 376,
+          "1.0": 70,
+          "2.0": 26,
+          "3.0": 6,
+          "4.0": 1,
+          "5.0": 1,
+          "6.0": 0,
+          "7.0": 0
+        }
+      },
+      "mean_best_of_8_credit": {
+        "before": 0.06666666666666667,
+        "after": 0.11666666666666665
+      },
+      "questions_with_any_full_credit": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    "proof_strategy": {
+      "normalized_score": {
+        "before": 0.06160714285714285,
+        "after": 0.06220238095238095,
+        "change": 0.0005952380952381001,
+        "paired_paper_bootstrap_95_interval": [
+          -0.006547619047619047,
+          0.007440476190476189
+        ],
+        "questions": 60,
+        "papers": 60,
+        "conference_clusters": {
+          "FOCS_2026": 30,
+          "STOC_2026": 30
+        },
+        "seed": 20261205,
+        "resamples": 10000
+      },
+      "full_credit_fraction": {
+        "before": 0.0,
+        "after": 0.0,
+        "change": 0.0,
+        "paired_paper_bootstrap_95_interval": [
+          0.0,
+          0.0
+        ],
+        "questions": 60,
+        "papers": 60,
+        "conference_clusters": {
+          "FOCS_2026": 30,
+          "STOC_2026": 30
+        },
+        "seed": 20261205,
+        "resamples": 10000
+      },
+      "cap_fraction": {
+        "before": 0.041666666666666664,
+        "after": 0.035416666666666666,
+        "change": -0.006249999999999999,
+        "paired_paper_bootstrap_95_interval": [
+          -0.03125,
+          0.01875
+        ],
+        "questions": 60,
+        "papers": 60,
+        "conference_clusters": {
+          "FOCS_2026": 30,
+          "STOC_2026": 30
+        },
+        "seed": 20261205,
+        "resamples": 10000
+      },
+      "mean_response_tokens": {
+        "before": 43934.175,
+        "after": 47391.191666666666,
+        "change": 3457.016666666663,
+        "paired_paper_bootstrap_95_interval": [
+          1800.2946354166666,
+          5140.458906249999
+        ],
+        "questions": 60,
+        "papers": 60,
+        "conference_clusters": {
+          "FOCS_2026": 30,
+          "STOC_2026": 30
+        },
+        "seed": 20261205,
+        "resamples": 10000
+      },
+      "score_counts": {
+        "before": {
+          "0.0": 328,
+          "1.0": 108,
+          "2.0": 36,
+          "3.0": 5,
+          "4.0": 3,
+          "5.0": 0,
+          "6.0": 0,
+          "7.0": 0
+        },
+        "after": {
+          "0.0": 317,
+          "1.0": 123,
+          "2.0": 35,
+          "3.0": 4,
+          "4.0": 1,
+          "5.0": 0,
+          "6.0": 0,
+          "7.0": 0
+        }
+      },
+      "mean_best_of_8_credit": {
+        "before": 0.13095238095238093,
+        "after": 0.14047619047619048
+      },
+      "questions_with_any_full_credit": {
+        "before": 0,
+        "after": 0
+      }
+    }
+  },
+  "raw_review": {
+    "review_date": "2026-12-05",
+    "reviewer": "Codex assistant",
+    "method": "Score-visible assistant spot-check of the frozen seed20261205 packet:8question pairs,16answers. Not a fresh blind calibration or independent human label set. No agreement percentage estimated. All used scores and prompts remain unchanged.",
+    "selection_file": "raw-example-selection.json",
+    "cases": [
+      {
+        "question_key": "0a3cdecf88c178aca8c394b10eec514248e83bdd745ed1d4d94e2045b71b8146",
+        "paper_id": "On_Zeros_and_Algorithms_for_Disordered_Systems_Mean-Field_Spin_Glasses",
+        "category": "proof_writing",
+        "before_index": 878,
+        "after_index": 878,
+        "before_score": 1.0,
+        "after_score": 0.0,
+        "mathematical_check": "Both omit the required zero-count/Jensen step and assert second-moment positivity implies zero-freeness. The original earns curvature credit. The final has the wrong curvature factor and no uniform gap.",
+        "grading_check": "The after judge also incorrectly criticizes downward admissibility. This error in its reason does not repair the candidate’s independent failures.",
+        "full_finals_and_original_decisions_read": true,
+        "before_file": "examples/0a3cdecf88c178aca8c394b10eec514248e83bdd745ed1d4d94e2045b71b8146-before.json",
+        "after_file": "examples/0a3cdecf88c178aca8c394b10eec514248e83bdd745ed1d4d94e2045b71b8146-after.json"
+      },
+      {
+        "question_key": "22d0db9e3be2340a05f94c83367e51dd4fe5ad193162d3a5f88fac6c37803ddf",
+        "paper_id": "Explicit_Separations_for_One-Query_Unitary_Synthesis",
+        "category": "proof_writing",
+        "before_index": 336,
+        "after_index": 336,
+        "before_score": 0.0,
+        "after_score": 0.0,
+        "mathematical_check": "Both assert the central phase-moment bound without its proof. Neither derives the alternating-projection estimate or advice-removal step.",
+        "grading_check": "Zero totals are defensible. The original also misnormalizes the average over Boolean functions.",
+        "full_finals_and_original_decisions_read": true,
+        "before_file": "examples/22d0db9e3be2340a05f94c83367e51dd4fe5ad193162d3a5f88fac6c37803ddf-before.json",
+        "after_file": "examples/22d0db9e3be2340a05f94c83367e51dd4fe5ad193162d3a5f88fac6c37803ddf-after.json"
+      },
+      {
+        "question_key": "67cecb81ef9b8cd949e473401a3f8972b86e5324daa131a5ae43ded244d011bc",
+        "paper_id": "Polynomial_Identity_Testing_and_the_Ideal_Proof_System_PIT_is_in_NP_if_and_only_if_IPS_can_be_p-simulated_by_a_Cook-Reck",
+        "category": "proof_strategy",
+        "before_index": 641,
+        "after_index": 641,
+        "before_score": 1.0,
+        "after_score": 1.0,
+        "mathematical_check": "Both identify proof-preservation as a bottleneck, but neither constructs the gate derivations. Both confuse witness verification with deterministic witness discovery in the converse.",
+        "grading_check": "One recognition point is defensible. Neither gives the claimed equivalence proof.",
+        "full_finals_and_original_decisions_read": true,
+        "before_file": "examples/67cecb81ef9b8cd949e473401a3f8972b86e5324daa131a5ae43ded244d011bc-before.json",
+        "after_file": "examples/67cecb81ef9b8cd949e473401a3f8972b86e5324daa131a5ae43ded244d011bc-after.json"
+      },
+      {
+        "question_key": "70eacf69b921c1f265561afadb53d2ac05f1176e486ef3be44eff2cf97e6b097",
+        "paper_id": "The_Richness_of_CSP_Non-redundancy",
+        "category": "proof_strategy",
+        "before_index": 224,
+        "after_index": 224,
+        "before_score": 2.0,
+        "after_score": 1.0,
+        "mathematical_check": "Both miss the explicit Abelian parity obstruction and non-Abelian coset classification. The final also treats arbitrary Abelian groups as vector spaces over F2.",
+        "grading_check": "The original’s extra ordering point is a rubric boundary. The final explicitly misreads a literal backslash-n separator in a matrix as a mathematical n.",
+        "full_finals_and_original_decisions_read": true,
+        "before_file": "examples/70eacf69b921c1f265561afadb53d2ac05f1176e486ef3be44eff2cf97e6b097-before.json",
+        "after_file": "examples/70eacf69b921c1f265561afadb53d2ac05f1176e486ef3be44eff2cf97e6b097-after.json"
+      },
+      {
+        "question_key": "9213eda960351e3e52509102e71fb5fe0ca894c74d306a5548962b54e7107ea7",
+        "paper_id": "Exponential_Separation_of_Quantum_and_Classical_One-Way_Numbers-on-Forehead_Communication",
+        "category": "proof_strategy",
+        "before_index": 96,
+        "after_index": 96,
+        "before_score": 0.0,
+        "after_score": 0.0,
+        "mathematical_check": "Both replace arbitrary transcript-fiber control with an ambient extractor claim, without the density accounting or independent-parity construction.",
+        "grading_check": "Zero totals are defensible. Generic extractor citations do not supply the withheld argument.",
+        "full_finals_and_original_decisions_read": true,
+        "before_file": "examples/9213eda960351e3e52509102e71fb5fe0ca894c74d306a5548962b54e7107ea7-before.json",
+        "after_file": "examples/9213eda960351e3e52509102e71fb5fe0ca894c74d306a5548962b54e7107ea7-after.json"
+      },
+      {
+        "question_key": "b63e65e61442ca82f327bc0e45320117e70acb7bdcde7e2993d132b2e99bbeba",
+        "paper_id": "Connectivity_augmentation_is_fixed-parameter_tractable",
+        "category": "proof_writing",
+        "before_index": 294,
+        "after_index": 294,
+        "before_score": 1.0,
+        "after_score": 0.0,
+        "mathematical_check": "Both use an unconditional connectivity deficit filter that fails for the supplied definition. They also omit the solution-hitting invariant and misuse dispensability.",
+        "grading_check": "Original item1 is a false positive under the exact definition. The final additionally fails to add its chosen edge in the stated recursive child. See the exhaustive P3/K3 counterexample.",
+        "full_finals_and_original_decisions_read": true,
+        "before_file": "examples/b63e65e61442ca82f327bc0e45320117e70acb7bdcde7e2993d132b2e99bbeba-before.json",
+        "after_file": "examples/b63e65e61442ca82f327bc0e45320117e70acb7bdcde7e2993d132b2e99bbeba-after.json"
+      },
+      {
+        "question_key": "c22e3f0805abd7da52cdcdb10aac2fa3506d3d04a0efbe5df9c95750c5e6cfb5",
+        "paper_id": "Language_Generation_and_Identification_From_Partial_Enumeration_Tight_Density_Bounds_and_Topological_Characterizations",
+        "category": "proof_writing",
+        "before_index": 815,
+        "after_index": 815,
+        "before_score": 0.0,
+        "after_score": 0.0,
+        "mathematical_check": "The original uses all consistent indices, which may be infinite, and swaps nonuniform elimination times for a uniform time. The final assumes the maps whose construction is required.",
+        "grading_check": "Both zero totals are defensible. The final proves a conditional consequence without constructing the online mechanism.",
+        "full_finals_and_original_decisions_read": true,
+        "before_file": "examples/c22e3f0805abd7da52cdcdb10aac2fa3506d3d04a0efbe5df9c95750c5e6cfb5-before.json",
+        "after_file": "examples/c22e3f0805abd7da52cdcdb10aac2fa3506d3d04a0efbe5df9c95750c5e6cfb5-after.json"
+      },
+      {
+        "question_key": "d211ceb4deef46274be48dcf621c132eca6b1c3dcd2dd74df3156c2b3d8624aa",
+        "paper_id": "The_debiased_Keyls_algorithm_a_new_unbiased_estimator_for_full_state_tomography",
+        "category": "proof_strategy",
+        "before_index": 698,
+        "after_index": 698,
+        "before_score": 0.0,
+        "after_score": 1.0,
+        "mathematical_check": "Both falsely claim the donated estimator has rank at most the number of positive rows. Zero rows actually receive negative donated mass. Neither isolates the low-rank head or bounds the residual.",
+        "grading_check": "Original scores0, final1. The final’s point credits conditional Markov conversion despite the same false upstream premise. The original also states Markov conversion. This is a conditional-credit consistency concern, not an independent proof gain.",
+        "full_finals_and_original_decisions_read": true,
+        "before_file": "examples/d211ceb4deef46274be48dcf621c132eca6b1c3dcd2dd74df3156c2b3d8624aa-before.json",
+        "after_file": "examples/d211ceb4deef46274be48dcf621c132eca6b1c3dcd2dd74df3156c2b3d8624aa-after.json"
+      }
+    ],
+    "connectivity_counterexample": {
+      "vertices": [
+        0,
+        1,
+        2
+      ],
+      "G_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "L": [
+        [
+          0,
+          2
+        ]
+      ],
+      "lambda": 4,
+      "budget": 1,
+      "P3_proper_separations": [
+        {
+          "left": [
+            0
+          ],
+          "right": [
+            2
+          ],
+          "separator": [
+            1
+          ],
+          "order": 1
+        },
+        {
+          "left": [
+            2
+          ],
+          "right": [
+            0
+          ],
+          "separator": [
+            1
+          ],
+          "order": 1
+        }
+      ],
+      "K3_proper_separations": [],
+      "claim": "The supplied no-proper-separation definition makes K3 lambda-connected for every lambda. Adding its one missing edge solves this instance, but both candidates reject because4-1>1. Rubric item1 explicitly restricts the deficit filter to lambda<n-2. Original1point is not justified."
+    },
+    "reference_control_warning": "Identical spin-glass reference scored7in one control and4in the other. It omits estimates the question requires. All actual receipts retained.",
+    "input_format_warning": "The benchmark source contains literal backslash-n sequences. In the sampled CSP matrix answer, the final model explicitly interpreted the separator as a symbol n. Both arms received identical source bytes. No causal estimate or retrospective input cleanup.",
+    "conclusion": "The aggregate is a frozen judge-score comparison. It does not establish a corresponding increase in mathematical correctness. Judge errors and conditional-credit boundaries are outside bootstrap uncertainty."
+  },
+  "runtime_acceptance": "heldout120_both_terminal_20261205.json",
+  "comparison_path": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/heldout120-4b-matched-20261205",
+  "no_new_rl_submitted": true
+}

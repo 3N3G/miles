@@ -35,7 +35,7 @@ The cheapest failure checks are CPU-only source, overlap, prompt-length and rubr
 
 ## Results
 
-Not run. Both model conditions and inference settings are frozen before any held-out generation or grading. [Preparation checks](evidence/heldout120_preparation_20261205.json) passed. The first49focused CPU tests passed. Exact job receipts belong to the operational registry after submission.
+Both zero-update evaluations completed with960graded answers each. Mean rubric credit increased4.52%to5.33%, paired paper-bootstrap95%interval for the change[+0.34,+1.30]percentage points. Both arms produced0/960full-credit answers. The [standalone report](RESULTS_HELDOUT_4B_20261205.md) documents raw proof errors, grading limits and immutable evidence. The method and used configurations remained frozen.
 
 ### Planned plots
 
@@ -48,14 +48,11 @@ Not run. Both model conditions and inference settings are frozen before any held
 
 ## Global takeaways
 
-Not measured. Interpretation belongs to the researcher.
+The measured comparison is complete. Interpretation belongs to the researcher. Judge error is outside the reported bootstrap interval.
 
 ## Next steps
 
-1. Finish validation and obtain the required cache-eviction clearance.
-2. Submit only the two frozen zero-update evaluations and immediately record their receipts.
-3. Supervise through complete grading, source-weight checks, archives and W&B publication.
-4. Report the frozen paired comparison with raw examples and uncertainty.
+Both immutable arm archives and the paired comparison are published. The separate W&B evaluation uses coordinates0and23. See the standalone report and operational receipt for final readback verification. The user deferred the design of another RL run.
 
 ## Questions
 

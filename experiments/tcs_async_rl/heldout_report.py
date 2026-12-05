@@ -107,7 +107,8 @@ def plots(comparison, output):
         axes[0].set(ylim=(0, None), ylabel=axis, title="Original versus 23 RL updates")
         axes[0].legend(frameon=False)
         axes[1].axhline(0, color="#777777", linestyle="--", linewidth=1)
-        axes[1].set(ylabel="After minus before: " + axis, title="Paired change and 95% interval")
+        change_axis = axis.replace("(%)", "(percentage points)")
+        axes[1].set(ylabel="After minus before: " + change_axis, title="Paired change and 95% interval")
         for ax in axes:
             ax.set_xticks(range(3), [label for _, label in labels], rotation=15)
         fig.text(0.5, 0.01, "120 held-out questions × 8 answers per model. Paired paper-cluster bootstrap, stratified by conference.\n"

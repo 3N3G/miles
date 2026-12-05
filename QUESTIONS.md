@@ -1,5 +1,14 @@
 # Open questions
 
+## 2026-12-05: Conditional probability credit and literal newline formatting
+
+- Question: should a future validation protocol require the preceding moment bound before awarding its probability-conversion item? Should it normalize literal backslash-n separators in benchmark text?
+- Evidence: the held-out tomography pair both falsely claim the donated estimator is low rank. They receive0and1, with the final answer credited for conditional Markov conversion. The final CSP answer explicitly treats a source matrix newline separator as a symbol n. These are score-visible assistant checks, not blind labels.
+- Options: preserve the present frozen test scores and document both issues, or specify a separate validation study before any future judge/formatting change.
+- Recommendation: preserve this test unchanged. Use a separate validation set for future policy or formatting choices.
+- Blocks: interpreting the tomography point as a better proof and any future changed-protocol comparison. It does not block publication of this fixed-protocol held-out evaluation.
+- Evidence: [held-out report](experiments/tcs_async_rl/RESULTS_HELDOUT_4B_20261205.md), with the immutable raw-proof packet linked there.
+
 ## 2026-12-04: Implicit elementary steps versus explicit strategy requirements
 
 - Question: should the proof-strategy grader accept an elementary independent-representative argument left implicit when the rubric asks for that construction and its current-span justification?
