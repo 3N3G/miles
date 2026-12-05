@@ -1,0 +1,129 @@
+{
+  "observed_at_utc": "2026-12-05T05:28:43.610772+00:00",
+  "arms": [
+    {
+      "phase": "before",
+      "job_id": "593972",
+      "scheduler": {
+        "state": "PENDING",
+        "exit_code": "0:0",
+        "elapsed": "00:00:00",
+        "start_cluster_time": "Unknown",
+        "end_cluster_time": "Unknown"
+      },
+      "monitor_pid": 3789743,
+      "heartbeat_at": "2026-12-05T05:28:32.695739+00:00",
+      "completion_hook_state": "waiting",
+      "allocation_and_completion_hooks_configured": true,
+      "units": [
+        {
+          "unit": "miles-heldout120-4b-before-v1-scorer.service",
+          "pid": 3787644,
+          "owner_matches": true
+        },
+        {
+          "unit": "miles-heldout120-4b-before-v1-tunnel.service",
+          "pid": 3788522,
+          "owner_matches": true
+        },
+        {
+          "unit": "miles-heldout120-4b-before-v1-supervisor-path-v2.service",
+          "pid": 3789743,
+          "owner_matches": true
+        },
+        {
+          "unit": "miles-heldout120-4b-before-v1-completion-path-v2.service",
+          "pid": 3789750,
+          "owner_matches": true
+        }
+      ],
+      "controls": {
+        "checks": 24,
+        "failures": 0,
+        "blocking_failures": 0,
+        "reference_warnings": [],
+        "selection": {
+          "seed": 20261205,
+          "questions": [
+            "22d0db9e3be2340a05f94c83367e51dd4fe5ad193162d3a5f88fac6c37803ddf",
+            "b63e65e61442ca82f327bc0e45320117e70acb7bdcde7e2993d132b2e99bbeba",
+            "70eacf69b921c1f265561afadb53d2ac05f1176e486ef3be44eff2cf97e6b097",
+            "9213eda960351e3e52509102e71fb5fe0ca894c74d306a5548962b54e7107ea7",
+            "0a3cdecf88c178aca8c394b10eec514248e83bdd745ed1d4d94e2045b71b8146",
+            "c22e3f0805abd7da52cdcdb10aac2fa3506d3d04a0efbe5df9c95750c5e6cfb5",
+            "d211ceb4deef46274be48dcf621c132eca6b1c3dcd2dd74df3156c2b3d8624aa",
+            "67cecb81ef9b8cd949e473401a3f8972b86e5324daa131a5ae43ded244d011bc"
+          ],
+          "rule": "Two uniformly sampled questions per conference/category stratum"
+        }
+      },
+      "free_vm_bytes": 5776715776
+    },
+    {
+      "phase": "after",
+      "job_id": "593973",
+      "scheduler": {
+        "state": "PENDING",
+        "exit_code": "0:0",
+        "elapsed": "00:00:00",
+        "start_cluster_time": "Unknown",
+        "end_cluster_time": "Unknown"
+      },
+      "monitor_pid": 3789757,
+      "heartbeat_at": "2026-12-05T05:28:34.567579+00:00",
+      "completion_hook_state": "waiting",
+      "allocation_and_completion_hooks_configured": true,
+      "units": [
+        {
+          "unit": "miles-heldout120-4b-after-v1-scorer.service",
+          "pid": 3787643,
+          "owner_matches": true
+        },
+        {
+          "unit": "miles-heldout120-4b-after-v1-tunnel.service",
+          "pid": 3788645,
+          "owner_matches": true
+        },
+        {
+          "unit": "miles-heldout120-4b-after-v1-supervisor-path-v2.service",
+          "pid": 3789757,
+          "owner_matches": true
+        },
+        {
+          "unit": "miles-heldout120-4b-after-v1-completion-path-v2.service",
+          "pid": 3789765,
+          "owner_matches": true
+        }
+      ],
+      "controls": {
+        "checks": 24,
+        "failures": 1,
+        "blocking_failures": 0,
+        "reference_warnings": [
+          {
+            "case": "0a3cdecf88c178aca8c394b10eec514248e83bdd745ed1d4d94e2045b71b8146-reference",
+            "expected": 7,
+            "observed": 4.0,
+            "identity": "online-bfc5212e373a2841747edec5"
+          }
+        ],
+        "selection": {
+          "seed": 20261205,
+          "questions": [
+            "22d0db9e3be2340a05f94c83367e51dd4fe5ad193162d3a5f88fac6c37803ddf",
+            "b63e65e61442ca82f327bc0e45320117e70acb7bdcde7e2993d132b2e99bbeba",
+            "70eacf69b921c1f265561afadb53d2ac05f1176e486ef3be44eff2cf97e6b097",
+            "9213eda960351e3e52509102e71fb5fe0ca894c74d306a5548962b54e7107ea7",
+            "0a3cdecf88c178aca8c394b10eec514248e83bdd745ed1d4d94e2045b71b8146",
+            "c22e3f0805abd7da52cdcdb10aac2fa3506d3d04a0efbe5df9c95750c5e6cfb5",
+            "d211ceb4deef46274be48dcf621c132eca6b1c3dcd2dd74df3156c2b3d8624aa",
+            "67cecb81ef9b8cd949e473401a3f8972b86e5324daa131a5ae43ded244d011bc"
+          ],
+          "rule": "Two uniformly sampled questions per conference/category stratum"
+        }
+      },
+      "free_vm_bytes": 5776613376
+    }
+  ],
+  "new_rl_submission": false
+}

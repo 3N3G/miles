@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 593973 is PENDING Jobs: hpcfund/593973 PENDING; hpcfund/593972 PENDING
-  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Original4B593972and checkpoint22593973are queued. Each evaluates120held-out questions with eight answers. Supervisors and start/completion hooks are verified. New RL remains deferred. Jobs: hpcfund/593973 PENDING; hpcfund/593972 PENDING
+  Next: Wait quietly for owning-thread allocation/completion notifications. Audit actual weights and zero updates, then archive and compare both960-answer screens with frozen paper-cluster
 
 ## Next / blocked
 

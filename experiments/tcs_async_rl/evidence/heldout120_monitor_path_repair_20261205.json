@@ -1,0 +1,72 @@
+{
+  "at_utc": "2026-12-05T05:27:58.341554+00:00",
+  "failure": "The systemd user-manager default PATH lacks workstate, codex, uv and push-run. Supervisor failed before output synchronization. Completion observer could not deliver its future hook.",
+  "repair": "Replace only the affected owned supervisors and completion observers with explicit inherited PATH. Keep scorer services, tunnels and GPU jobs running unchanged.",
+  "validation": "51focused unittest cases,9pytest notification cases and Ruff pass.",
+  "units": [
+    {
+      "old": {
+        "unit": "miles-heldout120-4b-before-v1-supervisor.service",
+        "pid": 3788527,
+        "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+        "source_commit": "92321935e1cac1e668e7f027f89dd7fc2d975f25",
+        "job_id": "593972"
+      },
+      "new": {
+        "unit": "miles-heldout120-4b-before-v1-supervisor-path-v2.service",
+        "pid": 3789743,
+        "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+        "source_commit": "92321935e1cac1e668e7f027f89dd7fc2d975f25",
+        "job_id": "593972"
+      }
+    },
+    {
+      "old": {
+        "unit": "miles-heldout120-4b-before-v1-completion.service",
+        "pid": 3788531,
+        "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+        "source_commit": "92321935e1cac1e668e7f027f89dd7fc2d975f25",
+        "job_id": "593972"
+      },
+      "new": {
+        "unit": "miles-heldout120-4b-before-v1-completion-path-v2.service",
+        "pid": 3789750,
+        "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+        "source_commit": "92321935e1cac1e668e7f027f89dd7fc2d975f25",
+        "job_id": "593972"
+      }
+    },
+    {
+      "old": {
+        "unit": "miles-heldout120-4b-after-v1-supervisor.service",
+        "pid": 3788652,
+        "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+        "source_commit": "92321935e1cac1e668e7f027f89dd7fc2d975f25",
+        "job_id": "593973"
+      },
+      "new": {
+        "unit": "miles-heldout120-4b-after-v1-supervisor-path-v2.service",
+        "pid": 3789757,
+        "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+        "source_commit": "92321935e1cac1e668e7f027f89dd7fc2d975f25",
+        "job_id": "593973"
+      }
+    },
+    {
+      "old": {
+        "unit": "miles-heldout120-4b-after-v1-completion.service",
+        "pid": 3788673,
+        "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+        "source_commit": "92321935e1cac1e668e7f027f89dd7fc2d975f25",
+        "job_id": "593973"
+      },
+      "new": {
+        "unit": "miles-heldout120-4b-after-v1-completion-path-v2.service",
+        "pid": 3789765,
+        "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+        "source_commit": "92321935e1cac1e668e7f027f89dd7fc2d975f25",
+        "job_id": "593973"
+      }
+    }
+  ]
+}

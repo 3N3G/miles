@@ -1,0 +1,38 @@
+# Held-out original/final evaluation operations
+
+The user authorized both evaluations and verified-copy VM eviction on December5. A surviving verified copy may be on AMD, Hugging Face or Box. The separate new RL request is **deferred** while the user considers its goal. The requested future filter is static exclusion of problems that started at7/7 in the previous run, not live sample/group filtering. Any future training must exclude all FOCS/STOC2026 cohorts, including every held-out question, not merely this120-row selection.
+
+| Arm | AMD job | VM run suffix | Reward port | Source |
+|---|---|---|---:|---|
+| Original |593972|heldout120-4b-before-v1|18521|Original pinned4B weights|
+| Trained |593973|heldout120-4b-after-v1|18522|Actual checkpoint22,23completed updates|
+
+Both were observed PENDING at05:29UTC. The scheduler's earlier estimate was around08:09UTC,03:09Eastern, subject to change. Each requests one4-hour8×MI350allocation. Each evaluates all120questions with eight answers,960answers per arm, and zero new optimizer updates. No training job was submitted.
+
+- GPU source commit:`92321935e1cac1e668e7f027f89dd7fc2d975f25`.
+- VM frozen runtime checkout:`/home/ubuntu/.cache/miles/tcs-async-rl/checkouts/heldout120-evals-v1`.
+- VM run roots:`/home/ubuntu/.cache/miles/tcs-async-rl/runs/<suffix>`.
+- AMD worktrees:`/work1/aviralkumar/geney/tcs-async-rl/checkouts/<suffix>`.
+- AMD outputs:`/work1/aviralkumar/geney/tcs-async-rl/runs/<suffix>`.
+- Each run's`submission.json`pins its actual job ID, source commit and owning session`01a1ed24-1032-7731-910b-824f484f5f71`. Do not resubmit or restart healthy services.
+- Both input bundles share SHA256`cd715fddb79df4eb7e5c00a998cdac25145923e616f825259f0184b2cbc1896c`.
+
+## Preflight findings and repairs
+
+The completed old-run trace/provider copies were reverified against immutable archives and evicted from the VM. This reclaimed1,407,374,373logical bytes. The project's redundant HF download cache was also removed after verifying all84cached immutable revisions still exist remotely. That cache represented425,451,793bytes. No checkpoint or original AMD result was deleted.
+
+Both scorer services completed24fixed checks. All32empty/irrelevant presentations scored0. Fifteen of16reference presentations scored7. The remaining reference scored4in one service and7in the other under the exact same request. Its text asserts two central overlap estimates as supplied, although the problem requires deriving them. The4-point assessment is defensible, while4versus5depends on ownership of the final Markov item. The7-point assessment missed the gap. Both provider receipts and grades remain intact. No prompt, model or valid score was changed. The runner's strict reference ceiling was repaired to match the approved plan's explicit warning policy. A reference warning requires a matching manual audit before submission. Negative controls and scoring schema remain strict.
+
+The first background supervisors lacked the shell's executable PATH. They could not invoke`workstate`; the completion observer would likewise lack`codex`. Only those four affected owned monitoring processes were replaced with explicit PATH. Both scorer services, both tunnels and both GPU jobs stayed intact. The current supervisor and completion unit names end`-path-v2.service`. Current process receipts hold their exact units and PIDs. Historical errors remain saved. New heartbeats advanced beyond those errors, both PENDING transitions committed successfully, and all required executables were verified available.
+
+Validation:51focused CPU unittest cases,9notification pytest cases and Ruff pass. The user-level pytest configuration's missing optional plugin produces a nonfatal warning only. Earlier failed runner attempts and original judgments remain recorded.
+
+## Quiet waiting and finalization
+
+Each run has a live deterministic screen supervisor, owned loopback scorer/tunnel, pending-capacity review, start notification and completion observer. The completion observer reads the existing monitor heartbeat and adds no scheduler polling. Both hooks target the owning thread. While queued, end foreground polling. On allocation, inspect actual original/restored tensor publications, real grades, GPU memory, source weights and zero optimizer updates. Arm the next two-hour active-run review as needed.
+
+At termination, let the existing supervisor finish synchronization, zero-update/no-save checks and immutable result archival. Do not infer an optimizer update from the restored source's23historical updates. No new model checkpoint should be saved. Both run archives must contain all generated answers and actual grade receipts.
+
+Once both arms finish, implement the frozen[120-question comparison](PLAN_HELDOUT_4B_20261205.md). The old`compare_screens.py`requires12development questions and **does not implement this test**. Use the paired paper-cluster bootstrap stratified by conference,10000draws,seed20261205. Report mean normalized credit, full-credit answer rate, any-full-credit question fraction, mean best-of-eight credit, caps and lengths. Preserve the reference-control warning in the report. Review seeded raw examples and publish a separate evaluation run in`geney/tcs-async-rl`, with completed-training-update coordinates0and23. Keep the completed training history unchanged.
+
+[Live queue/service verification](evidence/heldout120_queue_supervision_20261205.json). [PATH repair](evidence/heldout120_monitor_path_repair_20261205.json). [Reference-control audit](evidence/heldout120_reference_control_audit_20261205.json). [Storage receipts](evidence/group8_verified_cache_eviction_20261205.json). [User authorization and RL deferral](evidence/heldout120_and_filtered_rl_authorization_20261205.json).
