@@ -1,0 +1,57 @@
+{
+  "input_sha256": {
+    "/home/ubuntu/.cache/miles/tcs-async-rl/runs/group8-matched-comparison-20261205/answer-audit.json": "413868bf1e29c025f016c52d90a1352511d86f55a0f9b91b5a1cb08b2a175b26",
+    "/home/ubuntu/.cache/miles/tcs-async-rl/runs/easy-medium-group8-before-v2/screen-summary.json": "4e0a893d4abc9b00036afa35cee8b23de4b68b28add84355593ff94682384512",
+    "/home/ubuntu/.cache/miles/tcs-async-rl/runs/easy-medium-group8-after-v1/screen-summary.json": "b405bba9f1ed76c487056b7b9f3e5250d556594d567c1936aef91dd939737fe5"
+  },
+  "answers_per_difficulty_per_phase": 192,
+  "all_question_histograms_match": true,
+  "score_counts": {
+    "easy": {
+      "before": [
+        38,
+        9,
+        0,
+        2,
+        2,
+        1,
+        19,
+        121
+      ],
+      "after": [
+        24,
+        9,
+        1,
+        0,
+        5,
+        3,
+        28,
+        122
+      ]
+    },
+    "medium": {
+      "before": [
+        79,
+        43,
+        27,
+        3,
+        6,
+        0,
+        0,
+        34
+      ],
+      "after": [
+        51,
+        40,
+        51,
+        5,
+        10,
+        2,
+        0,
+        33
+      ]
+    }
+  },
+  "error_bars": "None. These are observed counts, not population-frequency estimates.",
+  "new_inference_or_judge_calls": 0
+}
