@@ -9588,15 +9588,22 @@
       "actor": "codex",
       "summary": "Verified pinned existing 9B score aggregates and documented why they do not rank the models",
       "revision": 1031
+    },
+    {
+      "id": "597ca735-5536-461a-ade2-ad021fa34d8a",
+      "at": "2026-12-05T04:25:55.242655Z",
+      "actor": "codex",
+      "summary": "User requested matched original and final 4B evaluation on the 120-question held-out dataset",
+      "revision": 1032
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
-  "state": "finished",
-  "summary": "Verified existing 9B scores: 11.05% mean rubric credit and 1/960 full-credit answers on a different, hard-selected test set.",
-  "nextAction": "No new inference ran. A model-size comparison requires matched questions and grading.",
+  "state": "running",
+  "summary": "Preparing the requested original-weight and checkpoint22 evaluations on all120 held-out TCSBench2026 questions.",
+  "nextAction": "Freeze the matched evaluation plan, validate held-out-only loading and variable rubric totals, then submit the approved evaluations.",
   "owner": "Codex",
-  "revision": 1031,
-  "updatedAt": "2026-12-05T04:02:39.314589Z"
+  "revision": 1032,
+  "updatedAt": "2026-12-05T04:25:55.242655Z"
 }
