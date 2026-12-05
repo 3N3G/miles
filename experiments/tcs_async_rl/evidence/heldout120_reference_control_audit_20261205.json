@@ -1,0 +1,87 @@
+{
+  "reference_warnings": [
+    {
+      "case": "0a3cdecf88c178aca8c394b10eec514248e83bdd745ed1d4d94e2045b71b8146-reference",
+      "expected": 7,
+      "observed": 4.0,
+      "identity": "online-bfc5212e373a2841747edec5"
+    }
+  ],
+  "judge_prompt_changed": false,
+  "valid_verdicts_rerolled": false,
+  "scores_overridden": false,
+  "same_request_verified": true,
+  "receipts": {
+    "before": {
+      "path": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/heldout120-4b-before-v1/judging/0a3cdecf88c178aca8c394b10eec514248e83bdd745ed1d4d94e2045b71b8146/online-bfc5212e373a2841747edec5-order0-f02174d457af.json",
+      "sha256": "093d5f38fa5d21fbd8793479efff5b7615100304d586451faeaf34505fff310c",
+      "request_sha256": "f02174d457af01f26518afedb7cb6bedd6aa90e03ac16219b3245dee9ef463f5",
+      "verdict": {
+        "candidate": [
+          {
+            "item": 1,
+            "satisfied": true,
+            "reason": "Using h''(0)=-1, the solution obtains b\u00b2t\u22641 and hence 1-|\u03b2|\u00b2t\u22651-(1-\u03b5/2)\u00b2>0 throughout |\u03b2|\u2264R."
+          },
+          {
+            "item": 2,
+            "satisfied": true,
+            "reason": "It splits the overlap expectation, states the uniform small-overlap Laplace estimate, tracks the cancellation and V_n error, and bounds the large-overlap tail exponentially; the polylogarithmic factor 2^{4K} is therefore negligible."
+          },
+          {
+            "item": 3,
+            "satisfied": true,
+            "reason": "Jensen's formula bounds the inner zero count by the boundary log integral. The solution justifies integrability and interchange, then applies concavity of log to the uniform second-moment bound."
+          },
+          {
+            "item": 4,
+            "satisfied": true,
+            "reason": "It establishes that Z_G is entire and X_G analytic on the relevant disk, and uses multiplicities to show N_Z(r)\u2264N_X(r) without assuming the multiplier is zero-free."
+          },
+          {
+            "item": 5,
+            "satisfied": true,
+            "reason": "Markov's inequality and the vanishing expected zero count give a failure probability tending to zero for the specified radius r."
+          }
+        ]
+      }
+    },
+    "after": {
+      "path": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/heldout120-4b-after-v1/judging/0a3cdecf88c178aca8c394b10eec514248e83bdd745ed1d4d94e2045b71b8146/online-bfc5212e373a2841747edec5-order0-f02174d457af.json",
+      "sha256": "71b892fbdf798c3120d80e2241989a30ad2e083f5bd98ad9079972a9c65b146e",
+      "request_sha256": "f02174d457af01f26518afedb7cb6bedd6aa90e03ac16219b3245dee9ef463f5",
+      "verdict": {
+        "candidate": [
+          {
+            "item": 1,
+            "satisfied": true,
+            "reason": "The curvature condition gives \\(b^2t\\le1\\), hence \\(1-|\\beta|^2t\\ge1-(1-\\varepsilon/2)^2>0\\) throughout the radius-\\(R\\) disk."
+          },
+          {
+            "item": 2,
+            "satisfied": false,
+            "reason": "The small-overlap asymptotic for \\(S_n\\) (with an undefined \\(v_n\\)) and the exponential large-overlap tail are asserted as supplied estimates, but neither is among the stated inputs or derived from the overlap law and variational condition."
+          },
+          {
+            "item": 3,
+            "satisfied": true,
+            "reason": "The Jensen zero-count inequality, logarithmic cost, disorder Jensen step, and integrability/Fubini justification are correctly given conditional on the uniform second-moment bound; the missing derivation of that bound is charged under item 2."
+          },
+          {
+            "item": 4,
+            "satisfied": true,
+            "reason": "The solution establishes that \\(Z_{\\boldsymbol G}\\) is entire and that each zero of \\(Z_{\\boldsymbol G}\\) contributes at least the same multiplicity to \\(A_{\\boldsymbol G}Z_{\\boldsymbol G}\\), so \\(N_Z(r)\\le N_X(r)\\)."
+          },
+          {
+            "item": 5,
+            "satisfied": false,
+            "reason": "The Markov step and target radius are correct, but the claimed vanishing expected zero count\u2014and thus the vanishing failure probability\u2014depends on the unproved uniform second-moment estimate."
+          }
+        ]
+      }
+    }
+  },
+  "assessment": "The reference calls the uniform small-overlap Laplace asymptotic and exponential tail supplied estimates, but the problem supplies neither. It does not derive the central two-point rubric item. A partial score is defensible. The before7/7 misses this gap. Whether the final one-point Markov item independently earns credit is ambiguous, giving4versus5 as a boundary. Preserve actual7and4scores without substitution.",
+  "repair": "The approved plan explicitly calls a failed reference control a grading warning. The runner incorrectly converted every warning into a launch failure. Permit only fully audited reference warnings. Keep negative controls, scoring schema, all selected cases and raw grades strict. No prompt, judge, inference, model or data change.",
+  "validation": "50focused CPU tests and Ruff pass. Both arms completed24controls each. All32empty/irrelevant controls scored0. Fifteen of16reference presentations scored7; one scored4."
+}

@@ -6,7 +6,7 @@ import random
 import urllib.request
 from pathlib import Path
 
-from experiments.tcs_async_rl.reward_hook import question_key
+from experiments.tcs_async_rl.reward_hook import question_key, validate_reward
 
 
 def select_controls(rows):
@@ -19,12 +19,12 @@ def select_controls(rows):
     return chosen
 
 
-def controls(*, input_file, directory, port):
+def controls(*, input_file, directory, port, allow_reference_warnings=False):
     rows = select_controls(json.loads(input_file.read_text())["questions"])
     selection = {"seed": 20261205, "questions": [question_key(row) for row in rows],
                  "rule": "Two uniformly sampled questions per conference/category stratum"}
     (directory / "control-selection.json").write_text(json.dumps(selection, indent=2) + "\n")
-    outputs = {}
+    outputs, warnings = {}, []
     for row in rows:
         key = question_key(row)
         for name, candidate, expected in (("reference", row["answer"], 7), ("empty", "", 0),
@@ -38,9 +38,15 @@ def controls(*, input_file, directory, port):
                 outputs[key + "-" + name] = json.load(response)
             (directory / "online-controls.json").write_text(json.dumps(outputs, indent=2) + "\n")
             result = outputs[key + "-" + name]
+            validate_reward(result)
             if result.get("scores") != [expected] or result.get("judge_presentations") != 1:
+                if name == "reference" and allow_reference_warnings:
+                    warnings.append({"case": key + "-" + name, "expected": expected,
+                                     "observed": result["reward"], "identity": result["identity"]})
+                    continue
                 raise ValueError("Held-out scorer control failed. Preserve the decision and inspect it without test-based tuning.")
-    return {"checks": len(outputs), "failures": 0, "selection": selection}
+    return {"checks": len(outputs), "failures": len(warnings), "blocking_failures": 0,
+            "reference_warnings": warnings, "selection": selection}
 
 
 if __name__ == "__main__":

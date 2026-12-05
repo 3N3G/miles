@@ -109,7 +109,8 @@ def prepare_controls(phase):
                 raise RuntimeError("Scorer startup timed out") from None
             time.sleep(1)
     save(directory / "reward-service-process.json", {**owner, "health": actual})
-    result = controls(input_file=directory / "input.json", directory=directory, port=port)
+    result = controls(input_file=directory / "input.json", directory=directory, port=port,
+                      allow_reference_warnings=True)
     save(directory / "control-acceptance.json", result)
     return {"phase": phase, **result}
 
@@ -117,8 +118,13 @@ def prepare_controls(phase):
 def submit(phase):
     name, directory, remote_run, checkout, config_path, config = settings(phase)
     checks = json.loads((directory / "control-acceptance.json").read_text())
-    if checks["checks"] != 24 or checks["failures"] != 0:
-        raise ValueError("All frozen scorer controls must pass before GPU submission")
+    if checks["checks"] != 24 or checks.get("blocking_failures", checks["failures"]) != 0:
+        raise ValueError("All frozen negative controls and scoring contracts must pass before GPU submission")
+    warnings = checks.get("reference_warnings", [])
+    if warnings:
+        audit = json.loads((directory / "reference-control-audit.json").read_text())
+        if audit.get("reference_warnings") != warnings or audit.get("judge_prompt_changed") is not False:
+            raise ValueError("Every reference warning requires an exact preserved audit before submission")
     require_vm_startup_space(directory)
     receipt_path = directory / "submission.json"
     if receipt_path.exists():

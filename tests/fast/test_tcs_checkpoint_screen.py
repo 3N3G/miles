@@ -1,6 +1,7 @@
 import ast
 import asyncio
 import hashlib
+import io
 import json
 import sys
 import tempfile
@@ -14,12 +15,53 @@ from experiments.tcs_async_rl.checkpoint_screen import screen, verify_pretrained
 from experiments.tcs_async_rl.regrade_live_screen import fingerprint, validation_receipts
 from experiments.tcs_async_rl.rl_inputs import is_heldout_screen, question_set_key, read_bundle
 from experiments.tcs_async_rl.heldout_inputs import DATASET, REVISION, freeze_rows
+from experiments.tcs_async_rl.heldout_controls import controls
 from experiments.tcs_async_rl.rl_smoke import validate_judge_qualification
 from experiments.tcs_async_rl.screen_inputs import select_questions
 from experiments.tcs_async_rl.supervise_screen import close_helpers, screen_acceptance
 
 
 class CheckpointScreenTests(unittest.TestCase):
+    def test_reference_warning_preserves_partial_grade_but_negative_and_schema_failures_still_block(self):
+        rows = [{"cohort": conf, "prompt_type": kind, "problem": f"{conf}-{kind}-{i}",
+                 "answer": "reference", "rubric": "1. [7 pts] proof"}
+                for conf in ("FOCS_2026", "STOC_2026")
+                for kind in ("proof_writing", "proof_strategy") for i in range(2)]
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            source = root / "input.json"
+            source.write_text(json.dumps({"questions": rows}))
+
+            def response(request, **_):
+                candidate = json.loads(request.data)["final_answer"]
+                value = 4 if candidate == "reference" else 0
+                result = {"reward": value, "scores": [value], "identity": "test",
+                          "grading_method": "reference_guided", "judge_presentations": 1}
+                return io.BytesIO(json.dumps(result).encode())
+
+            with patch("experiments.tcs_async_rl.heldout_controls.urllib.request.urlopen", side_effect=response):
+                with self.assertRaisesRegex(ValueError, "control failed"):
+                    controls(input_file=source, directory=root, port=18521)
+                result = controls(input_file=source, directory=root, port=18521, allow_reference_warnings=True)
+                self.assertEqual(result["checks"], 24)
+                self.assertEqual(result["failures"], 8)
+                self.assertEqual(result["blocking_failures"], 0)
+                self.assertTrue(all(warning["observed"] == 4 for warning in result["reference_warnings"]))
+                observed = json.loads((root / "online-controls.json").read_text())
+                self.assertTrue(all(value["reward"] == 4 for key, value in observed.items() if key.endswith("reference")))
+
+            invalid = {"reward": 1, "scores": [1], "identity": "test",
+                       "grading_method": "reference_guided", "judge_presentations": 1}
+            with patch("experiments.tcs_async_rl.heldout_controls.urllib.request.urlopen",
+                       side_effect=lambda *a, **k: io.BytesIO(json.dumps(invalid).encode())):
+                with self.assertRaisesRegex(ValueError, "control failed"):
+                    controls(input_file=source, directory=root, port=18521, allow_reference_warnings=True)
+            invalid["judge_presentations"] = 2
+            with patch("experiments.tcs_async_rl.heldout_controls.urllib.request.urlopen",
+                       side_effect=lambda *a, **k: io.BytesIO(json.dumps(invalid).encode())):
+                with self.assertRaisesRegex(ValueError, "presentation"):
+                    controls(input_file=source, directory=root, port=18521, allow_reference_warnings=True)
+
     def test_heldout_contract_cannot_enter_training_or_restore_a_different_dataset(self):
         row = {"problem": "q", "answer": "a", "rubric": "1. [7 pts] proof",
                "difficulty": "hard", "cohort": "FOCS_2026"}
