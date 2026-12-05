@@ -68,14 +68,33 @@
       "phase": "after",
       "job_id": "593973",
       "directory": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/heldout120-4b-after-v1",
-      "last_review_cutoff_utc": "2026-12-05T09:50:46.741786+00:00",
-      "last_review_evidence": "experiments/tcs_async_rl/evidence/heldout120_after_startup_20261205.json",
-      "verified_grade_count": 0,
-      "verified_artifact_names": []
+      "last_review_cutoff_utc": "2026-12-05T09:53:30.591872+00:00",
+      "last_review_evidence": "experiments/tcs_async_rl/evidence/heldout120_after_first_grades_20261205.json",
+      "verified_grade_count": 17,
+      "verified_artifact_names": [
+        "rollout_data/completed_samples/05a8545e8900d7d5424725cdfe0494917c17323bed2bf03e57ab8af7ed539e5b.generated.json.gz",
+        "rollout_data/completed_samples/0cfded9bd62df7e28af679a5eba726e28d26e4ff177ccda2b0077309a1edb78a.generated.json.gz",
+        "rollout_data/completed_samples/278f7cb381b290b121527b94d5011010ce1db85ef7e19981d5a415588d45a012.generated.json.gz",
+        "rollout_data/completed_samples/38c58323f82d2963f8c51f3b13bb21c25d1f5a977853f36d4cc7c4dafaf80e4c.generated.json.gz",
+        "rollout_data/completed_samples/50d4e42341d5e80fc9342d8eede6927323834ae5cd0d37459d193e928251c0e3.generated.json.gz",
+        "rollout_data/completed_samples/51fd50dc4b14e223f43d7f64c23813f058c51acffa0a47dd372dffa9ebb8a046.generated.json.gz",
+        "rollout_data/completed_samples/52b76a2d7423dd7603ea0a6563f876fc651c6d04435a0f31d8e051e7112d2f71.generated.json.gz",
+        "rollout_data/completed_samples/67582d832dfe6bdfc87f1b780392dc3dbd51a0ae97634d41cd9371cfdf50416d.generated.json.gz",
+        "rollout_data/completed_samples/688080339ca9e39a2518c20033d60a3c88efc4f67da16b8e607c37ea689ee3af.generated.json.gz",
+        "rollout_data/completed_samples/71901dc29cef5397e284a3e6d0e38ed9f6cc6cabd2ac67a830551630b93f35e6.generated.json.gz",
+        "rollout_data/completed_samples/7a130219bd3962d900b2dd31f7c4206219e273170268048941da7efa73ef362c.generated.json.gz",
+        "rollout_data/completed_samples/8e42bce0df0838fbed9ae26b835a348eb22d7af3efc76fe6cddb25a353ededd8.generated.json.gz",
+        "rollout_data/completed_samples/90d46175326bbec969584eb6552f2bb65df27ff64c1c5af21bf31bcc0f37b759.generated.json.gz",
+        "rollout_data/completed_samples/9a04b2431a5713ea94ea716f656614d5ecc4c18c9dd46029397b249ba5fec50d.generated.json.gz",
+        "rollout_data/completed_samples/b438d2eb3ce19a088a8ff48343925c0d08fefa2a2c1a0328b2c2ffba99b9d96f.generated.json.gz",
+        "rollout_data/completed_samples/d0055005599d755c0509c78be8ff9672b11ae8b24110f57592a63c36f244d4d8.generated.json.gz",
+        "rollout_data/completed_samples/e43664f1ada729268bcb569f6491269e6eb1ce5596d81eff52d2f5b1ef5f460b.generated.json.gz"
+      ]
     }
   ],
   "review_scope": "Read all new generated/graded artifacts since each exact previous artifact inventory, zero new optimizer updates, source weights, GPU memory, service health and archival receipts. No new training.",
   "systemd_result": "Running timer as unit: miles-heldout120-review-20261205-115136.timer\nWill run service as unit: miles-heldout120-review-20261205-115136.service\n",
   "timer_verification": "NextElapseUSecRealtime=Sat 2026-12-05 06:51:36 EST\nTriggers=miles-heldout120-review-20261205-115136.service\nActiveState=active\n",
-  "extra_scheduler_polling": false
+  "extra_scheduler_polling": false,
+  "second_allocation_audit": "Completed first17real checkpoint22grades. The existing11:51:36UTCtimer is retained, without a duplicate timer or job."
 }

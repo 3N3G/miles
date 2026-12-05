@@ -1275,6 +1275,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/heldout120_next_review_20261205.json",
       "label": "Verified paired review timer due11:51:36UTC"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/heldout120_after_first_grades_20261205.json",
+      "label": "Trained checkpoint first17provider-verified grades and raw proof check"
     }
   ],
   "jobs": [
@@ -9725,15 +9729,22 @@
       "actor": "codex",
       "summary": "Audited both evaluation startups and armed the verified two-hour paired review",
       "revision": 1044
+    },
+    {
+      "id": "e12cb1ab-2943-4308-ba2d-64c052dce7aa",
+      "at": "2026-12-05T09:54:05.475257Z",
+      "actor": "codex",
+      "summary": "Verified the trained checkpoint first17real grades and retained the already active paired review",
+      "revision": 1045
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Both held-out evaluations are RUNNING. Original HF and actual checkpoint22 weights match all3engines. Zero new optimizer updates. First48original grades verified.",
-  "nextAction": "Deep paired review at11:51:36UTC(06:51Eastern), or on completion notification. Preserve frozen grading and the reference warning, finish both960-answer archives and paper-cluster comparison. New RL remains deferred.",
+  "summary": "Both held-out evaluations are RUNNING with matched source weights and zero new updates. Audited48original and17trained startup grades. Existing06:51Eastern review remains active.",
+  "nextAction": "Wait for the verified paired review or completion hooks. Continue frozen evaluations, archive both960-answer results and compare them. New RL remains deferred.",
   "owner": "Codex",
-  "revision": 1044,
-  "updatedAt": "2026-12-05T09:52:33.706576Z"
+  "revision": 1045,
+  "updatedAt": "2026-12-05T09:54:05.475257Z"
 }
