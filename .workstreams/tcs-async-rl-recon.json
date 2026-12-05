@@ -397,6 +397,14 @@
     {
       "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/c6a9085c5ee283bf5c61211f63589654a4ea9744/miles/group8-score-distributions-20261205",
       "label": "Verified immutable rubric-score distributions"
+    },
+    {
+      "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/tcs-heldout120-4b-matched-20261205",
+      "label": "Completed held-out120 comparison. Two exact evaluation points,5evidence files and6figures verified."
+    },
+    {
+      "url": "https://huggingface.co/datasets/3N3G/internalization-runs/tree/bb3a92aa06ba33f9371a858adcd72b54f67a4642/miles/heldout120-4b-matched-20261205",
+      "label": "Full held-out comparison, frozen uncertainty,16raw proofs and final verification.42files hash-verified."
     }
   ],
   "evidence": [
@@ -1283,6 +1291,14 @@
     {
       "path": "experiments/tcs_async_rl/evidence/heldout120_before_terminal_20261205.json",
       "label": "Complete960-answer original model validation and immutable archive"
+    },
+    {
+      "path": "experiments/tcs_async_rl/RESULTS_HELDOUT_4B_20261205.md",
+      "label": "Held-out evaluation.4.52%to5.33%rubric credit.0/960full solutions in both arms."
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/heldout120_publication_complete_20261205.json",
+      "label": "Both terminal jobs, complete archives, exact W&B history and attachment verification."
     }
   ],
   "jobs": [
@@ -9775,15 +9791,22 @@
       "actor": "codex",
       "summary": "Screen 593973 ended COMPLETED; acceptance True",
       "revision": 1050
+    },
+    {
+      "id": "4262cda5-acbc-4d77-bb85-b76443d2d358",
+      "at": "2026-12-05T11:47:20.720901Z",
+      "actor": "codex",
+      "summary": "Completed approved held-out evaluation, raw audit, immutable archives and W&B readback. New RL remains deferred.",
+      "revision": 1051
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
-  "state": "running",
-  "summary": "Screen 593973 ended COMPLETED; acceptance True",
-  "nextAction": "Finish the paired held-out evaluation and paper-cluster uncertainty. Do not use test outcomes for tuning.",
+  "state": "finished",
+  "summary": "Held-out120 evaluation complete. Original4B4.52% to checkpoint22 5.33%rubric credit. Paired95%change[+0.34,+1.30]percentage points. Both0/960full-credit answers. All1920grades checked. Judge errors documented. Complete immutable archives and finished W&B verified. No new RL submitted.",
+  "nextAction": "User decides the next RL goal after reviewing the held-out result. Preserve this test and exclude entire FOCS/STOC2026cohorts from future training.",
   "owner": "Codex",
-  "revision": 1050,
-  "updatedAt": "2026-12-05T11:29:30.098071Z"
+  "revision": 1051,
+  "updatedAt": "2026-12-05T11:47:20.720901Z"
 }

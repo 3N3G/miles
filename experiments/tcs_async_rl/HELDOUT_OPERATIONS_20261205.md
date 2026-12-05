@@ -60,3 +60,18 @@ Mean rubric credit is4.5238%, or0.316667/7. No answer earned7/7. Seventy-one ans
 The existing supervisor uploaded and verified5238files,1,552,090,465bytes, at immutable HF commit`2339cbff61e1e7e2ef8ebc28526023f0cf03127f`, prefix`miles/heldout120-4b-before-v1`. The trained arm remained RUNNING. Its existing completion hook and the06:51Eastern paired-review timer remain responsible for the next wake. No further GPU job was submitted.
 
 [Terminal validation and archive receipt](evidence/heldout120_before_terminal_20261205.json). The result packager and separate W&B publisher are prepared as`heldout_report.py`and`heldout_wandb.py`. Require both immutable arm archives before packaging. Inspect all16frozen raw examples, add a human report and raw-proof review, archive the comparison, then publish W&B and verify its two coordinates0and23. Do not report a matched difference from incomplete answers.
+
+
+## Final paired evaluation closure
+
+Both593972and593973completed with exit0:0. The runtime checks establish960answers per arm,120questions, eight answers each, zero new optimizer updates and no checkpoint saves. Original HF equality and checkpoint22’s three-engine source match passed. Total runtime was26.24GPUhours. All eight owned VM scorer/tunnel/supervisor/completion units exited. The paired-review timer is inactive. No GPU job was submitted during finalization.
+
+The trained arm’s immutable result archive is`841a67332d53368578c13ee43174a5fbb7be4cf7`,5265verified files/1,631,337,177bytes. The original arm remains at`2339cbff61e1e7e2ef8ebc28526023f0cf03127f`,5238files/1,552,090,465bytes. Both preserve full native logs, all transcripts and original provider grades.
+
+The frozen paper-cluster bootstrap and1920answer/provider checks are complete. All16seeded full proof answers and original decisions were read. The raw review preserves the connectivity counterexample, conditional-credit inconsistency, spin-glass reference warning and observed literal-newline misparse. Scores and prompts remain unchanged. The scientific comparison archive is`ae2515fe23f89f5d04a7c8a8d677f2def5630e74`,36verified files/38,998,011bytes. Its final receipt-enriched snapshot is`bb3a92aa06ba33f9371a858adcd72b54f67a4642`,42verified files/39,006,323bytes.
+
+W&B`geney/tcs-async-rl/tcs-heldout120-4b-matched-20261205`is finished. Exact history readback confirms only two evaluation points at completed-training-update coordinates0and23. Download hashes match all five evidence files. Six figure hashes and remote files match, and the complete sampling configuration matches its pinned source. The first media upload lacked Pillow after scalar synchronization. Recovery installed Pillow, verified the two existing rows, then resumed only evidence uploads. No scalar rows were duplicated and no training history was written. One early attachment metadata readback was transiently incomplete. The final readback passed.
+
+[Standalone scientific report](RESULTS_HELDOUT_4B_20261205.md). [Both terminal receipts](evidence/heldout120_both_terminal_20261205.json). [Final immutable publication and W&B verification](evidence/heldout120_publication_complete_20261205.json). [Raw findings and exact statistics](evidence/heldout120_matched_results_20261205.json).
+
+The user deferred the new RL goal until evaluation. No hard-inclusive or static7/7-exclusion run is queued. Any future training must exclude the entire FOCS/STOC2026cohorts, rather than only these120questions.

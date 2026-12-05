@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Screen 593973 ended COMPLETED; acceptance True Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: Finish the paired held-out evaluation and paper-cluster uncertainty. Do not use test outcomes for tuning.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -17,5 +16,6 @@
 
 ## Finished
 
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Held-out120 evaluation complete. Original4B4.52% to checkpoint22 5.33%rubric credit. Paired95%change[+0.34,+1.30]percentage points. Both0/960full-credit answers. All1920grades checked. Judge errors do Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.
+- 1 more records in `.workstreams/`.

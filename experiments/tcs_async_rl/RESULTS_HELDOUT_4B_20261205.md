@@ -19,3 +19,5 @@ See [full details](https://huggingface.co/datasets/3N3G/internalization-runs/blo
 [Verified full comparison archive](https://huggingface.co/datasets/3N3G/internalization-runs/tree/ae2515fe23f89f5d04a7c8a8d677f2def5630e74/miles/heldout120-4b-matched-20261205) contains all16sampled transcripts,6figures,1920grade checks and immutable source receipts.
 
 [W&B evaluation](https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/tcs-heldout120-4b-matched-20261205) uses completed-training-update coordinates0and23.
+
+[Final archive with publication receipts](https://huggingface.co/datasets/3N3G/internalization-runs/tree/bb3a92aa06ba33f9371a858adcd72b54f67a4642/miles/heldout120-4b-matched-20261205) preserves the verified W&B file hashes and terminal checks.

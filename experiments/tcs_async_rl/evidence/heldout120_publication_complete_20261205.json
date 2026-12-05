@@ -1,0 +1,98 @@
+{
+  "verified_at_utc": "2026-12-05T11:47:20.659815+00:00",
+  "scientific_archive": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/ae2515fe23f89f5d04a7c8a8d677f2def5630e74",
+    "verified_files": 36,
+    "verified_bytes": 38998011,
+    "verified": true
+  },
+  "final_archive_with_publication_receipts": {
+    "commit_url": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/bb3a92aa06ba33f9371a858adcd72b54f67a4642",
+    "verified_files": 42,
+    "verified_bytes": 39006323,
+    "verified": true
+  },
+  "wandb": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/tcs-heldout120-4b-matched-20261205",
+    "state": "finished",
+    "verified_history_points": 2,
+    "axis": "evaluation/completed_training_updates",
+    "coordinates": [
+      0,
+      23
+    ],
+    "expected_history": [
+      {
+        "evaluation/completed_training_updates": 0,
+        "evaluation/all_normalized_score": 0.04523809523809524,
+        "evaluation/all_full_credit_fraction": 0.0,
+        "evaluation/all_cap_fraction": 0.07395833333333333,
+        "evaluation/all_mean_response_tokens": 50969.515625,
+        "evaluation/proof_writing_normalized_score": 0.028869047619047617,
+        "evaluation/proof_writing_full_credit_fraction": 0.0,
+        "evaluation/proof_writing_cap_fraction": 0.10625,
+        "evaluation/proof_writing_mean_response_tokens": 58004.85625,
+        "evaluation/proof_strategy_normalized_score": 0.06160714285714285,
+        "evaluation/proof_strategy_full_credit_fraction": 0.0,
+        "evaluation/proof_strategy_cap_fraction": 0.041666666666666664,
+        "evaluation/proof_strategy_mean_response_tokens": 43934.175
+      },
+      {
+        "evaluation/completed_training_updates": 23,
+        "evaluation/all_normalized_score": 0.05327380952380952,
+        "evaluation/all_full_credit_fraction": 0.0,
+        "evaluation/all_cap_fraction": 0.04791666666666667,
+        "evaluation/all_mean_response_tokens": 52845.47708333333,
+        "evaluation/proof_writing_normalized_score": 0.0443452380952381,
+        "evaluation/proof_writing_full_credit_fraction": 0.0,
+        "evaluation/proof_writing_cap_fraction": 0.06041666666666667,
+        "evaluation/proof_writing_mean_response_tokens": 58299.7625,
+        "evaluation/proof_strategy_normalized_score": 0.06220238095238095,
+        "evaluation/proof_strategy_full_credit_fraction": 0.0,
+        "evaluation/proof_strategy_cap_fraction": 0.035416666666666666,
+        "evaluation/proof_strategy_mean_response_tokens": 47391.191666666666
+      }
+    ],
+    "training_history_written": false,
+    "comparison_archive": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/ae2515fe23f89f5d04a7c8a8d677f2def5630e74",
+    "verified_evidence_file_sha256": {
+      "README.md": "23016aa6afa05348ae8cd2a6abb7bdcac90bfeb3dd101ca23d954ce28b090030",
+      "comparison.json": "10dd0616b2b7bb2b49269cf7d058cc1ec77d2885bf94aef7a4499ebea5cfb59f",
+      "provenance.json": "54df5e81ce6689f4b283a98f432d99e91e2728a04f83d9546eb3dc56e5cfdb46",
+      "per-question.csv": "20e6e83c3cdc351e82ebffd0c25940784b1f959ef8ca6204f8d1912d0a72ff09",
+      "raw-proof-review.json": "b3b0e33014286d0b9dda5dfc3b54f327e5956ae46e996f14b1b33cd74c539187"
+    },
+    "verified_figures": 6,
+    "sampling_config_verified": true,
+    "sampling_config": {
+      "apply_chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "eval_max_response_len": 90000,
+      "eval_temperature": 1,
+      "eval_top_k": -1,
+      "eval_top_p": 1,
+      "n_samples_per_eval_prompt": 8,
+      "rollout_max_context_len": 98304,
+      "rollout_seed": 20261124,
+      "rollout_skip_special_tokens": false,
+      "seed": 20261124,
+      "sglang_context_length": 98304
+    }
+  },
+  "checks": {
+    "both_gpu_jobs_completed": true,
+    "optimizer_updates_during_eval": 0,
+    "answers_per_arm": 960,
+    "questions": 120,
+    "answers_per_question": 8,
+    "raw_provider_grades_checked": 1920,
+    "seeded_proof_answers_read": 16,
+    "owned_service_units_all_inactive": true,
+    "own_review_timer_inactive": true,
+    "no_duplicate_gpu_job_submitted": true,
+    "new_rl_deferred_by_user": true
+  },
+  "analysis_source_commit": "678a534bf",
+  "tests": "4paired-comparison unit tests. Ruff. Publication recovery rejects duplicated rows, wrong coordinates and NaN. W&B readback verifies2scalar rows,5exact evidence files,6figures and pinned sampling."
+}
