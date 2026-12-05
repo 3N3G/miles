@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted approved after held-out4B evaluation 593973 Jobs: hpcfund/593973 SUBMITTED; hpcfund/593972 SUBMITTED
-  Next: Verify allocation and zero-update evaluation. The separate new RL request is deferred.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 593972 is PENDING Jobs: hpcfund/593972 PENDING; hpcfund/593973 SUBMITTED
+  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
 
 ## Next / blocked
 

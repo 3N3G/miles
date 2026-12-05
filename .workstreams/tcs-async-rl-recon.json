@@ -1259,12 +1259,12 @@
   ],
   "jobs": [
     {
-      "id": "593973",
+      "id": "593972",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "PENDING"
     },
     {
-      "id": "593972",
+      "id": "593973",
       "cluster": "hpcfund",
       "status": "SUBMITTED"
     },
@@ -9663,15 +9663,22 @@
       "actor": "codex",
       "summary": "Submitted approved after held-out4B evaluation 593973",
       "revision": 1038
+    },
+    {
+      "id": "a787005e-283d-4c26-a16f-630875645215",
+      "at": "2026-12-05T05:27:59.513944Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 593972 is PENDING",
+      "revision": 1039
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Submitted approved after held-out4B evaluation 593973",
-  "nextAction": "Verify allocation and zero-update evaluation. The separate new RL request is deferred.",
+  "summary": "Inference-only screen 593972 is PENDING",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 1038,
-  "updatedAt": "2026-12-05T05:25:11.441545Z"
+  "revision": 1039,
+  "updatedAt": "2026-12-05T05:27:59.513944Z"
 }
