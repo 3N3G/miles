@@ -1217,7 +1217,7 @@
     {
       "id": "592549",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     },
     {
       "id": "586789",
@@ -9497,15 +9497,22 @@
       "actor": "codex",
       "summary": "Matched evaluation 592549 is running with checkpoint 22, zero updates and verified real grades",
       "revision": 1022
+    },
+    {
+      "id": "c69bb101-627f-4e20-ad70-28dcc26213d2",
+      "at": "2026-12-05T01:38:25.632619Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 592549 is COMPLETED",
+      "revision": 1023
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Matched evaluation 592549 is running with checkpoint 22, zero updates and verified real grades",
-  "nextAction": "Wait quietly for the existing completion hook. The conditional review timer is verified for 03:06 UTC and stays silent if the job is terminal. At completion verify 384 real grades, source weights, no optimizer updates and immutable archives. Compare with original-weight baseline 586061 using the frozen paired-question bootstrap and raw proof review.",
+  "summary": "Inference-only screen 592549 is COMPLETED",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 1022,
-  "updatedAt": "2026-12-05T01:12:45.091980Z"
+  "revision": 1023,
+  "updatedAt": "2026-12-05T01:38:25.632619Z"
 }
