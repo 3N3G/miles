@@ -26,13 +26,13 @@ def main():
     if intent.exists():
         return
     message = (
-        "Authorized two-hour evaluation review: AMD job592549 may still be active. "
+        "Authorized two-hour evaluation review: AMD job 592549 may still be active. "
         f"Read {directory}/submission.json and matched-review-handoff.json. "
         "Do not duplicate the job or restart healthy services. Audit the frozen zero-update "
-        "checkpoint22 screen, actual restored weights, all new pinned answers and real grades, "
+        "checkpoint 22 screen, actual restored weights, all new pinned answers and real grades, "
         "GPU memory, tunnel/monitor health and archival progress. If terminal, let the existing "
         "supervisor finish and complete the approved paired comparison against the original "
-        "pretrained baseline586061. Keep all approved settings and raw evidence."
+        "pretrained baseline 586061. Keep all approved settings and raw evidence."
     )
     save(intent, {"at_utc": datetime.datetime.now(datetime.UTC).isoformat(), "message": message})
     result = subprocess.run(["codex", "queue", "--thread", submission["session_uuid"],

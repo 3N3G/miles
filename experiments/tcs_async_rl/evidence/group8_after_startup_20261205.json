@@ -1,0 +1,374 @@
+{
+  "at_utc": "2026-12-05T01:10:07.147250+00:00",
+  "job_id": "592549",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "source_publication_check": {
+    "rollout_id": 22,
+    "engines": 3,
+    "matches_source": true,
+    "checked_tensor_records_per_engine": 1416,
+    "new_publications_verified": 2,
+    "restored_event_prefix_bytes": 8359339
+  },
+  "zero_new_optimizer_updates_verified": true,
+  "gpu_memory": {
+    "gpus": {
+      "card0": {
+        "GPU use (%)": "0",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "47169953792"
+      },
+      "card1": {
+        "GPU use (%)": "100",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "198153216000"
+      },
+      "card2": {
+        "GPU use (%)": "100",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "198170001408"
+      },
+      "card3": {
+        "GPU use (%)": "0",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "48445124608"
+      },
+      "card4": {
+        "GPU use (%)": "100",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "198600445952"
+      },
+      "card5": {
+        "GPU use (%)": "100",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "198140624896"
+      },
+      "card6": {
+        "GPU use (%)": "100",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "198115454976"
+      },
+      "card7": {
+        "GPU use (%)": "100",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "198575296512"
+      }
+    },
+    "shared_free_bytes": 43729756160,
+    "at_utc": "2026-12-05T01:08:34.819626+00:00",
+    "job_id": "592549",
+    "allocated_target": "geney@k007-002"
+  },
+  "tunnel_health": {
+    "checked_at": "2026-12-05T01:09:43.627329+00:00",
+    "target": "geney@k007-002",
+    "health": {
+      "ready": true,
+      "protocol_version": 4,
+      "question_key": "8cf953e027ac79f09e9e0487d0c86a8c371d94addc305518bfcfb65beb8b6220",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high"
+    }
+  },
+  "monitor": {
+    "observed_at_utc": "2026-12-05T01:10:04.224335+00:00",
+    "job_id": "592549",
+    "scheduler": {
+      "state": "RUNNING",
+      "exit_code": "0:0",
+      "elapsed": "00:07:52",
+      "start_cluster_time": "2026-12-04T19:02:12",
+      "end_cluster_time": "Unknown"
+    },
+    "monitor_pid": 3632893,
+    "vm_free_bytes": 5063372800
+  },
+  "completion_wake": {
+    "observed_at_utc": "2026-12-05T01:09:59.171956+00:00",
+    "job_id": "592549",
+    "screen_monitor_observed_at_utc": "2026-12-05T01:09:32.382336+00:00",
+    "screen_scheduler_state": "RUNNING",
+    "notification_status": "waiting",
+    "extra_scheduler_queries": 0
+  },
+  "scheduled_fallback_review": {
+    "created_at_utc": "2026-12-05T01:06:36.004070+00:00",
+    "due_at_utc": "2026-12-05T03:06:36.004070+00:00",
+    "job_id": "592549",
+    "thread_id": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "unit": "miles-group8-after-v1-review-20261205-030636",
+    "systemd_result": "Running timer as unit: miles-group8-after-v1-review-20261205-030636.timer\nWill run service as unit: miles-group8-after-v1-review-20261205-030636.service\n",
+    "timer_verification": "NextElapseUSecRealtime=Fri 2026-12-04 22:06:36 EST\nTriggers=miles-group8-after-v1-review-20261205-030636.service\nActiveState=active\n",
+    "condition": "Wake only if the existing heartbeat still reports active/unknown. Otherwise stay silent and let the completion hook handle the result.",
+    "new_gpu_submissions": 0
+  },
+  "prechecks": "group8_after_startup_prechecks_20261205.json",
+  "sampling": {
+    "seed": 20261124,
+    "rollout_seed": 20261124,
+    "eval_temperature": 1.0,
+    "eval_top_p": 1.0,
+    "eval_top_k": -1,
+    "eval_max_response_len": 90000,
+    "n_samples_per_eval_prompt": 32,
+    "rollout_max_context_len": 98304,
+    "sglang_context_length": 98304,
+    "apply_chat_template_kwargs": {
+      "enable_thinking": true
+    }
+  },
+  "judge": {
+    "primary_model": "gpt-6-luna",
+    "reasoning_effort": "high",
+    "max_completion_tokens": 8192
+  },
+  "judge_runtime": {
+    "grading_method": "reference_guided",
+    "answer_extraction": "Final answer only. A recorded empty model-token-cap is judged by the same rubric, with no substituted provider errors.",
+    "max_concurrency": 8,
+    "max_attempts": 3,
+    "timeout_seconds": 600,
+    "length_retry_max_completion_tokens": 32768,
+    "usd_cap": null
+  },
+  "current_limit": "Generation has begun. Final pinned answer counts, grades and archival acceptance will be checked at completion. No learning result is inferred from startup.",
+  "early_real_grade_verification": {
+    "at_utc": "2026-12-05T01:11:03.188849+00:00",
+    "verified_real_grades": [
+      {
+        "sample_index": 31,
+        "question_key": "773de4e3025c45202c9d38314e2abbe4381fe6c2c2cb9f819e0941771e44266f",
+        "status": "completed",
+        "response_tokens": 26392,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/0102f131a48ec95347920f40657d74475d292dc5182df610bd5847f7007772ad.generated.json.judge-1796433024696249256.json",
+        "generated_file": "rollout_data/completed_samples/0102f131a48ec95347920f40657d74475d292dc5182df610bd5847f7007772ad.generated.json.gz",
+        "final_sha256": "243cfc148d29430fe08831b6ac825296d69ffeeb6331633be145a73fb436b172"
+      },
+      {
+        "sample_index": 61,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 27017,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/0532535e22d7c7d01009d1a02ce156794fcc4641a48f256bae876301622b0a2b.generated.json.judge-1796433031996571825.json",
+        "generated_file": "rollout_data/completed_samples/0532535e22d7c7d01009d1a02ce156794fcc4641a48f256bae876301622b0a2b.generated.json.gz",
+        "final_sha256": "f50b46e19981d20a37f9cc2fa8c9a4c0be0c270c2b8e275bcd9f597ec82b370f"
+      },
+      {
+        "sample_index": 65,
+        "question_key": "3ab5d1672d62fae54db7a933fe8bce9954872224d06cadd92c2fd76a5ab0d99a",
+        "status": "completed",
+        "response_tokens": 24985,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/0a93cf36b354ba06b6eb9cc0a583ab589865848cec669af12ac1749c9352438e.generated.json.judge-1796433023284782271.json",
+        "generated_file": "rollout_data/completed_samples/0a93cf36b354ba06b6eb9cc0a583ab589865848cec669af12ac1749c9352438e.generated.json.gz",
+        "final_sha256": "7e908c8ddb00afe9900804e5b0736f152414f1101748d377755a061bcb9250a8"
+      },
+      {
+        "sample_index": 44,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 26964,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/28ff89a939fe02b2a94fec783f0622f1f4e9cc101f05f5272844ffcce6504796.generated.json.judge-1796433033919366154.json",
+        "generated_file": "rollout_data/completed_samples/28ff89a939fe02b2a94fec783f0622f1f4e9cc101f05f5272844ffcce6504796.generated.json.gz",
+        "final_sha256": "5d615c183c6a67b2e3f3c32a3047fc8b7aca69a3cef9cd614d6d06c7ae6a56eb"
+      },
+      {
+        "sample_index": 3,
+        "question_key": "773de4e3025c45202c9d38314e2abbe4381fe6c2c2cb9f819e0941771e44266f",
+        "status": "completed",
+        "response_tokens": 26050,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/2ffd949c259afae98b0a0f8c181edef86021b8ae7ebbb89759bfb9c448938cb8.generated.json.judge-1796433022064265717.json",
+        "generated_file": "rollout_data/completed_samples/2ffd949c259afae98b0a0f8c181edef86021b8ae7ebbb89759bfb9c448938cb8.generated.json.gz",
+        "final_sha256": "1fa90f3fc4e64e94529ee72f940a5ce49fbb9eb452de568ca9d33dc34e72c94c"
+      },
+      {
+        "sample_index": 35,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 25149,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/300e4b4f0f38867e626551e894d472a0def7f453862138c09de2af953f39052f.generated.json.judge-1796433021748125611.json",
+        "generated_file": "rollout_data/completed_samples/300e4b4f0f38867e626551e894d472a0def7f453862138c09de2af953f39052f.generated.json.gz",
+        "final_sha256": "2972d2f0b3ca05f94df73a33719dc385214bb95ccd24b4db901877072345a2b9"
+      },
+      {
+        "sample_index": 58,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 24704,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/4c051764ada8424482ea13fb5c513dcdeeb8ef34c274ff18ab6b498ed618886c.generated.json.judge-1796433016520204585.json",
+        "generated_file": "rollout_data/completed_samples/4c051764ada8424482ea13fb5c513dcdeeb8ef34c274ff18ab6b498ed618886c.generated.json.gz",
+        "final_sha256": "a833059b83003979fc7e32c6396be3efa6eee89de1e9b53578be922e062f4766"
+      },
+      {
+        "sample_index": 39,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 24331,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/4cc692a2abdb4044f00431d2175c01c7221de667636966309de586ee49f23e67.generated.json.judge-1796433014872342356.json",
+        "generated_file": "rollout_data/completed_samples/4cc692a2abdb4044f00431d2175c01c7221de667636966309de586ee49f23e67.generated.json.gz",
+        "final_sha256": "797f36193e9e29cd5a2971142d38e53a2ae383bf41b29490b9bc0ed8509212ca"
+      },
+      {
+        "sample_index": 62,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 27092,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/4e1c697228f02c93e9f7d012a4abffde4f84a7478d218929fea0d147eb55cccf.generated.json.judge-1796433033685277092.json",
+        "generated_file": "rollout_data/completed_samples/4e1c697228f02c93e9f7d012a4abffde4f84a7478d218929fea0d147eb55cccf.generated.json.gz",
+        "final_sha256": "f0e301ca2069d261998e234cb925a63953a4062418fd60b6cfa7b1aa7b5358b8"
+      },
+      {
+        "sample_index": 48,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 22836,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/69577c1f7c08a9210b777aa7291283d22d99939cea61e1589ce186c05d8364c7.generated.json.judge-1796433002893525130.json",
+        "generated_file": "rollout_data/completed_samples/69577c1f7c08a9210b777aa7291283d22d99939cea61e1589ce186c05d8364c7.generated.json.gz",
+        "final_sha256": "4cb9c46126358f7ca977e591de35c0c7ac84ce132f14840e1d3f1678cec879a2"
+      },
+      {
+        "sample_index": 40,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 25014,
+        "reward": 6.0,
+        "outcome_file": "rollout_data/completed_samples/6c842dde4ec7e85672f4010d7a75a3c70d3af875308c51b4bed1f5b30736a99c.generated.json.judge-1796433028793901516.json",
+        "generated_file": "rollout_data/completed_samples/6c842dde4ec7e85672f4010d7a75a3c70d3af875308c51b4bed1f5b30736a99c.generated.json.gz",
+        "final_sha256": "ffcfbe12f658eec6fd2f012c9c0e3ed4d42b434af56137e2c6477f562a444e06"
+      },
+      {
+        "sample_index": 46,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 22725,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/73bc7dd2889dded6d944c66a104ad2ea460d30e7a0d9ea647e51f9a8dbd68d82.generated.json.judge-1796433003328682780.json",
+        "generated_file": "rollout_data/completed_samples/73bc7dd2889dded6d944c66a104ad2ea460d30e7a0d9ea647e51f9a8dbd68d82.generated.json.gz",
+        "final_sha256": "4ac2e5ddd1226ec7ad37475201b30bea14ca02e47096f91c0a2d08cddf0993b1"
+      },
+      {
+        "sample_index": 56,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 24775,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/810b954c32271e333f0c1bbafe4d3f9343c67356aaf6f3819a07088436e1139a.generated.json.judge-1796433018663060410.json",
+        "generated_file": "rollout_data/completed_samples/810b954c32271e333f0c1bbafe4d3f9343c67356aaf6f3819a07088436e1139a.generated.json.gz",
+        "final_sha256": "c39ccda08706b359ea6d4847c8a639263039ce7c932b38ad0c978f431550c0b2"
+      },
+      {
+        "sample_index": 57,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 23923,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/87fb8c0c8b37c383a5da5ff046285843c5f753e5132e53f242fb194abcbb95e6.generated.json.judge-1796433022823560686.json",
+        "generated_file": "rollout_data/completed_samples/87fb8c0c8b37c383a5da5ff046285843c5f753e5132e53f242fb194abcbb95e6.generated.json.gz",
+        "final_sha256": "ac76786702004c63914ba4d7eadcbe55ff9630757bc16a68956c3ee9034b68f8"
+      },
+      {
+        "sample_index": 9,
+        "question_key": "773de4e3025c45202c9d38314e2abbe4381fe6c2c2cb9f819e0941771e44266f",
+        "status": "completed",
+        "response_tokens": 23881,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/95c6383d969aa62abae488a5cace44d72f8d9c774975e93286ea36a0fbbe528f.generated.json.judge-1796433008130837226.json",
+        "generated_file": "rollout_data/completed_samples/95c6383d969aa62abae488a5cace44d72f8d9c774975e93286ea36a0fbbe528f.generated.json.gz",
+        "final_sha256": "b30180c529c3a99e81a8df1e5df2303bf8075024478e3a8532e5add61dd65586"
+      },
+      {
+        "sample_index": 37,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 23564,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/97ff69bf894ebcee527b54c182397e00b58285cda61f84bc6d77e86f0dea33e3.generated.json.judge-1796433006940425724.json",
+        "generated_file": "rollout_data/completed_samples/97ff69bf894ebcee527b54c182397e00b58285cda61f84bc6d77e86f0dea33e3.generated.json.gz",
+        "final_sha256": "49cb088739bb679f083498b244d18907e673b3321c873ac8ed1143aab032957b"
+      },
+      {
+        "sample_index": 82,
+        "question_key": "3ab5d1672d62fae54db7a933fe8bce9954872224d06cadd92c2fd76a5ab0d99a",
+        "status": "completed",
+        "response_tokens": 23157,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/a01313bc948f2d2b0e31ae77501bec7d4fabde5ac972f843d0fd2eec2d9c7c8f.generated.json.judge-1796433012152088663.json",
+        "generated_file": "rollout_data/completed_samples/a01313bc948f2d2b0e31ae77501bec7d4fabde5ac972f843d0fd2eec2d9c7c8f.generated.json.gz",
+        "final_sha256": "d24ab21fc42d2517add2cfa4fef6eaa870ebc1545e802a3b5cf2952ba30a9c61"
+      },
+      {
+        "sample_index": 33,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 23420,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/afbd54c79fb40d8334ef4918c60eef86afa35db596f33c4707dadc8c8381bbdf.generated.json.judge-1796433006458596546.json",
+        "generated_file": "rollout_data/completed_samples/afbd54c79fb40d8334ef4918c60eef86afa35db596f33c4707dadc8c8381bbdf.generated.json.gz",
+        "final_sha256": "193acb4282711daa8e7ff35f5dd4e15fac28e3a8cc6ac5b5344b278708960961"
+      },
+      {
+        "sample_index": 34,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 22374,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/bf8f55c5bdfba42755e81654ee6a146eecc3d486e4fbcda1cef16a1564e5feac.generated.json.judge-1796433009407806447.json",
+        "generated_file": "rollout_data/completed_samples/bf8f55c5bdfba42755e81654ee6a146eecc3d486e4fbcda1cef16a1564e5feac.generated.json.gz",
+        "final_sha256": "373e008f171ae5b5decd499dd1bea02c4a7fa26daebe7338003041d75e208661"
+      },
+      {
+        "sample_index": 54,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 23015,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/ca9a347fb2d00bd36dea23a21b9815d3b7ee0928452ff1341b0e5f0b4cbd498b.generated.json.judge-1796433006647003955.json",
+        "generated_file": "rollout_data/completed_samples/ca9a347fb2d00bd36dea23a21b9815d3b7ee0928452ff1341b0e5f0b4cbd498b.generated.json.gz",
+        "final_sha256": "235fd95cc5e91257ea253d5e0bd65bec814136f04d33d9280688ee5d7253a9c9"
+      },
+      {
+        "sample_index": 63,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 24460,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/d9d7cd67c38d9e3360dfa123ad479bba342fea805243372c7c2639efdc4e59be.generated.json.judge-1796433013620561723.json",
+        "generated_file": "rollout_data/completed_samples/d9d7cd67c38d9e3360dfa123ad479bba342fea805243372c7c2639efdc4e59be.generated.json.gz",
+        "final_sha256": "153e588dbff9058020aaa8011c60815935055d61741a73337529c3f3508e3507"
+      },
+      {
+        "sample_index": 36,
+        "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+        "status": "completed",
+        "response_tokens": 20285,
+        "reward": 7.0,
+        "outcome_file": "rollout_data/completed_samples/fc02ca5dddda5f1307e01887fcff4d49a7762db9438d8f716344e1abe1a7bf3f.generated.json.judge-1796432986779465897.json",
+        "generated_file": "rollout_data/completed_samples/fc02ca5dddda5f1307e01887fcff4d49a7762db9438d8f716344e1abe1a7bf3f.generated.json.gz",
+        "final_sha256": "4eb5eeaf69453049c503ed1b21ddc4401e67971968cea991df8c35890f129065"
+      }
+    ],
+    "grade_count": 22,
+    "selected_example": "startup-graded-example.json",
+    "raw_generation_files_preserved": true,
+    "audit_join": "The generated snapshot is saved before grading, with reward=null. Join its actual outcome receipt in audit memory, then verify the linked provider receipt and exact frozen scoring request.",
+    "new_judge_calls": 0
+  },
+  "raw_example_review": {
+    "selection": "Random(2026120501) among the startup receipts available at audit. Grades were visible. This is a runtime smoke check, not a representative policy-quality estimate.",
+    "sample_index": 35,
+    "question_key": "ee22dc3e667060dae022c9631d8ef4b0fac15271833f4c97c2ba08180dbd9d2b",
+    "final_sha256": "2972d2f0b3ca05f94df73a33719dc385214bb95ccd24b4db901877072345a2b9",
+    "reward": 7.0,
+    "file": "startup-graded-example.json",
+    "assessment": "The selected answer uses a centered regular simplex. Its zero-sum relation plus full span proves every deletion leaves a basis. The omitted row then has all coefficients-1 and coefficient norm sqrt(d). This is a valid construction despite discarded coordinate attempts in the prose. The actual judge gives7/7. This grade-visible runtime check is not a blinded accuracy estimate."
+  }
+}
