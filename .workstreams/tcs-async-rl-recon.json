@@ -1267,14 +1267,14 @@
   ],
   "jobs": [
     {
-      "id": "593972",
+      "id": "593973",
       "cluster": "hpcfund",
       "status": "RUNNING"
     },
     {
-      "id": "593973",
+      "id": "593972",
       "cluster": "hpcfund",
-      "status": "PENDING"
+      "status": "RUNNING"
     },
     {
       "id": "592549",
@@ -9699,15 +9699,22 @@
       "actor": "codex",
       "summary": "Inference-only screen 593972 is RUNNING",
       "revision": 1042
+    },
+    {
+      "id": "ce29dff3-a1e8-4af4-ac69-9e50eeb5dd3c",
+      "at": "2026-12-05T09:46:14.199288Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 593973 is RUNNING",
+      "revision": 1043
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
   "state": "running",
-  "summary": "Inference-only screen 593972 is RUNNING",
+  "summary": "Inference-only screen 593973 is RUNNING",
   "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 1042,
-  "updatedAt": "2026-12-05T09:40:24.601811Z"
+  "revision": 1043,
+  "updatedAt": "2026-12-05T09:46:14.199288Z"
 }

@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 593972 is RUNNING Jobs: hpcfund/593972 RUNNING; hpcfund/593973 PENDING
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 593973 is RUNNING Jobs: hpcfund/593973 RUNNING; hpcfund/593972 RUNNING
   Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
 
 ## Next / blocked
