@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Inference-only screen 592549 is COMPLETED Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
-  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Screen 592549 ended COMPLETED; acceptance True Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
+  Next: Compare the matched before/after scores, review raw proofs and report uncertainty.
 
 ## Next / blocked
 
