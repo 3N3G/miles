@@ -1,0 +1,75 @@
+{
+  "dataset": "ian-and-friends/TCSBench_2026_eval",
+  "revision": "7e457d1f7ecdba6f840e2b7171d15e229410142e",
+  "parquet_sha256": "0e3e22824e2ee20a2cc134a58afbac3c369fe7d911006887f40f99d5bc9c4c89",
+  "metadata_columns_read": [
+    "problem_id",
+    "paper_id",
+    "conf",
+    "prompt_type",
+    "difficulty",
+    "screen_scores",
+    "screen_mean",
+    "screen_max",
+    "screen_n_truncated"
+  ],
+  "all": {
+    "questions": 120,
+    "answers": 960,
+    "mean_normalized_score": 0.11048363095238094,
+    "mean_best_of_8": 0.2288690476190476,
+    "full_credit_answers": 1,
+    "full_credit_answer_rate": 0.0010416666666666667,
+    "questions_with_full_credit": 1,
+    "zero_score_answers": 458,
+    "all_zero_questions": 23,
+    "truncated_answers": 69
+  },
+  "by_prompt_type": {
+    "proof_strategy": {
+      "questions": 60,
+      "answers": 480,
+      "mean_normalized_score": 0.13681547619047618,
+      "mean_best_of_8": 0.26785714285714285,
+      "full_credit_answers": 0,
+      "full_credit_answer_rate": 0.0,
+      "questions_with_full_credit": 0,
+      "zero_score_answers": 178,
+      "all_zero_questions": 5,
+      "truncated_answers": 18
+    },
+    "proof_writing": {
+      "questions": 60,
+      "answers": 480,
+      "mean_normalized_score": 0.0841517857142857,
+      "mean_best_of_8": 0.18988095238095237,
+      "full_credit_answers": 1,
+      "full_credit_answer_rate": 0.0020833333333333333,
+      "questions_with_full_credit": 1,
+      "zero_score_answers": 280,
+      "all_zero_questions": 18,
+      "truncated_answers": 51
+    }
+  },
+  "difficulty_counts": {
+    "hard": 119,
+    "medium": 1
+  },
+  "overlapping_paper_ids_with_4b_development_screen": [],
+  "four_b": {
+    "before": {
+      "questions": 12,
+      "answers": 384,
+      "mean_normalized_score": 0.5048363095238095,
+      "mean_score_out_of_7": 3.533854166666667,
+      "full_credit_answers": 155
+    },
+    "after": {
+      "questions": 12,
+      "answers": 384,
+      "mean_normalized_score": 0.5602678571428571,
+      "mean_score_out_of_7": 3.9218749999999996,
+      "full_credit_answers": 155
+    }
+  }
+}

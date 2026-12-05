@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Checking existing 9B benchmark scores and comparison limits against the 4B development screen. Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
-  Next: Verify normalized scores from the pinned dataset metadata without inspecting held-out problem or reference text.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -17,5 +16,6 @@
 
 ## Finished
 
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Verified existing 9B scores: 11.05% mean rubric credit and 1/960 full-credit answers on a different, hard-selected test set. Jobs: hpcfund/592549 COMPLETED; hpcfund/586789 COMPLETED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.
+- 1 more records in `.workstreams/`.

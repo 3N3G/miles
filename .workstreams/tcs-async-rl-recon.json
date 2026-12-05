@@ -1235,6 +1235,10 @@
     {
       "path": "experiments/tcs_async_rl/figures/group8-score-distributions-20261205/README.md",
       "label": "Before/after score distribution plot and exact counts"
+    },
+    {
+      "path": "experiments/tcs_async_rl/COMPARISON_4B_9B_20261205.md",
+      "label": "Existing 4B and 9B scores with unmatched-set limits"
     }
   ],
   "jobs": [
@@ -9577,15 +9581,22 @@
       "actor": "codex",
       "summary": "Inspect the requested existing 9B benchmark scores against the completed 4B development evaluation",
       "revision": 1030
+    },
+    {
+      "id": "529036d4-cb9a-45e4-98ec-59ef4a689617",
+      "at": "2026-12-05T04:02:39.314589Z",
+      "actor": "codex",
+      "summary": "Verified pinned existing 9B score aggregates and documented why they do not rank the models",
+      "revision": 1031
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Close the superseded queued32-answer allocation, validate and run the user-requested8-answer setup within selected limits, and verify before/after metrics, checkpoint, archives and W&B.",
-  "state": "running",
-  "summary": "Checking existing 9B benchmark scores and comparison limits against the 4B development screen.",
-  "nextAction": "Verify normalized scores from the pinned dataset metadata without inspecting held-out problem or reference text.",
+  "state": "finished",
+  "summary": "Verified existing 9B scores: 11.05% mean rubric credit and 1/960 full-credit answers on a different, hard-selected test set.",
+  "nextAction": "No new inference ran. A model-size comparison requires matched questions and grading.",
   "owner": "Codex",
-  "revision": 1030,
-  "updatedAt": "2026-12-05T04:01:37.413402Z"
+  "revision": 1031,
+  "updatedAt": "2026-12-05T04:02:39.314589Z"
 }
