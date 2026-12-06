@@ -1335,6 +1335,10 @@
     {
       "path": "experiments/tcs_async_rl/MEDIUM_HARD_CRITICAL_AUDIT_20261205.md",
       "label": "Requested prelaunch criticism. Reward, filter, compute and validation risks. No design change applied."
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/box_overfit12_backup_complete_20261205.json",
+      "label": "Verified Box backup and restored generation-pinned GCS evidence"
     }
   ],
   "jobs": [
@@ -9897,15 +9901,29 @@
       "actor": "codex",
       "summary": "Recorded requested skeptical prelaunch audit with concrete filter, token-budget and optimizer evidence. No experimental change.",
       "revision": 1060
+    },
+    {
+      "id": "d81c9af8-5e7e-443d-a334-39165fd699ce",
+      "at": "2026-12-06T01:19:11.996481Z",
+      "actor": "codex",
+      "summary": "Resume completed Box backup notification and verify archive receipts without deleting sources",
+      "revision": 1061
+    },
+    {
+      "id": "2ad07b37-119c-49be-a9fe-e0c44b894c2f",
+      "at": "2026-12-06T01:20:45.311334Z",
+      "actor": "codex",
+      "summary": "Verified completed Box checkpoint64 backup and restored immutable GCS evidence",
+      "revision": 1062
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
   "state": "needs-you",
-  "summary": "Selected medium/hard run is prepared but unsubmitted. User requested a critical audit. Main concerns:known judge errors,313.4Mtokens for23prior updates, training-eligible validation,91.4%unmeasured hard pool, and filter/quality-variance mismatch. Previous optimizer metrics are finite with ESS~0.999. No chosen method changed. Box backup continues.",
-  "nextAction": "User reviews the critical audit and pending storage/evaluation decisions. Do not silently alter the selected filter, reward, data split or context budget. Verify Box completion before any approved eviction.",
+  "summary": "Old easy-overfit-v12 checkpoint64 backup verified:85files,60.94GB, full byte readback and matching remote receipt. Evidence archived to GCS and restored. AMD copies remain untouched. Medium/hard run remains unsubmitted with3.71GBfree against90.70GBreserve. Critical-audit, exact eviction and development-evaluation choices remain pending.",
+  "nextAction": "User reviews the critical audit and pending exact AMD eviction/evaluation decisions. Do not change the chosen filter, reward, split or context budget. Use Orchard GCS stages for the next approved run.",
   "owner": "Codex",
-  "revision": 1060,
-  "updatedAt": "2026-12-06T00:27:43.943296Z"
+  "revision": 1062,
+  "updatedAt": "2026-12-06T01:20:45.311334Z"
 }

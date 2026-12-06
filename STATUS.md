@@ -12,8 +12,8 @@
 
 ## Waiting on user
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Selected medium/hard run is prepared but unsubmitted. User requested a critical audit. Main concerns:known judge errors,313.4Mtokens for23prior updates, training-eligible validation,91.4%unmeasured ha Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: User reviews the critical audit and pending storage/evaluation decisions. Do not silently alter the selected filter, reward, data split or context budget. Verify Box completion bef
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Old easy-overfit-v12 checkpoint64 backup verified:85files,60.94GB, full byte readback and matching remote receipt. Evidence archived to GCS and restored. AMD copies remain untouched. Medium/hard run r Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: User reviews the critical audit and pending exact AMD eviction/evaluation decisions. Do not change the chosen filter, reward, split or context budget. Use Orchard GCS stages for th
 
 ## Finished
 

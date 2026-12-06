@@ -1,0 +1,40 @@
+{
+  "observed_at_utc": "2026-12-06T01:19:53.684193+00:00",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "machine": "home",
+  "original_directory": "/home/ubuntu/miles",
+  "backup_run": "box-overfit12-backup-20261205-v1",
+  "source": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-overfit-v12/checkpoints",
+  "destination": "cmu-box:miles-checkpoints/easy-overfit-v12/checkpoints",
+  "verified_files": 85,
+  "verified_bytes": 60935586232,
+  "checkpoint_iteration": 64,
+  "checkpoint_iteration_bytes": 60577362603,
+  "full_download_byte_comparison_passed": true,
+  "remote_receipt_identical": true,
+  "receipt_sha256": "8b47804be82f8e5d28e842ad16c55eee2eae7e8fee3c1880ab1a38a1c9c5b40f",
+  "source_inventory_unchanged_at_review": true,
+  "remote_file_sha1_sizes_ids_unchanged": true,
+  "backup_service_exit_status": 0,
+  "observer_service_exit_status": 0,
+  "notification_delivered_to_owning_thread": true,
+  "amd_free_bytes": 3706818560,
+  "required_training_free_bytes": 90696450048,
+  "new_gpu_submissions": 0,
+  "proposed_gpu_submission_receipt_present": false,
+  "deletions_performed": false,
+  "amd_eviction_permission_recorded": false,
+  "protected_checkpoints": [
+    22,
+    136,
+    64
+  ],
+  "pending_decisions": [
+    "Exact AMD checkpoint-copy deletion approval",
+    "Development evaluation and requested critical-audit follow-up"
+  ],
+  "scope": "Verify the completed historical Box backup only. New GCS archive contains backup evidence, not checkpoint binaries.",
+  "gcs_evidence_receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/box-overfit12-backup-20261205-v1/results/4aedfe83ca8fb8feb58187a66a20cee67e13a36ac6b307c256d00d424e08e539.tar#1796519995753769",
+  "gcs_restore_verified": true,
+  "gcs_restored_files": 9
+}
