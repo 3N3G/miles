@@ -9915,6 +9915,13 @@
       "actor": "codex",
       "summary": "Verified completed Box checkpoint64 backup and restored immutable GCS evidence",
       "revision": 1062
+    },
+    {
+      "id": "0ed8161a-f6c7-442e-b3ba-5cf63cb27e81",
+      "at": "2026-12-06T01:20:49.182744Z",
+      "actor": "codex",
+      "summary": "Old easy-overfit-v12 checkpoint64 backup verified:85files,60.94GB, full byte readback and matching remote receipt. Evidence archived to GCS and restored. AMD copies remain untouched. Medium/hard run remains unsubmitted with3.71GBfree against90.70GBreserve. Critical-audit, exact eviction and development-evaluation choices remain pending.",
+      "revision": 1063
     }
   ],
   "projectId": "understanding",
@@ -9924,6 +9931,6 @@
   "summary": "Old easy-overfit-v12 checkpoint64 backup verified:85files,60.94GB, full byte readback and matching remote receipt. Evidence archived to GCS and restored. AMD copies remain untouched. Medium/hard run remains unsubmitted with3.71GBfree against90.70GBreserve. Critical-audit, exact eviction and development-evaluation choices remain pending.",
   "nextAction": "User reviews the critical audit and pending exact AMD eviction/evaluation decisions. Do not change the chosen filter, reward, split or context budget. Use Orchard GCS stages for the next approved run.",
   "owner": "Codex",
-  "revision": 1062,
-  "updatedAt": "2026-12-06T01:20:45.311334Z"
+  "revision": 1063,
+  "updatedAt": "2026-12-06T01:20:49.182744Z"
 }
