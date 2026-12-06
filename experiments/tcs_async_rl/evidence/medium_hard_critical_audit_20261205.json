@@ -1,0 +1,99 @@
+{
+  "scope": "Prelaunch critical audit. No selected data, rewards, sampling, prompts or GPU jobs changed.",
+  "filter_on_original_medium_groups": {
+    "groups": 56,
+    "retained": 46,
+    "retained_constant_quality": 1,
+    "varied_groups_dropped": 2,
+    "varied_dropped_examples": [
+      [
+        5.0,
+        5.0,
+        7.0,
+        7.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0
+      ],
+      [
+        7.0,
+        7.0,
+        7.0,
+        4.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0
+      ]
+    ]
+  },
+  "previous_training_cost": {
+    "answers": 5888,
+    "response_tokens": 313399378,
+    "mean_response_tokens": 53226.79653532609,
+    "updates": 23
+  },
+  "previous_optimizer_health_first20updates": {
+    "train/ess_ratio": {
+      "points": 20,
+      "first": 0.9992750287055969,
+      "last": 0.9992757439613342,
+      "min": 0.9991868138313293,
+      "max": 0.999279797077179,
+      "last_step": 19
+    },
+    "train/train_rollout_kl": {
+      "points": 20,
+      "first": 0.000361820770194754,
+      "last": 0.0003620702773332596,
+      "min": 0.00036034040385857224,
+      "max": 0.00040706791332922876,
+      "last_step": 19
+    },
+    "train/full_policy_entropy": {
+      "points": 20,
+      "first": 0.5939632654190063,
+      "last": 0.5551790595054626,
+      "min": 0.5384442806243896,
+      "max": 0.64057457447052,
+      "last_step": 19
+    },
+    "train/grad_norm": {
+      "points": 20,
+      "first": 0.07510493695735931,
+      "last": 0.06860155612230301,
+      "min": 0.060773540288209915,
+      "max": 0.1865602284669876,
+      "last_step": 19
+    },
+    "train/pg_clipfrac": {
+      "points": 20,
+      "first": 0.0,
+      "last": 0.0,
+      "min": 0.0,
+      "max": 2.3536540538771078e-07,
+      "last_step": 19
+    },
+    "rollout/fully_async/avg_staleness": {
+      "points": 20,
+      "first": 0.0,
+      "last": 1.4375,
+      "min": 0.0,
+      "max": 1.5625,
+      "last_step": 19
+    }
+  },
+  "new_eligible_difficulty_mix": {
+    "medium": 216,
+    "hard": 2283,
+    "hard_fraction": 0.9135654261704682
+  },
+  "recommendations_are_proposals_not_applied": [
+    "Audit reward rankings independently on training-only medium/hard outputs.",
+    "Prefer quality-variance filtering for a pure zero-gradient-efficiency baseline. The user-selected5+curriculum is a different intervention.",
+    "Freeze a paper-disjoint validation set if the goal is generalization. Proposed32panel is currently training-eligible.",
+    "Measure useful gradients and valid rubric-item gains per GPU-hour before spending on very long outputs.",
+    "Screen actual eligible hard training questions. Completed held-out120is not representative coverage of that pool."
+  ]
+}

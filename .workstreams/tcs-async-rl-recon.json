@@ -1331,6 +1331,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/medium_hard_amd_eviction_proposal_20261205.json",
       "label": "Only old136and old64iteration copies proposed. No AMD file deleted."
+    },
+    {
+      "path": "experiments/tcs_async_rl/MEDIUM_HARD_CRITICAL_AUDIT_20261205.md",
+      "label": "Requested prelaunch criticism. Reward, filter, compute and validation risks. No design change applied."
     }
   ],
   "jobs": [
@@ -9886,15 +9890,22 @@
       "actor": "codex",
       "summary": "Completed selected sampler and full-corpus preparation. Exact AMD storage exception and balanced development evaluation are reviewable.",
       "revision": 1059
+    },
+    {
+      "id": "b3cac736-c94f-498c-be61-663e2f5fbb3f",
+      "at": "2026-12-06T00:27:43.943296Z",
+      "actor": "codex",
+      "summary": "Recorded requested skeptical prelaunch audit with concrete filter, token-budget and optimizer evidence. No experimental change.",
+      "revision": 1060
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
   "state": "needs-you",
-  "summary": "Fixed8sampler is selected, implemented and tested:reject8exact zeros or7+scores>=5, retain0–7rewards and draw fresh prompts. All2499medium/hard rows prepared with zero held-out overlap. AMD5.3GBfree fails90.7GBreserve. Old136Boxbackup reverified. Old64Boxcopy running. Proposed32-question balanced development panel and121.15GBAMD-copy eviction await user clearance. No GPU submitted.",
-  "nextAction": "User decides exact old136/64AMD-copy eviction after verified Box backups and proposed balanced32-question development screens. Background backup observer will notify this thread at completion. Then stage and submit the selected run without duplicate allocation.",
+  "summary": "Selected medium/hard run is prepared but unsubmitted. User requested a critical audit. Main concerns:known judge errors,313.4Mtokens for23prior updates, training-eligible validation,91.4%unmeasured hard pool, and filter/quality-variance mismatch. Previous optimizer metrics are finite with ESS~0.999. No chosen method changed. Box backup continues.",
+  "nextAction": "User reviews the critical audit and pending storage/evaluation decisions. Do not silently alter the selected filter, reward, data split or context budget. Verify Box completion before any approved eviction.",
   "owner": "Codex",
-  "revision": 1059,
-  "updatedAt": "2026-12-06T00:19:03.812899Z"
+  "revision": 1060,
+  "updatedAt": "2026-12-06T00:27:43.943296Z"
 }

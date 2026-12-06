@@ -12,8 +12,8 @@
 
 ## Waiting on user
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Fixed8sampler is selected, implemented and tested:reject8exact zeros or7+scores>=5, retain0–7rewards and draw fresh prompts. All2499medium/hard rows prepared with zero held-out overlap. AMD5.3GBfree f Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: User decides exact old136/64AMD-copy eviction after verified Box backups and proposed balanced32-question development screens. Background backup observer will notify this thread at
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Selected medium/hard run is prepared but unsubmitted. User requested a critical audit. Main concerns:known judge errors,313.4Mtokens for23prior updates, training-eligible validation,91.4%unmeasured ha Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: User reviews the critical audit and pending storage/evaluation decisions. Do not silently alter the selected filter, reward, data split or context budget. Verify Box completion bef
 
 ## Finished
 
