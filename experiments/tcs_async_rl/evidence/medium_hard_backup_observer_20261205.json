@@ -1,0 +1,10 @@
+{
+  "observed_at_utc": "2026-12-06T00:19:53.268603+00:00",
+  "unit": "miles-box-overfit12-backup-observer-20261205-v1.service",
+  "pid": 3969226,
+  "directory": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/box-overfit12-backup-20261205-v1",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "source_commit": "098a041d30e2ab90508cdf5799c17c758a0f2516",
+  "gpu_jobs_submitted": 0,
+  "deletions_performed": false
+}
