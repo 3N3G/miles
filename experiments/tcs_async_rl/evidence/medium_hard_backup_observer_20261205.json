@@ -1,10 +1,12 @@
 {
-  "observed_at_utc": "2026-12-06T00:19:53.268603+00:00",
+  "observed_at_utc": "2026-12-06T00:21:38.403470+00:00",
   "unit": "miles-box-overfit12-backup-observer-20261205-v1.service",
-  "pid": 3969226,
+  "pid": 3969701,
   "directory": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/box-overfit12-backup-20261205-v1",
   "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
-  "source_commit": "098a041d30e2ab90508cdf5799c17c758a0f2516",
+  "source_commit": "99a21560b404a7bd611f8c00faf1b5f780a6ed22",
   "gpu_jobs_submitted": 0,
-  "deletions_performed": false
+  "deletions_performed": false,
+  "previous_observer_pid": 3969226,
+  "observer_repair": "Use historical wording for GPU state. Only this session-owned observer restarted; transfer/GPU services untouched."
 }
