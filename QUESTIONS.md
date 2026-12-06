@@ -1,21 +1,23 @@
 # Open questions
 
-## 2026-12-05: Handling1–4point answers in the medium/hard group filter
+## 2026-12-05: AMD checkpoint-copy eviction for the selected medium/hard run
 
-- User proposal: treat5/7and above as correct and0/7as incorrect. Exclude groups with at least7/8correct or8/8incorrect.
-- Question: do scores1–4count as incorrect, or remain partial credit so only eight exact zeros trigger the lower filter?
-- Evidence: among56original medium groups, both interpretations reject4near-saturated groups. Exact-zero filtering rejects6lower groups and retains46. Treating every score below5as incorrect rejects35lower groups and retains17. The difference includes28groups with varied partial-credit scores.
-- Recommendation: use the threshold for sampling labels only, preserving0–7training rewards. Prefer retaining genuine partial-credit variation unless the researcher intentionally chooses a stricter competence curriculum. A5/7sampling label is not independent verification of a complete proof.
-- Blocks: freezing the lower group-rejection predicate. The extra-attempt schedule remains unselected. No new GPU job submitted.
-- Evidence: [exact rule comparison](experiments/tcs_async_rl/evidence/medium_hard_five_point_filter_20261205.json).
+- Question: may the AMD copies of old iteration136fromeasy-medium-236-v2and iteration64fromeasy-overfit-v12be removed after complete Box byte-readback and source rehash verification?
+- Concrete proposal: four files in each iteration directory,121,154,725,400bytes total. Keep all parent trackers/rollout state, explicit eviction receipts, current checkpoint22, every other checkpoint and both complete Box copies.
+- Evidence: iteration136already has125fully verified Box files. Its pinned receipt SHA256was re-read and matches. The85-file iteration64tree is copying to Box now and will undergo full readback before any deletion. No AMD deletion is authorized or performed yet.
+- Recommendation: approve only these two old iteration copies after the stated verification. AMD currently has about5.3GBfree versus90.7GBrequired. Reclaiming121.15GBwould give about126GBbefore new outputs.
+- Why permission is required: the previous explicit AMD deletion exception covered iteration124only and required136to remain local. The later VM-cache permission does not clearly supersede that AMD-specific retention instruction.
+- Blocks: GPU submission. The selected sampler, input bundle and launch configuration are prepared.
+- Evidence: [exact iteration files](experiments/tcs_async_rl/evidence/medium_hard_amd_eviction_proposal_20261205.json).
 
-## 2026-12-05: Extra attempts for initially all-zero medium/hard groups
+## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 
-- Question: should the newly requested medium/hard run use adaptive8→16→32answers on an all-zero problem, fixed8and advance, or fixed16for every problem?
-- User clarification: “I don't necessarily just mean replacing all-zero groups I mean like maybe something like sampling more if its all-zero?”
-- Recommendation: consider bounded8→16→32, retain every attempt in rescued groups, and measure extra-token cost. This changes the fixed-group implementation and training distribution. It is not a proven efficiency improvement.
-- Blocks: freezing the sampling design and GPU submission. The user authorized the medium/hard dataset. Old easy-inclusive filtering is superseded.
-- Evidence: [concrete proposed plan and code audit](experiments/tcs_async_rl/PLAN_MEDIUM_HARD_ADAPTIVE_20261205.md).
+- Question: use the prepared32-question training-eligible development panel with8answers per question before and after training?
+- Concrete proposal:32distinct papers,8questions per medium/hard×strategy/writing stratum,256answers per model. Seed20261205. No outcome-based selection. Both screens use fixed sampling without the training filter.
+- Recommendation: use this panel to provide16strategy questions, compared with only5in the previous12-question development panel. It remains development data and does not measure unseen generalization.
+- Bounds: preserve12hours of RL on8MI350GPUs, plus up to2hours per before/after screen.128GPUhours maximum across the three phases. Original model and frozen judge/settings remain unchanged.
+- Blocks: freezing the new evaluation design. The training dataset and exact-zero/fresh-prompt decisions are already selected.
+- Evidence: [full prepared plan](experiments/tcs_async_rl/PLAN_MEDIUM_HARD_GROUP8_20261205.md), [frozen identities and hashes](experiments/tcs_async_rl/evidence/medium_hard_preparation_20261205.json).
 
 ## Superseded 2026-12-05: Static exclusion cutoff for initially saturated easy/medium problems
 
@@ -438,3 +440,26 @@
 - Evidence: [exact verified cache plan](experiments/tcs_async_rl/evidence/group8_verified_cache_plan_20261205.json), [evaluation plan](experiments/tcs_async_rl/PLAN_HELDOUT_4B_20261205.md), and [CPU validation](experiments/tcs_async_rl/evidence/heldout120_cpu_validation_20261205.json).
 
 - Answer on December5: “Yeah evict from vm is ok if a copy is anywhere else. This includes box remember.” Verified surviving copies authorize VM eviction.
+
+
+## Answered 2026-12-05: Handling1–4point answers in the medium/hard group filter
+
+- User proposal: treat5/7and above as correct and0/7as incorrect. Exclude groups with at least7/8correct or8/8incorrect.
+- Question: do scores1–4count as incorrect, or remain partial credit so only eight exact zeros trigger the lower filter?
+- Evidence: among56original medium groups, both interpretations reject4near-saturated groups. Exact-zero filtering rejects6lower groups and retains46. Treating every score below5as incorrect rejects35lower groups and retains17. The difference includes28groups with varied partial-credit scores.
+- Recommendation: use the threshold for sampling labels only, preserving0–7training rewards. Prefer retaining genuine partial-credit variation unless the researcher intentionally chooses a stricter competence curriculum. A5/7sampling label is not independent verification of a complete proof.
+- Blocks: freezing the lower group-rejection predicate. The extra-attempt schedule remains unselected. No new GPU job submitted.
+- Evidence: [exact rule comparison](experiments/tcs_async_rl/evidence/medium_hard_five_point_filter_20261205.json).
+
+- User answer: “Yeah I meant only eight exact zeroes”. Scores1–4remain partial credit.
+
+
+## Answered 2026-12-05: Extra attempts for initially all-zero medium/hard groups
+
+- Question: should the newly requested medium/hard run use adaptive8→16→32answers on an all-zero problem, fixed8and advance, or fixed16for every problem?
+- User clarification: “I don't necessarily just mean replacing all-zero groups I mean like maybe something like sampling more if its all-zero?”
+- Recommendation: consider bounded8→16→32, retain every attempt in rescued groups, and measure extra-token cost. This changes the fixed-group implementation and training distribution. It is not a proven efficiency improvement.
+- Blocks: freezing the sampling design and GPU submission. The user authorized the medium/hard dataset. Old easy-inclusive filtering is superseded.
+- Evidence: [concrete proposed plan and code audit](experiments/tcs_async_rl/PLAN_MEDIUM_HARD_ADAPTIVE_20261205.md).
+
+- User answer: “Move to a fresh problem after eight zeros”. No extra sampling on the same problem.

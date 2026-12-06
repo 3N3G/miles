@@ -1,3 +1,5 @@
+> Superseded by the user-selected [fixed-eight plan](PLAN_MEDIUM_HARD_GROUP8_20261205.md). No extra attempts are selected. This file preserves the earlier unused proposal.
+
 # Experiment: medium/hard TCS reinforcement learning with bounded extra attempts
 
 ## TLDR

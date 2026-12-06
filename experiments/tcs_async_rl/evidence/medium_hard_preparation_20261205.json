@@ -1,0 +1,47 @@
+{
+  "dataset_revision": "8e486f2d980d926fa5543efe7f1f2adf475ce3ea",
+  "bundle_sha256": "672878ff5fcea5afa2348f8d001b37726c70872febec3edfe52d8e11cd5d6ba9",
+  "question_set_key": "e3dfc849fa8e92686b15969d2fdc77fb6be43009cb4ad497cbba93efc476882f",
+  "counts": {
+    "hard": 2283,
+    "medium": 216
+  },
+  "category_counts": {
+    "proof_writing": 1223,
+    "proof_strategy": 1276
+  },
+  "papers": 636,
+  "max_prompt_tokens": 2036,
+  "prior_medium_template_equality_checked": 216,
+  "heldout_question_overlap": 0,
+  "heldout_paper_overlap": 0,
+  "heldout_new_question_reads": 0,
+  "required_storage_bytes": 90696450048,
+  "proposed_development_screen": {
+    "questions": 32,
+    "answers_per_question": 8,
+    "answers_per_arm": 256,
+    "distinct_papers": 32,
+    "seed": 20261205,
+    "bundle_sha256": "357f12957a044e2a2edf626248c2fa3053da9c5c60b7e37ff033a730b4effb8a",
+    "source_is_training_eligible": true,
+    "new_evaluation_panel_approval_pending": true
+  },
+  "launch_settings": {
+    "lr": 1e-06,
+    "n_samples_per_prompt": 8,
+    "rollout_batch_size": 32,
+    "global_batch_size": 256,
+    "rollout_temperature": 1.0,
+    "rollout_top_p": 1.0,
+    "rollout_top_k": -1,
+    "max_tokens_per_gpu": 98304,
+    "tensor_model_parallel_size": 2,
+    "rollout_num_gpus": 6,
+    "async_max_concurrent_samples": 96,
+    "max_weight_staleness": 6,
+    "dynamic_sampling_filter_path": "experiments.tcs_async_rl.medium_hard_filter.filter_group"
+  },
+  "no_optimizer_updates": true,
+  "no_gpu_job_submitted": true
+}

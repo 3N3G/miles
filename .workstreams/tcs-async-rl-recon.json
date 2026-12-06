@@ -1319,6 +1319,18 @@
     {
       "path": "experiments/tcs_async_rl/evidence/medium_hard_five_point_filter_20261205.json",
       "label": "User5+sampling threshold. Partial1–4classification pending.46versus17retained original medium groups."
+    },
+    {
+      "path": "experiments/tcs_async_rl/PLAN_MEDIUM_HARD_GROUP8_20261205.md",
+      "label": "Selected fixed8medium/hard sampler and prepared launch. New development panel and exact AMD eviction are pending."
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/medium_hard_preparation_20261205.json",
+      "label": "All2499inputs pass source, template and boundary checks. Exact90.7GBcheckpoint reserve."
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/medium_hard_amd_eviction_proposal_20261205.json",
+      "label": "Only old136and old64iteration copies proposed. No AMD file deleted."
     }
   ],
   "jobs": [
@@ -9860,15 +9872,29 @@
       "actor": "codex",
       "summary": "Recorded researcher5+success proposal and measured consequences of unresolved1–4classification.",
       "revision": 1057
+    },
+    {
+      "id": "2ad092ee-0b12-4d97-81ed-5332c87324e3",
+      "at": "2026-12-05T23:56:23.642202Z",
+      "actor": "codex",
+      "summary": "Researcher selected exact-zero filter and fresh prompts. Preparing fixed8medium/hard run and storage preflight.",
+      "revision": 1058
+    },
+    {
+      "id": "f3cb7401-40e6-4f31-8a6a-9283c5af7d3b",
+      "at": "2026-12-06T00:19:03.812899Z",
+      "actor": "codex",
+      "summary": "Completed selected sampler and full-corpus preparation. Exact AMD storage exception and balanced development evaluation are reviewable.",
+      "revision": 1059
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
-  "endpoint": "Implement and supervise the user-requested medium/hard RL run after freezing its all-zero extra-attempt rule, batch packing, evaluation and allocations. Preserve entire FOCS/STOC2026exclusion.",
+  "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
   "state": "needs-you",
-  "summary": "User proposes5/7as sampling success,0/7as failure, excluding7+/8successes or8/8failures. Scores1–4are unresolved. In56original medium groups, literal all-zero rejection retains46; binary below5rejection retains17. Training reward remains0–7. No sampler implemented or GPU job submitted.",
-  "nextAction": "User clarifies1–4scores and whether all-incorrect groups receive bounded extra attempts before final rejection. Then freeze and implement the launch plan.",
+  "summary": "Fixed8sampler is selected, implemented and tested:reject8exact zeros or7+scores>=5, retain0–7rewards and draw fresh prompts. All2499medium/hard rows prepared with zero held-out overlap. AMD5.3GBfree fails90.7GBreserve. Old136Boxbackup reverified. Old64Boxcopy running. Proposed32-question balanced development panel and121.15GBAMD-copy eviction await user clearance. No GPU submitted.",
+  "nextAction": "User decides exact old136/64AMD-copy eviction after verified Box backups and proposed balanced32-question development screens. Background backup observer will notify this thread at completion. Then stage and submit the selected run without duplicate allocation.",
   "owner": "Codex",
-  "revision": 1057,
-  "updatedAt": "2026-12-05T23:14:21.865785Z"
+  "revision": 1059,
+  "updatedAt": "2026-12-06T00:19:03.812899Z"
 }

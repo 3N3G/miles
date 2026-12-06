@@ -1,0 +1,25 @@
+{
+  "source": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-medium-236-v2/checkpoints",
+  "box_destination": "cmu-box:miles-checkpoints/easy-medium-236-v2/checkpoints",
+  "readback_receipt_sha256": "96d1b270b20638875cc429833e042df324ec9ed536399d50eedcbef8b6ce76a2",
+  "backup_verified_files": 125,
+  "backup_verified_bytes": 65078410396,
+  "source_files": {
+    "iter_0000136/__0_0.distcp": {
+      "bytes": 30288822736,
+      "box_sha1": "55bf065bcb81ce87fd44dd84c062d776ea59144f"
+    },
+    "iter_0000136/__1_0.distcp": {
+      "bytes": 30287995046,
+      "box_sha1": "94cc9346e019501e6ed7574100fb07a6bc9abb8e"
+    }
+  },
+  "reclaimable_bytes": 60576817782,
+  "deletion_performed": false,
+  "requires_user_permission": "Prior AMD deletion approval covered checkpoint124only. This proposal covers the two old checkpoint136data files.",
+  "preserve": [
+    "current checkpoint22",
+    "all other checkpoints",
+    "complete Box copy"
+  ]
+}

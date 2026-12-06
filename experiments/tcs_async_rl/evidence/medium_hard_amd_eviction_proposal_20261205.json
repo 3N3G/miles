@@ -1,0 +1,37 @@
+{
+  "proposals": [
+    {
+      "checkpoint_root": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-medium-236-v2/checkpoints",
+      "iteration": 136,
+      "files": {
+        "iter_0000136/.metadata": 544952,
+        "iter_0000136/__0_0.distcp": 30288822736,
+        "iter_0000136/__1_0.distcp": 30287995046,
+        "iter_0000136/metadata.json": 63
+      },
+      "bytes": 60577362797,
+      "backup_destination": "cmu-box:miles-checkpoints/easy-medium-236-v2/checkpoints",
+      "backup_verified_now": true,
+      "permission_granted": false,
+      "user_quote": ""
+    },
+    {
+      "checkpoint_root": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-overfit-v12/checkpoints",
+      "iteration": 64,
+      "files": {
+        "iter_0000064/.metadata": 544950,
+        "iter_0000064/__0_0.distcp": 30288822544,
+        "iter_0000064/__1_0.distcp": 30287995046,
+        "iter_0000064/metadata.json": 63
+      },
+      "bytes": 60577362603,
+      "backup_destination": "cmu-box:miles-checkpoints/easy-overfit-v12/checkpoints",
+      "backup_verified_now": false,
+      "permission_granted": false,
+      "user_quote": ""
+    }
+  ],
+  "bytes_total": 121154725400,
+  "protected_current_checkpoint": 22,
+  "deletions_performed": false
+}

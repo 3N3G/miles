@@ -1,0 +1,11 @@
+{
+  "unit": "miles-box-overfit12-backup-20261205-v1.service",
+  "pid": 3967675,
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "source": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-overfit-v12/checkpoints",
+  "destination": "cmu-box:miles-checkpoints/easy-overfit-v12/checkpoints",
+  "output": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/box-overfit12-backup-20261205-v1",
+  "authorization": "User previously instructed that old checkpoints can be archived in Box. This process copies and fully reads back only. No deletion.",
+  "started_at_utc": "2026-12-06T00:09:52.360227+00:00",
+  "deletion_authorized": false
+}

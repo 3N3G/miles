@@ -12,8 +12,8 @@
 
 ## Waiting on user
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User proposes5/7as sampling success,0/7as failure, excluding7+/8successes or8/8failures. Scores1–4are unresolved. In56original medium groups, literal all-zero rejection retains46; binary below5rejecti Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: User clarifies1–4scores and whether all-incorrect groups receive bounded extra attempts before final rejection. Then freeze and implement the launch plan.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Fixed8sampler is selected, implemented and tested:reject8exact zeros or7+scores>=5, retain0–7rewards and draw fresh prompts. All2499medium/hard rows prepared with zero held-out overlap. AMD5.3GBfree f Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: User decides exact old136/64AMD-copy eviction after verified Box backups and proposed balanced32-question development screens. Background backup observer will notify this thread at
 
 ## Finished
 

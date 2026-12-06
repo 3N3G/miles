@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-25",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "decision": "approved_launch_with_observed_judge_limitations",
+  "user_statement": "I see. Ok then no need for a new run including easy. Let's just launch an RL run on medium and hard problems; how can we avoid wasting compute on a bunch of all-zero groups",
+  "prior_acceptance": "oh i think thats fine actually show me the final prompt and setup",
+  "questions": 2499,
+  "easy": 20,
+  "medium": 216,
+  "judge_model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "prompt_sha256": "8a3f737f10d43655d2cf6b64b7990d3841b75b0d5f8b6ad88971a3c351610926",
+  "original_numeric_gate_passed": false,
+  "original_metrics_preserved": true,
+  "scope": "Current medium/hard training request. Inherit the already accepted unchanged v5judge and its recorded limits. This is not a new calibration pass.",
+  "source_judge_acceptance": {
+    "file": "evidence/long236_judge_acceptance_20261125.json",
+    "sha256": "847906a3a6eab5810c54f46f8ec19f36b750b017e73e607c115664680b93761f"
+  },
+  "user_selected_group_rule": [
+    "At least7of8scores>=5:reject group",
+    "Eight exact zero scores:reject group",
+    "Other groups retained with original0\u20137rewards",
+    "Move to a fresh problem after eight zeros"
+  ],
+  "scope_authorization_note": "The user requested the new medium/hard launch while retaining the existing model and judge. Preserve prior acceptance and all observed judge limitations."
+}

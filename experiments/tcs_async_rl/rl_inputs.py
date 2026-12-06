@@ -1,4 +1,4 @@
-"""Prepare and validate the user-selected easy subset without reading held-out shards."""
+"""Prepare and validate user-selected difficulty subsets without reading held-out shards."""
 
 import argparse
 import collections
@@ -69,8 +69,12 @@ def service_identity(path):
 
 
 def prepare(*, source_dir, manifest_file, training_file, tokenizer_dir, output, difficulties=("easy",)):
-    if set(difficulties) not in ({"easy"}, {"easy", "medium"}):
-        raise ValueError("Expected the approved easy-only or full easy+medium corpus")
+    recipes = {frozenset({"easy"}): (20, "easy-20-bundle.json"),
+               frozenset({"easy", "medium"}): (236, "easy-medium-236-bundle.json"),
+               frozenset({"medium", "hard"}): (2499, "medium-hard-2499-bundle.json")}
+    if frozenset(difficulties) not in recipes:
+        raise ValueError("Expected an approved easy, easy+medium, or medium+hard corpus")
+    expected, bundle_name = recipes[frozenset(difficulties)]
     # These are preparation-only dependencies. Runtime validation uses the standard library.
     import pyarrow.parquet as pq
     from transformers import AutoTokenizer
@@ -108,7 +112,6 @@ def prepare(*, source_dir, manifest_file, training_file, tokenizer_dir, output, 
                 raise ValueError("An easy prompt exceeds the approved context budget")
             rubric_items(row["rubric"])
             rows.append(row)
-    expected = 236 if set(difficulties) == {"easy", "medium"} else 20
     if len(rows) != expected or {(r["cohort"], r["row"]) for r in rows} != selected:
         raise ValueError("The approved difficulty subset is incomplete")
     output.mkdir(parents=True, exist_ok=True)
@@ -117,7 +120,7 @@ def prepare(*, source_dir, manifest_file, training_file, tokenizer_dir, output, 
         "question_set_key": question_set_key(rows),
         "questions": rows,
     }
-    bundle_file = output / ("easy-medium-236-bundle.json" if expected == 236 else "easy-20-bundle.json")
+    bundle_file = output / bundle_name
     bundle_file.write_text(json.dumps(bundle, ensure_ascii=False, indent=2) + "\n")
     (output / "miles-train.jsonl").write_text(
         "\n".join(json.dumps(prepare_smoke_row(row), ensure_ascii=False) for row in rows) + "\n"
@@ -139,7 +142,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source-dir", "manifest-file", "training-file", "tokenizer-dir", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--difficulties", nargs="+", choices=("easy", "medium"), default=["easy"])
+    parser.add_argument("--difficulties", nargs="+", choices=("easy", "medium", "hard"), default=["easy"])
     print(json.dumps(prepare(**vars(parser.parse_args()))))
 
 

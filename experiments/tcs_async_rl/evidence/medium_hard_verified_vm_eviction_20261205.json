@@ -1,0 +1,36 @@
+{
+  "at_utc": "2026-12-06T00:01:20.222617+00:00",
+  "authorization": "User permits evicting VM copies when a surviving copy exists elsewhere, including Box. This action uses verified immutable HF copies. No AMD files or checkpoints removed.",
+  "free_before": 2897154048,
+  "runs": [
+    {
+      "run": "heldout120-4b-before-v1",
+      "archive": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/2339cbff61e1e7e2ef8ebc28526023f0cf03127f",
+      "files": 5177,
+      "bytes": 943174209,
+      "receipt": "/home/ubuntu/.cache/miles/tcs-async-rl/cache-eviction-20261205/heldout120-4b-before-v1/eviction-receipt.json"
+    },
+    {
+      "run": "heldout120-4b-after-v1",
+      "archive": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/841a67332d53368578c13ee43174a5fbb7be4cf7",
+      "files": 5202,
+      "bytes": 986419774,
+      "receipt": "/home/ubuntu/.cache/miles/tcs-async-rl/cache-eviction-20261205/heldout120-4b-after-v1/eviction-receipt.json"
+    },
+    {
+      "run": "cap-penalty-236-v1",
+      "archive": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/30e6d04651b1e4ad01270cb9e54af40b58b35545",
+      "files": 7373,
+      "bytes": 117235069,
+      "receipt": "/home/ubuntu/.cache/miles/tcs-async-rl/cache-eviction-20261205/cap-penalty-236-v1/eviction-receipt.json"
+    },
+    {
+      "run": "easy-medium-group8-before-v1",
+      "archive": "https://huggingface.co/datasets/3N3G/internalization-runs/commit/00d2062d64fad68a8edcda53769295b33ad679a8",
+      "files": 1231,
+      "bytes": 113061069,
+      "receipt": "/home/ubuntu/.cache/miles/tcs-async-rl/cache-eviction-20261205/easy-medium-group8-before-v1/eviction-receipt.json"
+    }
+  ],
+  "free_after": 5092331520
+}
