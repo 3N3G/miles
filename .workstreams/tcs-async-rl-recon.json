@@ -1367,6 +1367,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/approved_checkpoint_cleanup_retry_20261208_2235.json",
       "label": "Maintenance persists at16:35Eastern; verified17:35Eastern retry"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/approved_checkpoint_cleanup_submission_20261208.json",
+      "label": "Actual CPU-only cleanup601856submission and exact execution command"
     }
   ],
   "jobs": [
@@ -10060,6 +10064,13 @@
       "actor": "codex",
       "summary": "Submitted CPU-only cleanup 601856 for approved old checkpoints136and64. Fresh GCS/Box source hashes precede deletion. Checkpoint22 remains protected.",
       "revision": 1078
+    },
+    {
+      "id": "fcb65bf8-7c39-4151-b8c9-d15721e8d476",
+      "at": "2026-12-08T22:40:08.592453Z",
+      "actor": "codex",
+      "summary": "Track the active cleanup CPU allocation and exact submission receipt",
+      "revision": 1079
     }
   ],
   "projectId": "understanding",
@@ -10069,6 +10080,6 @@
   "summary": "Submitted CPU-only cleanup 601856 for approved old checkpoints136and64. Fresh GCS/Box source hashes precede deletion. Checkpoint22 remains protected.",
   "nextAction": "Watch this cleanup through terminal state, inspect per-copy receipts and protected22 inventory, verify free space and surviving cloud generations, then archive evidence. No RL GPU submission.",
   "owner": "Codex",
-  "revision": 1078,
-  "updatedAt": "2026-12-08T22:39:40.451949Z"
+  "revision": 1079,
+  "updatedAt": "2026-12-08T22:40:08.592453Z"
 }

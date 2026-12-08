@@ -1,0 +1,25 @@
+{
+  "at_utc": "2026-12-08T22:39:24.992181+00:00",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "source_commit": "f1fdb54b15207e95853fbb1b5881102d8a49dfc7",
+  "argv": [
+    "sbatch",
+    "--parsable",
+    "--partition=devel",
+    "--nodes=1",
+    "--ntasks=1",
+    "--cpus-per-task=2",
+    "--mem=1M",
+    "--time=00:30:00",
+    "--account=aviralkumar",
+    "--qos=alloc_aviralkumar_09082026_09302027",
+    "--job-name=tcs-evict-136-64",
+    "--output=/work1/aviralkumar/geney/tcs-async-rl/runs/approved-136-64-eviction-20261208-v1/cpu-%j.log",
+    "--chdir=/work1/aviralkumar/geney/tcs-async-rl/checkouts/approved-136-64-eviction-20261208-v1",
+    "--wrap=/usr/bin/python3.12 -m experiments.tcs_async_rl.approved_checkpoint_cleanup --directory /work1/aviralkumar/geney/tcs-async-rl/runs/approved-136-64-eviction-20261208-v1"
+  ],
+  "remote_directory": "/work1/aviralkumar/geney/tcs-async-rl/runs/approved-136-64-eviction-20261208-v1",
+  "gpu_request": 0,
+  "job_id": "601856",
+  "submitted_at_utc": "2026-12-08T22:39:26.558134+00:00"
+}
