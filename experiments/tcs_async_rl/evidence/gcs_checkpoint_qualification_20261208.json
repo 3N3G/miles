@@ -1,0 +1,33 @@
+{
+  "item": {
+    "id": "qualification",
+    "run": "flame-archive-qualification-20261208",
+    "stage": "results",
+    "source": "/tmp/tcs-gcs-qualification-20261208/source",
+    "expected_files": {
+      "latest_checkpointed_iteration.txt": 1,
+      "iter_0000000/.metadata": 41,
+      "iter_0000000/fixture.bin": 65536
+    }
+  },
+  "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/flame-archive-qualification-20261208/results/8e7488468b9b419453a25e2d7330325a05eadcefb9ab2478f447ef313a2cabb3.tar#1796711919363471",
+  "restore_verified": true,
+  "tar_sha256": "8e7488468b9b419453a25e2d7330325a05eadcefb9ab2478f447ef313a2cabb3",
+  "tar_bytes": 71680,
+  "files": {
+    "iter_0000000/.metadata": {
+      "size": 41,
+      "sha256": "3eb3e32b008403961c3cbcd84e057b9d30261fa0765c3e20c24a6003cf5515f6"
+    },
+    "iter_0000000/fixture.bin": {
+      "size": 65536,
+      "sha256": "7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2"
+    },
+    "latest_checkpointed_iteration.txt": {
+      "size": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    }
+  },
+  "restored_file_count": 3,
+  "restored_file_bytes": 65578
+}

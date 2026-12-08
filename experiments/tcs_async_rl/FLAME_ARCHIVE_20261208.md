@@ -1,0 +1,48 @@
+# Flame bucket archival, December 8
+
+The user requested saving the outstanding TCS artifacts in the Flame bucket.
+This is an archival operation. It does not change the experiment or authorize
+checkpoint deletion or a GPU submission.
+
+Publish to `gs://cmu-gpucloud-geney/research-artifacts/miles/` with `push-run`.
+Use the historical run IDs for their original checkpoint trees:
+
+| Run | Checkpoint iteration | Original tree bytes | Stage |
+| --- | ---: | ---: | --- |
+| easy-medium-group8-v3 | 22 | 60,812,784,360 | weights |
+| easy-medium-236-v2 | 136 | 65,078,410,396 | weights |
+| easy-overfit-v12 | 64 | 60,935,586,232 | weights |
+
+These closed trees total 186,826,780,988 bytes. Include distributed metadata,
+the iteration tracker, optimizer state and rollout state. Publish each run's
+loading information separately as a `results` stage. Include the original-model
+revision and tokenizer reference, resolved arguments and pinned model config.
+Do not claim a new GPU loading test. Checkpoint 22 already passed the completed
+held-out evaluation's restoration checks.
+
+Also publish the prepared medium/hard input bundle, identity manifest, proposed
+configuration, exact judge prompt and pending plan as a `results` stage under
+`medium-hard-group8-v1`. Label it as preparation only. No new responses, grades
+or updates exist. Its proposed evaluation has not been selected by the user.
+
+The worker streams each large tree from AMD through `push-run`. It checks the
+server size and MD5 checksum, then downloads the full generation-pinned tar as
+a stream. It verifies the complete tar SHA-256 and every member's byte count,
+and records a SHA-256 for every restored member. It checks the member inventory
+against the frozen source inventory. No checkpoint-sized VM staging is used.
+Preserve source copies and all historical Box/Hugging Face receipts.
+
+The seven CPU tests pass using `pytest --noconftest`. The normal fixture loader
+requires optional training dependencies absent on the VM. Ruff passes. A small
+real GCS round trip passed, including hidden distributed metadata. Its receipt
+is in [the qualification evidence](evidence/gcs_checkpoint_qualification_20261208.json).
+
+Use a single persistent VM worker with an exclusive lock and the existing
+owning-thread completion notification. On completion, read the actual receipts,
+record them through the job-registry helper, and update the workstream. Report
+any failed stage separately. The worker never submits a job or deletes a source.
+
+At the December 8 check, AMD scratch had 21,213,736,960 free bytes. Training
+requires 90,696,450,048. Archival does not itself recover local free space.
+The selected training run remains unsubmitted. Preserve the current experiment
+plan until the pending evaluation and storage decisions are resolved.
