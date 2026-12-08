@@ -9972,15 +9972,22 @@
       "actor": "codex",
       "summary": "Flame archival complete:all7stages restore-verified, including225checkpoint files totaling186.83GB. Verification evidence is also archived and restored. AMD copies22,136,64remain intact. Medium/hard run is unsubmitted. AMD has21.21GBfree versus90.70GBrequired.",
       "revision": 1069
+    },
+    {
+      "id": "c4ad31f4-2b25-43db-89d4-d0dfd9fe9496",
+      "at": "2026-12-08T15:55:20.514403Z",
+      "actor": "codex",
+      "summary": "User approved exact136and64cleanup; AMD logins blocked by scheduled maintenance",
+      "revision": 1070
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
-  "state": "needs-you",
-  "summary": "Flame archival complete:all7stages restore-verified, including225checkpoint files totaling186.83GB. Verification evidence is also archived and restored. AMD copies22,136,64remain intact. Medium/hard run is unsubmitted. AMD has21.21GBfree versus90.70GBrequired.",
-  "nextAction": "User decides exact AMD eviction of old136and64(121.15GB, preserving22) and the pending evaluation panel. No deletion or GPU submission follows automatically from archive completion.",
+  "state": "running",
+  "summary": "User approved deleting only old AMD136and64after verified backups, preserving22. Exact approvals and both pinned Box receipts are prepared. AMD refuses logins for maintenance until16:00EasternDecember8. No deletion or job submitted.",
+  "nextAction": "Prepare and verify a16:05Eastern owning-thread retry. After access returns, rehash against GCS and Box in a CPU allocation, delete only the approved directories, verify protected files and free space, then archive receipts.",
   "owner": "Codex",
-  "revision": 1069,
-  "updatedAt": "2026-12-08T08:52:53.683797Z"
+  "revision": 1070,
+  "updatedAt": "2026-12-08T15:55:20.514403Z"
 }

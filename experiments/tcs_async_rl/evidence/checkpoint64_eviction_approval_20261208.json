@@ -1,0 +1,21 @@
+{
+  "checkpoint_root": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-overfit-v12/checkpoints",
+  "iteration": 64,
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "delete_after_verified_backup": true,
+  "backup_receipt_sha256": "8b47804be82f8e5d28e842ad16c55eee2eae7e8fee3c1880ab1a38a1c9c5b40f",
+  "backup_destination": "cmu-box:miles-checkpoints/easy-overfit-v12/checkpoints",
+  "gcs_generation_pinned_receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/easy-overfit-v12/weights/7a123ecc595fb566a4fa21185a1ada089f4210b033b20a4fb6bcaab4662e1603.tar#1796719355288828",
+  "gcs_full_streamed_restore_verified": true,
+  "user_quote": "Cool do it then",
+  "approved_question": "May I delete only the old AMD checkpoints 136 and 64, freeing 121.15 GB, while keeping checkpoint 22?",
+  "approval_source": "Direct human reply to the exact two-checkpoint cleanup question in the same owning thread. Overrides prior AMD retention of136 only for these named copies.",
+  "recorded_at_utc": "2026-12-08T15:55:20.451439+00:00",
+  "files": [
+    "iter_0000064/.metadata",
+    "iter_0000064/__0_0.distcp",
+    "iter_0000064/__1_0.distcp",
+    "iter_0000064/metadata.json"
+  ],
+  "scope": "Delete exactly the four files in this old iteration directory. Preserve parent tracker/rollout state, checkpoint22, all other checkpoints and all cloud copies."
+}

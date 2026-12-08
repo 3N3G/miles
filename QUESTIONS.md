@@ -1,16 +1,5 @@
 # Open questions
 
-## 2026-12-05: AMD checkpoint-copy eviction for the selected medium/hard run
-
-- Question: may the AMD copies of old iteration136fromeasy-medium-236-v2and iteration64fromeasy-overfit-v12be removed after complete Box byte-readback and source rehash verification?
-- Concrete proposal: four files in each iteration directory,121,154,725,400bytes total. Keep all parent trackers/rollout state, explicit eviction receipts, current checkpoint22, every other checkpoint and both complete Box copies.
-- Update, December 8: both historical Box backups passed full byte readback. Complete checkpoint trees for22,136and64now also have generation-pinned Flame GCS archives. All225weight-stage files,186.83GB, passed full streamed restore. The AMD file inventories still match. No AMD deletion is authorized or performed.
-- Recommendation: approve only the two old iteration copies after the required pre-deletion source rehash. AMD has21.21GBfree versus90.70GBrequired. Reclaiming121.15GBwould give about142.37GBbefore new outputs.
-- Why permission is required: the previous explicit AMD deletion exception covered iteration124only and required136to remain local. The later VM-cache permission does not clearly supersede that AMD-specific retention instruction.
-- Blocks: GPU submission. The selected sampler, input bundle and launch configuration are prepared.
-- Evidence: [exact iteration files](experiments/tcs_async_rl/evidence/medium_hard_amd_eviction_proposal_20261205.json).
-- Verified GCS generations and full readback evidence: [completed Flame archives](experiments/tcs_async_rl/evidence/flame_checkpoint_archives_complete_20261208.json).
-
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 
 - Question: use the prepared32-question training-eligible development panel with8answers per question before and after training?
@@ -465,3 +454,19 @@
 - Evidence: [concrete proposed plan and code audit](experiments/tcs_async_rl/PLAN_MEDIUM_HARD_ADAPTIVE_20261205.md).
 
 - User answer: “Move to a fresh problem after eight zeros”. No extra sampling on the same problem.
+
+## Answered 2026-12-08: AMD checkpoint-copy eviction for the selected medium/hard run
+
+- Question: may the AMD copies of old iteration136fromeasy-medium-236-v2and iteration64fromeasy-overfit-v12be removed after complete Box byte-readback and source rehash verification?
+- Concrete proposal: four files in each iteration directory,121,154,725,400bytes total. Keep all parent trackers/rollout state, explicit eviction receipts, current checkpoint22, every other checkpoint and both complete Box copies.
+- Update, December 8: both historical Box backups passed full byte readback. Complete checkpoint trees for22,136and64now also have generation-pinned Flame GCS archives. All225weight-stage files,186.83GB, passed full streamed restore. The AMD file inventories still match. No AMD deletion is authorized or performed.
+- Recommendation: approve only the two old iteration copies after the required pre-deletion source rehash. AMD has21.21GBfree versus90.70GBrequired. Reclaiming121.15GBwould give about142.37GBbefore new outputs.
+- Why permission is required: the previous explicit AMD deletion exception covered iteration124only and required136to remain local. The later VM-cache permission does not clearly supersede that AMD-specific retention instruction.
+- Blocks: GPU submission. The selected sampler, input bundle and launch configuration are prepared.
+- Evidence: [exact iteration files](experiments/tcs_async_rl/evidence/medium_hard_amd_eviction_proposal_20261205.json).
+- Verified GCS generations and full readback evidence: [completed Flame archives](experiments/tcs_async_rl/evidence/flame_checkpoint_archives_complete_20261208.json).
+
+- Answer, December 8: the user replied “Cool do it then” to the exact request to delete only old AMD136and64, freeing121.15GBand preserving22. This overrides prior136retention only for these named copies.
+- Exact approvals: [136](experiments/tcs_async_rl/evidence/checkpoint136_eviction_approval_20261208.json), [64](experiments/tcs_async_rl/evidence/checkpoint64_eviction_approval_20261208.json). Required source rehashes and protected-file checks still apply.
+- Execution status: AMD refused new logins for maintenance, expected return16:00EasternDecember8. Nothing was deleted and no cleanup allocation was submitted. A verified owning-thread retry is set for16:05Eastern.
+

@@ -1,0 +1,43 @@
+{
+  "plan": {
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "items": [
+      {
+        "approval_file": "checkpoint136_eviction_approval_20261208.json",
+        "box_receipt_file": "checkpoint136-box-receipt.json",
+        "gcs_verified_file": "checkpoint136-gcs-verified.json",
+        "removed_bytes": 60577362797
+      },
+      {
+        "approval_file": "checkpoint64_eviction_approval_20261208.json",
+        "box_receipt_file": "checkpoint64-box-receipt.json",
+        "gcs_verified_file": "checkpoint64-gcs-verified.json",
+        "removed_bytes": 60577362603
+      }
+    ],
+    "protected_checkpoint_root": "/work1/aviralkumar/geney/tcs-async-rl/runs/easy-medium-group8-v3/checkpoints",
+    "protected_iteration": 22,
+    "approved_removed_bytes": 121154725400,
+    "new_gpu_submissions_authorized": false,
+    "maintenance": {
+      "ssh_denied": true,
+      "banner": "The HPC Fund Research Cloud is temporarily unavailable for new logins due to maintenance. Expected return at: Dec 08, 2026 3:00 PM (central).",
+      "expected_return_utc": "2026-12-08T21:00:00Z"
+    }
+  },
+  "resume": {
+    "created_at_utc": "2026-12-08T15:56:04.860253+00:00",
+    "due_at_utc": "2026-12-08T21:05:00Z",
+    "due_local": "2026-12-08 16:05 America/New_York",
+    "thread_id": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "unit": "miles-approved-136-64-cleanup-20261208-2105",
+    "message": "Scheduled resumption of the human-approved AMD checkpoint cleanup after maintenance. Resume tcs-async-rl-recon and /home/ubuntu/.cache/miles/tcs-async-rl/runs/approved-136-64-eviction-20261208-v1/plan.json. The human answered \"Cool do it then\" to deleting only old AMD iteration136fromeasy-medium-236-v2and iteration64fromeasy-overfit-v12, freeing121154725400bytes while preserving checkpoint22. Exact approvals are experiments/tcs_async_rl/evidence/checkpoint136_eviction_approval_20261208.json and checkpoint64_eviction_approval_20261208.json. The full checkpoint trees are generation-pinned and completely restored in Flame GCS, and both Box receipts were re-downloaded and matched their pinned SHA256. At the last attempt AMD refused logins for maintenance with expected return2026-12-08T21:00:00UTC. No deletion or CPU/GPU job had been submitted. Read current workstream, job registry and receipts first. Do not duplicate a submitted cleanup. Once access returns, check current jobs and GCS generations, stage the committed code and exact approvals, and use a CPU-only Slurm allocation for source hashing. Before deletion compare every source SHA256 to the pinned GCS restored-file hashes and every Box SHA1 with the existing checkpoint_eviction helper. Delete only the four approved files in each iteration directory. Keep parent trackers/rollout state, checkpoint22and every other checkpoint. Use /usr/bin/python3.12, since older Python lacks datetime.UTC. Verify protected files and free space, archive cleanup evidence to Flame GCS, record every submission through rl_job_state.record, and commit/push. If login maintenance persists, record the banner and arm one quiet owning-thread retry instead of polling. This human approval covers cleanup, not a new RL GPU job or unresolved evaluation changes. The task has authorized quiet owning-thread wake-ups.",
+    "scope": "One owning-thread wake-up to finish already approved cleanup. No automatic source deletion or GPU job submission.",
+    "creation_output": "Running timer as unit: miles-approved-136-64-cleanup-20261208-2105.timer\nWill run service as unit: miles-approved-136-64-cleanup-20261208-2105.service\n",
+    "timer_verification": "NextElapseUSecRealtime=Tue 2026-12-08 16:05:00 EST\nTriggers=miles-approved-136-64-cleanup-20261208-2105.service\nActiveState=active\n"
+  },
+  "sources_deleted": 0,
+  "gpu_jobs_submitted": 0,
+  "cpu_jobs_submitted": 0
+}

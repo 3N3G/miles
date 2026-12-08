@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User approved deleting only old AMD136and64after verified backups, preserving22. Exact approvals and both pinned Box receipts are prepared. AMD refuses logins for maintenance until16:00EasternDecember Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: Prepare and verify a16:05Eastern owning-thread retry. After access returns, rehash against GCS and Box in a CPU allocation, delete only the approved directories, verify protected f
 
 ## Next / blocked
 
@@ -12,8 +13,7 @@
 
 ## Waiting on user
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Flame archival complete:all7stages restore-verified, including225checkpoint files totaling186.83GB. Verification evidence is also archived and restored. AMD copies22,136,64remain intact. Medium/hard r Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: User decides exact AMD eviction of old136and64(121.15GB, preserving22) and the pending evaluation panel. No deletion or GPU submission follows automatically from archive completion
+- Nothing recorded.
 
 ## Finished
 

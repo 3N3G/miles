@@ -66,8 +66,15 @@ owns the generation-pinned receipts for all seven stages and the verification
 snapshot. The job registry also records these receipts. Historical Box and
 Hugging Face copies remain preserved.
 
-AMD still has 21,213,736,960 free bytes. Exact approval for deleting the old
-iteration136and64copies remains pending. Their four-file iteration directories
+AMD still has 21,213,736,960 free bytes. The user approved deleting the old
+iteration136and64copies after this archive completed. Their four-file iteration directories
 total 121,154,725,400 bytes. Keep checkpoint22and all other copies protected.
 The [open questions](../../QUESTIONS.md) record this decision and the unresolved
 development evaluation choice. The selected medium/hard run remains unsubmitted.
+
+The December 8 cleanup approvals are pinned for [136](evidence/checkpoint136_eviction_approval_20261208.json)
+and [64](evidence/checkpoint64_eviction_approval_20261208.json). AMD refused
+new logins for maintenance at the first execution attempt. No deletion occurred.
+The [maintenance handoff](evidence/approved_checkpoint_cleanup_maintenance_20261208.json)
+records the verified 16:05 Eastern owning-thread continuation. No new GPU run
+is authorized by this cleanup approval.
