@@ -4,12 +4,12 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Approved136and64cleanup waits for AMD maintenance. No deletion or job submitted. Verified owning-thread retry at16:05EasternDecember8. Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: At16:05Eastern retry AMD access once, check receipts/jobs, and finish only the approved CPU cleanup with source hashes, protected22checks, free-space verification and GCS receipt a
+- Nothing recorded.
 
 ## Next / blocked
 
-- Nothing recorded.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User approved removing only old AMD checkpoints 136 and 64, preserving 22. AMD logins are blocked for maintenance until 16:00 Eastern on December 8. Nothing deleted or submitted. Verified retry is set Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: The scheduled owning-thread wake-up resumes the approved cleanup. Recheck access and job receipts, rehash against pinned GCS/Box copies in a CPU allocation, delete only approved di
 
 ## Waiting on user
 

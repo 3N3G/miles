@@ -469,4 +469,3 @@
 - Answer, December 8: the user replied “Cool do it then” to the exact request to delete only old AMD136and64, freeing121.15GBand preserving22. This overrides prior136retention only for these named copies.
 - Exact approvals: [136](experiments/tcs_async_rl/evidence/checkpoint136_eviction_approval_20261208.json), [64](experiments/tcs_async_rl/evidence/checkpoint64_eviction_approval_20261208.json). Required source rehashes and protected-file checks still apply.
 - Execution status: AMD refused new logins for maintenance, expected return16:00EasternDecember8. Nothing was deleted and no cleanup allocation was submitted. A verified owning-thread retry is set for16:05Eastern.
-
