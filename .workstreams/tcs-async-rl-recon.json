@@ -9940,6 +9940,13 @@
       "actor": "codex",
       "summary": "Flame archives started with verified preparation and quiet completion wake-up",
       "revision": 1065
+    },
+    {
+      "id": "5c58df7f-6a15-494b-85d5-2ba04db66d0b",
+      "at": "2026-12-08T06:42:08.052660Z",
+      "actor": "codex",
+      "summary": "Flame bucket archival is active. Prepared medium/hard bundle and loading metadata are restore-verified. Three checkpoint trees total186.83GB. No AMD deletion or GPU submission. AMD has21.21GBfree, below90.70GBrequired.",
+      "revision": 1066
     }
   ],
   "projectId": "understanding",
@@ -9949,6 +9956,6 @@
   "summary": "Flame bucket archival is active. Prepared medium/hard bundle and loading metadata are restore-verified. Three checkpoint trees total186.83GB. No AMD deletion or GPU submission. AMD has21.21GBfree, below90.70GBrequired.",
   "nextAction": "Let the owned archive worker finish quietly. Its verified one-shot hook resumes this thread. Verify all weights receipts and readbacks, register them, and report pending storage/evaluation choices.",
   "owner": "Codex",
-  "revision": 1065,
-  "updatedAt": "2026-12-08T06:41:55.368271Z"
+  "revision": 1066,
+  "updatedAt": "2026-12-08T06:42:08.052660Z"
 }
