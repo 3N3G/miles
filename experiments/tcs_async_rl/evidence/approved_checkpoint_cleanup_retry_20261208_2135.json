@@ -1,0 +1,20 @@
+{
+  "created_at_utc": "2026-12-08T21:06:10.488899+00:00",
+  "observed_at_utc": "2026-12-08T21:05:39Z",
+  "due_at_utc": "2026-12-08T21:35:00Z",
+  "due_local": "2026-12-08 16:35 America/New_York",
+  "thread_id": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "unit": "miles-approved-136-64-cleanup-20261208-2135",
+  "message": "Scheduled resumption of the human-approved AMD checkpoint cleanup after maintenance. Resume tcs-async-rl-recon and /home/ubuntu/.cache/miles/tcs-async-rl/runs/approved-136-64-eviction-20261208-v1/plan.json. The human answered \"Cool do it then\" to deleting only old AMD iteration136fromeasy-medium-236-v2and iteration64fromeasy-overfit-v12, freeing121154725400bytes while preserving checkpoint22. Exact approvals are experiments/tcs_async_rl/evidence/checkpoint136_eviction_approval_20261208.json and checkpoint64_eviction_approval_20261208.json. The full checkpoint trees are generation-pinned and completely restored in Flame GCS, and both Box receipts were re-downloaded and matched their pinned SHA256. At the last attempt AMD refused logins for maintenance with expected return2026-12-08T21:00:00UTC. No deletion or CPU/GPU job had been submitted. Read current workstream, job registry and receipts first. Do not duplicate a submitted cleanup. Once access returns, check current jobs and GCS generations, stage the committed code and exact approvals, and use a CPU-only Slurm allocation for source hashing. Before deletion compare every source SHA256 to the pinned GCS restored-file hashes and every Box SHA1 with the existing checkpoint_eviction helper. Delete only the four approved files in each iteration directory. Keep parent trackers/rollout state, checkpoint22and every other checkpoint. Use /usr/bin/python3.12, since older Python lacks datetime.UTC. Verify protected files and free space, archive cleanup evidence to Flame GCS, record every submission through rl_job_state.record, and commit/push. If login maintenance persists, record the banner and arm one quiet owning-thread retry instead of polling. This human approval covers cleanup, not a new RL GPU job or unresolved evaluation changes. The task has authorized quiet owning-thread wake-ups. Update:the16:05Eastern retry still received the same maintenance banner and connection closure. No cleanup allocation or deletion occurred. This is the single16:35Eastern owning-thread retry. Read current receipts before submitting anything.",
+  "previous_delivery_verified": true,
+  "previous_delivery_exit_status": 0,
+  "ssh_exit_status": 255,
+  "ssh_banner": "The HPC Fund Research Cloud is temporarily unavailable for new logins due to maintenance. Expected return at: Dec 08, 2026 3:00 PM (central). Connection closed by 216.114.73.39 port22.",
+  "cpu_jobs_submitted": 0,
+  "gpu_jobs_submitted": 0,
+  "sources_deleted": 0,
+  "scope": "One quiet owning-thread continuation for the already approved cleanup. Do not infer new permission or duplicate jobs.",
+  "creation_output": "Running timer as unit: miles-approved-136-64-cleanup-20261208-2135.timer\nWill run service as unit: miles-approved-136-64-cleanup-20261208-2135.service\n",
+  "timer_verification": "NextElapseUSecRealtime=Tue 2026-12-08 16:35:00 EST\nTriggers=miles-approved-136-64-cleanup-20261208-2135.service\nActiveState=active\n"
+}

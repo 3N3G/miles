@@ -1359,6 +1359,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/approved_checkpoint_cleanup_maintenance_20261208.json",
       "label": "AMD maintenance banner, pinned receipts and verified16:05Eastern continuation"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/approved_checkpoint_cleanup_retry_20261208_2135.json",
+      "label": "Continued maintenance at16:05Eastern and verified16:35Eastern cleanup retry"
     }
   ],
   "jobs": [
@@ -10012,15 +10016,22 @@
       "actor": "codex",
       "summary": "AMD maintenance persists at 16:05 Eastern. Approved cleanup remains unsubmitted and unchanged. Verified quiet retry is set for 16:35 Eastern.",
       "revision": 1073
+    },
+    {
+      "id": "a4bb2180-87ad-4e14-b0f2-6954a95b63a6",
+      "at": "2026-12-08T21:06:27.312925Z",
+      "actor": "codex",
+      "summary": "Keep maintenance block explicit while the verified successor timer waits",
+      "revision": 1074
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
-  "state": "running",
-  "summary": "AMD maintenance persists at 16:05 Eastern. Approved cleanup remains unsubmitted and unchanged. Verified quiet retry is set for 16:35 Eastern.",
-  "nextAction": "Retry access once at the verified timer. Finish only approved 136/64 CPU cleanup after pinned source hashes and protected22 checks, then archive and report results.",
+  "state": "blocked",
+  "summary": "AMD still refuses logins at16:05Eastern. No checkpoint was deleted and no CPU/GPU job was submitted. Exact136/64cleanup approval remains recorded. One verified owning-thread retry is armed for16:35EasternDecember8.",
+  "nextAction": "Resume from the16:35Eastern timer, read current receipts and check AMD once. Finish the approved cleanup when access returns. Preserve checkpoint22 and all cloud copies.",
   "owner": "Codex",
-  "revision": 1073,
-  "updatedAt": "2026-12-08T21:06:10.677526Z"
+  "revision": 1074,
+  "updatedAt": "2026-12-08T21:06:27.312925Z"
 }
