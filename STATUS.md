@@ -12,7 +12,7 @@
 
 ## Waiting on user
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Approved cleanup completed:removed only the eight old136/64files,121.15GB. Checkpoint22and retained files verified unchanged. GCS/Box copies survive. CPU601856completed0:0. Cleanup evidence archived a Jobs: hpcfund/601856 RUNNING; hpcfund/593973 COMPLETED
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Approved cleanup completed:removed only the eight old136/64files,121.15GB. Checkpoint22and retained files verified unchanged. GCS/Box copies survive. CPU601856completed0:0. Cleanup evidence archived a Jobs: hpcfund/601856 COMPLETED; hpcfund/593973 COMPLETED
   Next: Storage clearance is complete. The medium/hard run remains unsubmitted. Researcher selects the pending evaluation panel or reviews the prelaunch audit before the new run is frozen.
 
 ## Finished

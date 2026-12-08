@@ -1381,7 +1381,7 @@
     {
       "id": "601856",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     },
     {
       "id": "593973",
@@ -10089,6 +10089,13 @@
       "actor": "codex",
       "summary": "Verified completed approved cleanup, protected checkpoints and immutable evidence",
       "revision": 1081
+    },
+    {
+      "id": "1704e250-e8be-4ae8-9e8e-c8d10fc62e7e",
+      "at": "2026-12-08T22:53:13.791224Z",
+      "actor": "codex",
+      "summary": "Approved cleanup completed:removed only the eight old136/64files,121.15GB. Checkpoint22and retained files verified unchanged. GCS/Box copies survive. CPU601856completed0:0. Cleanup evidence archived and restored. AMD now has142.74GBfree, above90.70GBreserve.",
+      "revision": 1082
     }
   ],
   "projectId": "understanding",
@@ -10098,6 +10105,6 @@
   "summary": "Approved cleanup completed:removed only the eight old136/64files,121.15GB. Checkpoint22and retained files verified unchanged. GCS/Box copies survive. CPU601856completed0:0. Cleanup evidence archived and restored. AMD now has142.74GBfree, above90.70GBreserve.",
   "nextAction": "Storage clearance is complete. The medium/hard run remains unsubmitted. Researcher selects the pending evaluation panel or reviews the prelaunch audit before the new run is frozen. No further storage approval is needed for this completed cleanup.",
   "owner": "Codex",
-  "revision": 1081,
-  "updatedAt": "2026-12-08T22:52:59.992694Z"
+  "revision": 1082,
+  "updatedAt": "2026-12-08T22:53:13.791224Z"
 }
