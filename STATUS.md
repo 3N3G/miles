@@ -4,12 +4,12 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): AMD maintenance persists at 16:35 Eastern. Nothing deleted or submitted. Verified quiet continuation is set for 17:35 Eastern. Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: Resume once from the timer and finish only the approved 136/64 cleanup after source-hash checks. Keep checkpoint22 and all cloud copies.
+- Nothing recorded.
 
 ## Next / blocked
 
-- Nothing recorded.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): AMD still refuses logins at 16:35 Eastern. Approved cleanup is unsubmitted. No files deleted. One verified owning-thread retry is armed for 17:35 Eastern on December 8. Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: Resume from the scheduled retry, check current receipts and AMD access once, then execute only the approved CPU cleanup when access returns. Preserve checkpoint22 and all cloud cop
 
 ## Waiting on user
 

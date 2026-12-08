@@ -1363,6 +1363,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/approved_checkpoint_cleanup_retry_20261208_2135.json",
       "label": "Continued maintenance at16:05Eastern and verified16:35Eastern cleanup retry"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/approved_checkpoint_cleanup_retry_20261208_2235.json",
+      "label": "Maintenance persists at16:35Eastern; verified17:35Eastern retry"
     }
   ],
   "jobs": [
@@ -10030,15 +10034,22 @@
       "actor": "codex",
       "summary": "AMD maintenance persists at 16:35 Eastern. Nothing deleted or submitted. Verified quiet continuation is set for 17:35 Eastern.",
       "revision": 1075
+    },
+    {
+      "id": "acba3895-d0c6-4d0c-8603-39ff44319668",
+      "at": "2026-12-08T21:36:06.228874Z",
+      "actor": "codex",
+      "summary": "Preserve external maintenance block and single hourly continuation",
+      "revision": 1076
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
-  "state": "running",
-  "summary": "AMD maintenance persists at 16:35 Eastern. Nothing deleted or submitted. Verified quiet continuation is set for 17:35 Eastern.",
-  "nextAction": "Resume once from the timer and finish only the approved 136/64 cleanup after source-hash checks. Keep checkpoint22 and all cloud copies.",
+  "state": "blocked",
+  "summary": "AMD still refuses logins at 16:35 Eastern. Approved cleanup is unsubmitted. No files deleted. One verified owning-thread retry is armed for 17:35 Eastern on December 8.",
+  "nextAction": "Resume from the scheduled retry, check current receipts and AMD access once, then execute only the approved CPU cleanup when access returns. Preserve checkpoint22 and all cloud copies.",
   "owner": "Codex",
-  "revision": 1075,
-  "updatedAt": "2026-12-08T21:36:04.168530Z"
+  "revision": 1076,
+  "updatedAt": "2026-12-08T21:36:06.228874Z"
 }
