@@ -10023,15 +10023,22 @@
       "actor": "codex",
       "summary": "Keep maintenance block explicit while the verified successor timer waits",
       "revision": 1074
+    },
+    {
+      "id": "1d9aa66b-e51e-478d-8680-181865632d81",
+      "at": "2026-12-08T21:36:04.168530Z",
+      "actor": "codex",
+      "summary": "AMD maintenance persists at 16:35 Eastern. Nothing deleted or submitted. Verified quiet continuation is set for 17:35 Eastern.",
+      "revision": 1075
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
-  "state": "blocked",
-  "summary": "AMD still refuses logins at16:05Eastern. No checkpoint was deleted and no CPU/GPU job was submitted. Exact136/64cleanup approval remains recorded. One verified owning-thread retry is armed for16:35EasternDecember8.",
-  "nextAction": "Resume from the16:35Eastern timer, read current receipts and check AMD once. Finish the approved cleanup when access returns. Preserve checkpoint22 and all cloud copies.",
+  "state": "running",
+  "summary": "AMD maintenance persists at 16:35 Eastern. Nothing deleted or submitted. Verified quiet continuation is set for 17:35 Eastern.",
+  "nextAction": "Resume once from the timer and finish only the approved 136/64 cleanup after source-hash checks. Keep checkpoint22 and all cloud copies.",
   "owner": "Codex",
-  "revision": 1074,
-  "updatedAt": "2026-12-08T21:06:27.312925Z"
+  "revision": 1075,
+  "updatedAt": "2026-12-08T21:36:04.168530Z"
 }
