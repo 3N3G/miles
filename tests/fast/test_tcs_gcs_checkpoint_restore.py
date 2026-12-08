@@ -2,11 +2,13 @@
 
 import hashlib
 import io
+import subprocess
 import tarfile
+from unittest.mock import patch
 
 import pytest
 
-from experiments.tcs_async_rl.gcs_checkpoint_backup import verify_restore
+from experiments.tcs_async_rl.gcs_checkpoint_backup import notify, verify_restore
 
 
 def checkpoint_tar():
@@ -42,3 +44,17 @@ def test_restore_rejects_unsafe_members_even_with_matching_tar_checksum():
     data = stream.getvalue()
     with pytest.raises(ValueError, match="unsafe"):
         verify_restore(io.BytesIO(data), hashlib.sha256(data).hexdigest())
+
+
+def test_notification_only_targets_recorded_owner_once(tmp_path):
+    plan = {"owner": {"thread_id": "other", "session_uuid": "owner", "notification_enabled": True}}
+    with patch("experiments.tcs_async_rl.gcs_checkpoint_backup.subprocess.run") as invoke:
+        with pytest.raises(ValueError, match="owning thread"):
+            notify(plan, tmp_path, "COMPLETED")
+        invoke.assert_not_called()
+        plan["owner"]["thread_id"] = "owner"
+        invoke.return_value = subprocess.CompletedProcess([], 0, "queued", "")
+        notify(plan, tmp_path, "COMPLETED")
+        notify(plan, tmp_path, "COMPLETED")
+        invoke.assert_called_once()
+        assert invoke.call_args.args[0][:4] == ["codex", "queue", "--thread", "owner"]

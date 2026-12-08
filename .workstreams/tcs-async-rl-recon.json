@@ -1339,6 +1339,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/box_overfit12_backup_complete_20261205.json",
       "label": "Verified Box backup and restored generation-pinned GCS evidence"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/flame_checkpoint_archives_started_20261208.json",
+      "label": "Active Flame bucket archives, pinned plan and verified early-stage receipts"
     }
   ],
   "jobs": [
@@ -9929,15 +9933,22 @@
       "actor": "codex",
       "summary": "Resume requested Flame-bucket archival and check actual storage and submission state",
       "revision": 1064
+    },
+    {
+      "id": "16f87a9a-d69d-44ce-b30d-8a49306693e7",
+      "at": "2026-12-08T06:41:55.368271Z",
+      "actor": "codex",
+      "summary": "Flame archives started with verified preparation and quiet completion wake-up",
+      "revision": 1065
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
   "state": "running",
-  "summary": "User requested current unsubmitted-run status and saving artifacts in the Flame bucket. Current AMD scratch has21.21GBfree against90.70GBreserve. No medium/hard submission receipt exists. Preparing GCS publication of reusable checkpoints and prepared experiment artifacts without deleting sources.",
-  "nextAction": "Publish generation-pinned GCS archives and verify restores. Report the remaining evaluation choice and actual storage gap.",
+  "summary": "Flame bucket archival is active. Prepared medium/hard bundle and loading metadata are restore-verified. Three checkpoint trees total186.83GB. No AMD deletion or GPU submission. AMD has21.21GBfree, below90.70GBrequired.",
+  "nextAction": "Let the owned archive worker finish quietly. Its verified one-shot hook resumes this thread. Verify all weights receipts and readbacks, register them, and report pending storage/evaluation choices.",
   "owner": "Codex",
-  "revision": 1064,
-  "updatedAt": "2026-12-08T06:34:17.995814Z"
+  "revision": 1065,
+  "updatedAt": "2026-12-08T06:41:55.368271Z"
 }

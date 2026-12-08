@@ -32,7 +32,7 @@ and records a SHA-256 for every restored member. It checks the member inventory
 against the frozen source inventory. No checkpoint-sized VM staging is used.
 Preserve source copies and all historical Box/Hugging Face receipts.
 
-The seven CPU tests pass using `pytest --noconftest`. The normal fixture loader
+The eight CPU tests pass using `pytest --noconftest`. The normal fixture loader
 requires optional training dependencies absent on the VM. Ruff passes. A small
 real GCS round trip passed, including hidden distributed metadata. Its receipt
 is in [the qualification evidence](evidence/gcs_checkpoint_qualification_20261208.json).

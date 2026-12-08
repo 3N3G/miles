@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User requested current unsubmitted-run status and saving artifacts in the Flame bucket. Current AMD scratch has21.21GBfree against90.70GBreserve. No medium/hard submission receipt exists. Preparing GC Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: Publish generation-pinned GCS archives and verify restores. Report the remaining evaluation choice and actual storage gap.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Flame bucket archival is active. Prepared medium/hard bundle and loading metadata are restore-verified. Three checkpoint trees total186.83GB. No AMD deletion or GPU submission. AMD has21.21GBfree, bel Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: Let the owned archive worker finish quietly. Its verified one-shot hook resumes this thread. Verify all weights receipts and readbacks, register them, and report pending storage/ev
 
 ## Next / blocked
 
