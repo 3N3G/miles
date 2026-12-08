@@ -4,12 +4,12 @@
 
 ## Running
 
-- Nothing recorded.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): AMD access restored at17:35Eastern. No cleanup job or deletion exists. Both pinned GCS weights generations remain present. Preparing one CPU-only136/64cleanup with GCS/Box source hashes and protected2 Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: Commit the exact execution wrapper, stage approved inputs, submit and record one CPU allocation, then verify deletion receipts, preserved files and free space.
 
 ## Next / blocked
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): AMD still refuses logins at 16:35 Eastern. Approved cleanup is unsubmitted. No files deleted. One verified owning-thread retry is armed for 17:35 Eastern on December 8. Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: Resume from the scheduled retry, check current receipts and AMD access once, then execute only the approved CPU cleanup when access returns. Preserve checkpoint22 and all cloud cop
+- Nothing recorded.
 
 ## Waiting on user
 

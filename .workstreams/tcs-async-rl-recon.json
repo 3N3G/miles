@@ -10041,15 +10041,22 @@
       "actor": "codex",
       "summary": "Preserve external maintenance block and single hourly continuation",
       "revision": 1076
+    },
+    {
+      "id": "244e1335-52d6-4872-b77c-72bded60c3aa",
+      "at": "2026-12-08T22:36:29.830909Z",
+      "actor": "codex",
+      "summary": "AMD access restored; prepare the exact approved cleanup CPU allocation",
+      "revision": 1077
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
-  "state": "blocked",
-  "summary": "AMD still refuses logins at 16:35 Eastern. Approved cleanup is unsubmitted. No files deleted. One verified owning-thread retry is armed for 17:35 Eastern on December 8.",
-  "nextAction": "Resume from the scheduled retry, check current receipts and AMD access once, then execute only the approved CPU cleanup when access returns. Preserve checkpoint22 and all cloud copies.",
+  "state": "running",
+  "summary": "AMD access restored at17:35Eastern. No cleanup job or deletion exists. Both pinned GCS weights generations remain present. Preparing one CPU-only136/64cleanup with GCS/Box source hashes and protected22checks.",
+  "nextAction": "Commit the exact execution wrapper, stage approved inputs, submit and record one CPU allocation, then verify deletion receipts, preserved files and free space.",
   "owner": "Codex",
-  "revision": 1076,
-  "updatedAt": "2026-12-08T21:36:06.228874Z"
+  "revision": 1077,
+  "updatedAt": "2026-12-08T22:36:29.830909Z"
 }
