@@ -46,3 +46,28 @@ At the December 8 check, AMD scratch had 21,213,736,960 free bytes. Training
 requires 90,696,450,048. Archival does not itself recover local free space.
 The selected training run remains unsubmitted. Preserve the current experiment
 plan until the pending evaluation and storage decisions are resolved.
+
+## Completion
+
+All seven planned stages completed at 08:49:44 UTC on December 8. The three
+weight stages contain 225 files and 186,826,780,988 source bytes. Including the
+prepared inputs and loading metadata, the operation preserved 263 files and
+186,893,226,115 source bytes. Every stage passed a full streamed restore.
+No stage failed. A separate results snapshot preserves the full verification
+evidence and also passed restoration.
+
+The closing check independently confirmed each GCS generation and object size,
+each recorded restored-file inventory, and the unchanged AMD source inventories.
+The worker exited zero and delivered its owning-thread completion notification.
+No source was deleted. No GPU job was submitted or loading test repeated.
+
+The [completion evidence](evidence/flame_checkpoint_archives_complete_20261208.json)
+owns the generation-pinned receipts for all seven stages and the verification
+snapshot. The job registry also records these receipts. Historical Box and
+Hugging Face copies remain preserved.
+
+AMD still has 21,213,736,960 free bytes. Exact approval for deleting the old
+iteration136and64copies remains pending. Their four-file iteration directories
+total 121,154,725,400 bytes. Keep checkpoint22and all other copies protected.
+The [open questions](../../QUESTIONS.md) record this decision and the unresolved
+development evaluation choice. The selected medium/hard run remains unsubmitted.

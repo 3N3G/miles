@@ -4,17 +4,19 @@
 
 - Question: may the AMD copies of old iteration136fromeasy-medium-236-v2and iteration64fromeasy-overfit-v12be removed after complete Box byte-readback and source rehash verification?
 - Concrete proposal: four files in each iteration directory,121,154,725,400bytes total. Keep all parent trackers/rollout state, explicit eviction receipts, current checkpoint22, every other checkpoint and both complete Box copies.
-- Evidence: iteration136already has125fully verified Box files. Its pinned receipt SHA256was re-read and matches. The85-file iteration64tree is copying to Box now and will undergo full readback before any deletion. No AMD deletion is authorized or performed yet.
-- Recommendation: approve only these two old iteration copies after the stated verification. AMD currently has about5.3GBfree versus90.7GBrequired. Reclaiming121.15GBwould give about126GBbefore new outputs.
+- Update, December 8: both historical Box backups passed full byte readback. Complete checkpoint trees for22,136and64now also have generation-pinned Flame GCS archives. All225weight-stage files,186.83GB, passed full streamed restore. The AMD file inventories still match. No AMD deletion is authorized or performed.
+- Recommendation: approve only the two old iteration copies after the required pre-deletion source rehash. AMD has21.21GBfree versus90.70GBrequired. Reclaiming121.15GBwould give about142.37GBbefore new outputs.
 - Why permission is required: the previous explicit AMD deletion exception covered iteration124only and required136to remain local. The later VM-cache permission does not clearly supersede that AMD-specific retention instruction.
 - Blocks: GPU submission. The selected sampler, input bundle and launch configuration are prepared.
 - Evidence: [exact iteration files](experiments/tcs_async_rl/evidence/medium_hard_amd_eviction_proposal_20261205.json).
+- Verified GCS generations and full readback evidence: [completed Flame archives](experiments/tcs_async_rl/evidence/flame_checkpoint_archives_complete_20261208.json).
 
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 
 - Question: use the prepared32-question training-eligible development panel with8answers per question before and after training?
 - Concrete proposal:32distinct papers,8questions per medium/hard×strategy/writing stratum,256answers per model. Seed20261205. No outcome-based selection. Both screens use fixed sampling without the training filter.
 - Recommendation: use this panel to provide16strategy questions, compared with only5in the previous12-question development panel. It remains development data and does not measure unseen generalization.
+- Audit option, December 5, still unselected: use paper-disjoint validation if the target is unseen-paper performance. That requires a new training split. The prepared32-question panel instead measures fitting on training-eligible papers. No split or panel has been silently changed.
 - Bounds: preserve12hours of RL on8MI350GPUs, plus up to2hours per before/after screen.128GPUhours maximum across the three phases. Original model and frozen judge/settings remain unchanged.
 - Blocks: freezing the new evaluation design. The training dataset and exact-zero/fresh-prompt decisions are already selected.
 - Evidence: [full prepared plan](experiments/tcs_async_rl/PLAN_MEDIUM_HARD_GROUP8_20261205.md), [frozen identities and hashes](experiments/tcs_async_rl/evidence/medium_hard_preparation_20261205.json).

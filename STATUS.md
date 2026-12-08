@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Flame bucket archival is active. Prepared medium/hard bundle and loading metadata are restore-verified. Three checkpoint trees total186.83GB. No AMD deletion or GPU submission. AMD has21.21GBfree, bel Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: Let the owned archive worker finish quietly. Its verified one-shot hook resumes this thread. Verify all weights receipts and readbacks, register them, and report pending storage/ev
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -13,7 +12,8 @@
 
 ## Waiting on user
 
-- Nothing recorded.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Flame archival complete:all7stages restore-verified, including225checkpoint files totaling186.83GB. Verification evidence is also archived and restored. AMD copies22,136,64remain intact. Medium/hard r Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: User decides exact AMD eviction of old136and64(121.15GB, preserving22) and the pending evaluation panel. No deletion or GPU submission follows automatically from archive completion
 
 ## Finished
 

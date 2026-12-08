@@ -1343,6 +1343,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/flame_checkpoint_archives_started_20261208.json",
       "label": "Active Flame bucket archives, pinned plan and verified early-stage receipts"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/flame_checkpoint_archives_complete_20261208.json",
+      "label": "All three Flame checkpoint archives, pinned generations and full readback checks"
     }
   ],
   "jobs": [
@@ -9947,15 +9951,29 @@
       "actor": "codex",
       "summary": "Flame bucket archival is active. Prepared medium/hard bundle and loading metadata are restore-verified. Three checkpoint trees total186.83GB. No AMD deletion or GPU submission. AMD has21.21GBfree, below90.70GBrequired.",
       "revision": 1066
+    },
+    {
+      "id": "27c7c109-4886-456c-bf10-ca69bbe59bf6",
+      "at": "2026-12-08T08:50:30.951479Z",
+      "actor": "codex",
+      "summary": "Verify completed Flame bucket archives and actual restored checkpoint inventories",
+      "revision": 1067
+    },
+    {
+      "id": "08f144b9-28a6-4fcb-8903-c39f67093e48",
+      "at": "2026-12-08T08:52:41.879259Z",
+      "actor": "codex",
+      "summary": "All Flame checkpoint archives and verification evidence restored successfully",
+      "revision": 1068
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
-  "state": "running",
-  "summary": "Flame bucket archival is active. Prepared medium/hard bundle and loading metadata are restore-verified. Three checkpoint trees total186.83GB. No AMD deletion or GPU submission. AMD has21.21GBfree, below90.70GBrequired.",
-  "nextAction": "Let the owned archive worker finish quietly. Its verified one-shot hook resumes this thread. Verify all weights receipts and readbacks, register them, and report pending storage/evaluation choices.",
+  "state": "needs-you",
+  "summary": "Flame archival complete:all7stages restore-verified, including225checkpoint files totaling186.83GB. Verification evidence is also archived and restored. AMD copies22,136,64remain intact. Medium/hard run is unsubmitted. AMD has21.21GBfree versus90.70GBrequired.",
+  "nextAction": "User decides exact AMD eviction of old136and64(121.15GB, preserving22) and the pending evaluation panel. No deletion or GPU submission follows automatically from archive completion.",
   "owner": "Codex",
-  "revision": 1066,
-  "updatedAt": "2026-12-08T06:42:08.052660Z"
+  "revision": 1068,
+  "updatedAt": "2026-12-08T08:52:41.879259Z"
 }
