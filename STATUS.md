@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User approved deleting only old AMD136and64after verified backups, preserving22. Exact approvals and both pinned Box receipts are prepared. AMD refuses logins for maintenance until16:00EasternDecember Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: Prepare and verify a16:05Eastern owning-thread retry. After access returns, rehash against GCS and Box in a CPU allocation, delete only the approved directories, verify protected f
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Approved136and64cleanup waits for AMD maintenance. No deletion or job submitted. Verified owning-thread retry at16:05EasternDecember8. Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: At16:05Eastern retry AMD access once, check receipts/jobs, and finish only the approved CPU cleanup with source hashes, protected22checks, free-space verification and GCS receipt a
 
 ## Next / blocked
 

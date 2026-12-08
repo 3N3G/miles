@@ -9979,15 +9979,22 @@
       "actor": "codex",
       "summary": "User approved exact136and64cleanup; AMD logins blocked by scheduled maintenance",
       "revision": 1070
+    },
+    {
+      "id": "e6848f0d-6d7f-4597-b330-28c55b547dd3",
+      "at": "2026-12-08T15:57:11.583185Z",
+      "actor": "codex",
+      "summary": "Approved136and64cleanup waits for AMD maintenance. No deletion or job submitted. Verified owning-thread retry at16:05EasternDecember8.",
+      "revision": 1071
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
   "state": "running",
-  "summary": "User approved deleting only old AMD136and64after verified backups, preserving22. Exact approvals and both pinned Box receipts are prepared. AMD refuses logins for maintenance until16:00EasternDecember8. No deletion or job submitted.",
-  "nextAction": "Prepare and verify a16:05Eastern owning-thread retry. After access returns, rehash against GCS and Box in a CPU allocation, delete only the approved directories, verify protected files and free space, then archive receipts.",
+  "summary": "Approved136and64cleanup waits for AMD maintenance. No deletion or job submitted. Verified owning-thread retry at16:05EasternDecember8.",
+  "nextAction": "At16:05Eastern retry AMD access once, check receipts/jobs, and finish only the approved CPU cleanup with source hashes, protected22checks, free-space verification and GCS receipt archival.",
   "owner": "Codex",
-  "revision": 1070,
-  "updatedAt": "2026-12-08T15:55:20.514403Z"
+  "revision": 1071,
+  "updatedAt": "2026-12-08T15:57:11.583185Z"
 }
