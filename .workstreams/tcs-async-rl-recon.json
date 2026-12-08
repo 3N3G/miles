@@ -9965,6 +9965,13 @@
       "actor": "codex",
       "summary": "All Flame checkpoint archives and verification evidence restored successfully",
       "revision": 1068
+    },
+    {
+      "id": "6c01af75-35a8-4bdb-ad53-b3626b0aad1a",
+      "at": "2026-12-08T08:52:53.683797Z",
+      "actor": "codex",
+      "summary": "Flame archival complete:all7stages restore-verified, including225checkpoint files totaling186.83GB. Verification evidence is also archived and restored. AMD copies22,136,64remain intact. Medium/hard run is unsubmitted. AMD has21.21GBfree versus90.70GBrequired.",
+      "revision": 1069
     }
   ],
   "projectId": "understanding",
@@ -9974,6 +9981,6 @@
   "summary": "Flame archival complete:all7stages restore-verified, including225checkpoint files totaling186.83GB. Verification evidence is also archived and restored. AMD copies22,136,64remain intact. Medium/hard run is unsubmitted. AMD has21.21GBfree versus90.70GBrequired.",
   "nextAction": "User decides exact AMD eviction of old136and64(121.15GB, preserving22) and the pending evaluation panel. No deletion or GPU submission follows automatically from archive completion.",
   "owner": "Codex",
-  "revision": 1068,
-  "updatedAt": "2026-12-08T08:52:41.879259Z"
+  "revision": 1069,
+  "updatedAt": "2026-12-08T08:52:53.683797Z"
 }
