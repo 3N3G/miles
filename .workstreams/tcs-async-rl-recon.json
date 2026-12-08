@@ -9922,15 +9922,22 @@
       "actor": "codex",
       "summary": "Old easy-overfit-v12 checkpoint64 backup verified:85files,60.94GB, full byte readback and matching remote receipt. Evidence archived to GCS and restored. AMD copies remain untouched. Medium/hard run remains unsubmitted with3.71GBfree against90.70GBreserve. Critical-audit, exact eviction and development-evaluation choices remain pending.",
       "revision": 1063
+    },
+    {
+      "id": "4e3ea059-0c9f-4a29-aec2-3dd0748660ed",
+      "at": "2026-12-08T06:34:17.995814Z",
+      "actor": "codex",
+      "summary": "Resume requested Flame-bucket archival and check actual storage and submission state",
+      "revision": 1064
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
-  "state": "needs-you",
-  "summary": "Old easy-overfit-v12 checkpoint64 backup verified:85files,60.94GB, full byte readback and matching remote receipt. Evidence archived to GCS and restored. AMD copies remain untouched. Medium/hard run remains unsubmitted with3.71GBfree against90.70GBreserve. Critical-audit, exact eviction and development-evaluation choices remain pending.",
-  "nextAction": "User reviews the critical audit and pending exact AMD eviction/evaluation decisions. Do not change the chosen filter, reward, split or context budget. Use Orchard GCS stages for the next approved run.",
+  "state": "running",
+  "summary": "User requested current unsubmitted-run status and saving artifacts in the Flame bucket. Current AMD scratch has21.21GBfree against90.70GBreserve. No medium/hard submission receipt exists. Preparing GCS publication of reusable checkpoints and prepared experiment artifacts without deleting sources.",
+  "nextAction": "Publish generation-pinned GCS archives and verify restores. Report the remaining evaluation choice and actual storage gap.",
   "owner": "Codex",
-  "revision": 1063,
-  "updatedAt": "2026-12-06T01:20:49.182744Z"
+  "revision": 1064,
+  "updatedAt": "2026-12-08T06:34:17.995814Z"
 }

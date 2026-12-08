@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User requested current unsubmitted-run status and saving artifacts in the Flame bucket. Current AMD scratch has21.21GBfree against90.70GBreserve. No medium/hard submission receipt exists. Preparing GC Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
+  Next: Publish generation-pinned GCS archives and verify restores. Report the remaining evaluation choice and actual storage gap.
 
 ## Next / blocked
 
@@ -12,8 +13,7 @@
 
 ## Waiting on user
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Old easy-overfit-v12 checkpoint64 backup verified:85files,60.94GB, full byte readback and matching remote receipt. Evidence archived to GCS and restored. AMD copies remain untouched. Medium/hard run r Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: User reviews the critical audit and pending exact AMD eviction/evaluation decisions. Do not change the chosen filter, reward, split or context budget. Use Orchard GCS stages for th
+- Nothing recorded.
 
 ## Finished
 
