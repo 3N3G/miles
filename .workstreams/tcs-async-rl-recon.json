@@ -1377,7 +1377,7 @@
     {
       "id": "601856",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "RUNNING"
     },
     {
       "id": "593973",
@@ -10071,15 +10071,22 @@
       "actor": "codex",
       "summary": "Track the active cleanup CPU allocation and exact submission receipt",
       "revision": 1079
+    },
+    {
+      "id": "b8c91579-00ac-4f0b-b340-279dacdc8cdb",
+      "at": "2026-12-08T22:47:59.167593Z",
+      "actor": "codex",
+      "summary": "CPU601856removed only the four approved iteration136 files,60.58GB. Retained files and protected22 checks passed. Iteration64 cleanup continues.",
+      "revision": 1080
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
   "state": "running",
-  "summary": "Submitted CPU-only cleanup 601856 for approved old checkpoints136and64. Fresh GCS/Box source hashes precede deletion. Checkpoint22 remains protected.",
-  "nextAction": "Watch this cleanup through terminal state, inspect per-copy receipts and protected22 inventory, verify free space and surviving cloud generations, then archive evidence. No RL GPU submission.",
+  "summary": "CPU601856removed only the four approved iteration136 files,60.58GB. Retained files and protected22 checks passed. Iteration64 cleanup continues.",
+  "nextAction": "Do not repeat136deletion. Finish601856, inspect the64and combined receipts, reconcile free space and cloud generations, then archive all cleanup evidence.",
   "owner": "Codex",
-  "revision": 1079,
-  "updatedAt": "2026-12-08T22:40:08.592453Z"
+  "revision": 1080,
+  "updatedAt": "2026-12-08T22:47:59.167593Z"
 }

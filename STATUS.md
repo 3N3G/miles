@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted CPU-only cleanup 601856 for approved old checkpoints136and64. Fresh GCS/Box source hashes precede deletion. Checkpoint22 remains protected. Jobs: hpcfund/601856 SUBMITTED; hpcfund/593973 COMPLETED
-  Next: Watch this cleanup through terminal state, inspect per-copy receipts and protected22 inventory, verify free space and surviving cloud generations, then archive evidence. No RL GPU 
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): CPU601856removed only the four approved iteration136 files,60.58GB. Retained files and protected22 checks passed. Iteration64 cleanup continues. Jobs: hpcfund/601856 RUNNING; hpcfund/593973 COMPLETED
+  Next: Do not repeat136deletion. Finish601856, inspect the64and combined receipts, reconcile free space and cloud generations, then archive all cleanup evidence.
 
 ## Next / blocked
 
