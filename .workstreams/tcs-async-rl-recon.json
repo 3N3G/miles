@@ -10005,15 +10005,22 @@
       "actor": "codex",
       "summary": "Keep the maintenance block and verified cleanup continuation explicit",
       "revision": 1072
+    },
+    {
+      "id": "63558de6-c908-4949-8a95-e717e0fbd4a5",
+      "at": "2026-12-08T21:06:10.677526Z",
+      "actor": "codex",
+      "summary": "AMD maintenance persists at 16:05 Eastern. Approved cleanup remains unsubmitted and unchanged. Verified quiet retry is set for 16:35 Eastern.",
+      "revision": 1073
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
-  "state": "blocked",
-  "summary": "User approved removing only old AMD checkpoints 136 and 64, preserving 22. AMD logins are blocked for maintenance until 16:00 Eastern on December 8. Nothing deleted or submitted. Verified retry is set for 16:05 Eastern.",
-  "nextAction": "The scheduled owning-thread wake-up resumes the approved cleanup. Recheck access and job receipts, rehash against pinned GCS/Box copies in a CPU allocation, delete only approved directories, verify preserved files/free space, and archive receipts.",
+  "state": "running",
+  "summary": "AMD maintenance persists at 16:05 Eastern. Approved cleanup remains unsubmitted and unchanged. Verified quiet retry is set for 16:35 Eastern.",
+  "nextAction": "Retry access once at the verified timer. Finish only approved 136/64 CPU cleanup after pinned source hashes and protected22 checks, then archive and report results.",
   "owner": "Codex",
-  "revision": 1072,
-  "updatedAt": "2026-12-08T15:57:33.420777Z"
+  "revision": 1073,
+  "updatedAt": "2026-12-08T21:06:10.677526Z"
 }
