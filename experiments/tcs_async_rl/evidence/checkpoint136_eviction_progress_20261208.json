@@ -1,0 +1,16 @@
+{
+  "job_id": "601856",
+  "removed_iteration": 136,
+  "removed_bytes": 60577362797,
+  "protected_retained_files_verified": true,
+  "box_source_hashes_verified": true,
+  "backup_verification": {
+    "destination": "cmu-box:miles-checkpoints/easy-medium-236-v2/checkpoints",
+    "receipt_sha256": "96d1b270b20638875cc429833e042df324ec9ed536399d50eedcbef8b6ce76a2",
+    "verified_files": 125,
+    "verified_bytes": 65078410396
+  },
+  "remaining_iteration": 64,
+  "status": "RUNNING",
+  "new_gpu_submissions": 0
+}
