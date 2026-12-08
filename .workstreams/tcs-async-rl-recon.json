@@ -1371,6 +1371,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/approved_checkpoint_cleanup_submission_20261208.json",
       "label": "Actual CPU-only cleanup601856submission and exact execution command"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/approved_checkpoint_cleanup_result_20261208.json",
+      "label": "Completed approved cleanup, protected22,142.74GBfree and verified GCS evidence"
     }
   ],
   "jobs": [
@@ -10078,15 +10082,22 @@
       "actor": "codex",
       "summary": "CPU601856removed only the four approved iteration136 files,60.58GB. Retained files and protected22 checks passed. Iteration64 cleanup continues.",
       "revision": 1080
+    },
+    {
+      "id": "6cca8fd7-afd5-4eef-ac63-6228a5406bc4",
+      "at": "2026-12-08T22:52:59.992694Z",
+      "actor": "codex",
+      "summary": "Verified completed approved cleanup, protected checkpoints and immutable evidence",
+      "revision": 1081
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
-  "state": "running",
-  "summary": "CPU601856removed only the four approved iteration136 files,60.58GB. Retained files and protected22 checks passed. Iteration64 cleanup continues.",
-  "nextAction": "Do not repeat136deletion. Finish601856, inspect the64and combined receipts, reconcile free space and cloud generations, then archive all cleanup evidence.",
+  "state": "needs-you",
+  "summary": "Approved cleanup completed:removed only the eight old136/64files,121.15GB. Checkpoint22and retained files verified unchanged. GCS/Box copies survive. CPU601856completed0:0. Cleanup evidence archived and restored. AMD now has142.74GBfree, above90.70GBreserve.",
+  "nextAction": "Storage clearance is complete. The medium/hard run remains unsubmitted. Researcher selects the pending evaluation panel or reviews the prelaunch audit before the new run is frozen. No further storage approval is needed for this completed cleanup.",
   "owner": "Codex",
-  "revision": 1080,
-  "updatedAt": "2026-12-08T22:47:59.167593Z"
+  "revision": 1081,
+  "updatedAt": "2026-12-08T22:52:59.992694Z"
 }

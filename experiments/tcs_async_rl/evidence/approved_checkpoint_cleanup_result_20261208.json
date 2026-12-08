@@ -1,0 +1,76 @@
+{
+  "observed_at_utc": "2026-12-08T22:51:16.495402+00:00",
+  "run_name": "approved-136-64-eviction-20261208-v1",
+  "job_id": "601856",
+  "status": "COMPLETED",
+  "exit_code": "0:0",
+  "accounting": "601856|COMPLETED|0:0|00:11:09|cpu=2,mem=1M,node=1|cpu=16,mem=1M,node=1",
+  "source_commit": "f1fdb54b15207e95853fbb1b5881102d8a49dfc7",
+  "removed_bytes": 121154725400,
+  "removed_files": 8,
+  "approved_iterations": [
+    136,
+    64
+  ],
+  "protected_iteration": 22,
+  "protected22_stat_inventory_unchanged": true,
+  "protected22_files": 15,
+  "all_source_sha256_match_restored_gcs": true,
+  "box_sha1_before_eviction_verified": true,
+  "box_file_ids_sizes_sha1_after_cleanup_unchanged": true,
+  "protected_retained_files_sha256_after_cleanup_verified": true,
+  "gcs_archives_after_cleanup": [
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/easy-medium-group8-v3/weights/c5bce4946133cbcbd90b30d800305546a637b5e8e5f8a6ea15d36e2dbcba2766.tar#1796714151577946",
+      "metadata_after_cleanup": {
+        "generation": "1796714151577946",
+        "md5Hash": "u/yaNHQx61ZuVOWKUHWzzg==",
+        "size": "60812800000"
+      }
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/easy-medium-236-v2/weights/e3f37acc776f2950e30fe30d22dc5751d5324561ccdc4c70620cfa3b03ebafbc.tar#1796716924422987",
+      "metadata_after_cleanup": {
+        "generation": "1796716924422987",
+        "md5Hash": "FV81dvATGiBWx1m0QUYjpA==",
+        "size": "65078517760"
+      }
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/easy-overfit-v12/weights/7a123ecc595fb566a4fa21185a1ada089f4210b033b20a4fb6bcaab4662e1603.tar#1796719355288828",
+      "metadata_after_cleanup": {
+        "generation": "1796719355288828",
+        "md5Hash": "qQ/vWQ/mlX4DJGsUPLfBpA==",
+        "size": "60935659520"
+      }
+    }
+  ],
+  "physical_reconciliation": {
+    "free_bytes": 142744416256,
+    "targets": {
+      "136": {
+        "iteration_directory_absent": true,
+        "eviction_receipt_present": true,
+        "parent_tracker_preserved": true
+      },
+      "64": {
+        "iteration_directory_absent": true,
+        "eviction_receipt_present": true,
+        "parent_tracker_preserved": true
+      }
+    }
+  },
+  "free_bytes_at_cleanup_start": 21116477440,
+  "free_bytes_at_cleanup_end": 142744440832,
+  "free_bytes_at_final_review": 142744416256,
+  "training_required_free_bytes": 90696450048,
+  "free_space_above_training_reserve": true,
+  "new_gpu_submissions": 0,
+  "checkpoint22_deleted": false,
+  "cleanup_evidence_archive": {
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/approved-136-64-eviction-20261208-v1/results/e687723bb7b0db56256b737a15e90242b0d3a8de3228d34f0682a59fe5b6fb6c.tar#1796770312905409",
+    "restore_verified": true,
+    "restored_file_count": 21,
+    "restored_file_bytes": 214584
+  }
+}

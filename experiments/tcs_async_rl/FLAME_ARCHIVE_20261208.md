@@ -78,3 +78,28 @@ new logins for maintenance at the first execution attempt. No deletion occurred.
 The [maintenance handoff](evidence/approved_checkpoint_cleanup_maintenance_20261208.json)
 records the verified 16:05 Eastern owning-thread continuation. No new GPU run
 is authorized by this cleanup approval.
+
+## Approved cleanup completed
+
+The approved cleanup finished in CPU-only Slurm job601856, exit0:0, after
+11minutes9seconds. Fresh SHA-256 values for all210source files matched the
+restored GCS copies before either removal. The existing eviction helper also
+verified the Box SHA1 values and the exact approved four-file scope per copy.
+
+Only iteration136from`easy-medium-236-v2`and iteration64from`easy-overfit-v12`
+were removed. Their eight files total121,154,725,400bytes. Every retained file
+in those two roots passed a post-removal SHA-256 check. Checkpoint22's15-file
+size, timestamp and inode inventory stayed unchanged. Parent trackers and
+rollout state remain, with explicit eviction receipts. A retained tracker for
+136or64does not mean that its old weights are still local.
+
+The closing check confirmed both iteration directories are absent, their
+eviction receipts exist, all three pinned GCS weights generations survive,
+and both Box file-ID/size/SHA1 inventories remain unchanged. Free space at
+the closing check was142,744,416,256bytes, above the90,696,450,048-byte
+training reserve. Shared free space can change independently of this cleanup.
+
+The [cleanup result](evidence/approved_checkpoint_cleanup_result_20261208.json)
+owns the exact verification and generation-pinned cleanup-evidence archive.
+All21evidence files also passed upload and streamed restoration. No new GPU
+job or RL training was submitted. The evaluation-panel choice remains open.

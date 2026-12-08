@@ -1,5 +1,9 @@
 # Private checkpoint storage with CMU Box
 
+December8update: the user-approved old iteration136and64AMD copies were removed
+after GCS/Box verification. See the [current cleanup record](FLAME_ARCHIVE_20261208.md#approved-cleanup-completed).
+The earlier retention statements below describe their original dates.
+
 The user selected Box after the private Hugging Face quota rejected the old checkpoint backup.
 This is storage setup, separate from the cap-penalty training run.
 
