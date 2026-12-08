@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): AMD access restored at17:35Eastern. No cleanup job or deletion exists. Both pinned GCS weights generations remain present. Preparing one CPU-only136/64cleanup with GCS/Box source hashes and protected2 Jobs: hpcfund/593973 COMPLETED; hpcfund/593972 COMPLETED
-  Next: Commit the exact execution wrapper, stage approved inputs, submit and record one CPU allocation, then verify deletion receipts, preserved files and free space.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted CPU-only cleanup 601856 for approved old checkpoints136and64. Fresh GCS/Box source hashes precede deletion. Checkpoint22 remains protected. Jobs: hpcfund/601856 SUBMITTED; hpcfund/593973 COMPLETED
+  Next: Watch this cleanup through terminal state, inspect per-copy receipts and protected22 inventory, verify free space and surviving cloud generations, then archive evidence. No RL GPU 
 
 ## Next / blocked
 

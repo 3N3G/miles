@@ -1371,6 +1371,11 @@
   ],
   "jobs": [
     {
+      "id": "601856",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "593973",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -10048,15 +10053,22 @@
       "actor": "codex",
       "summary": "AMD access restored; prepare the exact approved cleanup CPU allocation",
       "revision": 1077
+    },
+    {
+      "id": "2a33b769-6b41-4933-bdbf-5868e48dfe7a",
+      "at": "2026-12-08T22:39:40.451949Z",
+      "actor": "codex",
+      "summary": "Submitted CPU-only cleanup 601856 for approved old checkpoints136and64. Fresh GCS/Box source hashes precede deletion. Checkpoint22 remains protected.",
+      "revision": 1078
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
   "state": "running",
-  "summary": "AMD access restored at17:35Eastern. No cleanup job or deletion exists. Both pinned GCS weights generations remain present. Preparing one CPU-only136/64cleanup with GCS/Box source hashes and protected22checks.",
-  "nextAction": "Commit the exact execution wrapper, stage approved inputs, submit and record one CPU allocation, then verify deletion receipts, preserved files and free space.",
+  "summary": "Submitted CPU-only cleanup 601856 for approved old checkpoints136and64. Fresh GCS/Box source hashes precede deletion. Checkpoint22 remains protected.",
+  "nextAction": "Watch this cleanup through terminal state, inspect per-copy receipts and protected22 inventory, verify free space and surviving cloud generations, then archive evidence. No RL GPU submission.",
   "owner": "Codex",
-  "revision": 1077,
-  "updatedAt": "2026-12-08T22:36:29.830909Z"
+  "revision": 1078,
+  "updatedAt": "2026-12-08T22:39:40.451949Z"
 }
