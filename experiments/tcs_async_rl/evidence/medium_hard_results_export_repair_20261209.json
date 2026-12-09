@@ -19,5 +19,31 @@
   "weights_receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/weights/0a474c053a7291f53a5480a3f4007035cb0f84165a74e2c754e50ca7d61fbc62.tar#1796830921055520",
   "weights_full_restore_verified": true,
   "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
-  "quarantine_location_reason": "The existing rsync excludes .cache, so the guarded diagnostic file is not recopied between hosts."
+  "quarantine_location_reason": "The existing rsync excludes .cache, so the guarded diagnostic file is not recopied between hosts.",
+  "applied_at_review_utc": "2026-12-09T17:32:49.484959+00:00",
+  "validation_result": {
+    "scheduler": "602200        COMPLETED      0:0",
+    "remote": {
+      "same_inode_and_size": true,
+      "size": 601854,
+      "target": "/work1/aviralkumar/geney/tcs-async-rl/runs/medium-hard-group8-v1/.cache/archive-quarantine/training-help.log",
+      "source_symlink": "/work1/aviralkumar/geney/tcs-async-rl/runs/medium-hard-group8-v1/training-help.log",
+      "contents_read": false
+    },
+    "vm": {
+      "same_inode_and_size": true,
+      "size": 601854,
+      "target": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/medium-hard-group8-v1/.cache/archive-quarantine/training-help.log",
+      "source_symlink": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/medium-hard-group8-v1/training-help.log",
+      "contents_read": false
+    },
+    "supervisor_restarted": false,
+    "files_deleted": 0,
+    "credentials_read_or_displayed": false,
+    "export_selector_omits_quarantine": true
+  },
+  "source_configuration_changed": false,
+  "original_checkpoint_files_changed": false,
+  "guard_rejection_resolved": true,
+  "evidence": "The same live supervisor passed the unchanged source preflight and started the results upload. Complete results restore is still required."
 }
