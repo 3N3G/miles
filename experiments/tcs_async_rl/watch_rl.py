@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import time
+import urllib.request
 from collections import Counter
 from urllib.parse import urlsplit
 
@@ -285,6 +286,14 @@ def finish(*, job_id, config_path, directory, remote_directory, checkout, schedu
     from experiments.tcs_async_rl.auto_rl import remote, save
 
     config, training = load_configs(config_path)
+    if config.get("artifact_archive", {}).get("backend") == "gcs":
+        address = urlsplit(config["overrides"]["rm_url"])
+        request = urllib.request.Request(f"http://127.0.0.1:{address.port}/drain", data=b"", method="POST")
+        with urllib.request.urlopen(request, timeout=1800) as response:
+            drained = json.load(response)
+        if drained != {"drained": True, "pending": 0}:
+            raise ValueError("Scorer has not drained its final graded archives")
+        save(directory / "scorer-drained.json", drained)
     try:
         remote(
             [
@@ -375,15 +384,21 @@ def finish(*, job_id, config_path, directory, remote_directory, checkout, schedu
         except subprocess.SubprocessError as error:
             uploads.append({"run_directory": str(data.parent), "error_type": type(error).__name__})
     save(directory / "wandb-sync.json", uploads)
+    gcs = config.get("artifact_archive", {}).get("backend") == "gcs"
+    if gcs:
+        from experiments.tcs_async_rl.gcs_run_archive import weights
+
+        save(directory / "final-gcs-weights.json", weights(directory, remote_directory))
     receipt = upload_run(directory)
-    hf_url = receipt.replace("/commit/", "/tree/") + "/miles/" + directory.name
+    publication = ({"gcs_results": receipt} if gcs else {
+        "hf_results": receipt.replace("/commit/", "/tree/") + "/miles/" + directory.name})
     terminal = {
         "phase": "finished",
         "job_id": job_id,
         "status": scheduler["state"],
         "scheduler": scheduler,
         "runtime_acceptance_passed": result["runtime_acceptance_passed"],
-        "hf_results": hf_url,
+        **publication,
         "wandb_sync": uploads,
     }
     save(directory / "handoff-state.json", terminal)
@@ -425,6 +440,7 @@ def watch(*, job_id, config_path, directory, remote_directory, checkout, state_r
                         judge_config=(
                             config_path.parent / config["judge_config"] if config.get("judge_config") else None
                         ),
+                        gcs_run_id=directory.name if config.get("artifact_archive", {}).get("backend") == "gcs" else None,
                     )
                 except Exception as error:
                     save(directory / "reward-service-restart-error.json", {"error_type": type(error).__name__})
@@ -452,6 +468,8 @@ def watch(*, job_id, config_path, directory, remote_directory, checkout, state_r
         save(directory / "handoff-state.json", status)
         try:
             notify(directory, state)
+            if state["state"] not in ACTIVE | {"UNKNOWN"}:
+                notify(directory, state, event="completion")
         except (OSError, ValueError, KeyError) as error:
             save(directory / "thread-notification-error.json", {"error_type": type(error).__name__})
         if state["state"] != previous:

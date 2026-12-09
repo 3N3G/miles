@@ -66,6 +66,12 @@ def trace_paths(directory):
 
 def upload_run(directory, *, log_name="upload.log", invoke=invoke_upload):
     """Upload without deleting files, requiring an immutable private receipt."""
+    from experiments.tcs_async_rl.gcs_run_archive import enabled, snapshot
+
+    if enabled(directory):
+        result = snapshot(directory, artifact_entries(directory, log_name=log_name), stage="results")
+        _atomic_bytes(directory / PUBLICATION_RECEIPT, (json.dumps(result, indent=2) + "\n").encode())
+        return result["receipt"]
     upload_cache = directory / ".cache/xet-upload"
     if upload_cache.is_symlink() or directory.resolve() not in upload_cache.resolve().parents:
         raise ValueError("Upload cache must belong to this run")
@@ -128,7 +134,7 @@ def verify_uploaded(directory, receipt, entries):
 def artifact_entries(directory, *, log_name="final-upload.log"):
     """Hash frozen evidence while excluding this verifier's mutable receipts."""
     owned = {VERIFICATION_REQUEST, VERIFICATION_LOG, PUBLICATION_RECEIPT, log_name}
-    excluded_dirs = {"cache", ".cache", "ray", "__pycache__", "archive-readbacks"}
+    excluded_dirs = {"cache", ".cache", "ray", "__pycache__", "archive-readbacks", "gcs-stages", "gcs-receipts"}
     excluded_suffixes = {".pt", ".pth", ".bin", ".safetensors", ".tar", ".sqsh", ".lock", ".partial", ".tmp"}
     entries = {}
     for path in directory.rglob("*"):
@@ -148,6 +154,14 @@ def artifact_entries(directory, *, log_name="final-upload.log"):
 
 def archive_snapshot(directory, *, log_name="final-upload.log", invoke=invoke_upload, verify=verify_uploaded):
     """Upload and verify one frozen snapshot without deleting any source file."""
+    from experiments.tcs_async_rl.gcs_run_archive import enabled, snapshot
+
+    if enabled(directory):
+        publication = snapshot(directory, artifact_entries(directory, log_name=log_name), stage="results")
+        result = {"gcs_receipt": publication["receipt"], "verified_files": publication["restored_file_count"],
+                  "verified_bytes": publication["restored_file_bytes"], "verified": True}
+        _atomic_bytes(directory / PUBLICATION_RECEIPT, (json.dumps(result, indent=2) + "\n").encode())
+        return result
     entries = artifact_entries(directory, log_name=log_name)
     receipt = upload_run(directory, log_name=log_name, invoke=invoke)
     verify(directory, receipt, entries)
@@ -165,11 +179,18 @@ def archive_chunks(directory, *, invoke=invoke_upload, verify=verify_uploaded):
     for name, target in archive_paths(directory, entries).items():
         if target != name:
             entries[name]["archive_path"] = target
-    receipt = upload_run(directory, log_name="incremental-upload.log", invoke=invoke)
-    verify(directory, receipt, entries)
+    from experiments.tcs_async_rl.gcs_run_archive import enabled, snapshot
+
+    gcs = enabled(directory)
+    if gcs:
+        publication = snapshot(directory, entries, stage="graded")
+        receipt = publication["receipt"]
+    else:
+        receipt = upload_run(directory, log_name="incremental-upload.log", invoke=invoke)
+        verify(directory, receipt, entries)
     index = read_index(directory)
     for name, entry in entries.items():
-        index[name] = {**entry, "hf_commit_url": receipt}
+        index[name] = {**entry, "gcs_receipt" if gcs else "hf_commit_url": receipt}
     _atomic_bytes(directory / "archive-index.json", (json.dumps(index, indent=2) + "\n").encode())
     for path in paths:
         if file_sha256(path) == entries[str(path.relative_to(directory))]["sha256"]:

@@ -1,0 +1,57 @@
+{
+  "recorded_at_utc": "2026-12-09T04:07:55.041056+00:00",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "user_statement": "submit then",
+  "approved_config": "experiments/tcs_async_rl/rl_medium_hard_group8_v1.json",
+  "approved_config_sha256": "d21781f5f3b87565b92f32aae3bc787f0fceed4bfcfead459d19b8b46c6d6e15",
+  "approved_plan": "experiments/tcs_async_rl/PLAN_MEDIUM_HARD_GROUP8_20261208.md",
+  "scope": "Submit one12-hour training allocation using the already selected original4B,all2499medium/hard,group8,batch256,raw0\u20137filter. No extra evaluation GPU job or new held-out split.",
+  "changes_since_previous_selected_draft": [
+    "Storage and supervision:raw-before-grade GCS, separate matched-ID graded archives, full restore checks, final weights before results, terminal scorer draining, owning-thread training completion notification.",
+    "No changes to model,training rows,judge prompt,selected filter,rewards,optimizer,sampling,seed or12-hour allocation."
+  ],
+  "cpu_preflight": {
+    "questions": 2499,
+    "counts": {
+      "hard": 2283,
+      "medium": 216
+    },
+    "question_set_key": "e3dfc849fa8e92686b15969d2fdc77fb6be43009cb4ad497cbba93efc476882f",
+    "dataset_sha256": "672878ff5fcea5afa2348f8d001b37726c70872febec3edfe52d8e11cd5d6ba9",
+    "selected_controls": [
+      {
+        "paper_id": "AN_ANALOGUE_OF_BONAMIS_LEMMA_FOR_FUNCTIONS_ON_SPACES_OF_LINEAR_MAPS_AND_2-2_GAMES",
+        "node_id": "node_04",
+        "difficulty": "medium",
+        "kind": "proof_strategy"
+      },
+      {
+        "paper_id": "The_Johnson-Lindenstrauss_Lemma_for_Clustering_and_Subspace_Approximation_From_Coresets_to_Dimension_Reduction",
+        "node_id": "node_04",
+        "difficulty": "medium",
+        "kind": "proof_writing"
+      },
+      {
+        "paper_id": "Polylog-Competitive_Deterministic_Local_Routing_and_Scheduling",
+        "node_id": "node_03",
+        "difficulty": "hard",
+        "kind": "proof_strategy"
+      },
+      {
+        "paper_id": "A_Polynomial_Space_Lower_Bound_for_Diameter_Estimation_in_Dynamic_Streams",
+        "node_id": "node_13",
+        "difficulty": "hard",
+        "kind": "proof_writing"
+      }
+    ],
+    "group_size": 8,
+    "global_batch": 256,
+    "problems_per_update": 32,
+    "model_source": "original pretrained Qwen3.5-4B",
+    "max_output_tokens": 90000,
+    "held_out_cohorts_excluded": true,
+    "new_gpu_submissions": 0,
+    "gcs_pipeline_tests_passed": true
+  },
+  "test_summary": "72related CPU tests passed, then16targeted archival/adoption/notification tests passed. Ruff passed."
+}

@@ -94,6 +94,7 @@ class RewardServiceTests(unittest.IsolatedAsyncioTestCase):
         scorer.directory = Path(directory)
         scorer.semaphore = asyncio.Semaphore(4)
         scorer.in_flight = {}
+        scorer.archiver = None
         return scorer
 
     async def test_reference_guided_cap_is_actually_judged_once(self):

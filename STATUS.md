@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User said submit then. Preparing the selected original4B medium/hard12-hour run with group8,batch256and exact online filter. Storage passes and no duplicate exists. Updating new-run archival to the re Jobs: hpcfund/601856 COMPLETED; hpcfund/593973 COMPLETED
+  Next: Validate GCS-before-grading, frozen data/judge/model/sampling, start owned scorer, submit one GPU job and record it. Attach deterministic guards, W&B and quiet owning-thread alloca
 
 ## Next / blocked
 
@@ -12,8 +13,7 @@
 
 ## Waiting on user
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Approved cleanup completed:removed only the eight old136/64files,121.15GB. Checkpoint22and retained files verified unchanged. GCS/Box copies survive. CPU601856completed0:0. Cleanup evidence archived a Jobs: hpcfund/601856 COMPLETED; hpcfund/593973 COMPLETED
-  Next: Storage clearance is complete. The medium/hard run remains unsubmitted. Researcher selects the pending evaluation panel or reviews the prelaunch audit before the new run is frozen.
+- Nothing recorded.
 
 ## Finished
 

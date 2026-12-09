@@ -18,7 +18,7 @@ from experiments.tcs_async_rl.rl_inputs import question_set_key
 
 
 class Scorer:
-    def __init__(self, *, input_file, directory, config_path, key_file, key=None, budget=None, semaphore=None):
+    def __init__(self, *, input_file, directory, config_path, key_file, key=None, budget=None, semaphore=None, archiver=None):
         self.row = json.loads(input_file.read_text())
         self.question_key = question_key(self.row)
         self.config = json.loads(config_path.read_text())
@@ -30,6 +30,7 @@ class Scorer:
         self.budget = budget if budget is not None else Budget(directory, self.config)
         self.semaphore = semaphore if semaphore is not None else asyncio.Semaphore(self.config["max_concurrency"])
         self.in_flight = {}
+        self.archiver = archiver
         manifest = {
             "protocol_version": REWARD_PROTOCOL_VERSION,
             "code_commit": subprocess.check_output(
@@ -66,12 +67,16 @@ class Scorer:
             # Send that empty answer to the same rubric judge. Provider failures still raise.
             candidate = ""
         identity = "online-" + hashlib.sha256(candidate.encode()).hexdigest()[:24]
+        raw = await self.archiver.before(self.question_key, request) if self.archiver else None
         if identity not in self.in_flight:
             self.in_flight[identity] = asyncio.create_task(self._score(identity, candidate))
         try:
             result = await asyncio.shield(self.in_flight[identity])
-            return {**result, "generator_truncated": truncated,
-                    **({"generator_completed": completed} if "generator_completed" in request else {})}
+            output = {**result, "generator_truncated": truncated,
+                      **({"generator_completed": completed} if "generator_completed" in request else {})}
+            if self.archiver:
+                await self.archiver.after(raw, output, self.directory)
+            return output
         except Exception:
             self.in_flight.pop(identity, None)
             raise
@@ -123,7 +128,7 @@ class Scorer:
 class MultiScorer:
     """Route only pinned questions, sharing one spending cap and concurrency limit."""
 
-    def __init__(self, *, input_file, directory, config_path, key_file):
+    def __init__(self, *, input_file, directory, config_path, key_file, archiver=None):
         bundle = json.loads(input_file.read_text())
         rows = bundle["questions"]
         self.question_key = question_set_key(rows)
@@ -149,6 +154,7 @@ class MultiScorer:
                 key=key,
                 budget=budget,
                 semaphore=semaphore,
+                archiver=archiver,
             )
         (directory / "collection-manifest.json").write_text(
             json.dumps(
@@ -173,6 +179,9 @@ class MultiScorer:
 def make_app(scorer):
     # Only the HTTP server needs aiohttp. Pure scorer tests can use stand-in grade calls.
     from aiohttp import web
+
+    pending = set()
+    draining = False
 
     async def health(request):
         return web.json_response(
@@ -205,6 +214,10 @@ def make_app(scorer):
         return web.json_response({"error_type": type(error).__name__}, status=status)
 
     async def score(request):
+        if draining:
+            raise web.HTTPServiceUnavailable()
+        task = asyncio.current_task()
+        pending.add(task)
         try:
             return web.json_response(await scorer.score(await request.json()))
         except web.HTTPException as error:
@@ -213,10 +226,20 @@ def make_app(scorer):
             return failed_response(error, 422)
         except Exception as error:
             return failed_response(error, 502)
+        finally:
+            pending.discard(task)
+
+    async def drain(request):
+        nonlocal draining
+        draining = True
+        if pending:
+            await asyncio.gather(*(asyncio.shield(task) for task in tuple(pending)))
+        return web.json_response({"drained": True, "pending": len(pending)})
 
     app = web.Application(client_max_size=32 * 1024**2)
     app.router.add_get("/health", health)
     app.router.add_post("/score", score)
+    app.router.add_post("/drain", drain)
     return app
 
 
@@ -229,9 +252,14 @@ def main():
     parser.add_argument("--config", type=Path, default=Path(__file__).with_name("judge_group_v1.json"))
     parser.add_argument("--key-file", type=Path, default=Path.home() / ".config/api-keys.env")
     parser.add_argument("--port", type=int, default=18491)
+    parser.add_argument("--gcs-run-id")
     args = parser.parse_args()
+    from experiments.tcs_async_rl.gcs_run_archive import AnswerArchive
+
+    archiver = AnswerArchive(args.directory.parent / "gcs-stages", args.gcs_run_id) if args.gcs_run_id else None
     cls = MultiScorer if "questions" in json.loads(args.input_file.read_text()) else Scorer
-    scorer = cls(input_file=args.input_file, directory=args.directory, config_path=args.config, key_file=args.key_file)
+    scorer = cls(input_file=args.input_file, directory=args.directory, config_path=args.config,
+                 key_file=args.key_file, archiver=archiver)
     web.run_app(make_app(scorer), host="127.0.0.1", port=args.port, access_log=None)
 
 

@@ -1,6 +1,7 @@
 """Per-sample Miles hook for the VM-owned TCS rubric service."""
 
 import hashlib
+import gzip
 import json
 import math
 import os
@@ -106,6 +107,10 @@ async def reward(args, sample, **kwargs):
         if not args.rm_url:
             raise ValueError("TCS reward requires --rm-url")
         payload = scoring_request(sample)
+        if generated_path is not None:
+            opener = gzip.open if generated_path.suffix == ".gz" else open
+            with opener(generated_path, "rt") as source:
+                payload["raw_generation"] = json.load(source)
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=1800)) as session:
             async with session.post(args.rm_url, json=payload) as response:
                 if response.status != 200:

@@ -61,6 +61,15 @@ def notify(directory, scheduler, *, invoke=subprocess.run, event="allocation"):
         )
         if event == "completion":
             message = (
+                f"Automatic training completion notification: AMD job {submission['job_id']} is {state}. "
+                f"Resume tcs-async-rl-recon from {directory}/submission.json and the frozen approved config. "
+                "The deterministic supervisor owns final synchronization, scorer draining, saving and GCS archiving. "
+                "Do not submit a duplicate or replacement GPU job. Verify actual optimizer updates and saved checkpoint "
+                "iteration, raw and graded GCS receipts, final weights, cloud restores and W&B rows/axes. "
+                "Diagnose failures within the approved repair scope and report remaining work. "
+                "Keep original4B,medium/hard,group8,batch256and the exact raw0–7group filter. "
+                "Do not launch an unselected evaluation panel. User authorized quiet owning-thread completion wake-ups."
+            ) if config.get("kind") == "training" else (
                 f"Automatic evaluation completion notification: AMD job {submission['job_id']} is {state}. "
                 f"Resume tcs-async-rl-recon from {directory}/submission.json and matched-review-handoff.json. "
                 "The user explicitly requested this completion wake-up. Do not submit a duplicate GPU job "

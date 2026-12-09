@@ -91,3 +91,13 @@ def test_completion_delivery_requires_its_explicit_opt_in(directory):
     run = Mock()
     assert notify(directory, {"state": "COMPLETED"}, invoke=run, event="completion") is None
     run.assert_not_called()
+
+
+def test_training_completion_does_not_claim_zero_update_evaluation(directory):
+    path = directory / "thread-notification-config.json"
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"completion_enabled": True, "kind": "training"}))
+    run = Mock(return_value=subprocess.CompletedProcess([], 0, f"Queued message event-5 for thread {THREAD}.\n", ""))
+    notify(directory, {"state": "COMPLETED"}, invoke=run, event="completion")
+    message = run.call_args.args[0][-2]
+    assert "training completion" in message and "actual optimizer updates" in message
+    assert "zero optimizer" not in message and "matched comparison" not in message

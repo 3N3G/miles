@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from experiments.tcs_async_rl.adopt_process import adopt_helpers
+from experiments.tcs_async_rl.adopt_process import AdoptedProcess, adopt_helpers
 from experiments.tcs_async_rl.amd_preflight import load_configs
 from experiments.tcs_async_rl.auto_rl import ROOT, save, start_service
 from experiments.tcs_async_rl.watch_rl import watch
@@ -35,14 +35,25 @@ def supervise(cli):
     )
     try:
         if not adoption:
-            service, _ = start_service(
-                input_file=cli.directory / "input.json",
-                directory=cli.directory,
-                port=port,
-                training=training,
-                python=Path(sys.executable),
-                judge_config=cli.config.parent / config["judge_config"],
-            )
+            prestarted = getattr(cli, "prestarted_scorer", None)
+            if prestarted:
+                owned = json.loads(prestarted.read_text())
+                service = AdoptedProcess(owned["snapshot"])
+                if (owned["session_uuid"] != cli.session_uuid or owned["job_id"] != receipt["job_id"]
+                        or owned["directory"] != str(cli.directory) or owned["source_commit"] != receipt["source_commit"]
+                        or "experiments.tcs_async_rl.reward_service" not in service.args
+                        or str(cli.directory / "judging") not in service.args or service.poll() is not None):
+                    raise ValueError("Prestarted scorer differs from this job's exact owned process")
+            else:
+                service, _ = start_service(
+                    input_file=cli.directory / "input.json",
+                    directory=cli.directory,
+                    port=port,
+                    training=training,
+                    python=Path(sys.executable),
+                    judge_config=cli.config.parent / config["judge_config"],
+                    gcs_run_id=cli.directory.name if config.get("artifact_archive", {}).get("backend") == "gcs" else None,
+                )
             children.append(service)
         for module, arguments, log_name in (
             (
@@ -119,6 +130,7 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--session-uuid", required=True)
     parser.add_argument("--adopt-manifest", type=Path)
+    parser.add_argument("--prestarted-scorer", type=Path)
     cli = parser.parse_args()
     with (cli.directory / "supervisor.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

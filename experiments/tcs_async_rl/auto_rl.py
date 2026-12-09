@@ -160,7 +160,7 @@ def wait_for_group(*, directory, job_id, remote_directory, state_repo, output):
         time.sleep(60)
 
 
-def start_service(*, input_file, directory, port, training, python, judge_config=None):
+def start_service(*, input_file, directory, port, training, python, judge_config=None, gcs_run_id=None):
     with socket.socket() as probe:
         # Match aiohttp's restart behavior after our own closed preflight server.
         # A live listener still prevents this bind.
@@ -179,7 +179,8 @@ def start_service(*, input_file, directory, port, training, python, judge_config
             "--port",
             str(port),
         ]
-        + (["--config", str(judge_config)] if judge_config is not None else []),
+        + (["--config", str(judge_config)] if judge_config is not None else [])
+        + (["--gcs-run-id", gcs_run_id] if gcs_run_id else []),
         cwd=ROOT,
         stdin=subprocess.DEVNULL,
         stdout=log,

@@ -10096,15 +10096,22 @@
       "actor": "codex",
       "summary": "Approved cleanup completed:removed only the eight old136/64files,121.15GB. Checkpoint22and retained files verified unchanged. GCS/Box copies survive. CPU601856completed0:0. Cleanup evidence archived and restored. AMD now has142.74GBfree, above90.70GBreserve.",
       "revision": 1082
+    },
+    {
+      "id": "ee8ba6a8-b9a5-4d6f-be42-d81392b24a8c",
+      "at": "2026-12-09T03:59:47.535706Z",
+      "actor": "codex",
+      "summary": "User explicitly authorized submission of the selected medium/hard training run",
+      "revision": 1083
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
-  "state": "needs-you",
-  "summary": "Approved cleanup completed:removed only the eight old136/64files,121.15GB. Checkpoint22and retained files verified unchanged. GCS/Box copies survive. CPU601856completed0:0. Cleanup evidence archived and restored. AMD now has142.74GBfree, above90.70GBreserve.",
-  "nextAction": "Storage clearance is complete. The medium/hard run remains unsubmitted. Researcher selects the pending evaluation panel or reviews the prelaunch audit before the new run is frozen. No further storage approval is needed for this completed cleanup.",
+  "state": "running",
+  "summary": "User said submit then. Preparing the selected original4B medium/hard12-hour run with group8,batch256and exact online filter. Storage passes and no duplicate exists. Updating new-run archival to the required Flame GCS stages without changing rewards or sampling.",
+  "nextAction": "Validate GCS-before-grading, frozen data/judge/model/sampling, start owned scorer, submit one GPU job and record it. Attach deterministic guards, W&B and quiet owning-thread allocation/completion hooks. Optional new evaluation panels remain unselected.",
   "owner": "Codex",
-  "revision": 1082,
-  "updatedAt": "2026-12-08T22:53:13.791224Z"
+  "revision": 1083,
+  "updatedAt": "2026-12-09T03:59:47.535706Z"
 }
