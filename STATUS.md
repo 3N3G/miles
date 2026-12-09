@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 602200 ended COMPLETED; acceptance True Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
-  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Medium/hard run fully verified: 8 updates, checkpoint 7. Flame weights and all 28,533 results files restored. W&B closed. Review hooks retired. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
+  Next: Finish this approved run record. No further training or evaluation is selected. Preserve the trained checkpoint and all protected sources.
 
 ## Next / blocked
 

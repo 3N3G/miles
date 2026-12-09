@@ -10360,15 +10360,22 @@
       "actor": "codex",
       "summary": "RL job 602200 ended COMPLETED; acceptance True",
       "revision": 1115
+    },
+    {
+      "id": "0daaf7c2-3926-4146-adeb-6f43edb8e0fb",
+      "at": "2026-12-09T17:36:58.011729Z",
+      "actor": "codex",
+      "summary": "Medium/hard run fully verified: 8 updates, checkpoint 7. Flame weights and all 28,533 results files restored. W&B closed. Review hooks retired.",
+      "revision": 1116
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Supervise the approved original4Bmedium/hard RL allocation through its actual final checkpoint, restored Flame archives and W&Bverification. No new evaluation is selected.",
   "state": "running",
-  "summary": "RL job 602200 ended COMPLETED; acceptance True",
-  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
+  "summary": "Medium/hard run fully verified: 8 updates, checkpoint 7. Flame weights and all 28,533 results files restored. W&B closed. Review hooks retired.",
+  "nextAction": "Finish this approved run record. No further training or evaluation is selected. Preserve the trained checkpoint and all protected sources.",
   "owner": "Codex",
-  "revision": 1115,
-  "updatedAt": "2026-12-09T17:33:03.003092Z"
+  "revision": 1116,
+  "updatedAt": "2026-12-09T17:36:58.011729Z"
 }
