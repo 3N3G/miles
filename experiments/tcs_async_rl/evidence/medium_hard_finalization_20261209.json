@@ -179,7 +179,7 @@
     "export_selector_omits_quarantine": true
   },
   "final_results_restore_verified": true,
-  "remaining": "Publish the closed final verification bundle and mark this workstream stage finished.",
+  "remaining": [],
   "supervisor_restarted": false,
   "new_gpu_jobs_submitted": 0,
   "source_checkpoints_deleted": 0,
@@ -253,5 +253,9 @@
     "supervisor_restarted": false,
     "gpu_jobs_changed": 0,
     "source_checkpoints_deleted": 0
-  }
+  },
+  "closeout_gcs_receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/results/3bfeb951d570a9b624f5259644e96a300a242a9f3c4b5a021f0c92fd4db75fb7.tar#1796837761617569",
+  "closeout_full_restore_verified": true,
+  "closeout_restored_files": 9,
+  "finalized_at_utc": "2026-12-09T17:36:39.369282+00:00"
 }
