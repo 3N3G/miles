@@ -6,6 +6,8 @@ The available corpus contained 216 medium and 2,283 hard questions. All FOCS/STO
 
 Training consumed 2,048 answers from 256 distinct questions. Their mean score was 0.725/7. Medium answers averaged 1.515/7 across 328 answers. Hard answers averaged 0.574/7 across 1,720 answers. The sampling windows rejected 437 all-zero and five near-perfect groups. These selected training scores are not test scores. Different questions entered each update, and this single run provides no matched improvement estimate or seed-level error bars.
 
+Across all 5,878 generated answers, including unused answers, the mean was 0.332/7. Of 732 complete groups, 454 had eight exact zeros, 272 passed the filter, and six were near-perfect. Six further groups were incomplete at shutdown. This is a generation inventory, distinct from the 256 groups used for updates. The [final sample review](evidence/medium_hard_review05_20261209.json) includes both distributions and exact sample-ID deltas.
+
 A raw proof check supported one full-credit construction: on two equally likely points, a constant predictor had zero residual correlation, while a concept had correlation 1/2. Every postprocessing of that predictor had correlation zero. Two inspected answers used this construction on the same paper. Both groups were filtered. This supports those particular grades, not population judge accuracy.
 
 The run used 80.74 GPU-hours and saved iteration 7 after the planned resource-stop request. All 876 native scalars match the eight finished [W&B rows](https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261209-042507-228-native). Entropy, gradients, and likelihood mismatch remained stable.
