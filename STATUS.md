@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job602200 healthy;1update. Of152groups,56retained,94all-zero and2saturated rejected. Actor awaits next batch. W&B verified; next review3:47a.m.Eastern. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
-  Next: Review all new optimizer IDs above0 and generation IDs absent from review01 at3:47a.m.Eastern. Continue through actual final checkpoint, archives and W&B.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Auditing job602200after the second scheduled wake. Two updates complete. Checking all new metrics, real grades, publications and storage. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
+  Next: Review new optimizerIDsabove0and generation IDs absent from review01. Verify the next two-hour wake before quiet continuation.
 
 ## Next / blocked
 
