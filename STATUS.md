@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Startup602200verified:3original-weight engines, varied real grades and healthy memory. No optimizer yet. First-update hook and1:34Eastern review armed. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
-  Next: Audit the first optimizer publication on its wake. Preserve the two-hour timer and full cutoff. Continue through final checkpoint and verified archives.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job602200completed its first optimizer update. Auditing gradients, direction, filter outcomes, three-engine publication and W&B without changing the experiment. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
+  Next: Verify first-update metrics and archive evidence. Preserve the existing1:34Eastern timer and allocation-start review cutoff.
 
 ## Next / blocked
 
