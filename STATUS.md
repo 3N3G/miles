@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Checkpoint 7 has a complete verified Flame restore. Results export is blocked by the credential guard on training-help.log. Applying a reversible log quarantine. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
-  Next: Preserve only the rejected CLI-help log outside the export view. Let the existing supervisor retry. Verify final results restore and close the run.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Checkpoint 7 is fully restored from Flame: 15 files, 60.68 GB. Rejected diagnostic log preserved. Existing supervisor is retrying results export. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
+  Next: Verify the existing results export passes the credential guard and full restore. Then verify supervisor/scorer closure, finish the report and retire owned wake hooks. No new GPU jo
 
 ## Next / blocked
 

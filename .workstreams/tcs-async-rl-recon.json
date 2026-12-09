@@ -10346,15 +10346,22 @@
       "actor": "codex",
       "summary": "Diagnose credential-guard rejection in final results export",
       "revision": 1113
+    },
+    {
+      "id": "c4d147dc-1c65-4154-a400-b892ce3c7ca4",
+      "at": "2026-12-09T17:31:29.908367Z",
+      "actor": "codex",
+      "summary": "Checkpoint 7 is fully restored from Flame: 15 files, 60.68 GB. Rejected diagnostic log preserved. Existing supervisor is retrying results export.",
+      "revision": 1114
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Supervise the approved original4Bmedium/hard RL allocation through its actual final checkpoint, restored Flame archives and W&Bverification. No new evaluation is selected.",
   "state": "running",
-  "summary": "Checkpoint 7 has a complete verified Flame restore. Results export is blocked by the credential guard on training-help.log. Applying a reversible log quarantine.",
-  "nextAction": "Preserve only the rejected CLI-help log outside the export view. Let the existing supervisor retry. Verify final results restore and close the run.",
+  "summary": "Checkpoint 7 is fully restored from Flame: 15 files, 60.68 GB. Rejected diagnostic log preserved. Existing supervisor is retrying results export.",
+  "nextAction": "Verify the existing results export passes the credential guard and full restore. Then verify supervisor/scorer closure, finish the report and retire owned wake hooks. No new GPU job or evaluation.",
   "owner": "Codex",
-  "revision": 1113,
-  "updatedAt": "2026-12-09T17:28:34.277032Z"
+  "revision": 1114,
+  "updatedAt": "2026-12-09T17:31:29.908367Z"
 }
