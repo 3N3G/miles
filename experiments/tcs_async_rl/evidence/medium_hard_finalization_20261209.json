@@ -1,0 +1,186 @@
+{
+  "at_utc": "2026-12-09T17:30:50.338728+00:00",
+  "job_id": "602200",
+  "saved_checkpoint_iteration": 7,
+  "weights": {
+    "item": {
+      "id": "final-weights",
+      "run": "medium-hard-group8-v1",
+      "stage": "weights",
+      "host": "amd",
+      "source": "/work1/aviralkumar/geney/tcs-async-rl/runs/medium-hard-group8-v1/checkpoints",
+      "expected_files": {
+        "latest_checkpointed_iteration.txt": 1,
+        "rollout/7/generate_rollout/state.pt": 83168941,
+        "rollout/7/data_source/state.pt": 1325,
+        "rollout/7/debug_events/trainer_controller_actor.jsonl": 1944801,
+        "rollout/7/debug_events/actor_cell00000_rank00000.jsonl": 2041214,
+        "rollout/7/debug_events/actor_cell00000_rank00001.jsonl": 2021159,
+        "rollout/7/debug_events/rollout_executor.jsonl": 1777770,
+        "rollout/7/debug_events/inference_controller.jsonl": 3098883,
+        "rollout/7/debug_events/worker_manager.jsonl": 1755418,
+        "rollout/7/debug_events/main.jsonl": 4225934,
+        "rollout/7/executor/state.pt": 1261,
+        "iter_0000007/__0_0.distcp": 30288822928,
+        "iter_0000007/metadata.json": 63,
+        "iter_0000007/.metadata": 544955,
+        "iter_0000007/__1_0.distcp": 30287995046
+      }
+    },
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/weights/0a474c053a7291f53a5480a3f4007035cb0f84165a74e2c754e50ca7d61fbc62.tar#1796830921055520",
+    "restore_verified": true,
+    "tar_sha256": "0a474c053a7291f53a5480a3f4007035cb0f84165a74e2c754e50ca7d61fbc62",
+    "tar_bytes": 60677416960,
+    "files": {
+      "iter_0000007/.metadata": {
+        "size": 544955,
+        "sha256": "2a447468cac3d8960526edf33bb34937629257f8522a6db22dea6f08c529b6ff"
+      },
+      "iter_0000007/__0_0.distcp": {
+        "size": 30288822928,
+        "sha256": "5538af4f3f9a70e2ae9352b241fd60f4db1b918333fe7677fc65c2feee43ab31"
+      },
+      "iter_0000007/__1_0.distcp": {
+        "size": 30287995046,
+        "sha256": "391049ce4d601b2b758d09f42163d73ef506fb974bce6ed0dd7fe8c4ed2e3056"
+      },
+      "iter_0000007/metadata.json": {
+        "size": 63,
+        "sha256": "56b32e2dfbc0255db319bddf6880c9dfd3475135ca8d5ace23b8a6a384ed63c6"
+      },
+      "latest_checkpointed_iteration.txt": {
+        "size": 1,
+        "sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+      },
+      "rollout/7/data_source/state.pt": {
+        "size": 1325,
+        "sha256": "3f244d4b25c0a75bed19a6574acf2f31f2dac7b72b673e2a2a029181053f2bc2"
+      },
+      "rollout/7/debug_events/actor_cell00000_rank00000.jsonl": {
+        "size": 2041214,
+        "sha256": "4dcee70db62069d2908462f5b3c8419a05e127bdd1a263bf05a6cb07f0ca8178"
+      },
+      "rollout/7/debug_events/actor_cell00000_rank00001.jsonl": {
+        "size": 2021159,
+        "sha256": "19dda18b5134816cfcd75fd85fc424c8578f4a2cf54bf100cd7fb80551ec523d"
+      },
+      "rollout/7/debug_events/inference_controller.jsonl": {
+        "size": 3098883,
+        "sha256": "3b7063c744e5af6a5207df7b586a023488313039b16fb10a2c68180017aa0bc6"
+      },
+      "rollout/7/debug_events/main.jsonl": {
+        "size": 4225934,
+        "sha256": "91711d2dd122e1a523d8876949bab30287c43374b91161d514b138e0afd26c5c"
+      },
+      "rollout/7/debug_events/rollout_executor.jsonl": {
+        "size": 1777770,
+        "sha256": "158d86ce164288aa887c3d9011482b934c1af06fe572188c055930f2e03cfb02"
+      },
+      "rollout/7/debug_events/trainer_controller_actor.jsonl": {
+        "size": 1944801,
+        "sha256": "5947105bfd15e9ce8e5ba5106dc83a3a108f9ed0362f9ccfd8553b3c55decaa2"
+      },
+      "rollout/7/debug_events/worker_manager.jsonl": {
+        "size": 1755418,
+        "sha256": "7178d33ffabd5cd7b7695f5c265504c670b114ab674e346c147def3a25d0b1e6"
+      },
+      "rollout/7/executor/state.pt": {
+        "size": 1261,
+        "sha256": "07c7431cf6005e7d8f367d79e995f63e2f9b981a37e3437b795d058f9af4308b"
+      },
+      "rollout/7/generate_rollout/state.pt": {
+        "size": 83168941,
+        "sha256": "9fa579dfbb978dc525db4aee5039676b3398c1875d8c756b65a023d0e208eb6e"
+      }
+    },
+    "restored_file_count": 15,
+    "restored_file_bytes": 60677399699
+  },
+  "independent_inventory_checks_passed": true,
+  "generation_metadata_readback": {
+    "generation": "1796830921055520",
+    "size": 60677416960,
+    "matches_receipt": true
+  },
+  "runtime_acceptance": {
+    "runtime_acceptance_passed": true,
+    "stop_reason": "walltime_save_margin",
+    "completed_updates": 8,
+    "checks": {
+      "scheduler_completed": true,
+      "launcher_completed": true,
+      "optimizer_updates_recorded": true,
+      "no_skipped_updates": true,
+      "finite_step_metrics": true,
+      "consumed_groups_exported": true,
+      "real_reward_variation_in_consumed_groups": true,
+      "retained_checkpoints_exist": true,
+      "final_checkpoint_tracker": true,
+      "resource_stop_updates_contiguous": true
+    }
+  },
+  "wandb": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261209-042507-228-native",
+    "state": "finished",
+    "history_rows": 8,
+    "training_rows": 8,
+    "optimizer_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "native_scalars_checked": 876,
+    "conflicts": [],
+    "missing": [],
+    "differing": [],
+    "metric_axes": [
+      {
+        "1": "audit/optimizer_step",
+        "6": [
+          3
+        ],
+        "7": []
+      },
+      {
+        "2": "audit/*",
+        "5": 1,
+        "6": [
+          1
+        ],
+        "7": []
+      }
+    ],
+    "passed": true
+  },
+  "export_repair": {
+    "scheduler": "602200        COMPLETED      0:0",
+    "remote": {
+      "same_inode_and_size": true,
+      "size": 601854,
+      "target": "/work1/aviralkumar/geney/tcs-async-rl/runs/medium-hard-group8-v1/.cache/archive-quarantine/training-help.log",
+      "source_symlink": "/work1/aviralkumar/geney/tcs-async-rl/runs/medium-hard-group8-v1/training-help.log",
+      "contents_read": false
+    },
+    "vm": {
+      "same_inode_and_size": true,
+      "size": 601854,
+      "target": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/medium-hard-group8-v1/.cache/archive-quarantine/training-help.log",
+      "source_symlink": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/medium-hard-group8-v1/training-help.log",
+      "contents_read": false
+    },
+    "supervisor_restarted": false,
+    "files_deleted": 0,
+    "credentials_read_or_displayed": false,
+    "export_selector_omits_quarantine": true
+  },
+  "final_results_restore_verified": false,
+  "remaining": "Existing supervisor is retrying results export after the rejected CLI-help log was preserved outside its export view.",
+  "supervisor_restarted": false,
+  "new_gpu_jobs_submitted": 0,
+  "source_checkpoints_deleted": 0
+}
