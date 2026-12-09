@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job602200queued:original4B,2499medium/hard,G8,batch256,12h/8MI350. Twelve controls and24GCSrestores passed. Supervisor,guard and notifications healthy. No optimizer updates. Jobs: hpcfund/602200 PENDING; hpcfund/601856 COMPLETED
-  Next: Wait for allocation hook. Audit startup, first update and real graded proofs. Arm two-hour deep reviews through final weights, GCS and W&B. Never duplicate602200.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 602200 is RUNNING Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 

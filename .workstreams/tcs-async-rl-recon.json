@@ -1385,7 +1385,7 @@
     {
       "id": "602200",
       "cluster": "hpcfund",
-      "status": "PENDING"
+      "status": "RUNNING"
     },
     {
       "id": "601856",
@@ -10147,15 +10147,22 @@
       "actor": "codex",
       "summary": "Keep the queued-job status phone-readable with the full scope in linked evidence",
       "revision": 1088
+    },
+    {
+      "id": "166c462d-cd91-4742-91c8-937b08015bdf",
+      "at": "2026-12-09T04:25:06.790156Z",
+      "actor": "codex",
+      "summary": "RL job 602200 is RUNNING",
+      "revision": 1089
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
   "state": "running",
-  "summary": "Job602200queued:original4B,2499medium/hard,G8,batch256,12h/8MI350. Twelve controls and24GCSrestores passed. Supervisor,guard and notifications healthy. No optimizer updates.",
-  "nextAction": "Wait for allocation hook. Audit startup, first update and real graded proofs. Arm two-hour deep reviews through final weights, GCS and W&B. Never duplicate602200.",
+  "summary": "RL job 602200 is RUNNING",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 1088,
-  "updatedAt": "2026-12-09T04:20:21.027396Z"
+  "revision": 1089,
+  "updatedAt": "2026-12-09T04:25:06.790156Z"
 }
