@@ -1,0 +1,30 @@
+{
+  "job_id": "602200",
+  "thread_id": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "cadence_hours": 2,
+  "status": "armed",
+  "last_review_cutoff_utc": "2026-12-09T04:24:03+00:00",
+  "last_review_native_optimizer_id": -1,
+  "next_action": "On allocation audit startup, original source weights on all3engines, actual raw/graded GCS order and real proofs, memory, filter and first optimizer. Then arm owning-thread deep review two hours later. Continue through terminal checkpoint, GCS weights/results and W&B verification.",
+  "review_scope": [
+    "raw reward by difficulty and question mix",
+    "normalized within-group variance and constant groups",
+    "entropy/reference divergence/trainer-rollout mismatch",
+    "ESS/clipping/gradients/lr/accumulation/direction probes",
+    "caps/lengths/coverage/staleness",
+    "actual3-engine changed-weight publications",
+    "real judged proof samples",
+    "service/guard/GPU memory health",
+    "W&B rows and axes",
+    "generation-pinned raw/graded/final-weight archive receipts"
+  ],
+  "evaluation": "No unselected development/test screen is authorized by this training-only submission.",
+  "created_at_utc": "2026-12-09T04:34:54.490585+00:00",
+  "due_at_utc": "2026-12-09T06:34:54.490585+00:00",
+  "due_at_local": "2026-12-09T01:34:54.490585-05:00",
+  "unit": "miles-medium-hard-group8-v1-review-20261209-063454",
+  "cutoff_note": "First full metric review includes the entire run from allocation. Startup reviewed configuration/weights/memory and seeded proofs only; no optimizer metrics existed. A separate first-update audit must preserve this full cutoff and timer.",
+  "timer_verification": "NextElapseUSecRealtime=Wed 2026-12-09 01:34:54 EST\nTriggers=miles-medium-hard-group8-v1-review-20261209-063454.service\nActiveState=active\n",
+  "creation_output": "Running timer as unit: miles-medium-hard-group8-v1-review-20261209-063454.timer\nWill run service as unit: miles-medium-hard-group8-v1-review-20261209-063454.service\n",
+  "message": "Scheduled two-hour medium/hard TCS RL review, authorized by the user. Resume tcs-async-rl-recon and /home/ubuntu/.cache/miles/tcs-async-rl/runs/medium-hard-group8-v1/submission.json, AMD job602200. The deterministic supervisor owns continuous monitoring, scorer draining and saving. Do not submit a duplicate job or restart healthy services. Read scheduled-review.json for the full previous cutoff and review ALL new metrics: rewards before/after filtering by difficulty and question mix, group8normalized within-group variance and constant groups, actual zero/near-saturation rejection rates, entropy, reference divergence, trainer-rollout mismatch, ESS/clipping, gradient norms, lr, actual accumulation, direction probes, caps/lengths, coverage, staleness, real proof samples and item-level judge decisions, GPU memory, service/guard health, actual three-engine changed-weight publications, W&B rows/axes, and generation-pinned raw/graded/weights/results GCS receipts. Keep causal limits clear. Judge scores and selected training returns do not alone establish improved proof strategy. The seeded startup proof audit found real0/1partial scores and concrete mathematical errors; no grades were changed. If RUNNING, arm the next owning-thread review for two hours later, verify its timer, and end quietly. Preserve any separate first-update observer. If terminal, inspect the actual checkpoint iteration and finish GCS weights before results, scorer drain, restores and W&B closure. Do not guess the checkpoint iteration or launch the unselected evaluation panel. Preserve original4B,all216medium+2283hard,group8,batch256,raw0\u20137rewards; reject eight exact zeros or at least seven scores>=5 and advance without retries. Keep full FOCS/STOC2026training exclusion. The user authorized quiet owning-thread notifications and two-hour active reviews. Guard save request is due2026-12-09T15:24:03UTC and Slurm hard limit2026-12-09T16:24:03UTC."
+}
