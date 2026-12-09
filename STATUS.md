@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job 602200: all 5,878 answers reviewed. Checkpoint upload is progressing. Eight W&B rows verified. Exit hook and 12:26 p.m. fallback armed. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
-  Next: On supervisor exit verify actual final original weights and consolidated results GCS receipts and full restores. Then close the report and retire only this run’s completed hooks. N
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Checkpoint 7 has a complete verified Flame restore. Results export is blocked by the credential guard on training-help.log. Applying a reversible log quarantine. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
+  Next: Preserve only the rejected CLI-help log outside the export view. Let the existing supervisor retry. Verify final results restore and close the run.
 
 ## Next / blocked
 
