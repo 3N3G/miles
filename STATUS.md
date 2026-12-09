@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job602200completed its first optimizer update. Auditing gradients, direction, filter outcomes, three-engine publication and W&B without changing the experiment. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
-  Next: Verify first-update metrics and archive evidence. Preserve the existing1:34Eastern timer and allocation-start review cutoff.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job 602200: first update verified, 137 microbatches. All three engines changed. W&B matches 115 scalars. Medium 2.52/7, hard 0.54/7. One update cannot show learning. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
+  Next: Deep review at 1:34 a.m. Eastern. Preserve the allocation-start cutoff. Monitor through final checkpoint, scorer drain, immutable archives and W&B closure.
 
 ## Next / blocked
 
