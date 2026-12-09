@@ -10297,15 +10297,22 @@
       "actor": "codex",
       "summary": "Job 602200: 6 updates healthy; 662 W&B scalars verified. Two sampled hard7/7proofs checked. Save request9:24a.m.; next review10:18a.m.Eastern.",
       "revision": 1106
+    },
+    {
+      "id": "a303e9a2-176f-4242-b9dd-e332da114c39",
+      "at": "2026-12-09T13:21:16.041420Z",
+      "actor": "codex",
+      "summary": "Keep the save-phase status phone-readable",
+      "revision": 1107
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Supervise the approved original4Bmedium/hard RL allocation through its actual final checkpoint, restored Flame archives and W&Bverification. No new evaluation is selected.",
   "state": "running",
-  "summary": "Job 602200: 6 updates healthy; 662 W&B scalars verified. Two sampled hard7/7proofs checked. Save request9:24a.m.; next review10:18a.m.Eastern.",
-  "nextAction": "Verify the9:24a.m.Eastern earlier-save result, actual final checkpoint and archive progress at the10:18review. Audit all new optimizer IDs above5and finish W&B.",
+  "summary": "Job 602200 has 6 healthy updates. W&B matches 662 scalars. Two hard-labelled full-credit proofs verified. Save at 9:24 a.m. Eastern. Review at 10:18 a.m.",
+  "nextAction": "Verify the 9:24 a.m. Eastern save request, actual final checkpoint and archives at the 10:18 review. Audit optimizer IDs above 5 and finish W&B.",
   "owner": "Codex",
-  "revision": 1106,
-  "updatedAt": "2026-12-09T13:20:34.335151Z"
+  "revision": 1107,
+  "updatedAt": "2026-12-09T13:21:16.041420Z"
 }
