@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 602200 is COMPLETED Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job602200completed0:0after8updates. Actual saved iteration7is60.58GB. Scorer drained. Supervisor is finalizing immutable weights/results and W&B. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
+  Next: Verify all final metrics, exact checkpoint, full weights/results restores and W&Bclosure. Preserve configurations and do not submit an evaluation.
 
 ## Next / blocked
 

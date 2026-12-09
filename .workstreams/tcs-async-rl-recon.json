@@ -10311,15 +10311,22 @@
       "actor": "codex",
       "summary": "RL job 602200 is COMPLETED",
       "revision": 1108
+    },
+    {
+      "id": "2ce92bf8-3d31-4aa8-822f-59e9d51c296c",
+      "at": "2026-12-09T14:31:20.302900Z",
+      "actor": "codex",
+      "summary": "Verify terminal checkpoint and finalization for completed job602200",
+      "revision": 1109
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Supervise the approved original4Bmedium/hard RL allocation through its actual final checkpoint, restored Flame archives and W&Bverification. No new evaluation is selected.",
   "state": "running",
-  "summary": "RL job 602200 is COMPLETED",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "Job602200completed0:0after8updates. Actual saved iteration7is60.58GB. Scorer drained. Supervisor is finalizing immutable weights/results and W&B.",
+  "nextAction": "Verify all final metrics, exact checkpoint, full weights/results restores and W&Bclosure. Preserve configurations and do not submit an evaluation.",
   "owner": "Codex",
-  "revision": 1108,
-  "updatedAt": "2026-12-09T14:30:31.940080Z"
+  "revision": 1109,
+  "updatedAt": "2026-12-09T14:31:20.302900Z"
 }
