@@ -409,6 +409,10 @@
   ],
   "evidence": [
     {
+      "path": "experiments/tcs_async_rl/evidence/medium_hard_review01_20261209.json",
+      "label": "First scheduled review:all152completed groups,115native scalars,score-hidden proof checks and verified next timer"
+    },
+    {
       "path": "experiments/tcs_async_rl/evidence/medium_hard_first_optimizer_20261209.json",
       "label": "First optimizer:all115metrics,32groups,three-engine changed weights,raw proof checks andW&B/GCSreadbacks"
     },
@@ -10200,6 +10204,13 @@
       "actor": "codex",
       "summary": "Start the scheduled two-hour medium-hard review",
       "revision": 1095
+    },
+    {
+      "id": "6ce415da-c687-46a9-a137-493c106bc72d",
+      "at": "2026-12-09T06:48:57.051136Z",
+      "actor": "codex",
+      "summary": "Preserve the first two-hour review and its verified successor",
+      "revision": 1096
     }
   ],
   "projectId": "understanding",
@@ -10209,6 +10220,6 @@
   "summary": "Reviewing job602200 from allocation cutoff. One update is complete; rollout generation continues. Auditing hard-group rejection, all new grades, services and archives.",
   "nextAction": "Complete the first two-hour metric review. Preserve frozen settings and arm the next owning-thread review two hours later.",
   "owner": "Codex",
-  "revision": 1095,
-  "updatedAt": "2026-12-09T06:35:52.853061Z"
+  "revision": 1096,
+  "updatedAt": "2026-12-09T06:48:57.051136Z"
 }
