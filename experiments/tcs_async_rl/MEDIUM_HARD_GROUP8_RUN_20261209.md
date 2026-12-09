@@ -12,6 +12,6 @@ A raw proof check supported one full-credit construction: on two equally likely 
 
 The run used 80.74 GPU-hours and saved iteration 7 after the planned resource-stop request. All 876 native scalars match the eight finished [W&B rows](https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261209-042507-228-native). Entropy, gradients, and likelihood mismatch remained stable.
 
-**Archive verification remains in progress.** All 5,878 generated answer records and 12 controls have matched, fully restored raw and graded cloud receipts. The existing supervisor must finish consolidated traces, final original weights, and results, with full restores. No final evaluation has been selected.
+All 5,878 generated answer records and 12 controls have matched, fully restored raw and graded cloud receipts. The original checkpoint archive restored all 15 files, totaling 60.68 GB. The results archive restored all 28,533 files. Their frozen input, configuration, and judge-prompt hashes match the run. The supervisor and scorer closed successfully. [Final receipts and verification](evidence/medium_hard_finalization_20261209.json) record both immutable cloud generations. No final evaluation has been selected.
 
 See the [frozen plan](PLAN_MEDIUM_HARD_GROUP8_20261208.md), [terminal audit](evidence/medium_hard_terminal_20261209.json), and [proof audit](evidence/medium_hard_review04_20261209.json) for methods, exact metrics, and operational evidence.

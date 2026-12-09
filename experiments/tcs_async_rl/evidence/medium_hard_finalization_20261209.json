@@ -178,9 +178,80 @@
     "credentials_read_or_displayed": false,
     "export_selector_omits_quarantine": true
   },
-  "final_results_restore_verified": false,
-  "remaining": "Existing supervisor is retrying results export after the rejected CLI-help log was preserved outside its export view.",
+  "final_results_restore_verified": true,
+  "remaining": "Publish the closed final verification bundle and mark this workstream stage finished.",
   "supervisor_restarted": false,
   "new_gpu_jobs_submitted": 0,
-  "source_checkpoints_deleted": 0
+  "source_checkpoints_deleted": 0,
+  "results": {
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/results/e9915f30d86c13827f8e0d067ffb8d5784e953913fef8e8b6150b71b73ece5eb.tar#1796837572427290",
+    "restore_verified": true,
+    "tar_sha256": "e9915f30d86c13827f8e0d067ffb8d5784e953913fef8e8b6150b71b73ece5eb",
+    "tar_bytes": 674201600,
+    "restored_file_count": 28533,
+    "restored_file_bytes": 627544121,
+    "expected_inventory_matches": true,
+    "frozen_inputs_and_prompt_sha256_match": true,
+    "guarded_log_excluded_without_deletion": true,
+    "generation_metadata_readback": {
+      "generation": "1796837572427290",
+      "md5_hash": "jWcYbKIB5T1Lu0xQRNy7MA==",
+      "size": 674201600
+    }
+  },
+  "supervisor_final_handoff": {
+    "phase": "finished",
+    "job_id": "602200",
+    "status": "COMPLETED",
+    "scheduler": {
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "10:05:35",
+      "start_cluster_time": "2026-12-08T22:24:03",
+      "end_cluster_time": "2026-12-09T08:29:38"
+    },
+    "runtime_acceptance_passed": true,
+    "gcs_results": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/results/e9915f30d86c13827f8e0d067ffb8d5784e953913fef8e8b6150b71b73ece5eb.tar#1796837572427290",
+    "wandb_sync": [
+      {
+        "source": "native_vm",
+        "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261209-042507-228-native",
+        "verified_points": 8,
+        "history_rows": 8,
+        "last_verified_optimizer_step": 7,
+        "scheduler_state": "COMPLETED",
+        "wandb_state": "finished",
+        "native_metrics_sha256": "9e4471458e8128413bfd58b1b830c47db1c6cf6fa11b6303bc5101d9d8a7195d",
+        "finalization_pending": false,
+        "judge_attempts_without_receipts": 0,
+        "judge_ledger_quiet_seconds": 10851.54465842247
+      }
+    ]
+  },
+  "supervisor_and_scorer_exit_verified": true,
+  "closure_verified_at_utc": "2026-12-09T17:33:58.878425+00:00",
+  "finalization_notification": {
+    "returncode": 0,
+    "stdout": "Queued message 01a25bdd-b133-7242-8559-02d764b0dff9 for thread 01a1ed24-1032-7731-910b-824f484f5f71.\n",
+    "stderr": ""
+  },
+  "hooks_retired": {
+    "at_utc": "2026-12-09T17:35:08.079500+00:00",
+    "job_id": "602200",
+    "checks": {
+      "miles-medium-hard-group8-v1-supervisor.service": "MainPID=0\nResult=success\nActiveState=inactive\n",
+      "miles-medium-hard-group8-v1-finalization-notify.service": "MainPID=0\nResult=success\nActiveState=inactive\n",
+      "miles-medium-hard-group8-v1-scorer.service": "MainPID=0\nResult=success\nActiveState=inactive\n"
+    },
+    "retired_review_timer": "miles-medium-hard-group8-v1-review-20261209-172617.timer",
+    "timer_was_already_collected": true,
+    "timer_verification": "NextElapseUSecRealtime=\nLoadState=not-found\nActiveState=inactive\n",
+    "removed_only_recorded_exit_hook_files": [
+      "/home/ubuntu/.config/systemd/user/miles-medium-hard-group8-v1-supervisor.service.d/finalization-notification.conf",
+      "/home/ubuntu/.config/systemd/user/miles-medium-hard-group8-v1-finalization-notify.service"
+    ],
+    "supervisor_restarted": false,
+    "gpu_jobs_changed": 0,
+    "source_checkpoints_deleted": 0
+  }
 }
