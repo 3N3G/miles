@@ -409,6 +409,10 @@
   ],
   "evidence": [
     {
+      "path": "experiments/tcs_async_rl/evidence/medium_hard_first_optimizer_20261209.json",
+      "label": "First optimizer:all115metrics,32groups,three-engine changed weights,raw proof checks andW&B/GCSreadbacks"
+    },
+    {
       "path": "experiments/tcs_async_rl/evidence/countdown_methods_doc_correction_20261130.json",
       "label": "Validated documentation correction and preserved old archive"
     },
@@ -10175,6 +10179,13 @@
       "actor": "codex",
       "summary": "Audit first optimizer milestone for approved job602200",
       "revision": 1092
+    },
+    {
+      "id": "d6d5a3c8-2e21-4534-ac61-dae14112fd8e",
+      "at": "2026-12-09T06:13:13.744191Z",
+      "actor": "codex",
+      "summary": "Preserve the verified first optimizer evidence and immutable archives",
+      "revision": 1093
     }
   ],
   "projectId": "understanding",
@@ -10184,6 +10195,6 @@
   "summary": "Job602200completed its first optimizer update. Auditing gradients, direction, filter outcomes, three-engine publication and W&B without changing the experiment.",
   "nextAction": "Verify first-update metrics and archive evidence. Preserve the existing1:34Eastern timer and allocation-start review cutoff.",
   "owner": "Codex",
-  "revision": 1092,
-  "updatedAt": "2026-12-09T06:03:17.822279Z"
+  "revision": 1093,
+  "updatedAt": "2026-12-09T06:13:13.744191Z"
 }
