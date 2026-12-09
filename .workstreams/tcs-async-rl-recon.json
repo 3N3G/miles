@@ -1409,7 +1409,7 @@
     {
       "id": "602200",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     },
     {
       "id": "601856",
@@ -10304,15 +10304,22 @@
       "actor": "codex",
       "summary": "Keep the save-phase status phone-readable",
       "revision": 1107
+    },
+    {
+      "id": "4a58f2f8-d616-4159-98d8-9db5eec08418",
+      "at": "2026-12-09T14:30:31.940080Z",
+      "actor": "codex",
+      "summary": "RL job 602200 is COMPLETED",
+      "revision": 1108
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Supervise the approved original4Bmedium/hard RL allocation through its actual final checkpoint, restored Flame archives and W&Bverification. No new evaluation is selected.",
   "state": "running",
-  "summary": "Job 602200 has 6 healthy updates. W&B matches 662 scalars. Two hard-labelled full-credit proofs verified. Save at 9:24 a.m. Eastern. Review at 10:18 a.m.",
-  "nextAction": "Verify the 9:24 a.m. Eastern save request, actual final checkpoint and archives at the 10:18 review. Audit optimizer IDs above 5 and finish W&B.",
+  "summary": "RL job 602200 is COMPLETED",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 1107,
-  "updatedAt": "2026-12-09T13:21:16.041420Z"
+  "revision": 1108,
+  "updatedAt": "2026-12-09T14:30:31.940080Z"
 }

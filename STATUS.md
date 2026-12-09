@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job 602200 has 6 healthy updates. W&B matches 662 scalars. Two hard-labelled full-credit proofs verified. Save at 9:24 a.m. Eastern. Review at 10:18 a.m. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
-  Next: Verify the 9:24 a.m. Eastern save request, actual final checkpoint and archives at the 10:18 review. Audit optimizer IDs above 5 and finish W&B.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 602200 is COMPLETED Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 
