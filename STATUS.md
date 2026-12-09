@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Reviewing job602200 from allocation cutoff. One update is complete; rollout generation continues. Auditing hard-group rejection, all new grades, services and archives. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
-  Next: Complete the first two-hour metric review. Preserve frozen settings and arm the next owning-thread review two hours later.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job602200 healthy;1update. Of152groups,56retained,94all-zero and2saturated rejected. Actor awaits next batch. W&B verified; next review3:47a.m.Eastern. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
+  Next: Review all new optimizer IDs above0 and generation IDs absent from review01 at3:47a.m.Eastern. Continue through actual final checkpoint, archives and W&B.
 
 ## Next / blocked
 

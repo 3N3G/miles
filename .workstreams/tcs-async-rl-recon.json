@@ -10211,15 +10211,22 @@
       "actor": "codex",
       "summary": "Preserve the first two-hour review and its verified successor",
       "revision": 1096
+    },
+    {
+      "id": "83242018-a24d-4296-91fa-3df6a92f5032",
+      "at": "2026-12-09T06:49:00.412598Z",
+      "actor": "codex",
+      "summary": "Job602200 healthy;1update. Of152groups,56retained,94all-zero and2saturated rejected. Actor awaits next batch. W&B verified; next review3:47a.m.Eastern.",
+      "revision": 1097
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
   "state": "running",
-  "summary": "Reviewing job602200 from allocation cutoff. One update is complete; rollout generation continues. Auditing hard-group rejection, all new grades, services and archives.",
-  "nextAction": "Complete the first two-hour metric review. Preserve frozen settings and arm the next owning-thread review two hours later.",
+  "summary": "Job602200 healthy;1update. Of152groups,56retained,94all-zero and2saturated rejected. Actor awaits next batch. W&B verified; next review3:47a.m.Eastern.",
+  "nextAction": "Review all new optimizer IDs above0 and generation IDs absent from review01 at3:47a.m.Eastern. Continue through actual final checkpoint, archives and W&B.",
   "owner": "Codex",
-  "revision": 1096,
-  "updatedAt": "2026-12-09T06:48:57.051136Z"
+  "revision": 1097,
+  "updatedAt": "2026-12-09T06:49:00.412598Z"
 }
