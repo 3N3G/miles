@@ -10133,6 +10133,13 @@
       "actor": "codex",
       "summary": "Verified queued medium/hard job, live controls, GCS archive and quiet supervision",
       "revision": 1086
+    },
+    {
+      "id": "b69dd42c-9878-44e9-b2f1-bf27a8f56f81",
+      "at": "2026-12-09T04:19:55.413157Z",
+      "actor": "codex",
+      "summary": "Submitted602200:original4B,2499medium/hard,group8,batch256,12hours on8MI350GPUs. PENDING/Priority. All12live controls and24GCSraw/graded restores passed. Scorer,tunnel controller,save guard and quiet allocation/completion hooks are healthy. No updates yet.",
+      "revision": 1087
     }
   ],
   "projectId": "understanding",
@@ -10142,6 +10149,6 @@
   "summary": "Submitted602200:original4B,2499medium/hard,group8,batch256,12hours on8MI350GPUs. PENDING/Priority. All12live controls and24GCSraw/graded restores passed. Scorer,tunnel controller,save guard and quiet allocation/completion hooks are healthy. No updates yet.",
   "nextAction": "Wait quietly for the owning-thread allocation hook. Audit startup, original weights on all3engines, real grades/GCS order, filtering, memory and first optimizer. Then arm two-hour deep reviews through actual final checkpoint, GCS archives and W&B verification. Do not duplicate job602200. Optional evaluation panel remains unselected.",
   "owner": "Codex",
-  "revision": 1086,
-  "updatedAt": "2026-12-09T04:19:53.605783Z"
+  "revision": 1087,
+  "updatedAt": "2026-12-09T04:19:55.413157Z"
 }
