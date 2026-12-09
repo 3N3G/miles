@@ -10325,15 +10325,22 @@
       "actor": "codex",
       "summary": "Job 602200: 8 updates and checkpoint 7 verified. All 876 W&B scalars match. Final cloud weights pending. Exit notification armed.",
       "revision": 1110
+    },
+    {
+      "id": "a3f0ce69-244d-438f-999e-1bf20d34e435",
+      "at": "2026-12-09T15:19:46.447967Z",
+      "actor": "codex",
+      "summary": "Start final scheduled archive and sample-delta review",
+      "revision": 1111
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Supervise the approved original4Bmedium/hard RL allocation through its actual final checkpoint, restored Flame archives and W&Bverification. No new evaluation is selected.",
   "state": "running",
-  "summary": "Job 602200: 8 updates and checkpoint 7 verified. All 876 W&B scalars match. Final cloud weights pending. Exit notification armed.",
-  "nextAction": "Existing supervisor owns finalization. On its exit, verify original checkpoint weights and results GCS full restores, acceptance and scorer closure. Preserve the 10:18 a.m. Eastern fallback review. No evaluation selected.",
+  "summary": "Job 602200: training and W&B verified. Final checkpoint upload is active. Reviewing the exact final sample delta while its supervisor finishes.",
+  "nextAction": "Complete exact sample-ID delta review and verify generation-pinned weights/results full restores. The existing supervisor and exit hook retain ownership. No new GPU job or evaluation.",
   "owner": "Codex",
-  "revision": 1110,
-  "updatedAt": "2026-12-09T14:47:28.812948Z"
+  "revision": 1111,
+  "updatedAt": "2026-12-09T15:19:46.447967Z"
 }
