@@ -1381,7 +1381,7 @@
     {
       "id": "602200",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "PENDING"
     },
     {
       "id": "601856",
@@ -10115,15 +10115,22 @@
       "actor": "codex",
       "summary": "Submitted approved medium/hard original4B training 602200 on8MI350GPUs for12hours,group8andbatch256.",
       "revision": 1084
+    },
+    {
+      "id": "c95316fa-8619-4102-9910-119dba2adb87",
+      "at": "2026-12-09T04:12:25.900762Z",
+      "actor": "codex",
+      "summary": "RL job 602200 is PENDING",
+      "revision": 1085
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
   "state": "running",
-  "summary": "Submitted approved medium/hard original4B training 602200 on8MI350GPUs for12hours,group8andbatch256.",
-  "nextAction": "Attach the deterministic supervisor and guards to this receipt, verify the owned live scorer, queue wake-up and W&B setup. Wait quietly while queued; audit allocation and review active metrics every2hours.",
+  "summary": "RL job 602200 is PENDING",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 1084,
-  "updatedAt": "2026-12-09T04:11:26.632818Z"
+  "revision": 1085,
+  "updatedAt": "2026-12-09T04:12:25.900762Z"
 }

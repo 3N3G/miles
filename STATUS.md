@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted approved medium/hard original4B training 602200 on8MI350GPUs for12hours,group8andbatch256. Jobs: hpcfund/602200 SUBMITTED; hpcfund/601856 COMPLETED
-  Next: Attach the deterministic supervisor and guards to this receipt, verify the owned live scorer, queue wake-up and W&B setup. Wait quietly while queued; audit allocation and review ac
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 602200 is PENDING Jobs: hpcfund/602200 PENDING; hpcfund/601856 COMPLETED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 
