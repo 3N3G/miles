@@ -1,0 +1,38 @@
+{
+  "policy": {
+    "created_at_utc": "2026-12-09T08:59:07.487224+00:00",
+    "job_id": "602200",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "approved_config_sha256": "7db9624edeb8bd626468c428a4cbdff7d089a24d3c71b4a292ed44c002b99878",
+    "walltime_save_reserve_seconds": 7200,
+    "original_save_reserve_seconds": 3600,
+    "reason": "Measured completed update cycles took5562.79,5411.77and4703.07seconds. The original3600-second save reserve can expire while the driver waits for32retained groups and trains before checking the save sentinel. Request at10hours, reserving2hours within the unchanged12-hour allocation. Do not restart any healthy service or edit the frozen recipe."
+  },
+  "request_due_utc": "2026-12-09T14:24:33Z",
+  "original_guard_due_utc": "2026-12-09T15:24:03Z",
+  "hard_end_utc": "2026-12-09T16:24:03Z",
+  "activation": "One owning-session timer validates limits and actual ownership, then activates the earlier policy and requests the existing sentinel. The original guard remains running. No earlier-policy file is active before this request. Existing valid stop markers take precedence.",
+  "validation": "9resource-guard unit tests passed, including wrong owner/session, premature requests and compatibility with the existing stop receipt. Ruff passed.",
+  "measured_cycles": [
+    {
+      "optimizer_id": 0,
+      "cycle_seconds": 5562.789828538895,
+      "train_seconds": 1836.107400894165,
+      "wait_seconds": 3726.6824276447296
+    },
+    {
+      "optimizer_id": 1,
+      "cycle_seconds": 5411.767009496689,
+      "train_seconds": 2038.8151659965515,
+      "wait_seconds": 3372.9518435001373
+    },
+    {
+      "optimizer_id": 2,
+      "cycle_seconds": 4703.066632986069,
+      "train_seconds": 1605.3830919265747,
+      "wait_seconds": 3097.683541059494
+    }
+  ],
+  "scope": "Operational checkpoint protection only. No new GPU job, larger allocation, model/data/prompt/reward/optimizer/sampling change. Not a guarantee against arbitrarily long future generation or storage failures.",
+  "status": "prepared_not_armed"
+}

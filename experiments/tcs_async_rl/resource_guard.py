@@ -74,12 +74,13 @@ def stop_reason(limits, observed):
     return None
 
 
-def operational_limits(directory, config, limits):
+def operational_limits(directory, config, limits, *, policy=None):
     """Allow a documented earlier save, without editing the submitted recipe."""
     path = directory / "operational-save-reserve.json"
-    if not path.exists():
-        return limits
-    policy = json.loads(path.read_text())
+    if policy is None:
+        if not path.exists():
+            return limits
+        policy = json.loads(path.read_text())
     receipt = json.loads((directory / "submission.json").read_text())
     reserve = policy["walltime_save_reserve_seconds"]
     maximum = duration_seconds(config["allocation"]["walltime"])

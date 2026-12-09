@@ -17,9 +17,65 @@ from experiments.tcs_async_rl.resource_guard import (
     watch,
 )
 from experiments.tcs_async_rl.watch_rl import acceptance
+from experiments.tcs_async_rl.request_resource_save import request
 
 
 class ResourceGuardTests(unittest.TestCase):
+    def test_one_shot_save_only_activates_after_a_limit_and_owner_check(self):
+        config = {"allocation": {"walltime": "12:00:00"},
+                  "resource_stop": {"walltime_margin_seconds": 3600}, "job_name": "owned"}
+        limits = {"elapsed_seconds": 39600, "spent_reserved_usd": None, "free_bytes": 100}
+        for elapsed, owned, expected in [("09:00:00", True, False), ("10:00:30", False, False),
+                                         ("10:00:30", True, True)]:
+            with self.subTest(elapsed=elapsed, owned=owned), tempfile.TemporaryDirectory() as name:
+                root = Path(name)
+                (root / "approved-config.json").write_text("{}")
+                (root / "submission.json").write_text(json.dumps({
+                    "job_id": "123", "session_uuid": "session", "remote_run_dir": "/work/run"}))
+                (root / "judging").mkdir()
+                (root / "judging/budget.jsonl").write_text('{"usd_delta":2}\n')
+                policy = {"job_id": "123", "session_uuid": "session",
+                          "approved_config_sha256": hashlib.sha256(b"{}").hexdigest(),
+                          "walltime_save_reserve_seconds": 7200, "reason": "Measured cycle exceeds60minutes"}
+                (root / "planned.json").write_text(json.dumps(policy))
+                cli = SimpleNamespace(directory=root, config=root / "config.json", policy_file=root / "planned.json",
+                                      remote_directory=Path("/work/run"), job_id="123", session_uuid="session")
+                transport = Mock(return_value=SimpleNamespace(stdout="Avail\n1000\n"))
+                prefix = "experiments.tcs_async_rl.request_resource_save."
+                with patch(prefix + "load_configs", return_value=(config, {})), patch(
+                    prefix + "resource_limits", return_value=limits
+                ), patch(prefix + "remote_state", return_value={"state": "RUNNING", "elapsed": elapsed}), patch(
+                    prefix + "remote", transport
+                ), patch(prefix + "subprocess.check_output", return_value="user owner\n"), patch(
+                    prefix + "allocation", return_value=object() if owned else None
+                ):
+                    if expected:
+                        result = request(cli)
+                        self.assertEqual(result["phase"], "save_requested")
+                        self.assertEqual(result["request"]["limits"]["elapsed_seconds"], 36000)
+                        with patch("experiments.tcs_async_rl.resource_guard.load_configs", return_value=(config, {})), patch(
+                            "experiments.tcs_async_rl.resource_guard.resource_limits", return_value=limits
+                        ):
+                            self.assertEqual(validated_stop(root, cli.config, cli.remote_directory), result["request"])
+                    else:
+                        with self.assertRaises(ValueError):
+                            request(cli)
+                self.assertEqual((root / "resource-stop-request.json").exists(), expected)
+                self.assertEqual((root / "operational-save-reserve.json").exists(), expected)
+                self.assertEqual([call.args[0][0] for call in transport.call_args_list],
+                                 ["df", "touch"] if expected else ["df"])
+
+    def test_one_shot_save_rejects_a_different_session_before_network_calls(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / "submission.json").write_text(json.dumps({
+                "job_id": "123", "session_uuid": "original", "remote_run_dir": "/work/run"}))
+            cli = SimpleNamespace(directory=root, remote_directory=Path("/work/run"), job_id="123", session_uuid="other")
+            with patch("experiments.tcs_async_rl.request_resource_save.remote_state") as state:
+                with self.assertRaises(ValueError):
+                    request(cli)
+                state.assert_not_called()
+
     def test_uncapped_judging_still_enforces_time_space_and_finite_accounting(self):
         limits = {"elapsed_seconds": 39600, "spent_reserved_usd": None, "free_bytes": 100}
         observed = {"elapsed_seconds": 10, "spent_reserved_usd": 1000, "free_bytes": 1000}
