@@ -9,6 +9,7 @@ import datetime
 import json
 import shlex
 import subprocess
+import time
 from pathlib import Path
 
 PROBE = """
@@ -56,5 +57,22 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-directory", type=Path, required=True)
     parser.add_argument("--session-uuid", required=True)
+    parser.add_argument("--every-seconds", type=int)
     args = parser.parse_args()
-    print(json.dumps(sample(args.run_directory, args.session_uuid)))
+    if args.every_seconds is not None and args.every_seconds < 60:
+        raise ValueError("Continuous memory sampling must be at most once per minute")
+    while True:
+        state = args.run_directory / "handoff-state.json"
+        if args.every_seconds and state.exists():
+            if json.loads(state.read_text())["scheduler"]["state"] not in {"RUNNING", "UNKNOWN"}:
+                break
+        try:
+            print(json.dumps(sample(args.run_directory, args.session_uuid)), flush=True)
+        except (OSError, subprocess.SubprocessError) as error:
+            if not args.every_seconds:
+                raise
+            print(json.dumps({"at_utc": datetime.datetime.now(datetime.UTC).isoformat(),
+                              "error_type": type(error).__name__}), flush=True)
+        if not args.every_seconds:
+            break
+        time.sleep(args.every_seconds)
