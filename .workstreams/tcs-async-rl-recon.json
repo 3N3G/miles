@@ -409,6 +409,10 @@
   ],
   "evidence": [
     {
+      "path": "experiments/tcs_async_rl/evidence/medium_hard_review03_20261209.json",
+      "label": "Third review:optimizer3and441W&Bscalars,1309new graded answers,two prelabel-matched proofs and verified save/review timers"
+    },
+    {
       "path": "experiments/tcs_async_rl/evidence/medium_hard_review02_20261209.json",
       "label": "Second review:two new optimizer updates,all335scalars,1232new answers,proof/repetition checks and full archive restore"
     },
@@ -10254,6 +10258,13 @@
       "actor": "codex",
       "summary": "Start the third scheduled medium-hard review",
       "revision": 1101
+    },
+    {
+      "id": "32bd342f-d419-4c67-ab93-2ec63954a1b2",
+      "at": "2026-12-09T11:12:22.650180Z",
+      "actor": "codex",
+      "summary": "Preserve the third full review and verified continuation",
+      "revision": 1102
     }
   ],
   "projectId": "understanding",
@@ -10263,6 +10274,6 @@
   "summary": "Job602200has4completed updates. Auditing all new metrics, generated grades, engine publications, services and the pinned earlier-save timer.",
   "nextAction": "Review optimizer IDs above2and generation IDs absent from review02. Verify checkpoint protection and arm the next two-hour review.",
   "owner": "Codex",
-  "revision": 1101,
-  "updatedAt": "2026-12-09T11:04:50.940738Z"
+  "revision": 1102,
+  "updatedAt": "2026-12-09T11:12:22.650180Z"
 }
