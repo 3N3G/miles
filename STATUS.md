@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): User said submit then. Preparing the selected original4B medium/hard12-hour run with group8,batch256and exact online filter. Storage passes and no duplicate exists. Updating new-run archival to the re Jobs: hpcfund/601856 COMPLETED; hpcfund/593973 COMPLETED
-  Next: Validate GCS-before-grading, frozen data/judge/model/sampling, start owned scorer, submit one GPU job and record it. Attach deterministic guards, W&B and quiet owning-thread alloca
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted approved medium/hard original4B training 602200 on8MI350GPUs for12hours,group8andbatch256. Jobs: hpcfund/602200 SUBMITTED; hpcfund/601856 COMPLETED
+  Next: Attach the deterministic supervisor and guards to this receipt, verify the owned live scorer, queue wake-up and W&B setup. Wait quietly while queued; audit allocation and review ac
 
 ## Next / blocked
 
