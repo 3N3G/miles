@@ -10318,15 +10318,22 @@
       "actor": "codex",
       "summary": "Verify terminal checkpoint and finalization for completed job602200",
       "revision": 1109
+    },
+    {
+      "id": "a6112c63-776d-4df8-b317-f5621840411e",
+      "at": "2026-12-09T14:47:28.812948Z",
+      "actor": "codex",
+      "summary": "Job 602200: 8 updates and checkpoint 7 verified. All 876 W&B scalars match. Final cloud weights pending. Exit notification armed.",
+      "revision": 1110
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Supervise the approved original4Bmedium/hard RL allocation through its actual final checkpoint, restored Flame archives and W&Bverification. No new evaluation is selected.",
   "state": "running",
-  "summary": "Job602200completed0:0after8updates. Actual saved iteration7is60.58GB. Scorer drained. Supervisor is finalizing immutable weights/results and W&B.",
-  "nextAction": "Verify all final metrics, exact checkpoint, full weights/results restores and W&Bclosure. Preserve configurations and do not submit an evaluation.",
+  "summary": "Job 602200: 8 updates and checkpoint 7 verified. All 876 W&B scalars match. Final cloud weights pending. Exit notification armed.",
+  "nextAction": "Existing supervisor owns finalization. On its exit, verify original checkpoint weights and results GCS full restores, acceptance and scorer closure. Preserve the 10:18 a.m. Eastern fallback review. No evaluation selected.",
   "owner": "Codex",
-  "revision": 1109,
-  "updatedAt": "2026-12-09T14:31:20.302900Z"
+  "revision": 1110,
+  "updatedAt": "2026-12-09T14:47:28.812948Z"
 }
