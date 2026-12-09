@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job 602200: first update verified, 137 microbatches. All three engines changed. W&B matches 115 scalars. Medium 2.52/7, hard 0.54/7. One update cannot show learning. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
-  Next: Deep review at 1:34 a.m. Eastern. Preserve the allocation-start cutoff. Monitor through final checkpoint, scorer drain, immutable archives and W&B closure.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Reviewing job602200 from allocation cutoff. One update is complete; rollout generation continues. Auditing hard-group rejection, all new grades, services and archives. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
+  Next: Complete the first two-hour metric review. Preserve frozen settings and arm the next owning-thread review two hours later.
 
 ## Next / blocked
 

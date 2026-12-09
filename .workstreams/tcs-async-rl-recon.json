@@ -10193,15 +10193,22 @@
       "actor": "codex",
       "summary": "Job 602200: first update verified, 137 microbatches. All three engines changed. W&B matches 115 scalars. Medium 2.52/7, hard 0.54/7. One update cannot show learning.",
       "revision": 1094
+    },
+    {
+      "id": "d9d0ddb1-720e-4e91-95df-6eaaadd06f73",
+      "at": "2026-12-09T06:35:52.853061Z",
+      "actor": "codex",
+      "summary": "Start the scheduled two-hour medium-hard review",
+      "revision": 1095
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
   "state": "running",
-  "summary": "Job 602200: first update verified, 137 microbatches. All three engines changed. W&B matches 115 scalars. Medium 2.52/7, hard 0.54/7. One update cannot show learning.",
-  "nextAction": "Deep review at 1:34 a.m. Eastern. Preserve the allocation-start cutoff. Monitor through final checkpoint, scorer drain, immutable archives and W&B closure.",
+  "summary": "Reviewing job602200 from allocation cutoff. One update is complete; rollout generation continues. Auditing hard-group rejection, all new grades, services and archives.",
+  "nextAction": "Complete the first two-hour metric review. Preserve frozen settings and arm the next owning-thread review two hours later.",
   "owner": "Codex",
-  "revision": 1094,
-  "updatedAt": "2026-12-09T06:13:35.275075Z"
+  "revision": 1095,
+  "updatedAt": "2026-12-09T06:35:52.853061Z"
 }
