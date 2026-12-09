@@ -10332,15 +10332,22 @@
       "actor": "codex",
       "summary": "Start final scheduled archive and sample-delta review",
       "revision": 1111
+    },
+    {
+      "id": "11d41b9e-6fc8-4bad-aca4-172889df948a",
+      "at": "2026-12-09T15:27:14.752047Z",
+      "actor": "codex",
+      "summary": "Job 602200: all 5,878 answers reviewed. Checkpoint upload is progressing. Eight W&B rows verified. Exit hook and 12:26 p.m. fallback armed.",
+      "revision": 1112
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Supervise the approved original4Bmedium/hard RL allocation through its actual final checkpoint, restored Flame archives and W&Bverification. No new evaluation is selected.",
   "state": "running",
-  "summary": "Job 602200: training and W&B verified. Final checkpoint upload is active. Reviewing the exact final sample delta while its supervisor finishes.",
-  "nextAction": "Complete exact sample-ID delta review and verify generation-pinned weights/results full restores. The existing supervisor and exit hook retain ownership. No new GPU job or evaluation.",
+  "summary": "Job 602200: all 5,878 answers reviewed. Checkpoint upload is progressing. Eight W&B rows verified. Exit hook and 12:26 p.m. fallback armed.",
+  "nextAction": "On supervisor exit verify actual final original weights and consolidated results GCS receipts and full restores. Then close the report and retire only this run’s completed hooks. No evaluation selected.",
   "owner": "Codex",
-  "revision": 1111,
-  "updatedAt": "2026-12-09T15:19:46.447967Z"
+  "revision": 1112,
+  "updatedAt": "2026-12-09T15:27:14.752047Z"
 }

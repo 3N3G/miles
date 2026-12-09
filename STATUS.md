@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job 602200: training and W&B verified. Final checkpoint upload is active. Reviewing the exact final sample delta while its supervisor finishes. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
-  Next: Complete exact sample-ID delta review and verify generation-pinned weights/results full restores. The existing supervisor and exit hook retain ownership. No new GPU job or evaluati
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job 602200: all 5,878 answers reviewed. Checkpoint upload is progressing. Eight W&B rows verified. Exit hook and 12:26 p.m. fallback armed. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
+  Next: On supervisor exit verify actual final original weights and consolidated results GCS receipts and full restores. Then close the report and retire only this run’s completed hooks. N
 
 ## Next / blocked
 
