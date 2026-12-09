@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Auditing job602200after the second scheduled wake. Two updates complete. Checking all new metrics, real grades, publications and storage. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
-  Next: Review new optimizerIDsabove0and generation IDs absent from review01. Verify the next two-hour wake before quiet continuation.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job 602200: 3 updates, healthy metrics. W&B 335 scalars verified. No demonstrated learning. Earlier save at 9:24 a.m. Eastern; next review 6:04 a.m. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
+  Next: Review optimizer IDs above 2 and new generation IDs at 6:04 a.m. Eastern. Verify the 9:24 save timer, actual final checkpoint, Flame archives and W&B.
 
 ## Next / blocked
 
