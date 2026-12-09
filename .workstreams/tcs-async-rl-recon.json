@@ -409,6 +409,10 @@
   ],
   "evidence": [
     {
+      "path": "experiments/tcs_async_rl/evidence/medium_hard_review04_20261209.json",
+      "label": "Fourth review:optimizer4/5and662W&Bscalars,1284new grades,exact verification of two nominal-hard7/7proofs and pending save timer"
+    },
+    {
       "path": "experiments/tcs_async_rl/evidence/medium_hard_review03_20261209.json",
       "label": "Third review:optimizer3and441W&Bscalars,1309new graded answers,two prelabel-matched proofs and verified save/review timers"
     },
@@ -10279,6 +10283,13 @@
       "actor": "codex",
       "summary": "Start the fourth scheduled medium-hard review",
       "revision": 1104
+    },
+    {
+      "id": "14d1fcff-8585-4b5b-a61b-b56eac296cb3",
+      "at": "2026-12-09T13:20:30.845926Z",
+      "actor": "codex",
+      "summary": "Preserve the fourth full review and verified save-phase continuation",
+      "revision": 1105
     }
   ],
   "projectId": "understanding",
@@ -10288,6 +10299,6 @@
   "summary": "Job602200has6completed updates. Auditing new optimizer4/5metrics, real grades, direction probe5, publications and checkpoint protection.",
   "nextAction": "Review all new evidence since review03. Preserve the9:24a.m.Eastern save timer and arm the next two-hour review.",
   "owner": "Codex",
-  "revision": 1104,
-  "updatedAt": "2026-12-09T13:11:26.213958Z"
+  "revision": 1105,
+  "updatedAt": "2026-12-09T13:20:30.845926Z"
 }
