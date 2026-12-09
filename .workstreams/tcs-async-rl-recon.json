@@ -1375,6 +1375,10 @@
     {
       "path": "experiments/tcs_async_rl/evidence/approved_checkpoint_cleanup_result_20261208.json",
       "label": "Completed approved cleanup, protected22,142.74GBfree and verified GCS evidence"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/medium_hard_submission_verified_20261208.json",
+      "label": "Queued602200,12live controls,verifiedGCSstages and healthy supervisor/guard/scorer"
     }
   ],
   "jobs": [
@@ -10122,15 +10126,22 @@
       "actor": "codex",
       "summary": "RL job 602200 is PENDING",
       "revision": 1085
+    },
+    {
+      "id": "8025c469-5409-4176-b492-237ac869be61",
+      "at": "2026-12-09T04:19:53.605783Z",
+      "actor": "codex",
+      "summary": "Verified queued medium/hard job, live controls, GCS archive and quiet supervision",
+      "revision": 1086
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
   "state": "running",
-  "summary": "RL job 602200 is PENDING",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "Submitted602200:original4B,2499medium/hard,group8,batch256,12hours on8MI350GPUs. PENDING/Priority. All12live controls and24GCSraw/graded restores passed. Scorer,tunnel controller,save guard and quiet allocation/completion hooks are healthy. No updates yet.",
+  "nextAction": "Wait quietly for the owning-thread allocation hook. Audit startup, original weights on all3engines, real grades/GCS order, filtering, memory and first optimizer. Then arm two-hour deep reviews through actual final checkpoint, GCS archives and W&B verification. Do not duplicate job602200. Optional evaluation panel remains unselected.",
   "owner": "Codex",
-  "revision": 1085,
-  "updatedAt": "2026-12-09T04:12:25.900762Z"
+  "revision": 1086,
+  "updatedAt": "2026-12-09T04:19:53.605783Z"
 }

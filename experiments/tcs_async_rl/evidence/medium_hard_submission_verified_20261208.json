@@ -1,0 +1,252 @@
+{
+  "observed_at_utc": "2026-12-09T04:17:32.972192+00:00",
+  "submission": {
+    "job_id": "602200",
+    "submitted_at_utc": "2026-12-09T04:11:26.450462+00:00",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "source_commit": "a2461f89fc14c2370997a247f54ce99d23a35522",
+    "remote_run_dir": "/work1/aviralkumar/geney/tcs-async-rl/runs/medium-hard-group8-v1",
+    "checkout": "/work1/aviralkumar/geney/tcs-async-rl/checkouts/medium-hard-group8-v1",
+    "config": "experiments/tcs_async_rl/rl_medium_hard_group8_v1.json"
+  },
+  "scheduler": {
+    "state": "PENDING",
+    "exit_code": "0:0",
+    "elapsed": "00:00:00",
+    "start_cluster_time": "Unknown",
+    "end_cluster_time": "Unknown"
+  },
+  "controls": {
+    "checks": 12,
+    "reference_scores": [
+      7.0,
+      7.0,
+      7.0,
+      7.0
+    ],
+    "negative_scores": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "limitations": "Fixed source-reference and negative checks only. No new independent judge calibration or generated model-answer screen."
+  },
+  "gcs_control_archives": [
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/graded/50b3d68f3cee60033d447c94d1db3c6e734d0fdd47f38d64d95b6c8a8e2962e3.tar#1796789409071209",
+      "restore_verified": true,
+      "stage": "graded"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/graded/29cdf700f41bf92e5b40d68b64e06cf9fb81ee2c53262c3e6de87c50064cf243.tar#1796789377015870",
+      "restore_verified": true,
+      "stage": "graded"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/graded/b23022c88fb1dcc5ff21333debabfdfa96e7c921c7181af6b2bb610e600a772c.tar#1796789400256573",
+      "restore_verified": true,
+      "stage": "graded"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/graded/03c3699b89a0ef778eb97aa749a35b7475e3a011b0a790485b928a20e0459dcd.tar#1796789387710776",
+      "restore_verified": true,
+      "stage": "graded"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/graded/9159215e165287423012d0adda21c697430c31e74ca36e7a5b02f28d5baf953a.tar#1796789398103279",
+      "restore_verified": true,
+      "stage": "graded"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/graded/8229ae4e3301c6e0752967c80ec8edc9b7da13e84747bdf9fe1864b2c4e8639d.tar#1796789390076532",
+      "restore_verified": true,
+      "stage": "graded"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/graded/0ce58da50d9bfe1887435746733d66d3eb87964d436723322dbdc499fff47db3.tar#1796789402587145",
+      "restore_verified": true,
+      "stage": "graded"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/graded/70870471e98bd3948ba7b50925de05587306010ddcdc84b5721d7b89ecb7ad51.tar#1796789387699010",
+      "restore_verified": true,
+      "stage": "graded"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/graded/3de7c9e3c76e9209d35c23d2c7519961011e913276976d08131a02f5c653d94f.tar#1796789401979275",
+      "restore_verified": true,
+      "stage": "graded"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/graded/9444f2ff2d3c17a1b7dfee5681468e4c31b0152a55ba3e44893b75862212200f.tar#1796789379158283",
+      "restore_verified": true,
+      "stage": "graded"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/graded/777b299b7935ac9ca56c14dd44b3cf4fbb9af3ea3b6d72cc06cbe62ece986fba.tar#1796789377052411",
+      "restore_verified": true,
+      "stage": "graded"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/graded/d031ce7c8ffd84fdeac309e92159b093c0acebf5903bde266e3e65c9c43f348c.tar#1796789379231043",
+      "restore_verified": true,
+      "stage": "graded"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/raw/1ee1fdf9914a3b8fff99ac3def17e6914d15fb629cfae7dfb0403c384067c9a2.tar#1796789402509049",
+      "restore_verified": true,
+      "stage": "raw"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/raw/943f813f6e5b2b0bd526a3cb12092f2bbeb7234712c191d0eb0bee88271376ab.tar#1796789369951696",
+      "restore_verified": true,
+      "stage": "raw"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/raw/19c57d3b0a95eaa76cd1978abb597d3bbbdf1a53ada5ff69e255642be781cb5f.tar#1796789394391980",
+      "restore_verified": true,
+      "stage": "raw"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/raw/daef7d5395d4ee7ceccc5c82f48f16f1601cd453e45854db8cedb8f4e2f1ac94.tar#1796789381677540",
+      "restore_verified": true,
+      "stage": "raw"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/raw/03e5129641be803197d498c5675dd02eed1e42137b7971d043bbf363f42d2c4f.tar#1796789391993148",
+      "restore_verified": true,
+      "stage": "raw"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/raw/0a14352a3f7b64a7b276898fb9979ed5b62101dad001283ec3e4e17cbbb7641f.tar#1796789383901418",
+      "restore_verified": true,
+      "stage": "raw"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/raw/644ae91ac377109b04dbae064f6a0c08145457a0ecef91862a105a886a235a9e.tar#1796789392016849",
+      "restore_verified": true,
+      "stage": "raw"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/raw/fdd04467e3b182ca26f30debfad0249cfe74097fbb6b20827eae6160caaea202.tar#1796789381700537",
+      "restore_verified": true,
+      "stage": "raw"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/raw/5c564b85d2e1513aceb4067174f79e6aafc831b857995c36f7f5a11b0945af10.tar#1796789383787816",
+      "restore_verified": true,
+      "stage": "raw"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/raw/ea54d77a3177b62465c8dad940317b07bab734e84f8aa1b933e09704b6754467.tar#1796789369954051",
+      "restore_verified": true,
+      "stage": "raw"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/raw/8c055aa818ac306d451ea806aa2b038da380a730ccb01b71bded646373976fe0.tar#1796789369899501",
+      "restore_verified": true,
+      "stage": "raw"
+    },
+    {
+      "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/raw/2c151020735939ac46916a5371bf9db8ee684fba1eb92fabd4e3fddfc95d79c3.tar#1796789369965467",
+      "restore_verified": true,
+      "stage": "raw"
+    }
+  ],
+  "supervisor_pid": 1330413,
+  "owned_children": [
+    {
+      "pid": 1325793,
+      "start_ticks": 508445097,
+      "state": "S",
+      "args": [
+        "/home/ubuntu/.cache/miles/tcs-async-rl/judge-service-venv/bin/python",
+        "-m",
+        "experiments.tcs_async_rl.reward_service",
+        "--input-file",
+        "/home/ubuntu/.cache/miles/tcs-async-rl/runs/medium-hard-group8-v1/input.json",
+        "--directory",
+        "/home/ubuntu/.cache/miles/tcs-async-rl/runs/medium-hard-group8-v1/judging",
+        "--config",
+        "/home/ubuntu/.cache/miles/tcs-async-rl/checkouts/medium-hard-group8-v1/experiments/tcs_async_rl/judge_reference_v5_uncapped_20261203.json",
+        "--port",
+        "18531",
+        "--gcs-run-id",
+        "medium-hard-group8-v1"
+      ]
+    },
+    {
+      "pid": 1330416,
+      "start_ticks": 508467495,
+      "state": "S",
+      "args": [
+        "/home/ubuntu/.cache/miles/tcs-async-rl/judge-service-venv/bin/python",
+        "-m",
+        "experiments.tcs_async_rl.reward_tunnel",
+        "--job-id",
+        "602200",
+        "--config",
+        "/home/ubuntu/.cache/miles/tcs-async-rl/checkouts/medium-hard-group8-v1/experiments/tcs_async_rl/rl_medium_hard_group8_v1.json",
+        "--run-dir",
+        "/home/ubuntu/.cache/miles/tcs-async-rl/runs/medium-hard-group8-v1",
+        "--input-file",
+        "/home/ubuntu/.cache/miles/tcs-async-rl/runs/medium-hard-group8-v1/input.json"
+      ]
+    },
+    {
+      "pid": 1330417,
+      "start_ticks": 508467496,
+      "state": "S",
+      "args": [
+        "/home/ubuntu/.cache/miles/tcs-async-rl/judge-service-venv/bin/python",
+        "-m",
+        "experiments.tcs_async_rl.resource_guard",
+        "--job-id",
+        "602200",
+        "--config",
+        "/home/ubuntu/.cache/miles/tcs-async-rl/checkouts/medium-hard-group8-v1/experiments/tcs_async_rl/rl_medium_hard_group8_v1.json",
+        "--directory",
+        "/home/ubuntu/.cache/miles/tcs-async-rl/runs/medium-hard-group8-v1",
+        "--remote-directory",
+        "/work1/aviralkumar/geney/tcs-async-rl/runs/medium-hard-group8-v1",
+        "--session-uuid",
+        "01a1ed24-1032-7731-910b-824f484f5f71"
+      ]
+    }
+  ],
+  "allocation_and_training_completion_hook": {
+    "job_id": "602200",
+    "thread_id": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "completion_enabled": true,
+    "kind": "training",
+    "authorization": "User requested quiet allocation/completion hooks and two-hour active training reviews for this task."
+  },
+  "queue_comparison": {
+    "observed_at_utc": "2026-12-09T04:15:33.941963+00:00",
+    "job_id": "602200",
+    "cluster_time": "2026-12-08T22:15:33.896394-06:00",
+    "forecast": "602200 PENDING 2026-12-09T00:38:05 (Priority)\n",
+    "capacity": "mi3008x up 4-00:00:00 2 alloc\nmi3258x up 4-00:00:00 1 alloc\nmi3508x up 4-00:00:00 1 comp\nmi3508x up 4-00:00:00 3 alloc\nmi3501x* up 4-00:00:00 1 down*\nmi3501x* up 4-00:00:00 3 alloc\nmi3501x* up 4-00:00:00 4 idle\n",
+    "qualified_partitions": [
+      "mi3508x"
+    ],
+    "comparison": "Only mi3508x fits the qualified eight-GPU topology. Other GPU types are unqualified; mi3501x has one GPU. No compatible alternative queue exists in this recipe.",
+    "job_changes": 0
+  },
+  "new_optimizer_updates": 0,
+  "vm_free_bytes": 7223853056,
+  "source_commit": "a2461f89fc14c2370997a247f54ce99d23a35522",
+  "active_review_cadence_hours": 2,
+  "prelaunch_gcs_snapshot": {
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/results/9f4cc27f34883b1093d74fe018801dbbb0fc3e7028c676c0bc9f7ffce7cfb01a.tar#1796789873401038",
+    "restore_verified": true,
+    "restored_file_count": 5087,
+    "restored_file_bytes": 84590857
+  }
+}

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 602200 is PENDING Jobs: hpcfund/602200 PENDING; hpcfund/601856 COMPLETED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Submitted602200:original4B,2499medium/hard,group8,batch256,12hours on8MI350GPUs. PENDING/Priority. All12live controls and24GCSraw/graded restores passed. Scorer,tunnel controller,save guard and quiet  Jobs: hpcfund/602200 PENDING; hpcfund/601856 COMPLETED
+  Next: Wait quietly for the owning-thread allocation hook. Audit startup, original weights on all3engines, real grades/GCS order, filtering, memory and first optimizer. Then arm two-hour 
 
 ## Next / blocked
 
