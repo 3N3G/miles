@@ -10154,15 +10154,29 @@
       "actor": "codex",
       "summary": "RL job 602200 is RUNNING",
       "revision": 1089
+    },
+    {
+      "id": "66a57a6c-0c68-4822-8d21-a119299cf970",
+      "at": "2026-12-09T04:26:11.450167Z",
+      "actor": "codex",
+      "summary": "Audit allocation602200startup without changing the running job",
+      "revision": 1090
+    },
+    {
+      "id": "ea4c41f2-64e0-464c-926c-9c47756eb1e3",
+      "at": "2026-12-09T04:42:30.262812Z",
+      "actor": "codex",
+      "summary": "Startup602200verified:3original-weight engines, varied real grades and healthy memory. No optimizer yet. First-update hook and1:34Eastern review armed.",
+      "revision": 1091
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
   "state": "running",
-  "summary": "RL job 602200 is RUNNING",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "Startup602200verified:3original-weight engines, varied real grades and healthy memory. No optimizer yet. First-update hook and1:34Eastern review armed.",
+  "nextAction": "Audit the first optimizer publication on its wake. Preserve the two-hour timer and full cutoff. Continue through final checkpoint and verified archives.",
   "owner": "Codex",
-  "revision": 1089,
-  "updatedAt": "2026-12-09T04:25:06.790156Z"
+  "revision": 1091,
+  "updatedAt": "2026-12-09T04:42:30.262812Z"
 }
