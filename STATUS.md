@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Checkpoint 7 is fully restored from Flame: 15 files, 60.68 GB. Rejected diagnostic log preserved. Existing supervisor is retrying results export. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
-  Next: Verify the existing results export passes the credential guard and full restore. Then verify supervisor/scorer closure, finish the report and retire owned wake hooks. No new GPU jo
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): RL job 602200 ended COMPLETED; acceptance True Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
+  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
 
 ## Next / blocked
 

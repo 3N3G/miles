@@ -10353,15 +10353,22 @@
       "actor": "codex",
       "summary": "Checkpoint 7 is fully restored from Flame: 15 files, 60.68 GB. Rejected diagnostic log preserved. Existing supervisor is retrying results export.",
       "revision": 1114
+    },
+    {
+      "id": "bf465992-429b-4584-976a-71add021c870",
+      "at": "2026-12-09T17:33:03.003092Z",
+      "actor": "codex",
+      "summary": "RL job 602200 ended COMPLETED; acceptance True",
+      "revision": 1115
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
   "endpoint": "Supervise the approved original4Bmedium/hard RL allocation through its actual final checkpoint, restored Flame archives and W&Bverification. No new evaluation is selected.",
   "state": "running",
-  "summary": "Checkpoint 7 is fully restored from Flame: 15 files, 60.68 GB. Rejected diagnostic log preserved. Existing supervisor is retrying results export.",
-  "nextAction": "Verify the existing results export passes the credential guard and full restore. Then verify supervisor/scorer closure, finish the report and retire owned wake hooks. No new GPU job or evaluation.",
+  "summary": "RL job 602200 ended COMPLETED; acceptance True",
+  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
   "owner": "Codex",
-  "revision": 1114,
-  "updatedAt": "2026-12-09T17:31:29.908367Z"
+  "revision": 1115,
+  "updatedAt": "2026-12-09T17:33:03.003092Z"
 }
