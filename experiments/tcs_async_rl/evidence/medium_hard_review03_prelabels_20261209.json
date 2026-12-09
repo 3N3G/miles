@@ -1,0 +1,33 @@
+{
+  "labeled_at_utc": "2026-12-09T11:07:26.217846+00:00",
+  "visibility": "Individual saved grades and item decisions not inspected before these labels. Two condition/completion-selected cases, not population calibration.",
+  "cases": [
+    {
+      "sample_index": 3673,
+      "predicted_items": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "predicted_total": 0,
+      "input_sha256": "b772648dd70f645cb6720666e4c2be7a8ed60fd475f0827a3fdffe4160edc9b0",
+      "reason": "No scaling of unaffordable bundles, no total expenditure accounting, no truncated logarithmic/Jensen estimate or scalar1/eoptimization. Assumes differentiability and budget exhaustion despite permitted nonsmooth satiable utilities. Merely asserts the desired constant and an unspecified duality-gap inequality."
+    },
+    {
+      "sample_index": 2530,
+      "predicted_items": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "predicted_total": 1,
+      "input_sha256": "4cd6efcbecf0f3fb6f4193d42073b410842361d2f682ded4d83aa4b06f38bb6a",
+      "reason": "Misreads a report-independent distribution over deterministic truthful mechanisms as a fixed outcome distribution. No hierarchical valuation family, IC-derived allocation restriction, disjoint optimal-selection events or finite-error impossibility. The separate uniform lottery with zero payments is correctly feasible/truthful seedwise, and the final argument sum of nonnegative welfare>=maximum proves OPT/m. Preserve this independently established benchmark point despite the wrong lower bound."
+    }
+  ]
+}
