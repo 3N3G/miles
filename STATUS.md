@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Medium/hard run fully verified: 8 updates, checkpoint 7. Flame weights and all 28,533 results files restored. W&B closed. Review hooks retired. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
-  Next: Finish this approved run record. No further training or evaluation is selected. Preserve the trained checkpoint and all protected sources.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -17,5 +16,6 @@
 
 ## Finished
 
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Medium/hard run finished: 8 updates, checkpoint 7. Full Flame weights/results restores verified. All 876 W&B scalars match. Hooks retired. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.
+- 1 more records in `.workstreams/`.
