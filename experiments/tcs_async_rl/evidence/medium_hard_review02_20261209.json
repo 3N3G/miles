@@ -1,0 +1,1072 @@
+{
+  "review_id": "medium-hard-group8-v1-review02",
+  "job_id": "602200",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "reviewed_since_utc": "2026-12-09T06:47:40.734795+00:00",
+  "metric_snapshot_utc": "2026-12-09T09:04:00.545146+00:00",
+  "complete_native_optimizer_ids": [
+    0,
+    1,
+    2
+  ],
+  "new_complete_optimizer_ids": [
+    1,
+    2
+  ],
+  "all_native_metrics": [
+    {
+      "optimizer_step": 0,
+      "rollout/response_lengths": 49310.8125,
+      "rollout/rewards": 1.280568542589948e-09,
+      "rollout/truncated": 0.078125,
+      "rollout/rollout_log_probs": -0.6974382400512695,
+      "rollout/raw_reward": 0.96875,
+      "rollout/total_lengths": 49948.15625,
+      "rollout/ref_log_probs": -0.6978379487991333,
+      "rollout/advantages": 4.0978193283081055e-08,
+      "rollout/returns": 4.0978193283081055e-08,
+      "rollout/step": 0,
+      "train/loss": -0.0010488119442015886,
+      "train/pg_loss": -0.0010488119442015886,
+      "train/entropy_loss": 0.6983427405357361,
+      "train/pg_clipfrac": 4.627600347362204e-08,
+      "train/ppo_kl": 0.0003998153260909021,
+      "train/ess_ratio": 0.9991809129714966,
+      "train/train_rollout_logprob_abs_diff": 0.011697687208652496,
+      "train/train_rollout_kl": 0.0004094645264558494,
+      "train/kl_loss": -9.678962275758152e-13,
+      "train/full_policy_entropy": 0.6983427405357361,
+      "train/grad_norm": 0.086353600025177,
+      "train/num_microbatches": 137,
+      "train/mtp_loss": 0.8033356666564941,
+      "train/lr-pg_0": 1e-06,
+      "train/lr-pg_1": 1e-06,
+      "train/step": 0,
+      "train/update_direction/samples": 256,
+      "train/update_direction/positive_advantage_samples": 74,
+      "train/update_direction/negative_advantage_samples": 166,
+      "train/update_direction/surrogate_gain": 0.00015403498703836505,
+      "train/update_direction/positive_advantage_mean_logprob_change": 0.00023021594020095822,
+      "train/update_direction/negative_advantage_mean_logprob_change": -0.0001125828907641428,
+      "perf/update_weights_implementation_time": 0.6220076084136963,
+      "perf/finalize_and_resume_engines_time": 0.013945341110229492,
+      "perf/update_weights_time": 0.7015111446380615,
+      "perf/data_preprocess_time": 2.5063884258270264,
+      "perf/train_wait_time": 3726.6824276447296,
+      "perf/ref_log_probs_time": 235.70932340621948,
+      "perf/log_probs_time": 463.74464654922485,
+      "perf/actor_train_time": 1132.9824328422546,
+      "perf/train_time": 1836.107400894165,
+      "perf/log_probs_tflops": 226.2699027492314,
+      "perf/ref_log_probs_tflops": 445.1731249269754,
+      "perf/actor_train_tflops": 277.8457627412642,
+      "perf/actor_train_tok_per_s": 11285.90137794334,
+      "perf/step_time": 5562.789828538895,
+      "perf/wait_time_ratio": 0.6699304741886264,
+      "rollout/cap_penalty/coefficient": 0.05,
+      "rollout/cap_penalty/quality_normalized": 0.13839285714285715,
+      "rollout/cap_penalty/quality_within_group_variance": 0.0157047193877551,
+      "rollout/cap_penalty/cap_fraction": 0.078125,
+      "rollout/cap_penalty/cap_cost_mean": 0.00390625,
+      "rollout/cap_penalty/quality_advantage_mean": 1.280568540096283e-09,
+      "rollout/cap_penalty/quality_advantage_std": 0.9057094644027223,
+      "rollout/cap_penalty/cap_advantage_mean": 2.710505431213761e-20,
+      "rollout/cap_penalty/cap_advantage_abs_mean": 0.0033203125000000003,
+      "rollout/cap_penalty/cap_advantage_abs_max": 0.043750000000000004,
+      "rollout/cap_penalty/combined_advantage_mean": 1.280568542589948e-09,
+      "rollout/cap_penalty/combined_advantage_std": 0.9062170822203881,
+      "rollout/fully_async/queue_size": 0,
+      "rollout/fully_async/aborted_groups_filtered": 0,
+      "rollout/fully_async/stale_groups_filtered": 0,
+      "rollout/dynamic_filter/drop_tcs_eight_exact_zeros": 41,
+      "rollout/raw_reward_unfiltered": 0.4246575342465753,
+      "rollout/fully_async/avg_staleness": 0.0,
+      "rollout/fully_async/max_staleness": 0,
+      "rollout/fully_async/avg_post_generation_staleness": 0.0,
+      "rollout/fully_async/max_post_generation_staleness": 0,
+      "rollout/fully_async/avg_generation_version_span": 0.0,
+      "rollout/fully_async/max_generation_version_span": 0,
+      "rollout/fully_async/token_weighted_staleness": 0.0,
+      "rollout/fully_async/weight_version_sample_coverage": 1.0,
+      "rollout/num_training_samples": 256,
+      "rollout/episode_raw_reward": 0.96875,
+      "rollout/episode_response_length/mean": 49310.8125,
+      "rollout/episode_response_length/median": 44383.0,
+      "rollout/episode_response_length/max": 90000,
+      "rollout/episode_response_length/min": 18319,
+      "rollout/episode_total_response_length/mean": 49310.8125,
+      "rollout/response_len/mean": 49310.8125,
+      "rollout/response_len/median": 44383.0,
+      "rollout/response_len/max": 90000,
+      "rollout/response_len/min": 18319,
+      "rollout/zero_std/count_1.0": 1,
+      "rollout/zero_std/count_3.0": 1,
+      "rollout/zero_std/all_zero_percentage": 0.0,
+      "rollout/zero_std/all_one_percentage": 0.03125,
+      "rollout/prefix_cache_hit_rate": 0.0015690120127482227,
+      "rollout/avg_cached_tokens_per_sample": 1.0,
+      "rollout/repetition_frac": 0.0078125,
+      "rollout/truncated_ratio": 0.078125,
+      "rollout/weight_version/mean": 0.0,
+      "rollout/weight_version/median": 0.0,
+      "rollout/weight_version/max": 0,
+      "rollout/weight_version/min": 0,
+      "rollout/weight_version/mixed_version_ratio": 0.0,
+      "perf/rollout_time": 3699.888638973236,
+      "perf/tokens_per_gpu_per_sec": 568.6463040638611,
+      "perf/longest_sample_tokens_per_sec": 24.325056449530354,
+      "perf/effective_tokens_per_gpu_per_sec": 568.6463040638611,
+      "perf/longest_effective_sample_tokens_per_sec": 24.325056449530354,
+      "rollout/by_difficulty/hard/raw_reward": 0.535,
+      "rollout/by_difficulty/hard/samples": 200,
+      "rollout/by_difficulty/hard/full_credit_fraction": 0.0,
+      "rollout/by_difficulty/hard/zero_fraction": 0.62,
+      "rollout/by_difficulty/hard/cap_fraction": 0.065,
+      "rollout/by_difficulty/medium/raw_reward": 2.517857142857143,
+      "rollout/by_difficulty/medium/samples": 56,
+      "rollout/by_difficulty/medium/full_credit_fraction": 0.07142857142857142,
+      "rollout/by_difficulty/medium/zero_fraction": 0.30357142857142855,
+      "rollout/by_difficulty/medium/cap_fraction": 0.125,
+      "rollout/constant_reward_group_fraction": 0.0625,
+      "rollout/unique_questions_seen": 32,
+      "rollout/corpus_coverage_fraction": 0.012805122048819529
+    },
+    {
+      "optimizer_step": 1,
+      "rollout/response_lengths": 53654.62890625,
+      "rollout/rewards": 1.5716068492172691e-09,
+      "rollout/truncated": 0.078125,
+      "rollout/rollout_log_probs": -0.6870585083961487,
+      "rollout/raw_reward": 0.69140625,
+      "rollout/total_lengths": 54247.25390625,
+      "rollout/ref_log_probs": -0.6874584555625916,
+      "rollout/advantages": 8.847564458847046e-09,
+      "rollout/returns": 8.847564458847046e-09,
+      "rollout/step": 1,
+      "train/loss": 0.005936779081821442,
+      "train/pg_loss": 0.005936779081821442,
+      "train/entropy_loss": 0.6878806948661804,
+      "train/pg_clipfrac": 0.0,
+      "train/ppo_kl": 0.00040675909258425236,
+      "train/ess_ratio": 0.999195396900177,
+      "train/train_rollout_logprob_abs_diff": 0.011524634435772896,
+      "train/train_rollout_kl": 0.00040193411405198276,
+      "train/kl_loss": 0.0003927098587155342,
+      "train/full_policy_entropy": 0.6878806948661804,
+      "train/grad_norm": 0.09031601995229721,
+      "train/num_microbatches": 152,
+      "train/mtp_loss": 0.7823917269706726,
+      "train/lr-pg_0": 1e-06,
+      "train/lr-pg_1": 1e-06,
+      "train/step": 1,
+      "train/update_direction/samples": 256,
+      "train/update_direction/positive_advantage_samples": 83,
+      "train/update_direction/negative_advantage_samples": 161,
+      "train/update_direction/surrogate_gain": 0.0001471028313027034,
+      "train/update_direction/positive_advantage_mean_logprob_change": 0.00020276967930019866,
+      "train/update_direction/negative_advantage_mean_logprob_change": -0.00011061162073155236,
+      "perf/update_weights_implementation_time": 0.32071352005004883,
+      "perf/finalize_and_resume_engines_time": 0.013456344604492188,
+      "perf/update_weights_time": 0.35818958282470703,
+      "perf/data_preprocess_time": 2.612725019454956,
+      "perf/train_wait_time": 3372.9518435001373,
+      "perf/ref_log_probs_time": 254.74375104904175,
+      "perf/log_probs_time": 509.76852560043335,
+      "perf/actor_train_time": 1269.4069318771362,
+      "perf/train_time": 2038.8151659965515,
+      "perf/log_probs_tflops": 230.55705459146216,
+      "perf/ref_log_probs_tflops": 461.36845085256664,
+      "perf/actor_train_tflops": 277.7613549314789,
+      "perf/actor_train_tok_per_s": 10939.98831364829,
+      "perf/step_time": 5411.767009496689,
+      "perf/wait_time_ratio": 0.6232625753439138,
+      "rollout/cap_penalty/coefficient": 0.05,
+      "rollout/cap_penalty/quality_normalized": 0.09877232142857142,
+      "rollout/cap_penalty/quality_within_group_variance": 0.012745137117346938,
+      "rollout/cap_penalty/cap_fraction": 0.078125,
+      "rollout/cap_penalty/cap_cost_mean": 0.00390625,
+      "rollout/cap_penalty/quality_advantage_mean": 1.57160684466362e-09,
+      "rollout/cap_penalty/quality_advantage_std": 0.9206808290740807,
+      "rollout/cap_penalty/cap_advantage_mean": -2.0328790734103208e-20,
+      "rollout/cap_penalty/cap_advantage_abs_mean": 0.0052734375,
+      "rollout/cap_penalty/cap_advantage_abs_max": 0.043750000000000004,
+      "rollout/cap_penalty/combined_advantage_mean": 1.5716068492172691e-09,
+      "rollout/cap_penalty/combined_advantage_std": 0.9227491005447782,
+      "rollout/fully_async/queue_size": 0,
+      "rollout/fully_async/aborted_groups_filtered": 0,
+      "rollout/fully_async/stale_groups_filtered": 0,
+      "rollout/dynamic_filter/drop_tcs_eight_exact_zeros": 71,
+      "rollout/dynamic_filter/drop_tcs_seven_or_more_five_plus": 2,
+      "rollout/raw_reward_unfiltered": 0.33095238095238094,
+      "rollout/fully_async/avg_staleness": 0.5,
+      "rollout/fully_async/max_staleness": 1,
+      "rollout/fully_async/avg_post_generation_staleness": 0.34375,
+      "rollout/fully_async/max_post_generation_staleness": 1,
+      "rollout/fully_async/avg_generation_version_span": 0.15625,
+      "rollout/fully_async/max_generation_version_span": 1,
+      "rollout/fully_async/token_weighted_staleness": 0.4267019569970991,
+      "rollout/fully_async/weight_version_sample_coverage": 1.0,
+      "rollout/num_training_samples": 256,
+      "rollout/episode_raw_reward": 0.69140625,
+      "rollout/episode_response_length/mean": 53654.62890625,
+      "rollout/episode_response_length/median": 52069.0,
+      "rollout/episode_response_length/max": 90000,
+      "rollout/episode_response_length/min": 10022,
+      "rollout/episode_total_response_length/mean": 53654.62890625,
+      "rollout/response_len/mean": 53654.62890625,
+      "rollout/response_len/median": 52069.0,
+      "rollout/response_len/max": 90000,
+      "rollout/response_len/min": 10022,
+      "rollout/zero_std/count_1.0": 1,
+      "rollout/zero_std/all_zero_percentage": 0.0,
+      "rollout/zero_std/all_one_percentage": 0.03125,
+      "rollout/prefix_cache_hit_rate": 0.0,
+      "rollout/avg_cached_tokens_per_sample": 0.0,
+      "rollout/repetition_frac": 0.06640625,
+      "rollout/truncated_ratio": 0.078125,
+      "rollout/weight_version/mean": 0.5,
+      "rollout/weight_version/median": 0.5,
+      "rollout/weight_version/max": 1,
+      "rollout/weight_version/min": 0,
+      "rollout/weight_version/mixed_version_ratio": 0.12890625,
+      "perf/rollout_time": 3345.154313802719,
+      "perf/tokens_per_gpu_per_sec": 684.3523353229906,
+      "perf/longest_sample_tokens_per_sec": 26.9045884157402,
+      "perf/effective_tokens_per_gpu_per_sec": 684.3523353229906,
+      "perf/longest_effective_sample_tokens_per_sec": 26.9045884157402,
+      "rollout/by_difficulty/hard/raw_reward": 0.5625,
+      "rollout/by_difficulty/hard/samples": 224,
+      "rollout/by_difficulty/hard/full_credit_fraction": 0.0,
+      "rollout/by_difficulty/hard/zero_fraction": 0.5892857142857143,
+      "rollout/by_difficulty/hard/cap_fraction": 0.07589285714285714,
+      "rollout/by_difficulty/medium/raw_reward": 1.59375,
+      "rollout/by_difficulty/medium/samples": 32,
+      "rollout/by_difficulty/medium/full_credit_fraction": 0.0625,
+      "rollout/by_difficulty/medium/zero_fraction": 0.34375,
+      "rollout/by_difficulty/medium/cap_fraction": 0.09375,
+      "rollout/constant_reward_group_fraction": 0.03125,
+      "rollout/unique_questions_seen": 64,
+      "rollout/corpus_coverage_fraction": 0.025610244097639057
+    },
+    {
+      "optimizer_step": 2,
+      "rollout/response_lengths": 55936.7734375,
+      "rollout/rewards": 3.5506673194077992e-09,
+      "rollout/truncated": 0.1171875,
+      "rollout/rollout_log_probs": -0.7096988558769226,
+      "rollout/raw_reward": 0.53515625,
+      "rollout/total_lengths": 56518.9296875,
+      "rollout/ref_log_probs": -0.7101208567619324,
+      "rollout/advantages": 1.5599653124809265e-08,
+      "rollout/returns": 1.5599653124809265e-08,
+      "rollout/step": 2,
+      "train/loss": 0.0072095878422260284,
+      "train/pg_loss": 0.0072095878422260284,
+      "train/entropy_loss": 0.7111926674842834,
+      "train/pg_clipfrac": 0.0,
+      "train/ppo_kl": 0.0004188055172562599,
+      "train/ess_ratio": 0.9991757273674011,
+      "train/train_rollout_logprob_abs_diff": 0.011803179048001766,
+      "train/train_rollout_kl": 0.00041160371620208025,
+      "train/kl_loss": 0.00041345690260641277,
+      "train/full_policy_entropy": 0.7111926674842834,
+      "train/grad_norm": 0.08424563705921173,
+      "train/num_microbatches": 157,
+      "train/mtp_loss": 0.8176141381263733,
+      "train/lr-pg_0": 1e-06,
+      "train/lr-pg_1": 1e-06,
+      "train/step": 2,
+      "perf/update_weights_implementation_time": 0.3191564083099365,
+      "perf/finalize_and_resume_engines_time": 0.013878107070922852,
+      "perf/update_weights_time": 0.3631558418273926,
+      "perf/data_preprocess_time": 2.7610182762145996,
+      "perf/train_wait_time": 3097.683541059494,
+      "perf/ref_log_probs_time": 268.9931378364563,
+      "perf/actor_train_time": 1335.796590089798,
+      "perf/train_time": 1605.3830919265747,
+      "perf/ref_log_probs_tflops": 466.00506744502167,
+      "perf/actor_train_tflops": 281.5222757784532,
+      "perf/actor_train_tok_per_s": 10831.623697308092,
+      "perf/step_time": 4703.066632986069,
+      "perf/wait_time_ratio": 0.658651850546441,
+      "rollout/cap_penalty/coefficient": 0.05,
+      "rollout/cap_penalty/quality_normalized": 0.07645089285714285,
+      "rollout/cap_penalty/quality_within_group_variance": 0.006945551658163265,
+      "rollout/cap_penalty/cap_fraction": 0.1171875,
+      "rollout/cap_penalty/cap_cost_mean": 0.005859375,
+      "rollout/cap_penalty/quality_advantage_mean": 3.550667315721512e-09,
+      "rollout/cap_penalty/quality_advantage_std": 0.9354125360402608,
+      "rollout/cap_penalty/cap_advantage_mean": -1.3552527156068805e-20,
+      "rollout/cap_penalty/cap_advantage_abs_mean": 0.0072265625,
+      "rollout/cap_penalty/cap_advantage_abs_max": 0.043750000000000004,
+      "rollout/cap_penalty/combined_advantage_mean": 3.5506673194077992e-09,
+      "rollout/cap_penalty/combined_advantage_std": 0.9390675626832778,
+      "rollout/fully_async/queue_size": 0,
+      "rollout/fully_async/aborted_groups_filtered": 0,
+      "rollout/fully_async/stale_groups_filtered": 0,
+      "rollout/dynamic_filter/drop_tcs_eight_exact_zeros": 65,
+      "rollout/raw_reward_unfiltered": 0.17654639175257733,
+      "rollout/fully_async/avg_staleness": 0.53125,
+      "rollout/fully_async/max_staleness": 1,
+      "rollout/fully_async/avg_post_generation_staleness": 0.40625,
+      "rollout/fully_async/max_post_generation_staleness": 1,
+      "rollout/fully_async/avg_generation_version_span": 0.125,
+      "rollout/fully_async/max_generation_version_span": 1,
+      "rollout/fully_async/token_weighted_staleness": 0.5192702223646201,
+      "rollout/fully_async/weight_version_sample_coverage": 1.0,
+      "rollout/num_training_samples": 256,
+      "rollout/episode_raw_reward": 0.53515625,
+      "rollout/episode_response_length/mean": 55936.7734375,
+      "rollout/episode_response_length/median": 52857.5,
+      "rollout/episode_response_length/max": 90000,
+      "rollout/episode_response_length/min": 21676,
+      "rollout/episode_total_response_length/mean": 55936.7734375,
+      "rollout/response_len/mean": 55936.7734375,
+      "rollout/response_len/median": 52857.5,
+      "rollout/response_len/max": 90000,
+      "rollout/response_len/min": 21676,
+      "rollout/zero_std/all_zero_percentage": 0.0,
+      "rollout/zero_std/all_one_percentage": 0.0,
+      "rollout/prefix_cache_hit_rate": 0.0,
+      "rollout/avg_cached_tokens_per_sample": 0.0,
+      "rollout/repetition_frac": 0.07421875,
+      "rollout/truncated_ratio": 0.1171875,
+      "rollout/weight_version/mean": 1.46875,
+      "rollout/weight_version/median": 1.0,
+      "rollout/weight_version/max": 2,
+      "rollout/weight_version/min": 1,
+      "rollout/weight_version/mixed_version_ratio": 0.0859375,
+      "perf/rollout_time": 3067.153341770172,
+      "perf/tokens_per_gpu_per_sec": 778.127273313713,
+      "perf/longest_sample_tokens_per_sec": 29.343169372828793,
+      "perf/effective_tokens_per_gpu_per_sec": 778.127273313713,
+      "perf/longest_effective_sample_tokens_per_sec": 29.343169372828793,
+      "rollout/by_difficulty/hard/raw_reward": 0.5223214285714286,
+      "rollout/by_difficulty/hard/samples": 224,
+      "rollout/by_difficulty/hard/full_credit_fraction": 0.0,
+      "rollout/by_difficulty/hard/zero_fraction": 0.5580357142857143,
+      "rollout/by_difficulty/hard/cap_fraction": 0.12053571428571429,
+      "rollout/by_difficulty/medium/raw_reward": 0.625,
+      "rollout/by_difficulty/medium/samples": 32,
+      "rollout/by_difficulty/medium/full_credit_fraction": 0.0,
+      "rollout/by_difficulty/medium/zero_fraction": 0.5,
+      "rollout/by_difficulty/medium/cap_fraction": 0.09375,
+      "rollout/constant_reward_group_fraction": 0.0,
+      "rollout/unique_questions_seen": 96,
+      "rollout/corpus_coverage_fraction": 0.03841536614645858
+    }
+  ],
+  "pending_native_metrics": [],
+  "new_generation_ids": 1232,
+  "completed_group_snapshot": {
+    "observed_at_utc": "2026-12-09T08:49:51.988544+00:00",
+    "graded_answers": 2469,
+    "errors": [],
+    "ungraded_generated_files": 3,
+    "partial_groups": [
+      304,
+      306,
+      307,
+      308,
+      315
+    ],
+    "cumulative": {
+      "groups": 305,
+      "samples": 2440,
+      "reasons": {
+        "retained": 107,
+        "tcs_eight_exact_zeros": 196,
+        "tcs_seven_or_more_five_plus": 2
+      },
+      "raw_reward": 0.2954918032786885,
+      "mean_response_tokens": 52369.583606557375,
+      "normalized_variance": 0.004147499163599866,
+      "constant_groups": 200,
+      "capped_answers": 208,
+      "retained": {
+        "groups": 107,
+        "samples": 856,
+        "reward": 0.7242990654205608,
+        "normalized_variance": 0.011777608239557504,
+        "constant_groups": 3,
+        "capped_answers": 77
+      },
+      "by_condition": {
+        "('hard', 'proof_strategy')": {
+          "groups": 150,
+          "retained": 70,
+          "reasons": {
+            "retained": 70,
+            "tcs_eight_exact_zeros": 80
+          },
+          "raw_reward": 0.25833333333333336,
+          "retained_reward": 0.5535714285714286,
+          "raw_normalized_variance": 0.003261054421768707,
+          "retained_normalized_variance": 0.006987973760932944,
+          "constant_groups_raw": 82,
+          "constant_groups_retained": 2,
+          "capped": 80,
+          "mean_response_tokens": 47113.40416666667
+        },
+        "('hard', 'proof_writing')": {
+          "groups": 134,
+          "retained": 21,
+          "reasons": {
+            "retained": 21,
+            "tcs_eight_exact_zeros": 113
+          },
+          "raw_reward": 0.07929104477611941,
+          "retained_reward": 0.5059523809523809,
+          "raw_normalized_variance": 0.0012302962229667985,
+          "retained_normalized_variance": 0.007850461613216715,
+          "constant_groups_raw": 114,
+          "constant_groups_retained": 1,
+          "capped": 111,
+          "mean_response_tokens": 57794.87686567164
+        },
+        "('medium', 'proof_strategy')": {
+          "groups": 11,
+          "retained": 9,
+          "reasons": {
+            "retained": 9,
+            "tcs_seven_or_more_five_plus": 1,
+            "tcs_eight_exact_zeros": 1
+          },
+          "raw_reward": 2.102272727272727,
+          "retained_reward": 1.9444444444444444,
+          "raw_normalized_variance": 0.04380217996289425,
+          "retained_normalized_variance": 0.05300453514739229,
+          "constant_groups_raw": 1,
+          "constant_groups_retained": 0,
+          "capped": 8,
+          "mean_response_tokens": 51282.204545454544
+        },
+        "('medium', 'proof_writing')": {
+          "groups": 10,
+          "retained": 7,
+          "reasons": {
+            "retained": 7,
+            "tcs_eight_exact_zeros": 2,
+            "tcs_seven_or_more_five_plus": 1
+          },
+          "raw_reward": 1.7625,
+          "retained_reward": 1.5178571428571428,
+          "raw_normalized_variance": 0.01291454081632653,
+          "retained_normalized_variance": 0.018449344023323613,
+          "constant_groups_raw": 3,
+          "constant_groups_retained": 0,
+          "capped": 9,
+          "mean_response_tokens": 59709.4625
+        }
+      }
+    },
+    "new_complete_groups": {
+      "groups": 153,
+      "samples": 1224,
+      "reasons": {
+        "tcs_eight_exact_zeros": 102,
+        "retained": 51
+      },
+      "raw_reward": 0.20016339869281047,
+      "mean_response_tokens": 53342.3635620915,
+      "normalized_variance": 0.003761921435240763,
+      "constant_groups": 102,
+      "capped_answers": 112,
+      "retained": {
+        "groups": 51,
+        "samples": 408,
+        "reward": 0.6004901960784313,
+        "normalized_variance": 0.011285764305722288,
+        "constant_groups": 0,
+        "capped_answers": 41
+      },
+      "by_condition": {
+        "('hard', 'proof_strategy')": {
+          "groups": 74,
+          "retained": 36,
+          "reasons": {
+            "retained": 36,
+            "tcs_eight_exact_zeros": 38
+          },
+          "raw_reward": 0.25844594594594594,
+          "retained_reward": 0.53125,
+          "raw_normalized_variance": 0.003934259514616657,
+          "retained_normalized_variance": 0.008087089002267572,
+          "constant_groups_raw": 38,
+          "constant_groups_retained": 0,
+          "capped": 47,
+          "mean_response_tokens": 48096.40033783784
+        },
+        "('hard', 'proof_writing')": {
+          "groups": 71,
+          "retained": 9,
+          "reasons": {
+            "tcs_eight_exact_zeros": 62,
+            "retained": 9
+          },
+          "raw_reward": 0.05457746478873239,
+          "retained_reward": 0.4305555555555556,
+          "raw_normalized_variance": 0.0009566326530612244,
+          "retained_normalized_variance": 0.007546768707482992,
+          "constant_groups_raw": 62,
+          "constant_groups_retained": 0,
+          "capped": 61,
+          "mean_response_tokens": 58069.491197183095
+        },
+        "('medium', 'proof_strategy')": {
+          "groups": 5,
+          "retained": 4,
+          "reasons": {
+            "retained": 4,
+            "tcs_eight_exact_zeros": 1
+          },
+          "raw_reward": 1.275,
+          "retained_reward": 1.59375,
+          "raw_normalized_variance": 0.04049744897959184,
+          "retained_normalized_variance": 0.05062181122448979,
+          "constant_groups_raw": 1,
+          "constant_groups_retained": 0,
+          "capped": 2,
+          "mean_response_tokens": 58899.35
+        },
+        "('medium', 'proof_writing')": {
+          "groups": 3,
+          "retained": 2,
+          "reasons": {
+            "tcs_eight_exact_zeros": 1,
+            "retained": 2
+          },
+          "raw_reward": 0.4166666666666667,
+          "retained_reward": 0.625,
+          "raw_normalized_variance": 0.00467687074829932,
+          "retained_normalized_variance": 0.007015306122448979,
+          "constant_groups_raw": 1,
+          "constant_groups_retained": 0,
+          "capped": 2,
+          "mean_response_tokens": 61605.791666666664
+        }
+      }
+    },
+    "heldout_2026_answers": 0,
+    "limit": "Real successful grades, including queued/unconsumed groups. Completion-biased sample, not a policy evaluation. Deltas use exact IDs rather than timestamps."
+  },
+  "native_filter_windows": [
+    {
+      "optimizer_id": 0,
+      "retained_groups": 32,
+      "eight_zero_rejections": 41,
+      "near_saturation_rejections": 0,
+      "raw_reward_unfiltered": 0.4246575342465753,
+      "retained_reward": 0.96875
+    },
+    {
+      "optimizer_id": 1,
+      "retained_groups": 32,
+      "eight_zero_rejections": 71,
+      "near_saturation_rejections": 2,
+      "raw_reward_unfiltered": 0.33095238095238094,
+      "retained_reward": 0.69140625
+    },
+    {
+      "optimizer_id": 2,
+      "retained_groups": 32,
+      "eight_zero_rejections": 65,
+      "near_saturation_rejections": 0,
+      "raw_reward_unfiltered": 0.17654639175257733,
+      "retained_reward": 0.53515625
+    }
+  ],
+  "observations_and_limits": [
+    "All new optimizer and gradient values are finite. Reference sampledKLis0.000392710and0.000413457before updates1and2, reflecting prior updates. This is small measured drift, not a regularization penalty; KLcoefficient remains0.",
+    "Full-policy entropy0.69834,0.68788,0.71119nats does not show monotonic entropy collapse. Trainer-rollout absolute log-probability mismatch stays0.0115\u20130.0118; tokenESSstays0.99918\u20130.99920; clipping is negligible.",
+    "Actual microbatch accumulation is137,152,157. Learning rates remain1e-6. Gradnorms0.08635,0.09032,0.08425stay below clipping1. MTPauxiliary loss remains enabled with frozen0.2scaling.",
+    "Direction probes0and1both show positive surrogate gains, rising positive-advantage likelihood and falling negative-advantage likelihood. Probe2is intentionally absent from the configured schedule; do not treat absence as a failure.",
+    "Observed staleness is at most1weight version, with full token-version coverage and zero stale/aborted groups in all3native filter windows. Per-engine weight transfer times are under1second; transfers are not the observed throughput bottleneck.",
+    "Quality normalized within-group variance falls0.01570->0.01275->0.00695while standardized quality-advantage std rises0.906->0.921->0.935. Raw score variance changes do not imply the same proportional change in normalized update scale.",
+    "Caps are20/256,20/256,30/256and mean lengths49.3k,53.7k,55.9ktokens across3different batches. The cap penalty remains small relative to quality advantages and no coefficient changed.",
+    "Consumed questions are disjoint across all3batches(96unique). The mean reward sequence is not a fixed evaluation or within-question learning estimate. The difficulty-only mix decomposition is algebraic, not causal.",
+    "Hard proof-writing is especially sparse:in the new153complete groups it retains9/71with mean raw reward0.05458/7before filtering. New hard strategy retains36/74. These are completion-biased real samples, not benchmark accuracy.",
+    "No transport, grading, sampling, model, data, optimizer or research hyperparameter was changed. Only operational final-save protection was repaired within the original allocation. The unselected evaluation remains unsubmitted."
+  ],
+  "difficulty_mix_decomposition": {
+    "step0_to1_total_change": -0.27734375,
+    "mix_component_using_step0_conditional_means": -0.18589285714285714,
+    "limit": "The residual includes different questions within each difficulty and potential policy effects. No causal attribution."
+  },
+  "proof_checks": {
+    "selection": {
+      "seeds": [
+        2026120922,
+        2026120923
+      ],
+      "selection": "Two targeted nonempty positively graded consumed optimizer1answers, one each medium writing and hard strategy. This is not score-hidden calibration.",
+      "cases": [
+        {
+          "sample_index": 570,
+          "group_index": 71,
+          "question_key": "b32bc64cf38c7ed20871cf2863e0a48ae5fe8c2fce1c763a9ce2eacf30f143d9",
+          "judge_identity": "online-a0845cbf3115cfa7ef7842c8",
+          "status": "completed",
+          "response_length": 54908,
+          "score": 2.0,
+          "provider_file": "online-a0845cbf3115cfa7ef7842c8-order0-2ed57675640b.json"
+        },
+        {
+          "sample_index": 1247,
+          "group_index": 155,
+          "question_key": "9a7e1bf9fb2a1797dfa61a97b0a75b5afdccacf136c85ae922baffd4e2a53e2a",
+          "judge_identity": "online-d85db8f2c9d61c01cea21663",
+          "status": "completed",
+          "response_length": 48050,
+          "score": 2.0,
+          "provider_file": "online-d85db8f2c9d61c01cea21663-order0-5312c3852be6.json"
+        }
+      ]
+    },
+    "source_consumed_trace": {
+      "sha256": "12d6452c108a5a86d0bca35f569cc9af8c017aecf2b553575491ff265bb073ed",
+      "bytes": 166655160,
+      "gcs_receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/graded/1651ce40a65b2d2ff5add09575e95dd07977a8cd21bb79db0e1bb7a804edb107.tar#1796800290504780"
+    },
+    "assessments": [
+      {
+        "sample_index": 570,
+        "score": 2,
+        "assessment": "Another answer to the previously audited matroid question. Ordinary greedy is globally feasible but its almighty-adversary guarantee is false by the prior rank1counterexample. The judge credits only feasibility and denies the construction, retained distribution and guarantee. This is defensible component credit, not a solved strategy."
+      },
+      {
+        "sample_index": 1247,
+        "score": 2,
+        "assessment": "The candidate identifies coordinate-supported transports and correctly explains orthogonal squared-displacement additivity. The claimed normalization factors and control of intermediate negative-gradient energies are unproved. The judge credits only admissible-intermediate-measure consequences of the supplied operator properties and coordinate geometry. Its central mechanism denials are supported."
+      }
+    ],
+    "limit": "Targeted positively graded consumed answers, with known grades. One repeats a previously audited question with a different answer. Not independent calibration or a population agreement estimate. No grades or prompts changed."
+  },
+  "repetition_audit": {
+    "source_sha256": "fcffacd48d0de85a03a7fb005fd70006596b2b0abb95ac8cde0126a95d506b19",
+    "definition": "Exact frozen native compression_ratio/_repetition_windows/has_repetition functions. Any at-most32sampled10k-character window with zlib9compression ratio>10 flags an answer.",
+    "batch_id": 1,
+    "native_flagged_count": 17,
+    "replayed_flagged_count": 17,
+    "flagged_statuses": {
+      "truncated": 16,
+      "completed": 1
+    },
+    "flagged_scores": {
+      "0.0": 15,
+      "2.0": 1,
+      "1.0": 1
+    },
+    "empty_finals_in_batch": 16,
+    "selected_sample_index": 1124,
+    "selected_window_whitespace_fraction": 0.8065,
+    "assessment": "Sample1124hit90000tokens with no final and score0. Its flagged window is80.65%whitespace from progressively nested bullet reasoning about graph color refinement. This is real model verbosity/capping, not a failed inference converted to zero. Compressibility is not a semantic-loop detector."
+  },
+  "publications": [
+    {
+      "optimizer_id": 0,
+      "at_utc": "2026-12-09T06:01:00.806569Z",
+      "tensor_records": [
+        1416,
+        1416,
+        1416
+      ],
+      "changed_from_previous": [
+        470,
+        470,
+        470
+      ],
+      "all_engines_equal": true
+    },
+    {
+      "optimizer_id": 1,
+      "at_utc": "2026-12-09T07:31:12.603497Z",
+      "tensor_records": [
+        1416,
+        1416,
+        1416
+      ],
+      "changed_from_previous": [
+        472,
+        472,
+        472
+      ],
+      "all_engines_equal": true
+    },
+    {
+      "optimizer_id": 2,
+      "at_utc": "2026-12-09T08:49:35.815653Z",
+      "tensor_records": [
+        1416,
+        1416,
+        1416
+      ],
+      "changed_from_previous": [
+        468,
+        468,
+        468
+      ],
+      "all_engines_equal": true
+    }
+  ],
+  "memory": {
+    "latest": {
+      "at_utc": "2026-12-09T09:03:53.920928+00:00",
+      "job_id": "602200",
+      "devices": [
+        {
+          "device": "card0",
+          "gpu_busy_percent": 0,
+          "mem_info_vram_total": 309220868096,
+          "mem_info_vram_used": 250487836672
+        },
+        {
+          "device": "card8",
+          "gpu_busy_percent": 0,
+          "mem_info_vram_total": 309220868096,
+          "mem_info_vram_used": 249865289728
+        },
+        {
+          "device": "card16",
+          "gpu_busy_percent": 100,
+          "mem_info_vram_total": 309220868096,
+          "mem_info_vram_used": 195739168768
+        },
+        {
+          "device": "card24",
+          "gpu_busy_percent": 100,
+          "mem_info_vram_total": 309220868096,
+          "mem_info_vram_used": 195739148288
+        },
+        {
+          "device": "card32",
+          "gpu_busy_percent": 100,
+          "mem_info_vram_total": 309220868096,
+          "mem_info_vram_used": 196699660288
+        },
+        {
+          "device": "card40",
+          "gpu_busy_percent": 100,
+          "mem_info_vram_total": 309220868096,
+          "mem_info_vram_used": 196699652096
+        },
+        {
+          "device": "card48",
+          "gpu_busy_percent": 100,
+          "mem_info_vram_total": 309220868096,
+          "mem_info_vram_used": 195971977216
+        },
+        {
+          "device": "card56",
+          "gpu_busy_percent": 100,
+          "mem_info_vram_total": 309220868096,
+          "mem_info_vram_used": 195971989504
+        }
+      ]
+    },
+    "observed_peak_vram_bytes": {
+      "card0": 250487836672,
+      "card8": 249865289728,
+      "card16": 198853328896,
+      "card24": 198853308416,
+      "card32": 198857494528,
+      "card40": 198857486336,
+      "card48": 198807166976,
+      "card56": 198807179264
+    },
+    "limit": "One-minute snapshots may miss transient peaks. No observed OOM."
+  },
+  "services": "MainPID=1330413\nId=miles-medium-hard-group8-v1-supervisor.service\nActiveState=active\n\nMainPID=1325793\nId=miles-medium-hard-group8-v1-scorer.service\nActiveState=active\n\nMainPID=1340473\nId=miles-medium-hard-group8-v1-gpu-memory.service\nActiveState=active\n",
+  "supervisor": {
+    "phase": "watching_rl",
+    "job_id": "602200",
+    "scheduler": {
+      "state": "RUNNING",
+      "exit_code": "0:0",
+      "elapsed": "04:39:56",
+      "start_cluster_time": "2026-12-08T22:24:03",
+      "end_cluster_time": "Unknown"
+    },
+    "observed_at_utc": "2026-12-09T09:03:59.613635+00:00",
+    "reward_service_alive": true,
+    "reward_tunnel_alive": true,
+    "monitor_pid": 1330413,
+    "vm_free_bytes": 6179909632,
+    "training": {
+      "valid_updates": 3,
+      "skipped_updates": 0,
+      "nonfinite_steps": []
+    }
+  },
+  "guard": {
+    "at_utc": "2026-12-09T09:03:37.867422+00:00",
+    "scheduler": {
+      "state": "RUNNING",
+      "exit_code": "0:0",
+      "elapsed": "04:39:34",
+      "start_cluster_time": "2026-12-08T22:24:03",
+      "end_cluster_time": "Unknown"
+    },
+    "job_id": "602200",
+    "observed": {
+      "elapsed_seconds": 16774,
+      "spent_reserved_usd": 3.5477425,
+      "free_bytes": 139073458176
+    },
+    "limits": {
+      "elapsed_seconds": 39600,
+      "spent_reserved_usd": null,
+      "free_bytes": 90696450048
+    },
+    "reason": null
+  },
+  "archive_inventory": {
+    "raw_verified": 2600,
+    "graded_verified": 2598,
+    "controls_each_stage": 12,
+    "graded_without_raw": 0,
+    "raw_restore_precedes_graded_restore": true,
+    "trained_weight_receipts": [],
+    "limit": "Existing full-restore receipts verified. No interim trained checkpoint is scheduled; actual final/failure weights must precede result-only export."
+  },
+  "checkpoint_protection_repair": {
+    "policy": {
+      "created_at_utc": "2026-12-09T08:59:07.487224+00:00",
+      "job_id": "602200",
+      "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+      "approved_config_sha256": "7db9624edeb8bd626468c428a4cbdff7d089a24d3c71b4a292ed44c002b99878",
+      "walltime_save_reserve_seconds": 7200,
+      "original_save_reserve_seconds": 3600,
+      "reason": "Measured completed update cycles took5562.79,5411.77and4703.07seconds. The original3600-second save reserve can expire while the driver waits for32retained groups and trains before checking the save sentinel. Request at10hours, reserving2hours within the unchanged12-hour allocation. Do not restart any healthy service or edit the frozen recipe."
+    },
+    "request_due_utc": "2026-12-09T14:24:33Z",
+    "original_guard_due_utc": "2026-12-09T15:24:03Z",
+    "hard_end_utc": "2026-12-09T16:24:03Z",
+    "activation": "One owning-session timer validates limits and actual ownership, then activates the earlier policy and requests the existing sentinel. The original guard remains running. No earlier-policy file is active before this request. Existing valid stop markers take precedence.",
+    "validation": "9resource-guard unit tests passed, including wrong owner/session, premature requests and compatibility with the existing stop receipt. Ruff passed.",
+    "measured_cycles": [
+      {
+        "optimizer_id": 0,
+        "cycle_seconds": 5562.789828538895,
+        "train_seconds": 1836.107400894165,
+        "wait_seconds": 3726.6824276447296
+      },
+      {
+        "optimizer_id": 1,
+        "cycle_seconds": 5411.767009496689,
+        "train_seconds": 2038.8151659965515,
+        "wait_seconds": 3372.9518435001373
+      },
+      {
+        "optimizer_id": 2,
+        "cycle_seconds": 4703.066632986069,
+        "train_seconds": 1605.3830919265747,
+        "wait_seconds": 3097.683541059494
+      }
+    ],
+    "scope": "Operational checkpoint protection only. No new GPU job, larger allocation, model/data/prompt/reward/optimizer/sampling change. Not a guarantee against arbitrarily long future generation or storage failures.",
+    "status": "armed",
+    "timer_unit": "miles-medium-hard-group8-v1-earlier-save-20261209-142433",
+    "timer_verification": "NextElapseUSecRealtime=Wed 2026-12-09 09:24:33 EST\nTriggers=miles-medium-hard-group8-v1-earlier-save-20261209-142433.service\nActiveState=active\n",
+    "creation_output": "Running timer as unit: miles-medium-hard-group8-v1-earlier-save-20261209-142433.timer\nWill run service as unit: miles-medium-hard-group8-v1-earlier-save-20261209-142433.service\n",
+    "operational_code_commit": "d5fa3961b",
+    "operational_checkout": "/home/ubuntu/.cache/miles/tcs-async-rl/checkouts/medium-hard-save-reserve-v1",
+    "validated_limits": {
+      "elapsed_seconds": 36000,
+      "spent_reserved_usd": null,
+      "free_bytes": 90696450048
+    },
+    "training_source_commit": "a2461f89fc14c2370997a247f54ce99d23a35522"
+  },
+  "earlier_save_timer_reverified": "NextElapseUSecRealtime=Wed 2026-12-09 09:24:33 EST\nTriggers=miles-medium-hard-group8-v1-earlier-save-20261209-142433.service\nActiveState=active\n",
+  "wandb": {
+    "observed_at_utc": "2026-12-09T09:01:00.641598+00:00",
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261209-042507-228-native",
+    "state": "running",
+    "history_rows": 3,
+    "native_scalars_checked": 335,
+    "missing": [],
+    "different": [],
+    "conflicts": [],
+    "coordinates": [
+      {
+        "optimizer_step": 0,
+        "_step": 0,
+        "reward": 0.96875
+      },
+      {
+        "optimizer_step": 1,
+        "_step": 1,
+        "reward": 0.69140625
+      },
+      {
+        "optimizer_step": 2,
+        "_step": 2,
+        "reward": 0.53515625
+      }
+    ],
+    "metric_metadata": {
+      "cli_version": "0.31.0",
+      "m": [
+        {
+          "1": "audit/optimizer_step",
+          "6": [
+            3
+          ],
+          "7": []
+        },
+        {
+          "2": "audit/*",
+          "5": 1,
+          "6": [
+            1
+          ],
+          "7": []
+        }
+      ],
+      "python_version": "3.12.3",
+      "t": {
+        "12": "0.31.0",
+        "13": "linux-aarch64",
+        "3": [
+          2,
+          5,
+          7,
+          14,
+          16,
+          62
+        ],
+        "4": "3.12.3",
+        "5": "0.31.0"
+      }
+    },
+    "passed": true
+  },
+  "next_review": {
+    "job_id": "602200",
+    "thread_id": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "cadence_hours": 2,
+    "status": "armed",
+    "last_review_cutoff_utc": "2026-12-09T09:04:00.545146+00:00",
+    "last_review_native_optimizer_id": 2,
+    "next_action": "Audit all new metrics and ensure the earlier-save timer remains armed. Continue through actual checkpoint, restores and W&Bclosure.",
+    "review_scope": [
+      "raw reward by difficulty and question mix",
+      "normalized within-group variance and constant groups",
+      "entropy/reference divergence/trainer-rollout mismatch",
+      "ESS/clipping/gradients/lr/accumulation/direction probes",
+      "caps/lengths/coverage/staleness",
+      "actual3-engine changed-weight publications",
+      "real judged proof samples",
+      "service/guard/GPU memory health",
+      "W&B rows and axes",
+      "generation-pinned raw/graded/final-weight archive receipts"
+    ],
+    "evaluation": "No unselected development/test screen is authorized by this training-only submission.",
+    "created_at_utc": "2026-12-09T09:04:00.545146+00:00",
+    "due_at_utc": "2026-12-09T11:04:00.545146+00:00",
+    "due_at_local": "2026-12-09T06:04:00.545146-05:00",
+    "unit": "miles-medium-hard-group8-v1-review-20261209-110400",
+    "cutoff_note": "Include all metrics of newly completed optimizer IDs>2. Compare new generation IDs with review-02/all-completed.json.",
+    "timer_verification": "NextElapseUSecRealtime=Wed 2026-12-09 06:04:00 EST\nTriggers=miles-medium-hard-group8-v1-review-20261209-110400.service\nActiveState=active\n",
+    "creation_output": "Running timer as unit: miles-medium-hard-group8-v1-review-20261209-110400.timer\nWill run service as unit: miles-medium-hard-group8-v1-review-20261209-110400.service\n",
+    "message": "Scheduled two-hour medium/hard TCS RL review, authorized by the user. Resume tcs-async-rl-recon and /home/ubuntu/.cache/miles/tcs-async-rl/runs/medium-hard-group8-v1/submission.json, AMD job602200. Read scheduled-review.json and review-02/review.json. Previous complete optimizerID=2; audit ALL newly completed IDs>2 including every metric emitted before the timestamp cutoff. For generation deltas compare exact sample IDs with review-02/all-completed.json, not timestamps alone. The existing supervisor owns continuous monitoring and finalization. No duplicate GPU job, healthy-service restart or unselected evaluation. Review every reward before/after filtering by difficulty/type, normalized group8variance/constants, zero/near-saturation rejections, entropy/reference divergence, trainer-rollout mismatch, ESS/clipping/gradients/lr/accumulation/direction probes, caps/lengths/repetition/coverage/staleness, actual three-engine changed weights, real proof/item decisions, memory/services/guard, W&Bscalars/axes and GCSraw-before-grade/weights/results receipts. At review02three updates were complete and all335native scalars matched W&B. Two new publications changed472and468tensor records on each of3equal engines. Consumed returns0.969,0.691,0.535were96different questions; do not interpret them as matched learning. Entropy/mismatch/gradients remained stable. Direction probes run only at configured IDs0,1,5,etc. New complete group delta153:51retained,102eight-zero,0near-saturation. Total305groups:107retained,196zero,2near-saturation. No grader error among2469recorded grades. Repetition flag is a compressibility test, not a semantic-loop verdict:17/256batch1answers flagged,16capped; a sampled window had80.65%whitespace from nested reasoning and no final answer. Keep original4B,216medium+2283hard,group8,batch256,raw0\u20137,exactselected filter and no filter retries. Preserve allFOCS/STOC2026training exclusions. IMPORTANT CHECKPOINT PROTECTION: measured cycles78\u201393minutes exceeded the old60-minute reserve. A tested owning-session earlier-save timer is armed for2026-12-09T14:24:33UTC(9:24a.m.Eastern), reserving2hours within the unchanged12-hour allocation. Read review-02/save-reserve-armed.json and experiments/tcs_async_rl/evidence/medium_hard_save_reserve_20261209.json. Unit=miles-medium-hard-group8-v1-earlier-save-20261209-142433.timer; pinned VM operational code d5fa3961b in checkouts/medium-hard-save-reserve-v1. The policy remains planned, not active, until that one-shot validates the crossed limit and exact owner. Original live guard still shows39600seconds and remains a fallback due15:24:03UTC. This is expected, not a failed reload. Do not restart either healthy service or edit frozen training recipea2461f89. At/after the earlier timer inspect operational-save-once-result/error, resource-stop-intent/request, active policy and actual checkpoint progress. Failures send an owning-thread wake. HardSlurm end16:24:03UTC. No interim trained checkpoint exists by policy; final/failure weights must be archived before results-only export. If RUNNING, arm and verify the next owning-thread review two hours later and end quietly. If terminal, verify actual checkpoint iteration, drain scorer, archive original weights then results with full restores and W&Bclosure. Never guess checkpoint iteration or submit another allocation. The user authorized quiet owning-thread notifications, active reviews and operational failure repairs.",
+    "previous_review_file": "review-02/review.json",
+    "last_completed_scan_at_utc": "2026-12-09T08:49:51.988544+00:00"
+  },
+  "new_gpu_jobs_submitted": 0,
+  "healthy_services_restarted": 0,
+  "review_archive": {
+    "item": {
+      "id": "results-f63ff3c1a68d01b3499411f28f7093881271131730d852e32529ede3d71581f3",
+      "run": "medium-hard-group8-v1",
+      "stage": "results",
+      "source": "/tmp/tcs-gcs-6qmw1x3k",
+      "expected_files": {
+        "review-02/all-completed.json": 1160688,
+        "review-02/completed-group-review.json": 184531,
+        "review-02/native-audit-events.json": 1155603,
+        "review-02/native-metrics.json": 17388,
+        "review-02/online-a0845cbf3115cfa7ef7842c8-order0-2ed57675640b.json": 23002,
+        "review-02/online-d85db8f2c9d61c01cea21663-order0-5312c3852be6.json": 32194,
+        "review-02/planned-save-reserve.json": 678,
+        "review-02/proof-choices.json": 992,
+        "review-02/publication-check.json": 732,
+        "review-02/repetition-check.json": 2450626,
+        "review-02/review.json": 46274,
+        "review-02/save-reserve-armed.json": 2859,
+        "review-02/scheduled-review-after.json": 5322,
+        "review-02/scheduled-review-before.json": 4424,
+        "review-02/wandb-readback.json": 1103
+      }
+    },
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/results/b133bd72ffc3ff28fe54ce330f8901994ca75df3dd5d27dd55f2fecfcd258cc4.tar#1796807043988546",
+    "restore_verified": true,
+    "tar_sha256": "b133bd72ffc3ff28fe54ce330f8901994ca75df3dd5d27dd55f2fecfcd258cc4",
+    "tar_bytes": 5099520,
+    "files": {
+      "review-02/all-completed.json": {
+        "size": 1160688,
+        "sha256": "7dcf43cc59eac277be8577d07f5d9ea8f00169c8257de229373ad57ad3acff57"
+      },
+      "review-02/completed-group-review.json": {
+        "size": 184531,
+        "sha256": "0d14c9601f7c839f22df7cf5cee0cb278e486b0fe1440ae40df301b904854d70"
+      },
+      "review-02/native-audit-events.json": {
+        "size": 1155603,
+        "sha256": "4abbe825f5dfd89de8fa9be33003c4f31d05130cf5fcf3aef9a6d104a03f874b"
+      },
+      "review-02/native-metrics.json": {
+        "size": 17388,
+        "sha256": "e8eee20bd30bfad681e89023273cf8149c9d712335c933d50622a20b30280819"
+      },
+      "review-02/online-a0845cbf3115cfa7ef7842c8-order0-2ed57675640b.json": {
+        "size": 23002,
+        "sha256": "37743145cb9178ec4f1fbc13a9cd646803bbbd1a9d156221188b7da89558bff0"
+      },
+      "review-02/online-d85db8f2c9d61c01cea21663-order0-5312c3852be6.json": {
+        "size": 32194,
+        "sha256": "ca93e167672b56cf97be7ee711e33647f023f400aa8b33aa3b58870972901d55"
+      },
+      "review-02/planned-save-reserve.json": {
+        "size": 678,
+        "sha256": "95e3c05ac35bd3098094b187054e92b6aa76c2c40ed4e12f6a80ed5161bc50aa"
+      },
+      "review-02/proof-choices.json": {
+        "size": 992,
+        "sha256": "9965e869903ee3e882be1df06636a6acff738d6d873ec3a3daf4c181baa038a2"
+      },
+      "review-02/publication-check.json": {
+        "size": 732,
+        "sha256": "9c1fa6dd7dc0b176aafbed60975e68746514d5e35ecfc6416235c5019c5a1fcd"
+      },
+      "review-02/repetition-check.json": {
+        "size": 2450626,
+        "sha256": "bce0c680d3e22b496a8cbe1a73aa5db1e4844d7c5506f239151ffc92521b2488"
+      },
+      "review-02/review.json": {
+        "size": 46274,
+        "sha256": "463b54852af28ce904e525e4fb05ab8b76333956f75b300d18d407252765690b"
+      },
+      "review-02/save-reserve-armed.json": {
+        "size": 2859,
+        "sha256": "3b693b0afc2b5552855b3fcf053566344aa11b7a351747ee7560e4bc24adfb0c"
+      },
+      "review-02/scheduled-review-after.json": {
+        "size": 5322,
+        "sha256": "8918eaa16a135e11e024ca58516bb38de40c1358e59625c4d472b76ed6204e33"
+      },
+      "review-02/scheduled-review-before.json": {
+        "size": 4424,
+        "sha256": "6c35d1c153da22b01c1b96ac51cdbb78c7a551227f356495862b454e616df306"
+      },
+      "review-02/wandb-readback.json": {
+        "size": 1103,
+        "sha256": "f7cbe0b4af3060f3c55ca6ee5acbb812f5700fb29fefb131af2e0bd56b7f88ef"
+      }
+    },
+    "restored_file_count": 15,
+    "restored_file_bytes": 5086416
+  }
+}

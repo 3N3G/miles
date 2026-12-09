@@ -409,6 +409,14 @@
   ],
   "evidence": [
     {
+      "path": "experiments/tcs_async_rl/evidence/medium_hard_review02_20261209.json",
+      "label": "Second review:two new optimizer updates,all335scalars,1232new answers,proof/repetition checks and full archive restore"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/medium_hard_save_reserve_20261209.json",
+      "label": "Measured90-minute cycles and tested earlier-save protection without restarting services"
+    },
+    {
       "path": "experiments/tcs_async_rl/evidence/medium_hard_review01_20261209.json",
       "label": "First scheduled review:all152completed groups,115native scalars,score-hidden proof checks and verified next timer"
     },
@@ -10225,15 +10233,22 @@
       "actor": "codex",
       "summary": "Start the second scheduled medium-hard metric review",
       "revision": 1098
+    },
+    {
+      "id": "a30c31ce-5857-4029-9fdf-a796ec768fe4",
+      "at": "2026-12-09T09:05:20.451195Z",
+      "actor": "codex",
+      "summary": "Preserve the second metric review and armed checkpoint protection",
+      "revision": 1099
     }
   ],
   "projectId": "understanding",
   "title": "Prepare and supervise eight-answer TCS reinforcement learning",
-  "endpoint": "Run the selected medium/hard fixed8online-filter experiment from original weights after exact storage clearance and evaluation selection. Supervise through final checkpoint, archives, W&B and matched results.",
+  "endpoint": "Supervise the approved original4Bmedium/hard RL allocation through its actual final checkpoint, restored Flame archives and W&Bverification. No new evaluation is selected.",
   "state": "running",
   "summary": "Auditing job602200after the second scheduled wake. Two updates complete. Checking all new metrics, real grades, publications and storage.",
   "nextAction": "Review new optimizerIDsabove0and generation IDs absent from review01. Verify the next two-hour wake before quiet continuation.",
   "owner": "Codex",
-  "revision": 1098,
-  "updatedAt": "2026-12-09T08:48:14.762618Z"
+  "revision": 1099,
+  "updatedAt": "2026-12-09T09:05:20.451195Z"
 }

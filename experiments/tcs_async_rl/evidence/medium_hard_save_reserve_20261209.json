@@ -34,5 +34,16 @@
     }
   ],
   "scope": "Operational checkpoint protection only. No new GPU job, larger allocation, model/data/prompt/reward/optimizer/sampling change. Not a guarantee against arbitrarily long future generation or storage failures.",
-  "status": "prepared_not_armed"
+  "status": "armed",
+  "timer_unit": "miles-medium-hard-group8-v1-earlier-save-20261209-142433",
+  "timer_verification": "NextElapseUSecRealtime=Wed 2026-12-09 09:24:33 EST\nTriggers=miles-medium-hard-group8-v1-earlier-save-20261209-142433.service\nActiveState=active\n",
+  "creation_output": "Running timer as unit: miles-medium-hard-group8-v1-earlier-save-20261209-142433.timer\nWill run service as unit: miles-medium-hard-group8-v1-earlier-save-20261209-142433.service\n",
+  "operational_code_commit": "d5fa3961b",
+  "operational_checkout": "/home/ubuntu/.cache/miles/tcs-async-rl/checkouts/medium-hard-save-reserve-v1",
+  "validated_limits": {
+    "elapsed_seconds": 36000,
+    "spent_reserved_usd": null,
+    "free_bytes": 90696450048
+  },
+  "training_source_commit": "a2461f89fc14c2370997a247f54ce99d23a35522"
 }
