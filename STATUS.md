@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job 602200: 4 updates healthy; 441 W&B scalars verified. No matched learning estimate. Next review 8:10 a.m.; save request 9:24 a.m. Eastern. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
-  Next: Review optimizer IDs above 3 and new generation IDs at 8:10 a.m. Eastern. Preserve the 9:24 save timer and finish actual checkpoint, Flame restores and W&B.
+- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Job602200has6completed updates. Auditing new optimizer4/5metrics, real grades, direction probe5, publications and checkpoint protection. Jobs: hpcfund/602200 RUNNING; hpcfund/601856 COMPLETED
+  Next: Review all new evidence since review03. Preserve the9:24a.m.Eastern save timer and arm the next two-hour review.
 
 ## Next / blocked
 
