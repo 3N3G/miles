@@ -1,0 +1,38 @@
+# Proposed pilot for faster 4B proof-strategy training
+
+**Awaiting selection.** Can 12 hours of strategy-only training raise rubric scores on hard questions from other papers? The [historical audit](STRATEGY_EFFICIENCY_20261213.md) found sparse high scores and long waits for useful groups. This pilot tests the combined recipe. It cannot isolate which change helped.
+
+## Method
+
+Start from the original Qwen3.5-4B weights. Inherit the [prior recipe](rl_medium_hard_group8_v1.json), including asynchronous CISPO, learning rate 1e-6 and eight fresh answers per draw. Keep thinking, temperature 1, top-p 1, unrestricted top-k and 90,000 output tokens. Of 2,743 prior hard strategy answers, 1,939 exceeded 32,768 tokens. A simple shorter cap risks losing their finals.
+
+Use [the previewed question sets and runtime overrides](evidence/strategy_efficiency_20261213.json). Their [selector](strategy_efficiency.py) reads only eligible TCS v3 bundles. Exclude all FOCS and STOC 2026 rows.
+
+- Shuffle 174 strategy questions from 159 papers. Include 64 hard and 23 medium questions whose prior retained groups had different scores and reached at least 2/7. Add 87 randomly drawn hard questions unseen in the last run. These are input frequencies. The online filter changes the consumed mix. For example, the training pool includes the derivative construction and a fresh moment-matching problem.
+- Reuse no old answers. Keep raw 0–7 rewards and the 0.05 centered cap adjustment. Reject eight zeros or at least seven scores of 5 or higher, then advance without retries.
+- Use 16 retained questions per update, batch 128. Increase training concurrency from 96 to 168. Limit each of three engines to 56 running requests. At 98,304 tokens each, 56 requests need 5,505,024 token slots. The previous engine reported 5,732,351. Check actual cache size, retractions, GPU memory, lag and queue buildup. Slot arithmetic cannot guarantee fit.
+- Use the same labeled-reference Luna/high v5 judge with its known limitations. Its prior assistant audit matched 34/40 totals. Record new scope acceptance before launch. Preserve the original prompts and controls. Reject provider failures. Inspect any reference score below 7 and require zero on empty and irrelevant controls.
+
+## Measurement and decisions
+
+Before and after training, generate eight answers each on the same 64 hard strategies from 64 distinct papers. Each paper is outside the prior 236-question pool, the 738 sampled question visits and the proposed training set. One example asks about alphabet size for list decoding. Also use 16 hard training questions drawn once without replacement with seed 20261214 to measure fitting. Both screens use identical inference, no filtering and zero updates. Verify original weights and the actual final saved iteration.
+
+The sole primary endpoint is the paired mean raw score change on the 64 validation papers. Use 10,000 paired paper bootstrap draws and a two-sided 95% interval, seed 20261213. Evaluate once. Record 5+ and 7/7 rates, caps, length, scores on completed answers and fit-panel change descriptively. Before generation, identify the central construction or lemma from each validation rubric. Blind an independent review to condition and score on one seed-selected pair from each of 16 validation papers. Check central claims, including asymptotic bounds. Compare the paired answers in both orders. No grade changes. This is a limited check on [rubric exploitation](https://arxiv.org/abs/2605.12474).
+
+A positive lower bound supports higher validation reward for this seed. Claim stronger strategy only with supporting proof checks. If fitting rises alone, examine transfer. If both stay flat, inspect the best failed constructions before considering worked examples or hints. Do not tune on the benchmark test. One exploratory training seed, 20261124, preserves the old starting conditions. Use generation seed 20261213 in both screens. Confirm a promising result separately with at least three training seeds before generalizing. Those extra runs are outside this request.
+
+## Resource and monitoring plan
+
+Use one AMD node with eight MI350 GPUs for up to 12 training hours, plus two hours per screen. Maximum 128 GPU-hours. Keep the two-hour training save reserve. Compare compatible queues and check available storage first. Preserve all existing checkpoints.
+
+At 8,297 historical response tokens per second and 48.4% retention, the model projects 24–31 steady minutes per update with half to full overlap. This assumes 45,113 tokens per answer and linear trainer scaling. It gives no speed credit for extra concurrency. Longer answers, stalls and startup can worsen this. Historical ledger cost was $7.81. At unchanged per-call cost, 8,000–12,000 calls would cost about $11–16. This is an estimate under the prior uncapped accounting policy.
+
+Log updates and varied hard strategy groups consumed per GPU-hour. The previous rate was 150/80.74, or 1.86 groups per GPU-hour. Aim for at least twice that rate. Also track varied hard groups reaching 2+, their distinct questions, and the useful fraction of generated tokens. Repeated training on a small pool can inflate the count. Keep native metrics, W&B axes, the first-update audit, continuous supervision and two-hour reviews.
+
+Plot paired validation changes by paper with the overall interval, then fitting changes separately. Plot cumulative varied hard groups against GPU-hours for both recipes. Show caps, length, staleness, entropy, policy divergence and gradient norms against actual updates. Attach a seeded proof pair to each comparison.
+
+Preserve each run's original configuration, prompts and grading decisions. Archive raw generations before grading, then link grades by ID. Restore-check the original final checkpoint before results export. Record all generation-pinned Flame receipts in the job registry. Protect every checkpoint. See [storage and launch decisions](../../QUESTIONS.md).
+
+## Results
+
+Only the offline audit and data preview have run. No new model samples, grades, optimizer updates or GPU allocations.

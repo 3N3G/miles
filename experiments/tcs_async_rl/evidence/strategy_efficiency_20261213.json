@@ -1,0 +1,231 @@
+{
+  "source": "medium-hard-group8-v1",
+  "source_sha256": {
+    "review-05/all-completed.json": "8a30c2854f60ebeb2dfa2847be5e286bc496a1daaa5d26a3618c150f015a29f8",
+    "consumed-summary-cache.json": "80308606f5700d6ef54b1fe9631bb46d0028c8c3a8b7c5d41c7426f91362be16"
+  },
+  "system": {
+    "updates": 8,
+    "trainer_wait_seconds": 23019.92179107666,
+    "trainer_active_seconds": 13013.751134872437,
+    "weight_update_seconds": 3.2309393882751465,
+    "gpu_snapshots": 584,
+    "mean_busy_pct_by_device": [
+      36.446917808219176,
+      36.445205479452056,
+      99.99828767123287,
+      99.99828767123287,
+      99.9931506849315,
+      99.9931506849315,
+      99.9931506849315,
+      99.99486301369863
+    ],
+    "logged_decode_lines": 7045,
+    "mean_running_per_logged_engine": 29.757984386089426,
+    "peak_logged_token_fraction": 0.31,
+    "peak_logged_queue": 0,
+    "engine_token_capacity": [
+      5732351,
+      5732351,
+      5732351
+    ],
+    "engine_request_limit": 64,
+    "full_context_requests_per_engine": 58,
+    "max_concurrent_samples": 96,
+    "judge_calls_including_controls": 5792,
+    "judge_median_reservation_seconds": 6.321228,
+    "judge_total_reservation_seconds": 54901.241126,
+    "limits": "Deduplicated logs and sampled utilization. Generation overlaps training. Reservations include overhead."
+  },
+  "generated": 5878,
+  "response_tokens": 298962559,
+  "all_complete": {
+    "groups": 732,
+    "tokens": 298159986,
+    "rejected_tokens": 186391673,
+    "retained": 272,
+    "retained_varied": 260,
+    "consumed": 256,
+    "consumed_max_score_counts": {
+      "1": 150,
+      "2": 62,
+      "3": 23,
+      "4": 9,
+      "5": 3,
+      "6": 4,
+      "7": 5
+    },
+    "consumed_answers_5_plus": 31,
+    "consumed_varied": 244,
+    "consumed_varied_2_plus": 104,
+    "consumed_varied_3_plus": 43
+  },
+  "strata": {
+    "hard_proof_strategy": {
+      "groups": 341,
+      "tokens": 123068375,
+      "rejected_tokens": 60745526,
+      "retained": 165,
+      "retained_varied": 159,
+      "consumed": 156,
+      "consumed_max_score_counts": {
+        "1": 97,
+        "2": 39,
+        "3": 13,
+        "4": 5,
+        "5": 1,
+        "6": 1
+      },
+      "consumed_answers_5_plus": 3,
+      "consumed_varied": 150,
+      "consumed_varied_2_plus": 58,
+      "consumed_varied_3_plus": 19
+    },
+    "hard_proof_writing": {
+      "groups": 333,
+      "tokens": 149839240,
+      "rejected_tokens": 120960306,
+      "retained": 61,
+      "retained_varied": 57,
+      "consumed": 59,
+      "consumed_max_score_counts": {
+        "1": 42,
+        "2": 12,
+        "3": 4,
+        "4": 1
+      },
+      "consumed_answers_5_plus": 0,
+      "consumed_varied": 55,
+      "consumed_varied_2_plus": 17,
+      "consumed_varied_3_plus": 5
+    },
+    "medium_proof_strategy": {
+      "groups": 35,
+      "tokens": 13715509,
+      "rejected_tokens": 1790804,
+      "retained": 30,
+      "retained_varied": 29,
+      "consumed": 27,
+      "consumed_max_score_counts": {
+        "1": 7,
+        "2": 4,
+        "3": 4,
+        "4": 3,
+        "5": 2,
+        "6": 2,
+        "7": 5
+      },
+      "consumed_answers_5_plus": 24,
+      "consumed_varied": 26,
+      "consumed_varied_2_plus": 20,
+      "consumed_varied_3_plus": 16
+    },
+    "medium_proof_writing": {
+      "groups": 23,
+      "tokens": 11536862,
+      "rejected_tokens": 2895037,
+      "retained": 16,
+      "retained_varied": 15,
+      "consumed": 14,
+      "consumed_max_score_counts": {
+        "1": 4,
+        "2": 7,
+        "3": 2,
+        "6": 1
+      },
+      "consumed_answers_5_plus": 4,
+      "consumed_varied": 13,
+      "consumed_varied_2_plus": 9,
+      "consumed_varied_3_plus": 3
+    }
+  },
+  "hard_strategy_split_check": {
+    "first_four_varied_and_max_ge_2": {
+      "groups": 40,
+      "last_four_varied": 32,
+      "last_four_promising": 22
+    },
+    "other": {
+      "groups": 301,
+      "last_four_varied": 85,
+      "last_four_promising": 24
+    },
+    "varied_difference": 0.517607973421927,
+    "paper_bootstrap_95": [
+      0.3839446366782007,
+      0.6429583005507475
+    ],
+    "papers": 271,
+    "valid_draws": 10000,
+    "seed": 20261213,
+    "limits": "Exploratory same-visit association. No training effect, future-policy or independent-seed estimate."
+  },
+  "hard_strategy_length_counts": {
+    "16384": 94,
+    "32768": 804,
+    "49152": 1752,
+    "65536": 2339,
+    "90000": 2743
+  },
+  "preview_only": {
+    "seed": 20261213,
+    "eligible_validation_papers": 143,
+    "cadence": {
+      "historical_response_tokens_per_second": 8296.755082791095,
+      "historical_hard_strategy_mean_response_tokens": 45113.04068914956,
+      "historical_minutes_per_update": 75.07015192906061,
+      "proposed_override_preview": {
+        "global_batch_size": 128,
+        "rollout_batch_size": 16,
+        "async_max_concurrent_samples": 168,
+        "sglang_max_running_requests": 56
+      },
+      "assumed_minutes_training_per_update": 13.55599076549212,
+      "scenarios": [
+        {
+          "assumed_group_retention": 0.4838709677419355,
+          "steady_minutes_at_full_overlap": 23.973033053721625,
+          "steady_minutes_at_half_overlap": 30.751028436467685
+        },
+        {
+          "assumed_group_retention": 0.6,
+          "steady_minutes_at_full_overlap": 19.333091172356152,
+          "steady_minutes_at_half_overlap": 26.11108655510221
+        },
+        {
+          "assumed_group_retention": 0.75,
+          "steady_minutes_at_full_overlap": 15.466472937884923,
+          "steady_minutes_at_half_overlap": 22.244468320630983
+        }
+      ],
+      "limits": "Planning arithmetic. No startup, final drain, tail effects, or measured speed or quality gain."
+    },
+    "splits": {
+      "history": {
+        "questions": 87,
+        "papers": 85,
+        "difficulties": {
+          "medium": 23,
+          "hard": 64
+        },
+        "question_set_key": "270bfeb4567165b500ff287148ddd5908641d0e2c8a6950f0cb37bc83eda50dc"
+      },
+      "fresh": {
+        "questions": 87,
+        "papers": 81,
+        "difficulties": {
+          "hard": 87
+        },
+        "question_set_key": "eb8df6546d0c6c2089d318cd903465d79b5144ff7f2087968be4b04eb2e33da8"
+      },
+      "validation": {
+        "questions": 64,
+        "papers": 64,
+        "difficulties": {
+          "hard": 64
+        },
+        "question_set_key": "1906a501e229a5960fe0615af7e92b2aa00a3a52df82cd9bdcc052000bd62418"
+      }
+    }
+  }
+}

@@ -409,6 +409,18 @@
   ],
   "evidence": [
     {
+      "path": "experiments/tcs_async_rl/STRATEGY_EFFICIENCY_20261213.md",
+      "label": "Historical throughput, split-half check and three high-scoring answers"
+    },
+    {
+      "path": "experiments/tcs_async_rl/PLAN_STRATEGY_EFFICIENCY_20261213.md",
+      "label": "Proposed training and matched hard-strategy validation"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/strategy_efficiency_20261213.json",
+      "label": "Recomputed counts, bootstrap interval, sizing and split identities"
+    },
+    {
       "path": "experiments/tcs_async_rl/evidence/medium_hard_review04_20261209.json",
       "label": "Fourth review:optimizer4/5and662W&Bscalars,1284new grades,exact verification of two nominal-hard7/7proofs and pending save timer"
     },
@@ -10400,15 +10412,22 @@
       "actor": "codex",
       "summary": "Verify the actor to scorer transport on two real archived proof generations",
       "revision": 1119
+    },
+    {
+      "id": "fcc646cd-48f8-438d-9a6f-c21445e4476b",
+      "at": "2026-12-13T23:11:02.861389Z",
+      "actor": "codex",
+      "summary": "Complete offline efficiency audit and propose controlled hard strategy training",
+      "revision": 1120
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Identify and test efficiency improvements offline and prepare a controlled strategy experiment for approval.",
-  "state": "running",
-  "summary": "Reduced scorer request preparation from 172 to 83 ms and 66 to 34 ms on two archived proofs. Raw identities match. Overall training speed remains unmeasured.",
-  "nextAction": "Quantify avoidable generation and prepare a paper-disjoint strategy pilot for review.",
+  "state": "needs-you",
+  "summary": "Offline audit complete. 97/156 hard strategy groups used in training topped out at 1/7. Request preparation is faster. No GPU speedup or reward gain measured.",
+  "nextAction": "Choose the proposed strategy pilot and verified rollout storage cleanup. No new allocation, regrading or deletion has occurred.",
   "owner": "Codex",
-  "revision": 1119,
-  "updatedAt": "2026-12-13T23:03:59.329676Z"
+  "revision": 1120,
+  "updatedAt": "2026-12-13T23:11:02.861389Z"
 }

@@ -1,5 +1,16 @@
 # Open questions
 
+## 2026-12-13 — Strategy training and launch storage
+
+Should the next 4B pilot train only on proof strategy, drawing half its input pool from questions with previous score variation? The [offline audit](experiments/tcs_async_rl/STRATEGY_EFFICIENCY_20261213.md) found 97 of 156 consumed hard strategy groups topped out at one point. The proposed [plan](experiments/tcs_async_rl/PLAN_STRATEGY_EFFICIENCY_20261213.md) uses 16 questions per update, 8 answers per question, 168 concurrent answers, a fixed 64-paper validation panel and 16 training questions for comparison.
+
+- I recommend one original-weight pilot, retaining the Luna/high v5 judge and its documented limitations. Allow 12 hours on eight MI350 GPUs plus two 2-hour screens. Alternatives include profiling only with unchanged training or leaving the project paused. Approval blocks new training settings, scope-specific judge acceptance and all GPU jobs.
+- AMD had 72.80 GB free against 90.70 GB needed. The VM had 4.76 GB against 5.37 GB needed. Recheck both at launch. Wait for space or archive and remove only verified duplicate rollout files. I recommend the latter if space is still short.
+- Proposed AMD scope is only top-level `rollout_data/rollout-*.pt` and `rollout_data/rollout-*.jsonl.gz` in four completed runs. They total 26,442,963,907 bytes by file-size inventory. The runs are `easy-medium-236-v1`, `easy-medium-236-v2`, `cap-penalty-236-v1` and `easy-medium-group8-v3`. No checkpoint files, individual answer directories, trackers, or current medium/hard files. Use a CPU-only allocation for hashing. Publish closed originals to Flame and read back every file. Require matching source SHA256s and generation-pinned receipts before any local eviction. Recheck job ownership and active use first.
+- The existing VM cache permission covers only verified duplicates. Use previously restored output copies or archive and verify cold results first. Keep evidence needed to reproduce this analysis. Never remove credentials, model weights or unique artifacts.
+- The old 32-question panel below was never run. The new pilot proposes a separate validation split for hard strategy. No choice has been applied and no deletion or submission occurred.
+
+
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 
 - Question: use the prepared32-question training-eligible development panel with8answers per question before and after training?
