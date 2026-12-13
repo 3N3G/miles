@@ -1433,7 +1433,7 @@
     {
       "id": "610651",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     },
     {
       "id": "602200",
@@ -10445,15 +10445,22 @@
       "actor": "codex",
       "summary": "Luna account limit blocks the original 4B baseline. AMD CPU job 610651 is hashing 136 old rollout files.",
       "revision": 1123
+    },
+    {
+      "id": "601498c5-1285-4a7f-9a55-243ece8cd208",
+      "at": "2026-12-13T23:50:09.892917Z",
+      "actor": "codex",
+      "summary": "All 136 rollout files restored from Flame and matched their source hashes. AMD originals remain. Luna controls blocked the 4B pilot.",
+      "revision": 1124
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "needs-you",
-  "summary": "Luna account limit blocks the original 4B baseline. AMD CPU job 610651 is hashing 136 old rollout files.",
-  "nextAction": "Check API credit and project limits. Retry frozen controls after access returns. The archive worker will notify on restore. Preserve all AMD sources while blocked.",
+  "summary": "All 136 rollout files restored from Flame and matched their source hashes. AMD originals remain. Luna controls blocked the 4B pilot.",
+  "nextAction": "Check OpenAI account credit and project limits. Retry frozen controls after access returns. Keep originals while blocked and recheck space before training.",
   "owner": "Codex",
-  "revision": 1123,
-  "updatedAt": "2026-12-13T23:29:01.839749Z"
+  "revision": 1124,
+  "updatedAt": "2026-12-13T23:50:09.892917Z"
 }

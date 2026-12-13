@@ -12,8 +12,8 @@
 
 ## Waiting on user
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Luna account limit blocks the original 4B baseline. AMD CPU job 610651 is hashing 136 old rollout files. Jobs: hpcfund/610651 RUNNING; hpcfund/602200 COMPLETED
-  Next: Check API credit and project limits. Retry frozen controls after access returns. The archive worker will notify on restore. Preserve all AMD sources while blocked.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): All 136 rollout files restored from Flame and matched their source hashes. AMD originals remain. Luna controls blocked the 4B pilot. Jobs: hpcfund/610651 COMPLETED; hpcfund/602200 COMPLETED
+  Next: Check OpenAI account credit and project limits. Retry frozen controls after access returns. Keep originals while blocked and recheck space before training.
 
 ## Finished
 
