@@ -12,8 +12,8 @@
 
 ## Waiting on user
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Submitted CPU-only rollout hashing 610651. Luna controls hit HTTP 429 before any GPU submission. Jobs: hpcfund/610651 SUBMITTED; hpcfund/602200 COMPLETED
-  Next: Verify the scoped Flame restore without deleting sources. The API account limit needs attention before the baseline.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Luna account limit blocks the original 4B baseline. AMD CPU job 610651 is hashing 136 old rollout files. Jobs: hpcfund/610651 RUNNING; hpcfund/602200 COMPLETED
+  Next: Check API credit and project limits. Retry frozen controls after access returns. The archive worker will notify on restore. Preserve all AMD sources while blocked.
 
 ## Finished
 
