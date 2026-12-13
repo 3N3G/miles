@@ -41,6 +41,16 @@ class JudgeFailureDiagnosticsTests(unittest.TestCase):
         )
         self.assertNotIn("private", json.dumps(result))
 
+    def test_limit_classification_never_keeps_provider_text(self):
+        for phrase, result in (("monthly budget", "account_limit"), ("requests per minute", "transient_limit"),
+                               ("server overloaded", "capacity"), ("unrecognized", None)):
+            body = {"error": {"message": phrase + " private echoed data"}}
+            error = urllib.error.HTTPError("https://example.invalid", 429, "", {}, io.BytesIO(json.dumps(body).encode()))
+            with patch("urllib.request.urlopen", side_effect=error):
+                output = request_chat({"model": "judge"}, key="unused-test-key")
+                self.assertEqual(output["provider_error"].get("limit_category"), result)
+                self.assertNotIn("private", json.dumps(output))
+
     def test_unknown_fields_and_non_json_errors_cannot_echo_inputs(self):
         for raw, expected in (
             (b'{"error":{"type":"private","code":"private","param":"private"}}', {"type": None, "code": None, "parameter": None}),

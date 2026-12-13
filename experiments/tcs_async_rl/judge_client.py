@@ -55,6 +55,18 @@ def _error_fields(error, payload):
     parameter = details.get("param")
     root = re.split(r"[.\[]", parameter, maxsplit=1)[0] if isinstance(parameter, str) else None
     fields["parameter"] = root if root in payload else None
+    if error.code == 429:
+        # Different gateways use different strings. Return only fixed labels and
+        # never any free-form messages, header values, or account identifiers.
+        evidence = " ".join(str(details.get(k, "")) for k in ("type", "code", "message")).lower()
+        for label, pattern in (
+            ("account_limit", r"quota|bill(ing)?|credits?|spend|budget|balance|usage.limit"),
+            ("transient_limit", r"per.minute|per.second|try.again.in|requests.per|tokens.per|retry.after"),
+            ("capacity", r"capacity|overload|busy"),
+        ):
+            if re.search(pattern, evidence):
+                fields["limit_category"] = label
+                break
     return fields
 
 
