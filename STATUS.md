@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Preparing the original-weight strategy pilot and verified storage. No new jobs yet. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
-  Next: Verify storage and freeze both panels, runtime and central rubric items, then submit the original-weight screen.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -13,7 +12,8 @@
 
 ## Waiting on user
 
-- Nothing recorded.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Submitted CPU-only rollout hashing 610651. Luna controls hit HTTP 429 before any GPU submission. Jobs: hpcfund/610651 SUBMITTED; hpcfund/602200 COMPLETED
+  Next: Verify the scoped Flame restore without deleting sources. The API account limit needs attention before the baseline.
 
 ## Finished
 

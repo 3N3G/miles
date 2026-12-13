@@ -1431,6 +1431,11 @@
   ],
   "jobs": [
     {
+      "id": "610651",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "602200",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -10426,15 +10431,22 @@
       "actor": "codex",
       "summary": "User accepted the one strategy-only pilot with before and after screens",
       "revision": 1121
+    },
+    {
+      "id": "6bf8c8d9-b63e-4ba3-b1ed-f0ca07b94844",
+      "at": "2026-12-13T23:28:09.240174Z",
+      "actor": "codex",
+      "summary": "Submitted CPU-only rollout hashing 610651. Luna controls hit HTTP 429 before any GPU submission.",
+      "revision": 1122
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
-  "state": "running",
-  "summary": "Preparing the original-weight strategy pilot and verified storage. No new jobs yet.",
-  "nextAction": "Verify storage and freeze both panels, runtime and central rubric items, then submit the original-weight screen.",
+  "state": "needs-you",
+  "summary": "Submitted CPU-only rollout hashing 610651. Luna controls hit HTTP 429 before any GPU submission.",
+  "nextAction": "Verify the scoped Flame restore without deleting sources. The API account limit needs attention before the baseline.",
   "owner": "Codex",
-  "revision": 1121,
-  "updatedAt": "2026-12-13T23:13:16.071193Z"
+  "revision": 1122,
+  "updatedAt": "2026-12-13T23:28:09.240174Z"
 }
