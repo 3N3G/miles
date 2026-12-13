@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Inspecting the archived medium/hard traces and the training pipeline. No new jobs submitted. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
+  Next: Measure time and score losses by stage. Validate code improvements and estimate what requires a GPU pilot.
 
 ## Next / blocked
 
@@ -16,6 +17,5 @@
 
 ## Finished
 
-- [Prepare and supervise eight-answer TCS reinforcement learning](.workstreams/tcs-async-rl-recon.json): Medium/hard run finished: 8 updates, checkpoint 7. Full Flame weights/results restores verified. All 876 W&B scalars match. Hooks retired. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- 1 more records in `.workstreams/`.
+- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.

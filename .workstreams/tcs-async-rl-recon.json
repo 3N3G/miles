@@ -10386,15 +10386,22 @@
       "actor": "codex",
       "summary": "Finish approved medium-hard training after full archive and W&B verification",
       "revision": 1117
+    },
+    {
+      "id": "164fe7d8-3dd3-4572-a95e-92d8af91d7e6",
+      "at": "2026-12-13T22:57:37.318607Z",
+      "actor": "codex",
+      "summary": "Start a speed and proof-strategy signal audit on the completed run",
+      "revision": 1118
     }
   ],
   "projectId": "understanding",
-  "title": "Prepare and supervise eight-answer TCS reinforcement learning",
-  "endpoint": "Supervise the approved original4Bmedium/hard RL allocation through its actual final checkpoint, restored Flame archives and W&Bverification. No new evaluation is selected.",
-  "state": "finished",
-  "summary": "Medium/hard run finished: 8 updates, checkpoint 7. Full Flame weights/results restores verified. All 876 W&B scalars match. Hooks retired.",
-  "nextAction": "None for this run. A matched evaluation remains unselected.",
+  "title": "Speed up Qwen 4B proof training and measure strategy gains",
+  "endpoint": "Identify and test efficiency improvements offline and prepare a controlled strategy experiment for approval.",
+  "state": "running",
+  "summary": "Inspecting the archived medium/hard traces and the training pipeline. No new jobs submitted.",
+  "nextAction": "Measure time and score losses by stage. Validate code improvements and estimate what requires a GPU pilot.",
   "owner": "Codex",
-  "revision": 1117,
-  "updatedAt": "2026-12-09T17:37:17.037686Z"
+  "revision": 1118,
+  "updatedAt": "2026-12-13T22:57:37.318607Z"
 }
