@@ -1,5 +1,9 @@
 # Open questions
 
+## 2026-12-13 — Strategy baseline judge access
+
+Can the existing OpenAI project resume the frozen Luna/high judge? All six attempts on one reference returned HTTP 429. A delayed diagnostic classified three as account limits. No valid grades or model outputs. I recommend checking API credit and project spending limits, then repeating the unchanged controls. Changing judges requires a separate decision and calibration. This blocks both screens and training. See [preflight evidence](experiments/tcs_async_rl/evidence/strategy_preflight_20261213.json).
+
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 
 - Question: use the prepared32-question training-eligible development panel with8answers per question before and after training?

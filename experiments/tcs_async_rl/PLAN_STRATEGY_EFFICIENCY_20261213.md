@@ -45,4 +45,4 @@ Use the [original-weight screen](checkpoint_screen_strategy_before_v1.json), [tr
 
 ## Results
 
-Only the offline audit and data preview have run. No new model samples, grades, optimizer updates or GPU allocations.
+The input checks passed. The first reference control returned HTTP 429 on six attempts, including a delayed diagnostic. No GPU submission, generated answers, valid grades or optimizer updates. See [preflight evidence](evidence/strategy_preflight_20261213.json).

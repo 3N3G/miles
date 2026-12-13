@@ -1,0 +1,76 @@
+{
+  "status": "blocked_before_gpu_submission",
+  "approval_context": "One original-weight pilot with two zero-update screens, no continuation or full test submission.",
+  "source_commit": "cae16a083891a9a1f8d931a6c9dceda4bfb920f6",
+  "pilot_plan": "PLAN_STRATEGY_EFFICIENCY_20261213.md",
+  "scope": "The fixed first reference control only. No generated answers, no substituted scores.",
+  "cause": "Three HTTP 429 responses. After a delay, the same control returned three further HTTP 429 responses classed as account limits. Billing versus quota is unresolved.",
+  "first_attempt_and_diagnostic": {
+    "details": {
+      "judging": [
+        {
+          "status": 429,
+          "category": null,
+          "request_sha256": "3a8296f0ce9e6403ea574d7d762a7211e71904f194cbb0368226eaafab7e2ad7"
+        },
+        {
+          "status": 429,
+          "category": null,
+          "request_sha256": "3a8296f0ce9e6403ea574d7d762a7211e71904f194cbb0368226eaafab7e2ad7"
+        },
+        {
+          "status": 429,
+          "category": null,
+          "request_sha256": "3a8296f0ce9e6403ea574d7d762a7211e71904f194cbb0368226eaafab7e2ad7"
+        }
+      ],
+      "control-diagnostic-v1": [
+        {
+          "status": 429,
+          "category": "account_limit",
+          "request_sha256": "3a8296f0ce9e6403ea574d7d762a7211e71904f194cbb0368226eaafab7e2ad7"
+        },
+        {
+          "status": 429,
+          "category": "account_limit",
+          "request_sha256": "3a8296f0ce9e6403ea574d7d762a7211e71904f194cbb0368226eaafab7e2ad7"
+        },
+        {
+          "status": 429,
+          "category": "account_limit",
+          "request_sha256": "3a8296f0ce9e6403ea574d7d762a7211e71904f194cbb0368226eaafab7e2ad7"
+        }
+      ]
+    },
+    "drained": {
+      "drained": true,
+      "pending": 0
+    },
+    "stopped_own_preflight_only": true,
+    "gpu_submissions": 0,
+    "control_grades": 0,
+    "retry": "Rerun the frozen controls in a new empty run directory after restored provider access. Preserve this full failed preflight."
+  },
+  "raw_control_restores": [
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-before-v1/raw/586543c48e80ae7a73e2063d9863d25f989bc1e9f7baa1bd5c5936719fa52219.tar#1797204238109377",
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-before-v1/raw/586543c48e80ae7a73e2063d9863d25f989bc1e9f7baa1bd5c5936719fa52219.tar#1797204238109377"
+  ],
+  "failures_preserved": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/strategy-before-controls-429-20261213-v1",
+  "retry": "After account access returns, verify that no GPU submission exists and run the same controls from the frozen strategy-before-v1 checkout. Its input and source are already staged on AMD. No prompt or grader change. Check storage before each step.",
+  "vm_storage": {
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/results/e9915f30d86c13827f8e0d067ffb8d5784e953913fef8e8b6150b71b73ece5eb.tar#1796837572427290",
+    "evicted": 22339,
+    "omitted_inputs": 0,
+    "compressed_local_receipts": 23560,
+    "receipt_zip": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/medium-hard-group8-v1/gcs-stages/receipts-json.zip",
+    "zip_sha256": "a37ef1ec0176b4755089234843cebf69f9548631f937f84385d64ca5fdb39a4f",
+    "free_bytes": 5453418496
+  },
+  "vm_note": "Automatic review rejected a broad cache upload. No such upload occurred. Existing generation checked against a successful complete restore and local SHA256s. Deduplicated three identical immutable input pairs by hardlink and compressed local JSON receipts with byte checks. Original results and VM input paths preserved.",
+  "amd_storage": {
+    "job_id": "610651",
+    "name": "strategy-rollouts-20261213-v1",
+    "scope": "Source hashes then readback of 136 closed rollout files. No original removal in this stage.",
+    "worker": "miles-strategy-rollouts-20261213-v1-verify.service"
+  }
+}
