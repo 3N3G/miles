@@ -1,0 +1,626 @@
+{
+  "keys": {
+    "history": [
+      "0083a5f3e8645e93f3bcea29ec55f82d9890759e2cb1fc7b31bca2895a88ea18",
+      "02f5cde3d1cec73e9338d423aebf238795beffddefd9dec300b61164857e31ff",
+      "04a08183109ee440439daa9cf2ad7e3358f08ee27907b8dc9c040f65390c6394",
+      "091272322fe3ee7dbfacba44260d28ddd2e52c4dd9b08657a11d5abcfe5f6593",
+      "091297c11236aca7a42f0d8c4ebecb0b6493c73583a1c6b6c35037f934c71ead",
+      "0b5a03078d3d4b4e404921aec480ccad3a27f8a7a28b50619bc9f3d0e0429945",
+      "0fd4d4bbe46b0c749aa3af6e03332fb1dc6ccdbc167bb7cbe75a93aaa007b4d4",
+      "11b2d5ed756b9356b898514e8965d058abab59cafe52b8bd033e66028ca654bb",
+      "1899aac6f4d940a66b23688a8c269b1d4bcf47b5ee731be92257104b5f9ec8b0",
+      "1b87d00e4211d91e62df54b2c1defbc4d64d18ec512e80ee3dd05a6e21b7df8f",
+      "1bc91f62e297365b0e1b256e6a693444714bee04129096aafcad27d03e5fe673",
+      "1ced066388dfb8f28a24489b29d1acd0379b7531ea734ff5193a7d660f9fb799",
+      "1eef723bae73bb5a6dc8e92a147c967e7a626268852ee787ee782680bac02bf7",
+      "1f197b19ff02743e1d18fd95c7820d1c44f7974bce5b56f9d49bab3bf1b2a30f",
+      "1fc423b0b7e9a82fb6e5b12973a08ff7ab5a80c9b23313c8aba431978306bd0c",
+      "21c687568b2b80d62d77a1aec30f73891e911f753d03c77582dd61cf3af583bd",
+      "22cc774bb4f49f0ad96dc6ace39369f36b06713760116272947dba8465b425bb",
+      "23b550be9167a6012b43cd11c51bb97c837fae3535cba650ec7404ed544ef3c4",
+      "255ff182c38d3627b86932ac96233e7dd3caa31b96024e3a2a75ba14cf7c815c",
+      "264984da0519a267ecb1dbb8df6d2804adf1207b05873ed7d368888b60ccc6a7",
+      "273c085aa1fc5ba6fe847934a9d98fef2fc5be52fe08c9ea2c48d7bec297bc12",
+      "285ba3da2d2f8e045b3d53518dc5c16dbad02a7a24d54863a953b42acec309d0",
+      "2998d5079399c84517317c3e3e332d363b6ef102dfeecc55c39118384db52d55",
+      "2c1d8628fd781cff5a19f14433d89163c2ed8c64cf911d1b8df73ec55e2626aa",
+      "2d69fd61fd64899431d298fe301492ecbdab64b0e57101bb99cee74f5b39382f",
+      "3190b4722def7ce617f51cb432a6d81439e2da4d95c8fdc8cfc3e954e826f0bb",
+      "3406c94d57c9bc24b8020958ff9a874162dead71374f1bae60bf052c5b5dfb7f",
+      "35ef54ce185effc530500d9b4570064067ea92e2cccd4f6566ab7980a9627f79",
+      "365221f0ed308db8a4bcf32274f3f388e4e47dd4fef864c50a7b87c9aa503563",
+      "3e000b881501ea00ccc188fc239a75b1cd4fb27debe04f276ca7f263759db262",
+      "3eac0261f7bac0412dbca79e3c49aa8e9c5eb6ad3eea2c2bf9c071c650ba4c05",
+      "4579c4182fb16e9aa045daae164c2079bca58d29196b5dac5aacaa8807c83fae",
+      "489742084a79b6c7b4f4e590273e0ee54141dfc4ea7f79082112663690455eff",
+      "530b3f8b2a640416e010ecebc8a4970adc8419710e5784998fb8a1222f123e95",
+      "5bf1d8c65f5e71f98fe14301e1e438c1a2cdfa7888cf4d7bddf3833a16578a73",
+      "5cf89d44cdbb9e81bdfb779a902de8fcf906a01bdacfc824d2250927ea870e86",
+      "5d0f69e2e1fc4e7646b8e0c254db191f1a1366330fd5818fb3ffd34ef5051142",
+      "611a9f59322487b1a849a32a098a62de8c335d3a4fd62611581405170970d907",
+      "6463fe4356e5bc59f447d69fd35be27471cc4289c889b3f061f9fe83146d3f1f",
+      "6609d9f0c92dc666733e452389f1f254d974e9dce521b559aadd3bd040de4fc6",
+      "6a38049dfbd09afcf4766fffcc69508ebad25c7ade057c472a8bdc92420447fa",
+      "7060a96f37c32ba52c816cb41eefb702fc532c58594b8ca5a61b71af4857e922",
+      "732c08fff74d8f4be2c5f379d1f7fd7f1c26f9fe0ba78d2c810d516185bea605",
+      "790477a6d9f11169c6d03d12631070ea71d0c7b39c39b91277a6d1dcfbf5fe15",
+      "7b65d9d360b7e3b8d14e3c90d804d0a2ecf7c6ac11c9913326b191cad4c3fa5b",
+      "7cc36ede44c6e9e21c6a5752935815663bf600235627effddcbaa8bd78bf2350",
+      "87024949f7fa3dfc80f2b03274bab5f630751c8589c66bcfebd616b1900020c4",
+      "875546be2ea28fbff23951b76d1e9111e16faf7574356a4fc81931a01a76df67",
+      "91c027b1cc5bc6a22e990d3f306deb708213d81ee1594fbf97fb08906c9489b8",
+      "945d90e7c91aeca1ba6eb81a3dc22b78eaf4ecccc865c19b0d7af747b71d4270",
+      "9a7e1bf9fb2a1797dfa61a97b0a75b5afdccacf136c85ae922baffd4e2a53e2a",
+      "9f67383905efb6dd57ff21e09d489628a9201101bbbc565096f6e818cc94dfb6",
+      "a2d39febf7fc20b29188ccafa4933a07ca0070603c322d7bc75a055f7c1e83b1",
+      "a4b0303dcd8f9b19d4e54bc16ccf108967a2ad2cfc9dc790ab6b889ba3bfa442",
+      "a6ed2d2a38eb767b1d1af89f2cb1ddf7ed58f272558a2437f7e97875d4f22180",
+      "a8b90109e239bba2ca543c2fbb0b87c99aa1aece32fb1cdf69eb1e97d77f91b3",
+      "a91ec1f9362014825a2c3ad9a45959a2307ed2f0ec8123c951e75ae249935991",
+      "b1a2e58c43db694651c5c356cb0b09bc1e387bce55e387ea2a8f8d6474d1bbc2",
+      "b219483107d587c1463f3a472536c2adef66d75204ff8da38adb49140084d869",
+      "b2dcaf6df99ea7ec010b1fec821effa06aba5bb9483cbd1eb54912130553ac5a",
+      "bc06b3dd8457cc40d55307334e9d5fee1fb5755bc1269ac0e7447c1649649845",
+      "be6d41bbb5a49644856d656e44fdd206bd90cb73ef5ca5439c781f32e19d0740",
+      "bfb85d00ae6c20d9d5c44524ae0fde0f46c36663d018bc793e9a37184ab898a3",
+      "c093afbfd50c416421e28c0e2299648c9ee7820a7f0e3ebd85da48f993a4653d",
+      "c244693efa3555e03f4a73ae0251266225dbcd07c8253e98d534320478940ad9",
+      "c9a451e113c36b6ae40cc6da764ee18e68d2dfe9283a7ead8a0a70cdb7487cc4",
+      "d19d70d30b2fb5c66f23e5a55ed7b6ac52d4d3cdea1f1fc44a0b4627c4342a6b",
+      "d3c8ea5bb3642342917a53eec0ac5740fd0695f63d852e5948fd374046755dbe",
+      "d6323e6dbed77fadb99072d2fb4bf190f399c737f7963e3b1734569e89052408",
+      "dd2c86811a20323fdf755892c494cc29b0322e0f99b870a1fed63d5cd21e60c6",
+      "e103de0463443600b8ddcfa78063d04e933f7875f159ce8f6396b6ebf47bc9de",
+      "e3d04384d966b03545d962abc0c8007172a869cd2674e053b9b052466f305e80",
+      "e43dd8e9385830542738cd8142df42cfd6221997b297d43fd603cfa4f0f0c238",
+      "eaaf2a0d9d681641fbd32443fba62086d53059240f3dab9fd60a257d03cc715b",
+      "eac2d75a3d9c383b117220f9395c9aee85f6326296b5e9ac04677403a6a1f166",
+      "ebfd2630f084add9825784d937d19a6c3474d2b97f8af4af4309098a70d460dd",
+      "ef278e4703f7ddc624fc7076d0e03aeb7c3e9ac89b687fa0ce2e5242c27c2db3",
+      "f014043e7bec71bf92dc21ca289565bcfdb62409c0555ba11e383be2771094c2",
+      "f0a32149404f351cc3deddd95514b8b349677a69f1b2fb975e2376a162cccd54",
+      "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf",
+      "f1b1554410fd59d0b90950ed8a97eb93d997bf341dc8bd923d95a83a2e3ec018",
+      "f20e290e6c167bbf2aa570f7b68e061d83419f97f56e4cfb914e80a66e5d1027",
+      "f3fa36573dcec1c3c90bced46e2fd408b680faf7ac67a5a3c7e4e1816327b223",
+      "fa93890c9f675daa7364b24be6a6535b84bb85f04955da1561cc26cc63274e14",
+      "fce272df553cf2f4026bb583c37724cc5f99d8d8ca98f71fe464e4097e9da6fa",
+      "ff8eaf3c24ade15bf1afcbefc2ec4fee1999133df54c873f55d314fae473c710",
+      "ff9f7a8e38c3b4b6d68f66e5c01c6e5c487f9fd70342b6a82dcd365244c42835"
+    ],
+    "fresh": [
+      "950ee43e8e11596f79c32bb28b93e783f18caf44e489e13511352501de6f38f1",
+      "1d2293bdd1829b16dbdc03271bad72e9c676d5c020a99db19c922e421a4d9d3f",
+      "8562e87174241ecced7be1ad02a506b21f0ae136f2a090510d5edc5b1f09d2d4",
+      "f5e341e5677f63b85083b49b3ce7bbd7677d68707b3990b10f5c0278992c3b72",
+      "9a4e035ceb6b15024661e9dd4c5f3426be1bd5b65b1eace447decd62be2fd68a",
+      "50580045b790cbec2fb830c21332bcadcb752c98cb51d3cc7611c39f57598c53",
+      "253b431b8b11815c428b9a33ffbf9ce86fa360f7a8a092cbe6dcf6b00154816d",
+      "7cd5f9f1f1c32f83505b5d7806675b3694d5917386d2ab828885cb296c25079e",
+      "0423e184a69eb18111a356c27f1bf84f42ea045eda5c6eab788297b05cb3cea3",
+      "ecc4432467370507c3e6f6b5f481585a87736cdeb30a5dde0d02d5dd67ede252",
+      "c5ae8251b81368c48be91c313d3aef9a71f3a36a156486d5b9c641d2c6b7e9e9",
+      "0e940ec374c967a3304da14e47f60a4bf841c4ca2a802cc57719b56bc275f8a6",
+      "7a2549942d28c70525df370191ed62c4f8f736e07cf95fcafe11bf741b489474",
+      "da912279b6400377fea125a29b4a3677536a23318d500ceaacfb75a3f6324aa3",
+      "31c077c66be997bae6ef1a91749b06acc1974a5014c175393101eeba53fe8393",
+      "465277a24fc6c30c83cd7a48dd112ef5a2ffa91c70a99575dd2428aae61b70ed",
+      "696b1543810c33cfaaeca01b91ce9d4610875710e5313c909f3a715e0e42c5d5",
+      "b38718f3398e9e77b09470f3d4aef948d441608b871fd2d24eaae03c5d38bfa3",
+      "847c387a3795aebfb1a47768e76e8a521a6ccd5d699103c9ff61af0c04aba881",
+      "fb6ab241456f99f319cf627a5af810f33fd519e5fa5d95c9a8af0e1a107676a0",
+      "047a6af3cd68532ee807e070f09ec656e902b2423c344e905ef6bcd7072797a2",
+      "0b3a96dcbaf25dd7363cbffa0a49648ae3de79cb599a01ecd9c3d9d9295ce8dc",
+      "7311a1f0d51480fd1808946d4022b2ba4a77eea59b6414d4f110ac700f7a1626",
+      "bc0da5d4472252b757710c23d2723004f21a2cfaafd63caae06a28148f060c23",
+      "b4af9784605e2e0824f9886d4cc095fdd3ca94bbdfc245039a2f7d7e66411690",
+      "b656ac56536e29ff49d9e3fa59d80f9745a30b7421b5d5addcd7c772fd6dd4f8",
+      "991f397c8f01c7957a27879a0014b49354873280af932f6454ec43d3ce44f41b",
+      "db316918f18bd1f4030bcc45454646266688e9e96b7e27530895e624054a2eb5",
+      "25fbcfd10cb12e85da56f3c84db009bb1fb181a80e22ba8ecb7e4b308652ad93",
+      "88f0db4068dbd4570457c37e4029c8eadacc98b55644a63afd25610a69811ced",
+      "4615d95e1263925f966cfa6f0c220f040f101cc86df6254723285b180ee30a3a",
+      "64a3067cae600a90bfa000620f9570ca96510a8351f1bc70eb16cbbcb14c32ee",
+      "85a6ad94c8959b878e44fc0f63b4941f1ccaaad71efc26197ae44eeb7392ddcf",
+      "eb5e79667428c0103ba1803354a54e0d0c1bbbd6228169ff4c5660f0517ab8f9",
+      "5999ce258f8f8da7de8820aae2dd161fde0c8133a574759626c0f9fe7dd4eb82",
+      "cdf376b1519a26622cfe3ec212f77c98334cd153e146e71a0efa7a2e118b0d86",
+      "4581293985359705583693d93134b3b98f408d7753b5a39070b0a705c5bb193c",
+      "185d0d2b9dd93afa58ddf77383b81974decc1e2e4e6ce47d44a0166d76d8cf71",
+      "150ff6092192ef147baa28e9907f8f668b14de17372701696ec4c8512a8d6cf7",
+      "b3251009c5daa78b6d8f4b1551906d000046938eeee461b3ce545be455ed7235",
+      "d50c1cd28db55cc32e95d0dfdeac0d7c2f55877f039891a1cd62a75f00ca918e",
+      "8cf4675212bfb04c70ec3962d4a02ff0c83f4d9d20d6d38fd495d963fdb81bc0",
+      "254eb3d5febed9908575f7cb69011acbb5015331d6f297f9ae23f6157456dec2",
+      "21aa1eb2cd30ea92590484b5fbaef0c38381f5f3094d42c0b32963699cb91b3d",
+      "384db3457d4b521f79cf725c20ccbb3f5565a408bb4632e0feea446fb4beb3ca",
+      "8777d0f08eca3c408b50f5537fab4cb221b1f6275efa18140a280eaba11233eb",
+      "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5",
+      "c70da53c39ccf6de8dda5783017d79cade154171af8dc60cee6f4cbfa4a701ef",
+      "e1d862d1cafb1ee7f4c628dc5f43dff39a10bc9a17f66ae324673b329cc6ce61",
+      "fbf57879ac46e701168549deb65d9e21d10c86f9d053970b02b1e35ac0cb5897",
+      "2612d31cbd987fde004184c7ca60fafe963c3eff38736260cd9f2be853671538",
+      "4f5c8853518193aceabe44b9fa2bd90ffaa3c227f2e11eda6d6968a96fb5a389",
+      "197e431880a7d9d6410b407c949214495f42f4b078a7e3bf998bbe1a6cba8874",
+      "7729db1f6a11bac60692f2eb572a79632204cb3cf3c541e1fdf9bca0aa54968a",
+      "99e8458f749db7c171fb2996c66ac0b4564dd4fc12a6fd55273de9ea747b5a87",
+      "ffbb71b2cae87972887166af8bf96c6616433d6c275fc352a09a378fe602b689",
+      "357c20ad0950df63186df264461808afca786557bd771cfc10a5e5be6116141f",
+      "e1c324460cab27bb90fa10f11633dd0dbaaf4eac31414d4188dfac42cb863608",
+      "b41317d3a46ea79fd1c3ddf65578f86be76e6b55852770bf8bc42183e2e59730",
+      "0178e23b08f8c8200098ea67a25beb1f43523c11250363b160c151f1ed2ffea4",
+      "a87ead82edc4e52b538ba441cc802afc7f7b4767f9dca7e597ef7d95550926f0",
+      "c0fcc5c39af77750deb4486bbff24ee9e2e3c2f516b6cd6bfdf7edc801c9cf38",
+      "40d2ffd9acef64e2f233ccc7913cdfd83e3a2f7e897f62d5f56802c843fbcc8f",
+      "1fc0a1dbaad16c2a2ac0a0cf7a6d1002131c0ac21efaf8bde1f9d439b57c616c",
+      "a42e9a26b1d9899ac2fa413cd2cd019c3d9d35db74ada073d1400a4119c5ca2b",
+      "1a6ad4d09732d9649885943576c9878a213add6715c78ad70355a765c3ad8835",
+      "63012a37efd3fcf1deacf52251d899088ff609fa1236418d67d0ea9e577bfe1c",
+      "916e179bb6dbccfc425bdefda60e0754bb6d7462ad144ac2776c6ef64b53acab",
+      "83d162956a4230eeb9d09a6d470c9ec26979ef107946cf8231bd4e4e79f44a16",
+      "4b63276048c2f04127523644e1b9a0cc4d790c29d5ed7233d5c43d6f422158a5",
+      "ad37e30e378c1a89ef54de59be7c889769c13a7edebb9aa135810ab8d855580a",
+      "e9cbb2d3c7c91378ec7185ddd3a19cb3c122d3f381c90f897d2742d2597c9e68",
+      "f9d817431ccaf7716c55f4c591cc6c1563e6bd960e1e158b3e56911be9c1e067",
+      "00b761426ee98208904ee3c4dadb8192331a1289fc5c73fec2bdea150dc3f89e",
+      "fb9d732d3fb06ee1345fb4ecfc392a24c37e03bcda235ba95811808babd62792",
+      "b0d94e867e75746edd23ee5db705f974a9937a3f7d538eb8d89ec5d06dbae820",
+      "551516f87b27959a440c23164928c6376536ae41ea94262ee20d0ff6570f84fc",
+      "8f33772b89dff16c000061361444fd08d853d9557dc9c480b3528f06bbe6dd83",
+      "0134fdf413f1cf9da0777e124485be8e36c4d96b191ff80a9d1706f75c2eee9e",
+      "9c9cb13d3a7fdeaba93f1e43666d9fb685dacb392d9d77048d593a94515be344",
+      "1690a6bb709c24d21455e94f28fd46a3df2e1086d3ca1f82dfc7d8e87ea57271",
+      "7f6450abb005a528706ad6d14fce81498377a020098f1a8e78052f5538a699ba",
+      "6736fa6e2811754de4732e5577aaff709baa6ccf83192bb0268403524a09851c",
+      "3d3f7feb2f5e58224ea3640fe453e91a956305321d17042efeba0b0e87043435",
+      "166427a2a4c1c910f4ff87958df0f390363dec832f612d7e4f6f2dc2920e411d",
+      "52cf6e3efb3ca8e47b6b8326e00d86d205a907ccc93fe27a3e3f017edb1d59a9",
+      "d64ca9548102b70d5cd5d7403675da9dec38c59087f2a37a72f64a847689c4c3"
+    ],
+    "validation": [
+      "cfc2346183a5b32dc436056d5d7a81ae571f82b211bb1477a85fdbb0d359a7e9",
+      "22c2284a3c2b0802abf9985d8e3741da6c687d023b2616482cf49adbaa0660b4",
+      "3941bd290f334574702b4b83166a1d130382acfd098ae61a283eacc0cbc75cf5",
+      "319e7d064264524d7fdde2478029270a70acf00dc12c190d37d4059f5e805c82",
+      "43f65d1d7e6d42daa1bd821cfc63ee0271c635049827b86103fdfaacb272d76f",
+      "50d47fb708f5818022a56042f811e5c41ab9be553f880753f89d94a5f5e9cbc3",
+      "3f1af89789bbaf55102ed097406b382f266446232094c1755dbb3dba308e1d5d",
+      "c036ee820af15003bcb89f957dc645e3e6cba24354d3a68bcc544e4fad5b5021",
+      "7e278ca79927fc9908c8076e0108b5c73a31bc1f5cd300e5c6d6cbec2d479634",
+      "0a87f7bf4209685f9c8afe1e4fd70803db936b95f6df3f5e0c612ded493d9d56",
+      "a1f19a347a48fc9a62838d2248624b14662df0e373565aa1ff68419b687b0584",
+      "bd453f8ff2a884770af0959ae0715edf021667d97fd867385c9fc80d51957560",
+      "f5ae3aadac17c2e2c66c0547a39d371727ad5122fbe50ebc8a94a1a47a9a2809",
+      "71ba2f929513a4a011368d93302d4ab87b7f751fd47a738166892f9d32a324c7",
+      "acdb97399a8165b4f28256c09a9acb5d77491978c4581b3e23ab02208d6769da",
+      "cf56b5feba7de36bdd12ce103a0c7f52eadfd055156a21104b9a2a3572c44730",
+      "ec7e611f38ebe441cb41e03ccaed734e9df9a7252525ae0a1748e7840fffa8b1",
+      "75dc309441952ed05de268de009382bb6fb9aad992c0019eb5e92738645a03c3",
+      "80d8a5ff5326fa72b65ebde2d761eaadd7f1138ca975d6d0a350443ccb33b2aa",
+      "c403b193f148e1ca5570c918cc77721d32d639c3a65806a9ffaa50b64617b6fb",
+      "bbb289ae71300494349694b4718a0b6c0423cb3f90832a77008f542e9c019758",
+      "c452e109190c7b8d78b9f54c722ccd3c1f561e7d3c320851c1647c850a0d1ecc",
+      "cfbae34452a3a1e75ddefa84465ad3a0a9477704a08f29c1ed2d7413fa8baee9",
+      "2e25d0705b0d4dcab4aafd2007314cfd0b35b9e8df5dcb4bfcbdf9db125d1bef",
+      "0e96f2e9ff84b5eb664dd6fd8b68c0fdca333cc54c830a573f404ec169b75057",
+      "2681a0687851ffa0111ccc7c74402740762776f9473b5562f8283f1e989abf81",
+      "a44308da0e13333e0ca9a8686f99248bd7c0137c45873c0aad88a07b55f6bb5d",
+      "7a3e006a76b7dd28809a533d1d5dcf26adb848c0aaf38180346cad8ee7e93033",
+      "a7d5c99ad9d30bf061872acfbd6764e29961631c83519906c3539de57b9b1b3c",
+      "362004d62fb8d16c138057a904368589e865b1b96808ee9f9ee4c216f78fd9d6",
+      "8c6daeec137b777be44597255958e0bfff8183c87366a6b4a7ecbb9ce1671442",
+      "00ba617db6ff3ab32e7a039abf36d44dcd60f03c021cbf853f9535642013befb",
+      "ac29bd763a95000720f359172ded83fd0e04e4970e84b729f4bc2025a46282fe",
+      "9d0fd368e3da1305423c2871f12dfb88d3af7a50ef548825920f88a4c4aa94c9",
+      "7923168623eb422fa6ca204884851f76919949848793939993905e5c2b504de2",
+      "4ec76197a5c53e77e3c9a0eecd8ca2738703b2a549fff571bab8e090f141a982",
+      "6a48e07d335beb3fe29cd078531118d33afbb28aa55fe3588ea542e3ec9ba93e",
+      "2dfb4c915f775216b619451ab24dd82abfcca7a1ee7d044bd8e616ec32ce45ac",
+      "ab4c967604f7d5a1ae9659ece1ca6f947f14543a9bda3013dbdb5f05ad0dbc13",
+      "9b5fd9d52c65c36517afa0bb14df901b624106acaa380eb839c0749d58ac6625",
+      "311f24449f2291a4c201f77822bc5ef786af18a6fc0582bdbff23bc6b9f8efd4",
+      "7b96182778eecd5e9c75b69dade0364199996928be9b36187341de0325c13ede",
+      "adcce8fe5a609eaf799f824ac436ded5000e2dfd9f5d2c973f801491d9e4bc16",
+      "f34b7f279b14f96a4a1eeb44d5c63f4d574d0f7f7b25630f45f52ac3b74dedee",
+      "d8aea31130832175154c02a8829ecd9dd8ab442f1233327cb16bd0e815f8f97c",
+      "c5d84b8596a9447d9b93ea56bec7b5051bf8c9fddc7aec56fda980be7166fbbd",
+      "1789cbc7cd2111c31a6feff67e723f272182c568fb3c7eb1d4780bcf99c00606",
+      "07d9c383cc11085f680b69c368b63904c509f4a14d637e903d2644c9aef9c80f",
+      "56318e3977e4367a715d4dab7e986c7b66a276bdfce67bc181a879fa8a41af0f",
+      "61dce7550628ec7a6d2349de0d4dc1ebc059175385bed70b11ae9c5e6ae28bc1",
+      "6b81f00c43745009fd42b2195fa1151394f799d56961d58e1dacafbf64bf420e",
+      "4bf65790664e848da6014bd031c80c912ea13d071e0ed1948397a21afdc95754",
+      "f86157c795e9855fde49a6b1b0d1c7396dc41c37dce37046aa27863b6de57942",
+      "48ca8ada797f4a00bb133f87d07d15117cf4d90010096dbd12e2e4805a228765",
+      "0f1b832f59471ed4f764d3bdcd566d0e8d7d1e94dfc15a29c4af9d91120fd131",
+      "09f5cc3cb0c8690985c71075a42f7a167a6b761d920773ba767c2a3a22038a4b",
+      "341b3e4bec239ed90d19aad390de5524b0c87e21cb8f3abda5c7a7774efd3cb6",
+      "166edf69ac2a29adb5860194424485ffdad9e78b683b486cf93e80d01a7f3bdc",
+      "fbf0ce2d5bccc1c8ba2e1ad3b156e79ac99b19b4bdf04470a2981b7bb4f1c719",
+      "d6b0ff4acdec2b7689112e81466f1b5efb62156604f79c9281670c7da0e16523",
+      "f6d4020e3a648d6a3a9bcde1b02f7a74840f69c819973a7aa9c117e59c7100c0",
+      "7026a79e62fe6ee4bbb78540a30d15747a04fd4dcf2bdddd47878913b7c48509",
+      "8a8f3a6e58e27bb9c06b3632d286b2af7a7e65eeeccb68903b644ee3462a6518",
+      "96cce628260c330f3b912ef0753a3a0a344df8522d7deb9281715db9bd07d5a2"
+    ],
+    "fit": [
+      "1eef723bae73bb5a6dc8e92a147c967e7a626268852ee787ee782680bac02bf7",
+      "7f6450abb005a528706ad6d14fce81498377a020098f1a8e78052f5538a699ba",
+      "8cf4675212bfb04c70ec3962d4a02ff0c83f4d9d20d6d38fd495d963fdb81bc0",
+      "1a6ad4d09732d9649885943576c9878a213add6715c78ad70355a765c3ad8835",
+      "0e940ec374c967a3304da14e47f60a4bf841c4ca2a802cc57719b56bc275f8a6",
+      "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5",
+      "35ef54ce185effc530500d9b4570064067ea92e2cccd4f6566ab7980a9627f79",
+      "1bc91f62e297365b0e1b256e6a693444714bee04129096aafcad27d03e5fe673",
+      "7b65d9d360b7e3b8d14e3c90d804d0a2ecf7c6ac11c9913326b191cad4c3fa5b",
+      "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf",
+      "185d0d2b9dd93afa58ddf77383b81974decc1e2e4e6ce47d44a0166d76d8cf71",
+      "f0a32149404f351cc3deddd95514b8b349677a69f1b2fb975e2376a162cccd54",
+      "091272322fe3ee7dbfacba44260d28ddd2e52c4dd9b08657a11d5abcfe5f6593",
+      "254eb3d5febed9908575f7cb69011acbb5015331d6f297f9ae23f6157456dec2",
+      "253b431b8b11815c428b9a33ffbf9ce86fa360f7a8a092cbe6dcf6b00154816d",
+      "fb9d732d3fb06ee1345fb4ecfc392a24c37e03bcda235ba95811808babd62792"
+    ]
+  },
+  "fit_seed": 20261214,
+  "screen_seed": 20261213,
+  "bundles": {
+    "train": {
+      "question_set_key": "123ce0681e85eba01f580719267577938532ebb5af427ed392173f992e90b398",
+      "sha256": "d3aba79b4f089ab543a7019352010ffe3dbb98fa1a1681250d96437ec0c36ca7",
+      "count": 174
+    },
+    "screen": {
+      "question_set_key": "efe49923f1faa3453c3eceab877d1c68d2158b34cf8c5181aca05b7858a52306",
+      "sha256": "feaaa3209665312c38cb8d2ab91fcea2ccc04561d02ee6188d83a7a76277f702",
+      "count": 80
+    }
+  },
+  "screen_controls": [
+    "8c6daeec137b777be44597255958e0bfff8183c87366a6b4a7ecbb9ce1671442",
+    "acdb97399a8165b4f28256c09a9acb5d77491978c4581b3e23ab02208d6769da",
+    "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5",
+    "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf"
+  ],
+  "blind_pairs": [
+    "8c6daeec137b777be44597255958e0bfff8183c87366a6b4a7ecbb9ce1671442",
+    "50d47fb708f5818022a56042f811e5c41ab9be553f880753f89d94a5f5e9cbc3",
+    "43f65d1d7e6d42daa1bd821cfc63ee0271c635049827b86103fdfaacb272d76f",
+    "d6b0ff4acdec2b7689112e81466f1b5efb62156604f79c9281670c7da0e16523",
+    "7e278ca79927fc9908c8076e0108b5c73a31bc1f5cd300e5c6d6cbec2d479634",
+    "f5ae3aadac17c2e2c66c0547a39d371727ad5122fbe50ebc8a94a1a47a9a2809",
+    "7923168623eb422fa6ca204884851f76919949848793939993905e5c2b504de2",
+    "96cce628260c330f3b912ef0753a3a0a344df8522d7deb9281715db9bd07d5a2",
+    "c036ee820af15003bcb89f957dc645e3e6cba24354d3a68bcc544e4fad5b5021",
+    "75dc309441952ed05de268de009382bb6fb9aad992c0019eb5e92738645a03c3",
+    "ec7e611f38ebe441cb41e03ccaed734e9df9a7252525ae0a1748e7840fffa8b1",
+    "1789cbc7cd2111c31a6feff67e723f272182c568fb3c7eb1d4780bcf99c00606",
+    "07d9c383cc11085f680b69c368b63904c509f4a14d637e903d2644c9aef9c80f",
+    "f86157c795e9855fde49a6b1b0d1c7396dc41c37dce37046aa27863b6de57942",
+    "319e7d064264524d7fdde2478029270a70acf00dc12c190d37d4059f5e805c82",
+    "4bf65790664e848da6014bd031c80c912ea13d071e0ed1948397a21afdc95754"
+  ],
+  "validation_central_item": {
+    "cfc2346183a5b32dc436056d5d7a81ae571f82b211bb1477a85fdbb0d359a7e9": {
+      "index": 3,
+      "heading": "Provides a substantive amplification mechanism",
+      "rubric_sha256": "1b3be09085f55779e1c66a898f2e2a29683bcd807f2fe964de6dc25de02ee06b"
+    },
+    "22c2284a3c2b0802abf9985d8e3741da6c687d023b2616482cf49adbaa0660b4": {
+      "index": 6,
+      "heading": "Counting states and recurrence",
+      "rubric_sha256": "a5b486ea4ac2904ba2c3a843c924a0265df9a508b53e4f62b60bf8d3d6d2d296"
+    },
+    "3941bd290f334574702b4b83166a1d130382acfd098ae61a283eacc0cbc75cf5": {
+      "index": 2,
+      "heading": "Provides a sound bridge from sequences to bundles",
+      "rubric_sha256": "c0b996498347f48a8a4b9b8884bc9e52c06f8212791962ae375344af948cb6c9"
+    },
+    "319e7d064264524d7fdde2478029270a70acf00dc12c190d37d4059f5e805c82": {
+      "index": 5,
+      "heading": "Obtain a multiplicative finite-obstruction scheme",
+      "rubric_sha256": "23ebb7152371b0cf64480081657876a9bce0d4ea73c44f7a0e6ca9555ebe26f2"
+    },
+    "43f65d1d7e6d42daa1bd821cfc63ee0271c635049827b86103fdfaacb272d76f": {
+      "index": 3,
+      "heading": "Uniform restricted-revenue analysis",
+      "rubric_sha256": "b37142accc019332c67c0cd33b7fb19321eccf4bdb677501b3450df63b3853c8"
+    },
+    "50d47fb708f5818022a56042f811e5c41ab9be553f880753f89d94a5f5e9cbc3": {
+      "index": 3,
+      "heading": "Extracts useful cancellation from shorter-scale control",
+      "rubric_sha256": "bbae920e43628d410484d0218f974f9ec1c0c7cc800c010ab2d6212f0cecbd63"
+    },
+    "3f1af89789bbaf55102ed097406b382f266446232094c1755dbb3dba308e1d5d": {
+      "index": 3,
+      "heading": "Give actionable recursive subgoals",
+      "rubric_sha256": "c4487d5202eaf319f3ff10348ad78957d43989354e4b8f8970231d9ad2a22f6d"
+    },
+    "c036ee820af15003bcb89f957dc645e3e6cba24354d3a68bcc544e4fad5b5021": {
+      "index": 4,
+      "heading": "Bound arbitrary single contracts",
+      "rubric_sha256": "bafdcfcc25fb24f5b8565360b69d0974f22b0d262ab7d7edb91c81f85a8aef3b"
+    },
+    "7e278ca79927fc9908c8076e0108b5c73a31bc1f5cd300e5c6d6cbec2d479634": {
+      "index": 3,
+      "heading": "Quantitative bridge confinement",
+      "rubric_sha256": "6181a6bd0b832e98bdd13b49188414fed79f42d7908277caeb5a929e3f9dd28b"
+    },
+    "0a87f7bf4209685f9c8afe1e4fd70803db936b95f6df3f5e0c612ded493d9d56": {
+      "index": 4,
+      "heading": "Justifies exact adaptive privacy",
+      "rubric_sha256": "717b8859874feae53aa009f10c8344b68220e6d3e97dc51f221fe18510e4899a"
+    },
+    "a1f19a347a48fc9a62838d2248624b14662df0e373565aa1ff68419b687b0584": {
+      "index": 3,
+      "heading": "Give an actionable query-based construction",
+      "rubric_sha256": "d334f9de603de608207648b728b4ae10afe9d097ca3213ce07022fcf2acd324a"
+    },
+    "bd453f8ff2a884770af0959ae0715edf021667d97fd867385c9fc80d51957560": {
+      "index": 2,
+      "heading": "Concrete compression and coverage mechanism",
+      "rubric_sha256": "af6e424951d5b3c48cd12e87a3ec2210338a26f9e284c4cf37ab678da21724f2"
+    },
+    "f5ae3aadac17c2e2c66c0547a39d371727ad5122fbe50ebc8a94a1a47a9a2809": {
+      "index": 3,
+      "heading": "Turn expansion into a localized witness",
+      "rubric_sha256": "1c790cf0711c73b5d37108a11e490ad656c2718ce09d5ea8485f06bee994159f"
+    },
+    "71ba2f929513a4a011368d93302d4ab87b7f751fd47a738166892f9d32a324c7": {
+      "index": 3,
+      "heading": "Polynomial exploration construction",
+      "rubric_sha256": "050cee8d593b9c4d420fcf03d4c8decb7d0f7ea9cc6c9b983d39d7f64bfe7d2e"
+    },
+    "acdb97399a8165b4f28256c09a9acb5d77491978c4581b3e23ab02208d6769da": {
+      "index": 4,
+      "heading": "Certificate lifting and accounting",
+      "rubric_sha256": "2785ef6038e6a8c83ed4079aa0b31bbabd48de37c42bcea687620e78b9eb8320"
+    },
+    "cf56b5feba7de36bdd12ce103a0c7f52eadfd055156a21104b9a2a3572c44730": {
+      "index": 3,
+      "heading": "Designs useful shared computations",
+      "rubric_sha256": "32c6d2365abebd5341093ac0c5140652bed76f49d7c247895f6398d12850208d"
+    },
+    "ec7e611f38ebe441cb41e03ccaed734e9df9a7252525ae0a1748e7840fffa8b1": {
+      "index": 3,
+      "heading": "Propose useful structural and ordering constructions",
+      "rubric_sha256": "75c6af5fb081a76bfd5d626dec7b47a009fd8282a5883d80e244533feb859cf8"
+    },
+    "75dc309441952ed05de268de009382bb6fb9aad992c0019eb5e92738645a03c3": {
+      "index": 3,
+      "heading": "Specify a viable auxiliary construction",
+      "rubric_sha256": "31ef4bca1298e70360e880bd9a5e17306f02da93c80dd1307e7b7afda25630fe"
+    },
+    "80d8a5ff5326fa72b65ebde2d761eaadd7f1138ca975d6d0a350443ccb33b2aa": {
+      "index": 3,
+      "heading": "Supply a substantive separation claim",
+      "rubric_sha256": "995fbff7f79409f93b7e1e86a74917e5f1346358403d7ca6bc7c4c6a247aaa48"
+    },
+    "c403b193f148e1ca5570c918cc77721d32d639c3a65806a9ffaa50b64617b6fb": {
+      "index": 3,
+      "heading": "Provides an actionable compact partition construction",
+      "rubric_sha256": "974c12891d028ff0d25b342123b9d51d602ba910623c9f13f5ac382a73d1eabf"
+    },
+    "bbb289ae71300494349694b4718a0b6c0423cb3f90832a77008f542e9c019758": {
+      "index": 3,
+      "heading": "Conditional rare-survivor calculation",
+      "rubric_sha256": "840a66f0c1151d87fa3f92b4e942204b9402c6b761329b7a40bba2a590f35adb"
+    },
+    "c452e109190c7b8d78b9f54c722ccd3c1f561e7d3c320851c1647c850a0d1ecc": {
+      "index": 4,
+      "heading": "Adaptive repair and decimal guarantee",
+      "rubric_sha256": "1d6f8d4fa763201cb332a500705dc708045df2e72e95073a7357ecbd79d778b6"
+    },
+    "cfbae34452a3a1e75ddefa84465ad3a0a9477704a08f29c1ed2d7413fa8baee9": {
+      "index": 2,
+      "heading": "Provides a sound spectral-to-progress mechanism",
+      "rubric_sha256": "a7a615129a5eca8500ada601883e16588b60e040b65acf50b77e2f6ffc04bd19"
+    },
+    "2e25d0705b0d4dcab4aafd2007314cfd0b35b9e8df5dcb4bfcbdf9db125d1bef": {
+      "index": 3,
+      "heading": "Bounded gluing certificates and search invariant",
+      "rubric_sha256": "8a4ed41625e9e9df0ff98ea07cf2efe2cc207059582563ed83cd90a797023a5d"
+    },
+    "0e96f2e9ff84b5eb664dd6fd8b68c0fdca333cc54c830a573f404ec169b75057": {
+      "index": 4,
+      "heading": "Constructs and analyzes the general estimator",
+      "rubric_sha256": "e9e2178d2370bfde9036672feb18bd53654bc73f24c3b45b83bffcd81f6e439c"
+    },
+    "2681a0687851ffa0111ccc7c74402740762776f9473b5562f8283f1e989abf81": {
+      "index": 4,
+      "heading": "Observable statistic and soundness",
+      "rubric_sha256": "35877d827b2bef107278385cc608b5cae93ef85d919c2c71e5d515b8f1179244"
+    },
+    "a44308da0e13333e0ca9a8686f99248bd7c0137c45873c0aad88a07b55f6bb5d": {
+      "index": 3,
+      "heading": "Establish quantitative local exclusion",
+      "rubric_sha256": "aa04c2f277cc55fe990290bb8f2f4455100938c2c43a8cf12a95344cc0b526ca"
+    },
+    "7a3e006a76b7dd28809a533d1d5dcf26adb848c0aaf38180346cad8ee7e93033": {
+      "index": 3,
+      "heading": "Handles indistinguishable restricted candidates",
+      "rubric_sha256": "1e5653eae5bf84021381e3ff3f5ce47a8d102df971b072ab08d1abec4d1e8d29"
+    },
+    "a7d5c99ad9d30bf061872acfbd6764e29961631c83519906c3539de57b9b1b3c": {
+      "index": 3,
+      "heading": "Give a quantitative composition mechanism",
+      "rubric_sha256": "c7bbfdc679a6cda5bb4754e5693478b03b2794b1b1da6ca2e0e13d80e11f1dbe"
+    },
+    "362004d62fb8d16c138057a904368589e865b1b96808ee9f9ee4c216f78fd9d6": {
+      "index": 3,
+      "heading": "Bridge hierarchy geometry to unrestricted optimum",
+      "rubric_sha256": "2c02676fd6f2eb5d97e7b0c27de3bdbb50df9b022490dc0be87259b3af8a2b5b"
+    },
+    "8c6daeec137b777be44597255958e0bfff8183c87366a6b4a7ecbb9ce1671442": {
+      "index": 3,
+      "heading": "Plan a justified quantitative spectral lemma",
+      "rubric_sha256": "0da4acc5d886a392e3ec3c7c2111a0778c707179fdd82a6bfb6de8a3625446da"
+    },
+    "00ba617db6ff3ab32e7a039abf36d44dcd60f03c021cbf853f9535642013befb": {
+      "index": 4,
+      "heading": "Control coherent modification and normalization",
+      "rubric_sha256": "b797e459235d86bb6166827c59fa88231151733a01e773bafe6156dec7b36b98"
+    },
+    "ac29bd763a95000720f359172ded83fd0e04e4970e84b729f4bc2025a46282fe": {
+      "index": 4,
+      "heading": "Strong-connectivity witnesses and exclusion of bypasses",
+      "rubric_sha256": "eff01e7d79f2dd418dbc7311b754fed83a4b35a6c7e6e91ac4eae7c10d59011c"
+    },
+    "9d0fd368e3da1305423c2871f12dfb88d3af7a50ef548825920f88a4c4aa94c9": {
+      "index": 2,
+      "heading": "Justify a farness-to-witness bridge",
+      "rubric_sha256": "959340257c6d3b641aad47ae0225fa67164411ae765bc36658da7ca5377a28aa"
+    },
+    "7923168623eb422fa6ca204884851f76919949848793939993905e5c2b504de2": {
+      "index": 4,
+      "heading": "Resolves the analytic bottleneck",
+      "rubric_sha256": "8e2a6b7967fb23b38c6d626cd364db2245bad3dd62e5ec9e20c6aa7515859f97"
+    },
+    "4ec76197a5c53e77e3c9a0eecd8ca2738703b2a549fff571bab8e090f141a982": {
+      "index": 2,
+      "heading": "States a meaningful common-evaluation invariant",
+      "rubric_sha256": "05bfb89bf9a737c95f6ba011eaff6dce5fdafc8ec113b72abc0a4fcfbe954c2e"
+    },
+    "6a48e07d335beb3fe29cd078531118d33afbb28aa55fe3588ea542e3ec9ba93e": {
+      "index": 3,
+      "heading": "Constructs legal adversarial sources",
+      "rubric_sha256": "6d19d6387d2663b260ba1efb10253f896a1bd95efe1a28d21f6006d9e477877d"
+    },
+    "2dfb4c915f775216b619451ab24dd82abfcca7a1ee7d044bd8e616ec32ce45ac": {
+      "index": 4,
+      "heading": "Establish persistent general progress and valid probability control",
+      "rubric_sha256": "25f50fc020b0a87f2b8492d3a83521687ff2e3e2519b61396f606ff76363847f"
+    },
+    "ab4c967604f7d5a1ae9659ece1ca6f947f14543a9bda3013dbdb5f05ad0dbc13": {
+      "index": 2,
+      "heading": "Justifies control of adaptivity",
+      "rubric_sha256": "805f24a90dfd58b2e6ae30a50e852f5a628ad1367b0cf448e2f1af7aa8c64be5"
+    },
+    "9b5fd9d52c65c36517afa0bb14df901b624106acaa380eb839c0749d58ac6625": {
+      "index": 4,
+      "heading": "Explains how sparse support yields net local progress",
+      "rubric_sha256": "b2dd7aa21dc2ec3feff6251d88b2ac2681765fdc36aa859c922fdb84aced5397"
+    },
+    "311f24449f2291a4c201f77822bc5ef786af18a6fc0582bdbff23bc6b9f8efd4": {
+      "index": 3,
+      "heading": "Develops a substantive local comparison mechanism",
+      "rubric_sha256": "b830947762631b5c2b5321febc9d335554ce1d560445f921f6d817e1010da13d"
+    },
+    "7b96182778eecd5e9c75b69dade0364199996928be9b36187341de0325c13ede": {
+      "index": 3,
+      "heading": "Provide an actionable admissible construction",
+      "rubric_sha256": "077ad5c4ca1a92977294dbf3e92ae082d6d34158e62e50936ac2f1aa7c8f667b"
+    },
+    "adcce8fe5a609eaf799f824ac436ded5000e2dfd9f5d2c973f801491d9e4bc16": {
+      "index": 3,
+      "heading": "State an actionable vortex-control subgoal",
+      "rubric_sha256": "e30ec204fdc34c5b6ee8c4746b9e76f12e1d4c1fa0a934bfae9636589b62b1e1"
+    },
+    "f34b7f279b14f96a4a1eeb44d5c63f4d574d0f7f7b25630f45f52ac3b74dedee": {
+      "index": 3,
+      "heading": "Provide an actionable surrogate-safety argument",
+      "rubric_sha256": "9e7857ab244852a8ae9ec775e2a69772c357c88afb6cc7f1cbbf51da278e3607"
+    },
+    "d8aea31130832175154c02a8829ecd9dd8ab442f1233327cb16bd0e815f8f97c": {
+      "index": 4,
+      "heading": "Sound reconstruction without recursive blowup",
+      "rubric_sha256": "ed45ccdcf000d1af935e5e07b42aef3f2e8a9ccb3ff992382d1b704e152dcbb5"
+    },
+    "c5d84b8596a9447d9b93ea56bec7b5051bf8c9fddc7aec56fda980be7166fbbd": {
+      "index": 4,
+      "heading": "Constructs a meaningful hardness encoding",
+      "rubric_sha256": "72df019ca6ba05040e9afad8d91015725541aee53e5b110e0c919472143f0b05"
+    },
+    "1789cbc7cd2111c31a6feff67e723f272182c568fb3c7eb1d4780bcf99c00606": {
+      "index": 2,
+      "heading": "Provides a credible quantitative hard family",
+      "rubric_sha256": "c1d1b6965adb4ed8c0be8ac63ce24674a3a60318af4f0fcf43af5454cff416b6"
+    },
+    "07d9c383cc11085f680b69c368b63904c509f4a14d637e903d2644c9aef9c80f": {
+      "index": 2,
+      "heading": "Construct and validate the parallel local oracle",
+      "rubric_sha256": "06b9fb0faaf714126a526e12ab840790d48dbd515818c3497cd6113ab406c9aa"
+    },
+    "56318e3977e4367a715d4dab7e986c7b66a276bdfce67bc181a879fa8a41af0f": {
+      "index": 5,
+      "heading": "Plan quantitative indistinguishability",
+      "rubric_sha256": "4c8df7288361718ea073a7197eb09cc723997949797c0b33dd88b82ab0156fa6"
+    },
+    "61dce7550628ec7a6d2349de0d4dc1ebc059175385bed70b11ae9c5e6ae28bc1": {
+      "index": 3,
+      "heading": "Resolve adaptive statistical validity",
+      "rubric_sha256": "c5136f5373a9c24dc053f7677d718088c20602ceca43658b1cf9c358ac336b15"
+    },
+    "6b81f00c43745009fd42b2195fa1151394f799d56961d58e1dacafbf64bf420e": {
+      "index": 3,
+      "heading": "Provides a concrete interaction representation",
+      "rubric_sha256": "5483517d6651b3252f7eb524a438b79fe64482bcebf9b60c3f139a96bf8603d6"
+    },
+    "4bf65790664e848da6014bd031c80c912ea13d071e0ed1948397a21afdc95754": {
+      "index": 3,
+      "heading": "Controls the weighted hard-constraint bottleneck",
+      "rubric_sha256": "9dfa958fb509ec5ac0b6ac1ada5b3b6e80e5ce276cf94c83debc5bfd0cb64698"
+    },
+    "f86157c795e9855fde49a6b1b0d1c7396dc41c37dce37046aa27863b6de57942": {
+      "index": 3,
+      "heading": "Provide a construction and quantitative invariant",
+      "rubric_sha256": "7a767dbfb80082dc509e36d728bb575a3c1a0ab32f77df7a2ceb5d12822fc8f3"
+    },
+    "48ca8ada797f4a00bb133f87d07d15117cf4d90010096dbd12e2e4805a228765": {
+      "index": 3,
+      "heading": "Plan the quantitative intermediate analysis",
+      "rubric_sha256": "7a45eeb33a3dd2b97f146a682de43b684382cb37fc11a83d73e4340944375ad3"
+    },
+    "0f1b832f59471ed4f764d3bdcd566d0e8d7d1e94dfc15a29c4af9d91120fd131": {
+      "index": 3,
+      "heading": "Actionable cancellation-control mechanism",
+      "rubric_sha256": "7150faff360912a938ada61a12cea4f64e4c17624ea5a1bc06cdba8fe261e600"
+    },
+    "09f5cc3cb0c8690985c71075a42f7a167a6b761d920773ba767c2a3a22038a4b": {
+      "index": 4,
+      "heading": "Select a candidate with a justified compact test",
+      "rubric_sha256": "949774a6d9f75e357838dd8504e0ce2dfac521c93b835f0c927cff154668d651"
+    },
+    "341b3e4bec239ed90d19aad390de5524b0c87e21cb8f3abda5c7a7774efd3cb6": {
+      "index": 3,
+      "heading": "Uses extreme-point geometry in both directions",
+      "rubric_sha256": "679dfe0ca383de9fa10ea7d494c9b48d605315e2cc34061686c93d078beccff2"
+    },
+    "166edf69ac2a29adb5860194424485ffdad9e78b683b486cf93e80d01a7f3bdc": {
+      "index": 3,
+      "heading": "Actionable auxiliary decomposition",
+      "rubric_sha256": "ea940e48407d9d57f989087c92ec5560a55649dc88b9226e0a1ea8605d082e6a"
+    },
+    "fbf0ce2d5bccc1c8ba2e1ad3b156e79ac99b19b4bdf04470a2981b7bb4f1c719": {
+      "index": 2,
+      "heading": "Constructs a sound compatibility mechanism",
+      "rubric_sha256": "99846cf537cdd7070e9b5006ae5d62318765b542a9c4f76cb707aa87dd7420fc"
+    },
+    "d6b0ff4acdec2b7689112e81466f1b5efb62156604f79c9281670c7da0e16523": {
+      "index": 4,
+      "heading": "Develops actionable welfare-weighted control",
+      "rubric_sha256": "38fb2024a5528585346dd92fd2b950eefa91d3430308317820ba01155c2756bc"
+    },
+    "f6d4020e3a648d6a3a9bcde1b02f7a74840f69c819973a7aa9c117e59c7100c0": {
+      "index": 4,
+      "heading": "Correct criticality step",
+      "rubric_sha256": "f5018f4c335b13b509d40c8b5d825202c0c0982cd920f5dfcf8b8ce70b35ac4a"
+    },
+    "7026a79e62fe6ee4bbb78540a30d15747a04fd4dcf2bdddd47878913b7c48509": {
+      "index": 2,
+      "heading": "Construct and justify amplification",
+      "rubric_sha256": "570a6317b0e176708d32eb98a6570c0a5019e41f90d0962a4f4186f1b5c6d790"
+    },
+    "8a8f3a6e58e27bb9c06b3632d286b2af7a7e65eeeccb68903b644ee3462a6518": {
+      "index": 4,
+      "heading": "Chronological greedy analysis",
+      "rubric_sha256": "b63c55fdb84e5477a2ed088c39ad0c1cf77dde349dd28c4f5414950ae0b6039f"
+    },
+    "96cce628260c330f3b912ef0753a3a0a344df8522d7deb9281715db9bd07d5a2": {
+      "index": 3,
+      "heading": "Give actionable quantitative quantum recovery",
+      "rubric_sha256": "925e60a58ceae0b723cdc9ed413f88dd7edb6f764ff1c5f3b7397838a8cde9a4"
+    }
+  }
+}

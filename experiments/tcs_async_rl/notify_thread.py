@@ -80,6 +80,16 @@ def notify(directory, scheduler, *, invoke=subprocess.run, event="allocation"):
                 "including the frozen paired-question bootstrap, raw proof checks and uncertainty, "
                 "then report the result to the user."
             )
+        if event == "completion" and config.get("kind") == "strategy_before":
+            message = (
+                f"Automatic strategy baseline notification. AMD job {submission['job_id']} is {state}. "
+                f"Resume tcs-async-rl-recon from {directory}/submission.json and matched-review-handoff.json. "
+                "Let the screen supervisor finish. Verify original 4B weights, 640 answers, zero updates, "
+                "raw and graded GCS receipts, scorer drain and results restore. No duplicate job. "
+                "Follow PLAN_STRATEGY_EFFICIENCY_20261213.md. The user approved one 12-hour training pilot "
+                "and two matched two-hour screens. Verify storage and controls before training. "
+                "No benchmark retest, checkpoint deletion or additional training. User authorized quiet notifications."
+            )
         intent = {"at_utc": datetime.datetime.now(datetime.UTC).isoformat(),
                   "job_id": submission["job_id"], "thread_id": config["thread_id"],
                   "scheduler": scheduler, "message": message}

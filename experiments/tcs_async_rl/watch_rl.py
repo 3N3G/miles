@@ -282,10 +282,12 @@ def sync_native_wandb(directory, scheduler_state):
     return json.loads(path.read_text()) if path.exists() else {"verified_points": 0}
 
 
-def finish(*, job_id, config_path, directory, remote_directory, checkout, scheduler, state_repo):
-    from experiments.tcs_async_rl.auto_rl import remote, save
+def drain_gcs_scorer(config, directory):
+    from experiments.tcs_async_rl.auto_rl import save
 
-    config, training = load_configs(config_path)
+    receipt = directory / "scorer-drained.json"
+    if receipt.exists() and json.loads(receipt.read_text()) == {"drained": True, "pending": 0}:
+        return
     if config.get("artifact_archive", {}).get("backend") == "gcs":
         address = urlsplit(config["overrides"]["rm_url"])
         request = urllib.request.Request(f"http://127.0.0.1:{address.port}/drain", data=b"", method="POST")
@@ -294,6 +296,13 @@ def finish(*, job_id, config_path, directory, remote_directory, checkout, schedu
         if drained != {"drained": True, "pending": 0}:
             raise ValueError("Scorer has not drained its final graded archives")
         save(directory / "scorer-drained.json", drained)
+
+
+def finish(*, job_id, config_path, directory, remote_directory, checkout, scheduler, state_repo):
+    from experiments.tcs_async_rl.auto_rl import remote, save
+
+    config, training = load_configs(config_path)
+    drain_gcs_scorer(config, directory)
     try:
         remote(
             [

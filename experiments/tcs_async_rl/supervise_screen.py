@@ -18,7 +18,7 @@ from experiments.tcs_async_rl.rl_archive import archive_snapshot
 from experiments.tcs_async_rl.rl_job_state import record
 from experiments.tcs_async_rl.screen_results import summarize
 from experiments.tcs_async_rl.watch_group import ACTIVE, remote_state
-from experiments.tcs_async_rl.watch_rl import run_training_evidence, sync_outputs
+from experiments.tcs_async_rl.watch_rl import drain_gcs_scorer, run_training_evidence, sync_outputs
 
 
 def close_helpers(directory, session_uuid):
@@ -86,6 +86,7 @@ def monitor(cli):
                 previous = scheduler["state"]
             sync_outputs(cli.remote_directory, cli.directory, bounded=False)
             if scheduler["state"] not in ACTIVE | {"UNKNOWN"}:
+                drain_gcs_scorer(config, cli.directory)
                 close_helpers(cli.directory, cli.session_uuid)
                 remote(["env", f"PYTHONPATH={cli.checkout}", config["host_python"], "-m",
                         "experiments.tcs_async_rl.rl_submission", "--run-dir", cli.remote_directory, "--audit-only"])

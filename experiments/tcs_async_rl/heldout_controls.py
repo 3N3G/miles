@@ -24,6 +24,12 @@ def controls(*, input_file, directory, port, allow_reference_warnings=False):
     selection = {"seed": 20261205, "questions": [question_key(row) for row in rows],
                  "rule": "Two uniformly sampled questions per conference/category stratum"}
     (directory / "control-selection.json").write_text(json.dumps(selection, indent=2) + "\n")
+    return check_controls(rows, directory, port, selection, allow_reference_warnings)
+
+
+def check_controls(rows, directory, port, selection, allow_reference_warnings):
+    if [question_key(row) for row in rows] != selection["questions"] or not rows:
+        raise ValueError("Control identities differ from their frozen selection")
     outputs, warnings = {}, []
     for row in rows:
         key = question_key(row)

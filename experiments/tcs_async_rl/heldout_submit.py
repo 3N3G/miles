@@ -49,7 +49,7 @@ def unit_pid(unit):
     return int(result.stdout.strip() or "0")
 
 
-def start_owned(directory, role, module, argv, *, job_id=None, unit_suffix=""):
+def start_owned(directory, role, module, argv, *, job_id=None, unit_suffix="", frozen=FROZEN, source=SOURCE):
     unit = f"miles-{directory.name}-{role}{unit_suffix}.service"
     filename = {"scorer": "reward-service-process.json", "tunnel": "tunnel-controller-process.json",
                 "supervisor": "screen-supervisor-process.json", "completion": "completion-observer-process.json"}[role]
@@ -59,11 +59,11 @@ def start_owned(directory, role, module, argv, *, job_id=None, unit_suffix=""):
         if not receipt.exists():
             raise ValueError("An active unit has no matching ownership receipt")
         previous = json.loads(receipt.read_text())
-        if previous["pid"] != pid or previous["session_uuid"] != SESSION:
+        if previous["pid"] != pid or previous["session_uuid"] != SESSION or previous["source_commit"] != source:
             raise ValueError("Refuse to replace another process or session")
         return previous
     command = ["systemd-run", "--user", "--quiet", "--unit", unit,
-               "--working-directory", str(FROZEN), "--property=Type=exec", "--property=KillMode=control-group",
+               "--working-directory", str(frozen), "--property=Type=exec", "--property=KillMode=control-group",
                "--setenv=PATH=" + os.environ["PATH"],
                "--property=Restart=no", f"--property=StandardOutput=append:{directory / (role + '.log')}",
                f"--property=StandardError=append:{directory / (role + '.log')}",
@@ -72,7 +72,7 @@ def start_owned(directory, role, module, argv, *, job_id=None, unit_suffix=""):
     pid = unit_pid(unit)
     if not pid:
         raise RuntimeError("Owned service did not remain alive. Inspect its log before any retry.")
-    value = {"unit": unit, "pid": pid, "session_uuid": SESSION, "source_commit": SOURCE}
+    value = {"unit": unit, "pid": pid, "session_uuid": SESSION, "source_commit": source}
     if job_id:
         value["job_id"] = job_id
     save(receipt, value)

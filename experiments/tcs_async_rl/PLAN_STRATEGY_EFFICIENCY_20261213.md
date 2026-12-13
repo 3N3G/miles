@@ -1,6 +1,12 @@
-# Proposed pilot for faster 4B proof-strategy training
+# Approved pilot for faster 4B proof-strategy training
 
-**Awaiting selection.** Can 12 hours of strategy-only training raise rubric scores on hard questions from other papers? The [historical audit](STRATEGY_EFFICIENCY_20261213.md) found sparse high scores and long waits for useful groups. This pilot tests the combined recipe. It cannot isolate which change helped.
+**Selected December 13.** Can 12 hours of strategy-only training raise rubric scores on hard questions from other papers? The [historical audit](STRATEGY_EFFICIENCY_20261213.md) found sparse high scores and long waits for useful groups. This pilot tests the combined recipe. It cannot isolate which change helped.
+
+## How this connects to the full benchmark
+
+The benchmark averages 60 strategy and 60 writing questions. A two percentage point gain on strategy adds one point overall if writing holds. Equal damage to writing cancels the gain. The goal here is to test the first link, transfer to new hard strategy questions. A training example can earn a point for identifying the obstacle while leaving the central lemma open. Check the [preselected central items](evidence/strategy_panels_20261213.json) alongside the scores.
+
+The 16 training questions measure fitting. Check which actually reached the optimizer. The 64 other papers measure transfer within strategy. Neither measures writing. If validation and central arguments improve, the next decision is whether to check both skills on independent development papers. If only fitting improves, investigate overlap and overspecialization before considering more training. Stop after the matched strategy screen. Further training and benchmark evaluation need separate decisions.
 
 ## Method
 
@@ -32,6 +38,10 @@ Log updates and varied hard strategy groups consumed per GPU-hour. The previous 
 Plot paired validation changes by paper with the overall interval, then fitting changes separately. Plot cumulative varied hard groups against GPU-hours for both recipes. Show caps, length, staleness, entropy, policy divergence and gradient norms against actual updates. Attach a seeded proof pair to each comparison.
 
 Preserve each run's original configuration, prompts and grading decisions. Archive raw generations before grading, then link grades by ID. Restore-check the original final checkpoint before results export. Record all generation-pinned Flame receipts in the job registry. Protect every checkpoint. See [storage and launch decisions](../../QUESTIONS.md).
+
+## Frozen inputs
+
+Use the [original-weight screen](checkpoint_screen_strategy_before_v1.json), [training configuration](rl_strategy_v1.json) and [input builder](strategy_pilot.py). The 16 fit questions and 64 validation questions use the same sampling parameters. Both screens use 56 concurrent requests per engine. Four fixed control questions cover both panels. Two are from the training pool. Choose the final source only from its actual restored checkpoint.
 
 ## Results
 

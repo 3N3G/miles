@@ -157,7 +157,10 @@ def archive_snapshot(directory, *, log_name="final-upload.log", invoke=invoke_up
     from experiments.tcs_async_rl.gcs_run_archive import enabled, snapshot
 
     if enabled(directory):
-        publication = snapshot(directory, artifact_entries(directory, log_name=log_name), stage="results")
+        entries = artifact_entries(directory, log_name=log_name)
+        # The generic CLI help lists credential-like options. Preserve it locally only.
+        entries.pop("training-help.log", None)
+        publication = snapshot(directory, entries, stage="results")
         result = {"gcs_receipt": publication["receipt"], "verified_files": publication["restored_file_count"],
                   "verified_bytes": publication["restored_file_bytes"], "verified": True}
         _atomic_bytes(directory / PUBLICATION_RECEIPT, (json.dumps(result, indent=2) + "\n").encode())
