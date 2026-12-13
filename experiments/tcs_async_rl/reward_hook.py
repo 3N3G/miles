@@ -1,13 +1,12 @@
 """Per-sample Miles hook for the VM-owned TCS rubric service."""
 
 import hashlib
-import gzip
 import json
 import math
 import os
 
 from experiments.tcs_async_rl.group_inference import final_answer
-from experiments.tcs_async_rl.rl_artifacts import save_generated_sample, save_judge_outcome
+from experiments.tcs_async_rl.rl_artifacts import save_generated_payload, save_judge_outcome
 
 REWARD_PROTOCOL_VERSION = 4
 
@@ -92,27 +91,31 @@ def scoring_request(sample):
     }
 
 
+def _request_body(sample, raw_generation):
+    """Reuse the exact JSON written locally. Never round-trip long token arrays through disk."""
+    fields = json.dumps(scoring_request(sample), ensure_ascii=False, allow_nan=False).encode()
+    if raw_generation is None:
+        return fields
+    # Both fragments come from json.dumps. Only the short envelope needs encoding here.
+    return b"".join((fields[:-1], b', "raw_generation": ', raw_generation, b"}"))
+
+
 async def reward(args, sample, **kwargs):
     # aiohttp is a runtime dependency of Miles; keep the pure data helpers usable on the VM.
     import aiohttp
 
-    generated_path = (
-        save_generated_sample(
+    generated_path, raw_generation = None, None
+    if args.save_debug_rollout_data:
+        generated_path, raw_generation = save_generated_payload(
             args.save_debug_rollout_data, sample.to_dict(), compress=os.environ.get("TCS_COMPRESS_ARTIFACTS") == "gzip"
         )
-        if args.save_debug_rollout_data
-        else None
-    )
     try:
         if not args.rm_url:
             raise ValueError("TCS reward requires --rm-url")
-        payload = scoring_request(sample)
-        if generated_path is not None:
-            opener = gzip.open if generated_path.suffix == ".gz" else open
-            with opener(generated_path, "rt") as source:
-                payload["raw_generation"] = json.load(source)
+        body = _request_body(sample, raw_generation)
+        del raw_generation
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=1800)) as session:
-            async with session.post(args.rm_url, json=payload) as response:
+            async with session.post(args.rm_url, data=body, headers={"Content-Type": "application/json"}) as response:
                 if response.status != 200:
                     raise RuntimeError(f"TCS rubric service HTTP {response.status}; no zero reward substituted")
                 result = validate_reward(await response.json())

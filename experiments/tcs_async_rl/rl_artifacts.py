@@ -64,14 +64,25 @@ def _atomic_bytes(path, data):
 def save_generated_sample(output_pattern, sample, *, compress=False):
     if not output_pattern:
         return None
+    path, _ = save_generated_payload(output_pattern, sample, compress=compress)
+    return path
+
+
+def save_generated_payload(output_pattern, sample, *, compress):
+    """Persist the replay record and return the same uncompressed JSON for the scorer."""
     data = json.dumps(portable_sample(sample), ensure_ascii=False, allow_nan=False, sort_keys=True).encode()
     identity = hashlib.sha256(data).hexdigest()
     directory = Path(output_pattern).parent / "completed_samples"
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / (f"{identity}.generated.json.gz" if compress else f"{identity}.generated.json")
-    if not path.exists():
+    if path.exists():
+        # A retry must never send a fresh record over an inconsistent persisted copy.
+        decompressed = gzip.decompress(path.read_bytes()) if compress else path.read_bytes()
+        if decompressed != data + b"\n":
+            raise ValueError("Existing generated sample differs from the record to be graded")
+    else:
         _atomic_bytes(path, gzip.compress(data + b"\n", compresslevel=1, mtime=0) if compress else data + b"\n")
-    return path
+    return path, data
 
 
 def save_judge_outcome(generated_path, *, result=None, error_type=None):

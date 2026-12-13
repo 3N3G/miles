@@ -10393,15 +10393,22 @@
       "actor": "codex",
       "summary": "Start a speed and proof-strategy signal audit on the completed run",
       "revision": 1118
+    },
+    {
+      "id": "bafeeac0-63fa-49cd-89e7-464fce2bbd31",
+      "at": "2026-12-13T23:03:59.329676Z",
+      "actor": "codex",
+      "summary": "Verify the actor to scorer transport on two real archived proof generations",
+      "revision": 1119
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Identify and test efficiency improvements offline and prepare a controlled strategy experiment for approval.",
   "state": "running",
-  "summary": "Inspecting the archived medium/hard traces and the training pipeline. No new jobs submitted.",
-  "nextAction": "Measure time and score losses by stage. Validate code improvements and estimate what requires a GPU pilot.",
+  "summary": "Reduced scorer request preparation from 172 to 83 ms and 66 to 34 ms on two archived proofs. Raw identities match. Overall training speed remains unmeasured.",
+  "nextAction": "Quantify avoidable generation and prepare a paper-disjoint strategy pilot for review.",
   "owner": "Codex",
-  "revision": 1118,
-  "updatedAt": "2026-12-13T22:57:37.318607Z"
+  "revision": 1119,
+  "updatedAt": "2026-12-13T23:03:59.329676Z"
 }

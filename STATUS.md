@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Inspecting the archived medium/hard traces and the training pipeline. No new jobs submitted. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
-  Next: Measure time and score losses by stage. Validate code improvements and estimate what requires a GPU pilot.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Reduced scorer request preparation from 172 to 83 ms and 66 to 34 ms on two archived proofs. Raw identities match. Overall training speed remains unmeasured. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
+  Next: Quantify avoidable generation and prepare a paper-disjoint strategy pilot for review.
 
 ## Next / blocked
 
