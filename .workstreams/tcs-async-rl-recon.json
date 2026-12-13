@@ -10419,15 +10419,22 @@
       "actor": "codex",
       "summary": "Complete offline efficiency audit and propose controlled hard strategy training",
       "revision": 1120
+    },
+    {
+      "id": "c2c950f3-61da-44dc-8ebf-bd21c7ff8262",
+      "at": "2026-12-13T23:13:16.071193Z",
+      "actor": "codex",
+      "summary": "User accepted the one strategy-only pilot with before and after screens",
+      "revision": 1121
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
-  "endpoint": "Identify and test efficiency improvements offline and prepare a controlled strategy experiment for approval.",
-  "state": "needs-you",
-  "summary": "Offline audit complete. 97/156 hard strategy groups used in training topped out at 1/7. Request preparation is faster. No GPU speedup or reward gain measured.",
-  "nextAction": "Choose the proposed strategy pilot and verified rollout storage cleanup. No new allocation, regrading or deletion has occurred.",
+  "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
+  "state": "running",
+  "summary": "Preparing the original-weight strategy pilot and verified storage. No new jobs yet.",
+  "nextAction": "Verify storage and freeze both panels, runtime and central rubric items, then submit the original-weight screen.",
   "owner": "Codex",
-  "revision": 1120,
-  "updatedAt": "2026-12-13T23:11:02.861389Z"
+  "revision": 1121,
+  "updatedAt": "2026-12-13T23:13:16.071193Z"
 }

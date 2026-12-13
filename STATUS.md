@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Preparing the original-weight strategy pilot and verified storage. No new jobs yet. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
+  Next: Verify storage and freeze both panels, runtime and central rubric items, then submit the original-weight screen.
 
 ## Next / blocked
 
@@ -12,8 +13,7 @@
 
 ## Waiting on user
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Offline audit complete. 97/156 hard strategy groups used in training topped out at 1/7. Request preparation is faster. No GPU speedup or reward gain measured. Jobs: hpcfund/602200 COMPLETED; hpcfund/601856 COMPLETED
-  Next: Choose the proposed strategy pilot and verified rollout storage cleanup. No new allocation, regrading or deletion has occurred.
+- Nothing recorded.
 
 ## Finished
 
