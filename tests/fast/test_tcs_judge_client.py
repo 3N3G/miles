@@ -8,6 +8,22 @@ from experiments.tcs_async_rl.judge_client import request_chat
 
 
 class JudgeFailureDiagnosticsTests(unittest.TestCase):
+    def test_distinct_429_limits_keep_only_known_codes(self):
+        for code in (
+            "organization_usage_limit_exceeded",
+            "organization_spend_limit_exceeded",
+            "project_spend_limit_exceeded",
+            "api_key_spend_limit_exceeded",
+            "credit_balance_exhausted",
+            "slow_down",
+        ):
+            body = {"error": {"code": code, "message": "private data"}}
+            error = urllib.error.HTTPError("https://example.invalid", 429, "", {}, io.BytesIO(json.dumps(body).encode()))
+            with patch("urllib.request.urlopen", side_effect=error):
+                result = request_chat({"model": "judge"}, key="unused-test-key")
+            self.assertEqual(result["provider_error"]["code"], code)
+            self.assertNotIn("private", json.dumps(result))
+
     def test_failed_request_keeps_categories_without_echoed_secrets(self):
         payload = {"model": "judge", "messages": []}
         body = {
