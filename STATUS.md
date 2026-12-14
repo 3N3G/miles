@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Check which Luna API limit blocked the original strategy control. All 136 archived rollouts remain on AMD. Jobs: hpcfund/610651 COMPLETED; hpcfund/602200 COMPLETED
-  Next: Preserve only known provider codes on one VM reference check. No GPU submissions or storage changes.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -13,7 +12,8 @@
 
 ## Waiting on user
 
-- Nothing recorded.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Luna returned credit_balance_exhausted on the same reference. The 4B pilot has used no GPUs. Jobs: hpcfund/610651 COMPLETED; hpcfund/602200 COMPLETED
+  Next: Restore prepaid API credit, then retry frozen controls. Recheck AMD access and storage before any GPU job.
 
 ## Finished
 
