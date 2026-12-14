@@ -1,8 +1,8 @@
 # Open questions
 
-## 2026-12-13 — Strategy baseline judge access
+## 2026-12-14 — Restoring the API balance for the strategy pilot
 
-Can the existing OpenAI project resume the frozen Luna/high judge? All six attempts on one reference returned HTTP 429. A delayed diagnostic classified three as account limits. No valid grades or model outputs. I recommend checking API credit and project spending limits, then repeating the unchanged controls. Changing judges requires a separate decision and calibration. This blocks both screens and training. See [preflight evidence](experiments/tcs_async_rl/evidence/strategy_preflight_20261213.json).
+The [same reference check](experiments/tcs_async_rl/evidence/strategy_judge_limit_20261214.json) returned `credit_balance_exhausted`. The organization needs prepaid API credit to run the selected judge. I recommend restoring credit and rerunning the fixed controls. Otherwise leave the pilot paused. Training and both screens remain blocked. No GPU job was submitted.
 
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 

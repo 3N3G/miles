@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-14",
+  "source_commit": "8d59625ed",
+  "diagnostic": {
+    "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-before-v1/raw/586543c48e80ae7a73e2063d9863d25f989bc1e9f7baa1bd5c5936719fa52219.tar#1797204238109377",
+    "original_sha256": "3a8296f0ce9e6403ea574d7d762a7211e71904f194cbb0368226eaafab7e2ad7",
+    "max_requests": 1,
+    "purpose": "Identify exact API limit on the same failed reference. No GPU work or changes to the frozen scorer."
+  },
+  "result": {
+    "http_status": 429,
+    "provider_error": {
+      "type": null,
+      "code": "credit_balance_exhausted",
+      "parameter": null,
+      "limit_category": "account_limit"
+    },
+    "error_type": null,
+    "request_sha256": "3a8296f0ce9e6403ea574d7d762a7211e71904f194cbb0368226eaafab7e2ad7"
+  },
+  "interpretation": "The organization has exhausted its prepaid API credits. The response gives no dollar amount or monthly allowance.",
+  "source": "https://help.openai.com/en/articles/6614457-troubleshooting-api-usage-and-spend-limits",
+  "model_grades": 0,
+  "gpu_submissions": 0,
+  "original_config_changed": false
+}
