@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Check which Luna API limit blocked the original strategy control. All 136 archived rollouts remain on AMD. Jobs: hpcfund/610651 COMPLETED; hpcfund/602200 COMPLETED
+  Next: Preserve only known provider codes on one VM reference check. No GPU submissions or storage changes.
 
 ## Next / blocked
 
@@ -12,8 +13,7 @@
 
 ## Waiting on user
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): All 136 rollout files restored from Flame and matched their source hashes. AMD originals remain. Luna controls blocked the 4B pilot. Jobs: hpcfund/610651 COMPLETED; hpcfund/602200 COMPLETED
-  Next: Check OpenAI account credit and project limits. Retry frozen controls after access returns. Keep originals while blocked and recheck space before training.
+- Nothing recorded.
 
 ## Finished
 

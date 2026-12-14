@@ -10452,15 +10452,22 @@
       "actor": "codex",
       "summary": "All 136 rollout files restored from Flame and matched their source hashes. AMD originals remain. Luna controls blocked the 4B pilot.",
       "revision": 1124
+    },
+    {
+      "id": "470ba156-9788-4c69-bc0a-37fa19ffa5c2",
+      "at": "2026-12-14T11:53:46.045001Z",
+      "actor": "codex",
+      "summary": "Identify which API limit blocked the frozen strategy control",
+      "revision": 1125
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
-  "state": "needs-you",
-  "summary": "All 136 rollout files restored from Flame and matched their source hashes. AMD originals remain. Luna controls blocked the 4B pilot.",
-  "nextAction": "Check OpenAI account credit and project limits. Retry frozen controls after access returns. Keep originals while blocked and recheck space before training.",
+  "state": "running",
+  "summary": "Check which Luna API limit blocked the original strategy control. All 136 archived rollouts remain on AMD.",
+  "nextAction": "Preserve only known provider codes on one VM reference check. No GPU submissions or storage changes.",
   "owner": "Codex",
-  "revision": 1124,
-  "updatedAt": "2026-12-13T23:50:09.892917Z"
+  "revision": 1125,
+  "updatedAt": "2026-12-14T11:53:46.045001Z"
 }
