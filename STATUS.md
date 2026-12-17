@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Inference-only screen 618407 is PENDING Jobs: hpcfund/618407 PENDING; hpcfund/618406 COMPLETED
-  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): AMD 618407 queued for 640 original 4B answers. Start and completion observers verified. Jobs: hpcfund/618407 PENDING; hpcfund/618406 COMPLETED
+  Next: At allocation, verify source weights, zero updates and grade receipts. Training is 33.1 GB short. Await separate authorization for checkpoint 7 if space stays short.
 
 ## Next / blocked
 
