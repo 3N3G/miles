@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Reclaimed 26.44 GB on AMD. All 136 rollout hashes matched the Flame restore. Checkpoints 7 and 22 remain. Jobs: hpcfund/618406 COMPLETED; hpcfund/610651 COMPLETED
-  Next: Submit the original 4B baseline. Training needs 90.70 GB. Recheck space and protect checkpoints pending an answer.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Submitted original 4B strategy baseline 618407 Jobs: hpcfund/618407 SUBMITTED; hpcfund/618406 COMPLETED
+  Next: Verify 640 answers, zero updates and GCS restores before training.
 
 ## Next / blocked
 
