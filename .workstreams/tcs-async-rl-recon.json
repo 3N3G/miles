@@ -1433,7 +1433,7 @@
     {
       "id": "618407",
       "cluster": "hpcfund",
-      "status": "UNKNOWN"
+      "status": "PENDING"
     },
     {
       "id": "618406",
@@ -10525,15 +10525,22 @@
       "actor": "codex",
       "summary": "Inference-only screen 618407 is UNKNOWN",
       "revision": 1133
+    },
+    {
+      "id": "dfd4b3d9-9343-423e-b94b-03c448130f1a",
+      "at": "2026-12-17T22:54:12.085097Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 618407 is PENDING",
+      "revision": 1134
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Inference-only screen 618407 is UNKNOWN",
+  "summary": "Inference-only screen 618407 is PENDING",
   "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 1133,
-  "updatedAt": "2026-12-17T22:53:37.613410Z"
+  "revision": 1134,
+  "updatedAt": "2026-12-17T22:54:12.085097Z"
 }

@@ -4,7 +4,7 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Inference-only screen 618407 is UNKNOWN Jobs: hpcfund/618407 UNKNOWN; hpcfund/618406 COMPLETED
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Inference-only screen 618407 is PENDING Jobs: hpcfund/618407 PENDING; hpcfund/618406 COMPLETED
   Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
 
 ## Next / blocked
