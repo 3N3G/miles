@@ -10466,15 +10466,22 @@
       "actor": "codex",
       "summary": "Luna returned credit_balance_exhausted on the same reference. The 4B pilot has used no GPUs.",
       "revision": 1126
+    },
+    {
+      "id": "1eccceb6-04a3-4b0c-a349-08620aed0070",
+      "at": "2026-12-17T22:36:19.880782Z",
+      "actor": "codex",
+      "summary": "Check the approved Luna judge through Amazon Bedrock and recheck pilot readiness",
+      "revision": 1127
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
-  "state": "needs-you",
-  "summary": "Luna returned credit_balance_exhausted on the same reference. The 4B pilot has used no GPUs.",
-  "nextAction": "Restore prepaid API credit, then retry frozen controls. Recheck AMD access and storage before any GPU job.",
+  "state": "running",
+  "summary": "Validate GPT-6 Luna high on Bedrock for the approved 4B pilot. No pilot GPU submission yet.",
+  "nextAction": "Verify Bedrock invocation and matched controls. Recheck VM and AMD storage and the queued-job hooks before submission.",
   "owner": "Codex",
-  "revision": 1126,
-  "updatedAt": "2026-12-14T11:54:42.792028Z"
+  "revision": 1127,
+  "updatedAt": "2026-12-17T22:36:19.880782Z"
 }

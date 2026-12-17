@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Validate GPT-6 Luna high on Bedrock for the approved 4B pilot. No pilot GPU submission yet. Jobs: hpcfund/610651 COMPLETED; hpcfund/602200 COMPLETED
+  Next: Verify Bedrock invocation and matched controls. Recheck VM and AMD storage and the queued-job hooks before submission.
 
 ## Next / blocked
 
@@ -12,8 +13,7 @@
 
 ## Waiting on user
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Luna returned credit_balance_exhausted on the same reference. The 4B pilot has used no GPUs. Jobs: hpcfund/610651 COMPLETED; hpcfund/602200 COMPLETED
-  Next: Restore prepaid API credit, then retry frozen controls. Recheck AMD access and storage before any GPU job.
+- Nothing recorded.
 
 ## Finished
 
