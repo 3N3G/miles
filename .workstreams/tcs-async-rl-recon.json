@@ -1433,7 +1433,7 @@
     {
       "id": "618406",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "COMPLETED"
     },
     {
       "id": "610651",
@@ -10499,15 +10499,22 @@
       "actor": "codex",
       "summary": "Submitted CPU 618406 to rehash and remove only 136 verified rollout copies.",
       "revision": 1130
+    },
+    {
+      "id": "f46b366c-8aa9-4ebd-85c3-9a26d8b11495",
+      "at": "2026-12-17T22:53:24.970926Z",
+      "actor": "codex",
+      "summary": "Reclaimed 26.44 GB on AMD. All 136 rollout hashes matched the Flame restore. Checkpoints 7 and 22 remain.",
+      "revision": 1131
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Submitted CPU 618406 to rehash and remove only 136 verified rollout copies.",
-  "nextAction": "Check CPU receipt, retained checkpoints, free space and baseline preflight.",
+  "summary": "Reclaimed 26.44 GB on AMD. All 136 rollout hashes matched the Flame restore. Checkpoints 7 and 22 remain.",
+  "nextAction": "Submit the original 4B baseline. Training needs 90.70 GB. Recheck space and protect checkpoints pending an answer.",
   "owner": "Codex",
-  "revision": 1130,
-  "updatedAt": "2026-12-17T22:52:24.183147Z"
+  "revision": 1131,
+  "updatedAt": "2026-12-17T22:53:24.970926Z"
 }

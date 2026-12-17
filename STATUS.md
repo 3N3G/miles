@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Submitted CPU 618406 to rehash and remove only 136 verified rollout copies. Jobs: hpcfund/618406 SUBMITTED; hpcfund/610651 COMPLETED
-  Next: Check CPU receipt, retained checkpoints, free space and baseline preflight.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Reclaimed 26.44 GB on AMD. All 136 rollout hashes matched the Flame restore. Checkpoints 7 and 22 remain. Jobs: hpcfund/618406 COMPLETED; hpcfund/610651 COMPLETED
+  Next: Submit the original 4B baseline. Training needs 90.70 GB. Recheck space and protect checkpoints pending an answer.
 
 ## Next / blocked
 
