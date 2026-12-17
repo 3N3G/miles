@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Recovered 6.16 GB after verifying all 99 VM arrays in Flame. All 12 Luna controls passed. Jobs: hpcfund/610651 COMPLETED; hpcfund/602200 COMPLETED
-  Next: Finish the fixed development replay and submit the original 4B baseline. Preserve AMD checkpoints.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Luna high passed 12/12 Bedrock controls. Both providers matched 34/40 frozen assistant labels. Jobs: hpcfund/610651 COMPLETED; hpcfund/602200 COMPLETED
+  Next: Reclaim approved restored rollout copies, verify the baseline wakes, and preserve every AMD checkpoint pending a separate decision.
 
 ## Next / blocked
 
