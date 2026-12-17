@@ -10473,15 +10473,22 @@
       "actor": "codex",
       "summary": "Check the approved Luna judge through Amazon Bedrock and recheck pilot readiness",
       "revision": 1127
+    },
+    {
+      "id": "e17de809-2c01-458c-bd92-64a623ddca3e",
+      "at": "2026-12-17T22:49:48.068212Z",
+      "actor": "codex",
+      "summary": "Recovered 6.16 GB after verifying all 99 VM arrays in Flame. All 12 Luna controls passed.",
+      "revision": 1128
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Validate GPT-6 Luna high on Bedrock for the approved 4B pilot. No pilot GPU submission yet.",
-  "nextAction": "Verify Bedrock invocation and matched controls. Recheck VM and AMD storage and the queued-job hooks before submission.",
+  "summary": "Recovered 6.16 GB after verifying all 99 VM arrays in Flame. All 12 Luna controls passed.",
+  "nextAction": "Finish the fixed development replay and submit the original 4B baseline. Preserve AMD checkpoints.",
   "owner": "Codex",
-  "revision": 1127,
-  "updatedAt": "2026-12-17T22:36:19.880782Z"
+  "revision": 1128,
+  "updatedAt": "2026-12-17T22:49:48.068212Z"
 }

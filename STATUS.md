@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Validate GPT-6 Luna high on Bedrock for the approved 4B pilot. No pilot GPU submission yet. Jobs: hpcfund/610651 COMPLETED; hpcfund/602200 COMPLETED
-  Next: Verify Bedrock invocation and matched controls. Recheck VM and AMD storage and the queued-job hooks before submission.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Recovered 6.16 GB after verifying all 99 VM arrays in Flame. All 12 Luna controls passed. Jobs: hpcfund/610651 COMPLETED; hpcfund/602200 COMPLETED
+  Next: Finish the fixed development replay and submit the original 4B baseline. Preserve AMD checkpoints.
 
 ## Next / blocked
 
