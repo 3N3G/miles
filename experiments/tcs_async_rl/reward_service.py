@@ -26,7 +26,8 @@ class Scorer:
         self.prompt = (config_path.parent / self.config["prompt_file"]).read_text()
         self.directory = directory
         directory.mkdir(parents=True, exist_ok=True)
-        self.key = key if key is not None else load_credentials(key_file)[self.judge["api_key_env"]]
+        variable = self.judge["api_key_env"]
+        self.key = key if key is not None else load_credentials(key_file, variables={variable})[variable]
         self.budget = budget if budget is not None else Budget(directory, self.config)
         self.semaphore = semaphore if semaphore is not None else asyncio.Semaphore(self.config["max_concurrency"])
         self.in_flight = {}
@@ -137,7 +138,8 @@ class MultiScorer:
         config = json.loads(config_path.read_text())
         self.judge = judge_settings(config_path, config)
         directory.mkdir(parents=True, exist_ok=True)
-        key = load_credentials(key_file)[self.judge["api_key_env"]]
+        variable = self.judge["api_key_env"]
+        key = load_credentials(key_file, variables={variable})[variable]
         budget, semaphore = Budget(directory, config), asyncio.Semaphore(config["max_concurrency"])
         self.scorers = {}
         for row in rows:

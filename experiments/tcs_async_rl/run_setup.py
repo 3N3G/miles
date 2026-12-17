@@ -8,6 +8,7 @@ from experiments.tcs_async_rl.rl_artifacts import _atomic_bytes
 from experiments.tcs_async_rl.rubric_judge import messages, rubric_output_contract
 
 PUBLIC_JUDGE_FIELDS = (
+    "endpoint",
     "grading_method",
     "answer_extraction",
     "max_concurrency",

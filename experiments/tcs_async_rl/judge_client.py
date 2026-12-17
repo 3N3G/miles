@@ -13,7 +13,11 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-PROVIDER_VARIABLES = {"OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY"}
+OPENAI_CHAT = "https://api.openai.com/v1/chat/completions"
+BEDROCK_CHAT = "https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1/chat/completions"
+BEDROCK_VARIABLE = "AWS_BEARER_TOKEN_BEDROCK"
+BEDROCK_LUNA = "us.openai.gpt-6-luna"
+PROVIDER_VARIABLES = {"OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", BEDROCK_VARIABLE}
 ERROR_TYPES = {
     "invalid_request_error",
     "authentication_error",
@@ -43,6 +47,22 @@ ERROR_CODES = {
     "invalid_prompt",
     "server_error",
 }
+
+
+def judge_settings(config_path, config):
+    judge = json.loads((config_path.parent / config["training_config"]).read_text())["judge"]
+    endpoint = config.get("endpoint", OPENAI_CHAT)
+    if endpoint == BEDROCK_CHAT:
+        if judge["primary_model"] != "gpt-6-luna":
+            raise ValueError("The Bedrock route requires the approved Luna judge")
+        judge = {**judge, "api_key_env": BEDROCK_VARIABLE}
+    elif endpoint != OPENAI_CHAT or judge.get("api_key_env", "OPENAI_API_KEY") != "OPENAI_API_KEY":
+        raise ValueError("Unrecognized judge route or credential binding")
+    if "judge_reasoning_effort" in config:
+        # The separately approved comparison config owns its trial's effort.
+        # Preserve the frozen training recipe and cached medium-effort baseline.
+        judge = {**judge, "reasoning_effort": config["judge_reasoning_effort"]}
+    return judge
 
 
 def _error_fields(error, payload):
@@ -76,13 +96,13 @@ def _error_fields(error, payload):
     return fields
 
 
-def load_credentials(path):
+def load_credentials(path, *, variables=PROVIDER_VARIABLES):
     if path.is_symlink() or path.stat().st_uid != os.getuid():
         raise ValueError("Credential file must be owned by this user and must not be a symlink")
     credentials = {}
     for line in path.read_text().splitlines():
         match = re.fullmatch(r"(?:export\s+)?([A-Z_]+)\s*=(.*)", line.strip())
-        if match is None or match[1] not in PROVIDER_VARIABLES:
+        if match is None or match[1] not in PROVIDER_VARIABLES or match[1] not in variables:
             continue
         parts = shlex.split(match[2], comments=True)
         if len(parts) != 1 or not parts[0] or any(char in parts[0] for char in "$`\n\r"):
@@ -115,19 +135,38 @@ def metadata_check(credentials):
     return checks
 
 
-def request_chat(payload, *, key, endpoint="https://api.openai.com/v1/chat/completions", timeout=600):
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def request_chat(payload, *, key, endpoint=OPENAI_CHAT, timeout=600):
+    if endpoint == BEDROCK_CHAT:
+        if payload["model"] != "gpt-6-luna":
+            raise ValueError("The Bedrock profile is pinned to Luna")
+        payload = {**payload, "model": BEDROCK_LUNA}
+        open_url = urllib.request.build_opener(_NoRedirect).open
+    elif endpoint == OPENAI_CHAT:
+        open_url = urllib.request.urlopen
+    else:
+        raise ValueError("Unknown judge endpoint")
     request = urllib.request.Request(
         endpoint,
         data=json.dumps(payload).encode(),
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
     )
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with open_url(request, timeout=timeout) as response:
             body = json.load(response)
+            if endpoint == BEDROCK_CHAT and not re.fullmatch(
+                r"(?:(?:us\.)?openai\.)?gpt-6-luna(?:-\d{4}-\d{2}-\d{2})?(?::\d+)?", body.get("model") or ""
+            ):
+                raise ValueError("Bedrock returned a different or unidentified model")
             return {
                 "http_status": response.status,
                 "body": {name: body.get(name) for name in ("id", "model", "choices", "usage")},
                 "request_id": response.headers.get("x-request-id"),
+                **({"bedrock_profile": BEDROCK_LUNA} if endpoint == BEDROCK_CHAT else {}),
             }
     except urllib.error.HTTPError as error:
         # Error messages can echo inputs or credentials. Retain only categories

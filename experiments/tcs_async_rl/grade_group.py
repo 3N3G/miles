@@ -12,7 +12,7 @@ import subprocess
 from pathlib import Path
 
 from experiments.tcs_async_rl.group_inference import _append_json
-from experiments.tcs_async_rl.judge_client import load_credentials, request_chat
+from experiments.tcs_async_rl.judge_client import BEDROCK_CHAT, BEDROCK_VARIABLE, judge_settings, load_credentials, request_chat
 from experiments.tcs_async_rl.rubric_judge import messages, parse_grade, rubric_items
 
 CONFIG = Path(__file__).with_name("judge_group_v1.json")
@@ -81,6 +81,8 @@ class Budget:
 async def grade_one(
     *, identity, candidate, row, swapped, judge, config, prompt, key, budget, semaphore, directory, clarify_items=False
 ):
+    if (config.get("endpoint") == BEDROCK_CHAT) != (judge.get("api_key_env") == BEDROCK_VARIABLE):
+        raise ValueError("Refuse a mismatched Bedrock credential and endpoint")
     method = config.get("grading_method", "anonymous_pair")
     payload = {
         "model": judge["primary_model"],
@@ -245,8 +247,7 @@ async def grade_one(
 
 async def grade_group(*, run_dir, input_file, config_path, key_file, controls_only):
     config = json.loads(config_path.read_text())
-    training = json.loads((config_path.parent / config["training_config"]).read_text())
-    judge = training["judge"]
+    judge = judge_settings(config_path, config)
     row = json.loads(input_file.read_text())
     prompt = (config_path.parent / config["prompt_file"]).read_text()
     directory = run_dir / "judging"

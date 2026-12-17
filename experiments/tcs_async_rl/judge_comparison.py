@@ -18,7 +18,7 @@ import statistics
 from pathlib import Path
 
 from experiments.tcs_async_rl.grade_group import Budget, grade_one, usage_cost
-from experiments.tcs_async_rl.judge_client import load_credentials
+from experiments.tcs_async_rl.judge_client import judge_settings, load_credentials
 from experiments.tcs_async_rl.reward_hook import question_key
 from experiments.tcs_async_rl.rubric_judge import rubric_items
 
@@ -39,15 +39,6 @@ def requested_methods(config):
     if not methods or len(set(methods)) != len(methods) or set(methods) - DEFAULT_PROMPT_FILES.keys():
         raise ValueError("Comparison methods must be a nonempty unique subset of the two grading recipes")
     return methods
-
-
-def judge_settings(config_path, config):
-    judge = json.loads((config_path.parent / config["training_config"]).read_text())["judge"]
-    if "judge_reasoning_effort" in config:
-        # The separately approved comparison config owns its trial's effort.
-        # Preserve the frozen training recipe and cached medium-effort baseline.
-        judge = {**judge, "reasoning_effort": config["judge_reasoning_effort"]}
-    return judge
 
 
 def save(path, value):

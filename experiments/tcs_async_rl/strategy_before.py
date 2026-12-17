@@ -20,13 +20,13 @@ from experiments.tcs_async_rl.rl_inputs import read_bundle
 from experiments.tcs_async_rl.rl_job_state import record
 from experiments.tcs_async_rl.rl_smoke import validate_judge_qualification
 
-NAME = "strategy-before-v1"
+NAME = "strategy-before-bedrock-v1"
 RUN = BASE / "runs" / NAME
 FROZEN = BASE / "checkouts" / NAME
 REMOTE = WORK / "runs" / NAME
 CHECKOUT = WORK / "checkouts" / NAME
 REPO = Path("/home/ubuntu/miles")
-CONFIG = Path("experiments/tcs_async_rl/checkpoint_screen_strategy_before_v1.json")
+CONFIG = Path("experiments/tcs_async_rl/checkpoint_screen_strategy_before_bedrock_v1.json")
 BUNDLE = BASE / "strategy-20261213/strategy-screen-v1.json"
 
 
@@ -201,7 +201,7 @@ def main(action):
             "plan": str(REPO / CONFIG.parent / "PLAN_STRATEGY_EFFICIENCY_20261213.md"),
             "manifest": str(REPO / CONFIG.parent / "evidence/strategy_panels_20261213.json"),
             "screen": NAME,
-            "training": "rl_strategy_v1.json",
+            "training": "rl_strategy_bedrock_v1.json",
             "order": "Baseline, one 12-hour training allocation, final screen from actual verified checkpoint. No continuation or benchmark retest.",
             "storage": "Check VM and AMD reserves first. Only verified duplicate rollouts within the approved scope. Preserve every checkpoint.",
         },

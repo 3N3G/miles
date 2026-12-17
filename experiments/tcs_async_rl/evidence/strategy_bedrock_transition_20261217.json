@@ -1,0 +1,30 @@
+{
+  "approved_plan": "PLAN_STRATEGY_EFFICIENCY_20261213.md",
+  "prior_failure": "strategy_judge_limit_20261214.json",
+  "reason": "OpenAI prepaid balance exhausted. User supplied Bedrock access for the same Luna judge. Use that route for the whole pilot after controls pass. No provider switching inside a run.",
+  "prior_config_commit": "cae16a083",
+  "solver_or_sampling_changes": false,
+  "controls": "Preserve the four seeded questions and require zero for all eight empty and irrelevant controls. Review every reference below seven. No provider errors count as grades.",
+  "provider": {
+    "endpoint": "https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1/chat/completions",
+    "profile": "us.openai.gpt-6-luna",
+    "region": "us-east-1",
+    "reasoning_effort": "high",
+    "probe": {
+      "http_status": 200,
+      "error_type": null,
+      "provider_error": null,
+      "bedrock_profile": "us.openai.gpt-6-luna",
+      "valid_json": true,
+      "usage": {
+        "prompt_tokens": 18,
+        "completion_tokens": 39
+      },
+      "reported_luna": true
+    }
+  },
+  "baseline": "checkpoint_screen_strategy_before_bedrock_v1.json",
+  "training": "rl_strategy_bedrock_v1.json",
+  "judge": "judge_reference_v5_bedrock_20261217.json",
+  "limits": "Prior assistant calibration used the direct OpenAI endpoint. Reference and negative controls only check basic scoring. They do not establish provider equivalence. Retain the original pilot budget and actual-checkpoint final evaluation."
+}

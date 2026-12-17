@@ -17,6 +17,7 @@ import re
 import statistics
 from pathlib import Path
 
+from experiments.tcs_async_rl.judge_client import BEDROCK_CHAT, BEDROCK_LUNA
 from experiments.tcs_async_rl.native_metrics import compare_wandb, read_native_metrics
 from experiments.tcs_async_rl.reward_hook import question_key
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
@@ -255,6 +256,9 @@ def completed_judge_receipt(folder, identity, order):
         if receipt["http_status"] != 200 or receipt["identity"] != identity or receipt["swapped"] != bool(order):
             raise ValueError("Judge receipt has a different identity or presentation order")
         payload = receipt["payload"]
+        expected_profile = BEDROCK_LUNA if manifest["judge_config"].get("endpoint") == BEDROCK_CHAT else None
+        if receipt.get("bedrock_profile") != expected_profile:
+            raise ValueError("Judge receipt used a different provider route")
         if (
             payload["model"] != manifest["judge"]["primary_model"]
             or payload["reasoning_effort"] != manifest["judge"]["reasoning_effort"]
