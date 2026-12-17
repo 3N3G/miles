@@ -1433,7 +1433,7 @@
     {
       "id": "618407",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "UNKNOWN"
     },
     {
       "id": "618406",
@@ -10518,15 +10518,22 @@
       "actor": "codex",
       "summary": "Submitted original 4B strategy baseline 618407",
       "revision": 1132
+    },
+    {
+      "id": "a1e6b2e8-724e-418d-a507-8a01426a9902",
+      "at": "2026-12-17T22:53:37.613410Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 618407 is UNKNOWN",
+      "revision": 1133
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Submitted original 4B strategy baseline 618407",
-  "nextAction": "Verify 640 answers, zero updates and GCS restores before training.",
+  "summary": "Inference-only screen 618407 is UNKNOWN",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 1132,
-  "updatedAt": "2026-12-17T22:53:34.932506Z"
+  "revision": 1133,
+  "updatedAt": "2026-12-17T22:53:37.613410Z"
 }

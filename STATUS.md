@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Submitted original 4B strategy baseline 618407 Jobs: hpcfund/618407 SUBMITTED; hpcfund/618406 COMPLETED
-  Next: Verify 640 answers, zero updates and GCS restores before training.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Inference-only screen 618407 is UNKNOWN Jobs: hpcfund/618407 UNKNOWN; hpcfund/618406 COMPLETED
+  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
 
 ## Next / blocked
 
