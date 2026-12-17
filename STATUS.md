@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Luna high passed 12/12 Bedrock controls. Both providers matched 34/40 frozen assistant labels. Jobs: hpcfund/610651 COMPLETED; hpcfund/602200 COMPLETED
-  Next: Reclaim approved restored rollout copies, verify the baseline wakes, and preserve every AMD checkpoint pending a separate decision.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Submitted CPU 618406 to rehash and remove only 136 verified rollout copies. Jobs: hpcfund/618406 SUBMITTED; hpcfund/610651 COMPLETED
+  Next: Check CPU receipt, retained checkpoints, free space and baseline preflight.
 
 ## Next / blocked
 

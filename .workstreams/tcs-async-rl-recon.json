@@ -1431,6 +1431,11 @@
   ],
   "jobs": [
     {
+      "id": "618406",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "610651",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -10487,15 +10492,22 @@
       "actor": "codex",
       "summary": "Luna high passed 12/12 Bedrock controls. Both providers matched 34/40 frozen assistant labels.",
       "revision": 1129
+    },
+    {
+      "id": "6ab0c1d0-ee78-477f-bf6d-589f78441bc5",
+      "at": "2026-12-17T22:52:24.183147Z",
+      "actor": "codex",
+      "summary": "Submitted CPU 618406 to rehash and remove only 136 verified rollout copies.",
+      "revision": 1130
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Luna high passed 12/12 Bedrock controls. Both providers matched 34/40 frozen assistant labels.",
-  "nextAction": "Reclaim approved restored rollout copies, verify the baseline wakes, and preserve every AMD checkpoint pending a separate decision.",
+  "summary": "Submitted CPU 618406 to rehash and remove only 136 verified rollout copies.",
+  "nextAction": "Check CPU receipt, retained checkpoints, free space and baseline preflight.",
   "owner": "Codex",
-  "revision": 1129,
-  "updatedAt": "2026-12-17T22:51:52.923174Z"
+  "revision": 1130,
+  "updatedAt": "2026-12-17T22:52:24.183147Z"
 }
