@@ -1,8 +1,10 @@
 # Open questions
 
-## 2026-12-14 — Restoring the API balance for the strategy pilot
+## 2026-12-17 — AMD storage for the strategy pilot
 
-The [same reference check](experiments/tcs_async_rl/evidence/strategy_judge_limit_20261214.json) returned `credit_balance_exhausted`. The organization needs prepaid API credit to run the selected judge. I recommend restoring credit and rerunning the fixed controls. Otherwise leave the pilot paused. Training and both screens remain blocked. No GPU job was submitted.
+The original-weight screen fits. Training needs 90.70 GB. Shared scratch has 31.12 GB before removing 26.44 GB of approved, verified rollout copies. Free space changes as other jobs run.
+
+May I also remove only the four AMD model and optimizer files in the December 9 medium/hard iteration 7? This requires a separate decision because the approved plan protects all checkpoints. I recommend verifying fresh hashes against the fully restored Flame generation before removing this 60.58 GB duplicate. Preserve checkpoint 22, all trackers and all other checkpoints. The alternative is to retain every checkpoint and recover space elsewhere or wait. This only blocks training if space still falls short.
 
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 
@@ -487,3 +489,13 @@ Should the next 4B pilot train only on proof strategy, drawing half its input po
 - The old 32-question panel below was never run. The new pilot proposes a separate validation split for hard strategy. No choice has been applied and no deletion or submission occurred.
 
 Answer on December 13, 2026. “Sounds good.” This covers one strategy pilot and its matched screens. The user asked how transfer connects to the full test. Further training and retesting are separate decisions. Preserve all checkpoints.
+
+## 2026-12-14 — Restoring the API balance for the strategy pilot
+
+The [same reference check](experiments/tcs_async_rl/evidence/strategy_judge_limit_20261214.json) returned `credit_balance_exhausted`. The organization needs prepaid API credit to run the selected judge. I recommend restoring credit and rerunning the fixed controls. Otherwise leave the pilot paused. Training and both screens remain blocked. No GPU job was submitted.
+
+Answer on December 17. The user supplied Bedrock credentials for the same GPT-6 Luna judge. The [provider checks](experiments/tcs_async_rl/evidence/strategy_bedrock_checks_20261217.json) passed all 12 controls. The v5 prompt and high reasoning effort remain fixed. All three phases use this provider.
+
+## 2026-12-17 — VM startup space
+
+The user answered “yeah” to archiving 99 cold DiT result arrays and removing only verified VM copies. All 99 restored hashes matched. The mini-exps archive manifest is in commit 433bb06e and the cleanup receipt in ed5f7ff0. This decision covers no AMD checkpoint.
