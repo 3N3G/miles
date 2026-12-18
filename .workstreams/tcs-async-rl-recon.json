@@ -10588,15 +10588,22 @@
       "actor": "codex",
       "summary": "Strategy baseline verified. AMD has 47.11 of 90.70 GB needed. Training is unsubmitted.",
       "revision": 1142
+    },
+    {
+      "id": "2a2bda19-487e-47e0-b150-4e5c94eb2e89",
+      "at": "2026-12-18T20:13:16.035539Z",
+      "actor": "codex",
+      "summary": "Storage recovered. Rechecking the approved 12-hour strategy pilot before submission.",
+      "revision": 1143
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
-  "state": "needs-you",
-  "summary": "Strategy baseline verified. AMD has 47.11 of 90.70 GB needed. Training is unsubmitted.",
-  "nextAction": "Keep all checkpoints. Read-only quota checks run every two hours through Dec 19 08:12 UTC. Recheck controls and capacity before the single pilot. If shared space stays low, see QUESTIONS.md for storage options.",
+  "state": "running",
+  "summary": "Storage recovered. Rechecking the approved 12-hour strategy pilot before submission.",
+  "nextAction": "Run frozen training controls, verify receipts and submit once. Preserve every checkpoint.",
   "owner": "Codex",
-  "revision": 1142,
-  "updatedAt": "2026-12-18T08:12:03.611038Z"
+  "revision": 1143,
+  "updatedAt": "2026-12-18T20:13:16.035539Z"
 }

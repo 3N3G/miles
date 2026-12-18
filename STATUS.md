@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Storage recovered. Rechecking the approved 12-hour strategy pilot before submission. Jobs: hpcfund/618407 COMPLETED; hpcfund/618406 COMPLETED
+  Next: Run frozen training controls, verify receipts and submit once. Preserve every checkpoint.
 
 ## Next / blocked
 
@@ -12,8 +13,7 @@
 
 ## Waiting on user
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Strategy baseline verified. AMD has 47.11 of 90.70 GB needed. Training is unsubmitted. Jobs: hpcfund/618407 COMPLETED; hpcfund/618406 COMPLETED
-  Next: Keep all checkpoints. Read-only quota checks run every two hours through Dec 19 08:12 UTC. Recheck controls and capacity before the single pilot. If shared space stays low, see QUE
+- Nothing recorded.
 
 ## Finished
 
