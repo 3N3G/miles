@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Inference-only screen 618407 is RUNNING Jobs: hpcfund/618407 RUNNING; hpcfund/618406 COMPLETED
-  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): 618407 is evaluating the original 4B weights. All three engines matched. Zero updates. First 23 grades verified. Jobs: hpcfund/618407 RUNNING; hpcfund/618406 COMPLETED
+  Next: Completion wake is active. Validate all 640 outcomes and restores at exit. AMD had 50.15 GB free against 90.70 GB for training. Keep checkpoints 7 and 22 unless approved separately
 
 ## Next / blocked
 

@@ -10546,15 +10546,22 @@
       "actor": "codex",
       "summary": "Inference-only screen 618407 is RUNNING",
       "revision": 1136
+    },
+    {
+      "id": "69d4538d-0c20-40d6-94af-72e9147e501a",
+      "at": "2026-12-18T07:18:35.778583Z",
+      "actor": "codex",
+      "summary": "618407 is evaluating the original 4B weights. All three engines matched. Zero updates. First 23 grades verified.",
+      "revision": 1137
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Inference-only screen 618407 is RUNNING",
-  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
+  "summary": "618407 is evaluating the original 4B weights. All three engines matched. Zero updates. First 23 grades verified.",
+  "nextAction": "Completion wake is active. Validate all 640 outcomes and restores at exit. AMD had 50.15 GB free against 90.70 GB for training. Keep checkpoints 7 and 22 unless approved separately.",
   "owner": "Codex",
-  "revision": 1136,
-  "updatedAt": "2026-12-18T07:10:55.641988Z"
+  "revision": 1137,
+  "updatedAt": "2026-12-18T07:18:35.778583Z"
 }
