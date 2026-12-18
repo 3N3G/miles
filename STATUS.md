@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): 618407 is evaluating the original 4B weights. All three engines matched. Zero updates. First 23 grades verified. Jobs: hpcfund/618407 RUNNING; hpcfund/618406 COMPLETED
-  Next: Completion wake is active. Validate all 640 outcomes and restores at exit. AMD had 50.15 GB free against 90.70 GB for training. Keep checkpoints 7 and 22 unless approved separately
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Baseline 618407 has real 0/7 and 1/7 on one question. Verified 41 early grades and no updates. Jobs: hpcfund/618407 RUNNING; hpcfund/618406 COMPLETED
+  Next: Verify all 640 outcomes, GCS restores and zero updates on completion wake. Recheck AMD space. Training still needs about 40.55 GB more. Keep checkpoints protected.
 
 ## Next / blocked
 
