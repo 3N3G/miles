@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Verified all 640 original 4B answers, 12 controls and both restored results archives. Zero updates. Jobs: hpcfund/618407 COMPLETED; hpcfund/618406 COMPLETED
-  Next: Check for shared storage recovery. AMD has 49.23 GB free and needs 90.70 GB for the approved pilot. Preserve both checkpoints.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -13,7 +12,8 @@
 
 ## Waiting on user
 
-- Nothing recorded.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Strategy baseline verified. AMD has 47.11 of 90.70 GB needed. Training is unsubmitted. Jobs: hpcfund/618407 COMPLETED; hpcfund/618406 COMPLETED
+  Next: Keep all checkpoints. Read-only quota checks run every two hours through Dec 19 08:12 UTC. Recheck controls and capacity before the single pilot. If shared space stays low, see QUE
 
 ## Finished
 
