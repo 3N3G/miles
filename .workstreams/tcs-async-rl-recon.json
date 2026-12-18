@@ -1433,7 +1433,7 @@
     {
       "id": "618407",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     },
     {
       "id": "618406",
@@ -10560,15 +10560,22 @@
       "actor": "codex",
       "summary": "Baseline 618407 has real 0/7 and 1/7 on one question. Verified 41 early grades and no updates.",
       "revision": 1138
+    },
+    {
+      "id": "59e13dcf-979a-4b06-9506-33c6782c0341",
+      "at": "2026-12-18T07:56:33.288412Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 618407 is COMPLETED",
+      "revision": 1139
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Baseline 618407 has real 0/7 and 1/7 on one question. Verified 41 early grades and no updates.",
-  "nextAction": "Verify all 640 outcomes, GCS restores and zero updates on completion wake. Recheck AMD space. Training still needs about 40.55 GB more. Keep checkpoints protected.",
+  "summary": "Inference-only screen 618407 is COMPLETED",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 1138,
-  "updatedAt": "2026-12-18T07:19:15.333335Z"
+  "revision": 1139,
+  "updatedAt": "2026-12-18T07:56:33.288412Z"
 }

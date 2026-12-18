@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Baseline 618407 has real 0/7 and 1/7 on one question. Verified 41 early grades and no updates. Jobs: hpcfund/618407 RUNNING; hpcfund/618406 COMPLETED
-  Next: Verify all 640 outcomes, GCS restores and zero updates on completion wake. Recheck AMD space. Training still needs about 40.55 GB more. Keep checkpoints protected.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Inference-only screen 618407 is COMPLETED Jobs: hpcfund/618407 COMPLETED; hpcfund/618406 COMPLETED
+  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
 
 ## Next / blocked
 
