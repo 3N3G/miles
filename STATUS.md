@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): AMD 619291 queued. Bedrock controls, save guard and wake hooks verified for one strategy pilot. Jobs: hpcfund/619291 PENDING; hpcfund/618407 COMPLETED
-  Next: On allocation, check memory and publications. Arm two-hour reviews. After final restore, use the actual checkpoint for the approved 80-question comparison.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): RL job 619291 is RUNNING Jobs: hpcfund/619291 RUNNING; hpcfund/618407 COMPLETED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 

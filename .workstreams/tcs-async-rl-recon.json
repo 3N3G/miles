@@ -1433,7 +1433,7 @@
     {
       "id": "619291",
       "cluster": "hpcfund",
-      "status": "PENDING"
+      "status": "RUNNING"
     },
     {
       "id": "618407",
@@ -10621,15 +10621,22 @@
       "actor": "codex",
       "summary": "AMD 619291 queued. Bedrock controls, save guard and wake hooks verified for one strategy pilot.",
       "revision": 1146
+    },
+    {
+      "id": "d7c27f8c-ed19-4444-8513-615913295db1",
+      "at": "2026-12-18T23:49:24.668014Z",
+      "actor": "codex",
+      "summary": "RL job 619291 is RUNNING",
+      "revision": 1147
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "AMD 619291 queued. Bedrock controls, save guard and wake hooks verified for one strategy pilot.",
-  "nextAction": "On allocation, check memory and publications. Arm two-hour reviews. After final restore, use the actual checkpoint for the approved 80-question comparison.",
+  "summary": "RL job 619291 is RUNNING",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 1146,
-  "updatedAt": "2026-12-18T20:22:46.748662Z"
+  "revision": 1147,
+  "updatedAt": "2026-12-18T23:49:24.668014Z"
 }
