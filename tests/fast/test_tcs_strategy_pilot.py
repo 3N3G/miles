@@ -8,6 +8,7 @@ from experiments.tcs_async_rl.amd_preflight import load_configs
 from experiments.tcs_async_rl.notify_thread import notify
 from experiments.tcs_async_rl.rl_smoke import resolved_args, validate_judge_qualification
 from experiments.tcs_async_rl.strategy_pilot import HERE, headings, write_once
+from experiments.tcs_async_rl.strategy_storage_wake import check as check_storage_wake
 
 
 def test_approved_strategy_configs(tmp_path):
@@ -60,3 +61,33 @@ def test_baseline_notification_names_next_phase(tmp_path):
     run = Mock(return_value=subprocess.CompletedProcess([], 0, "Queued message event-1 for thread owner.\n", ""))
     assert notify(tmp_path, {"state": "COMPLETED"}, event="completion", invoke=run)["status"] == "queued"
     assert "strategy baseline" in run.call_args.args[0][-2]
+
+
+def test_strategy_space_wake_uses_one_read_only_check_and_only_alerts_once(tmp_path):
+    audit = json.loads((HERE / "evidence/strategy_before_20261218.json").read_text())
+    baseline = tmp_path / "runs" / audit["run"]
+    baseline.mkdir(parents=True)
+    meta = {key: audit[key] for key in ("session_uuid", "job_id")}
+    write_once(baseline / "submission.json", meta)
+    owner = {**meta, "thread_id": meta["session_uuid"], "kind": "strategy_before", "completion_enabled": True}
+    config = baseline / "thread-notification-config.json"
+    write_once(config, owner)
+    minimum = audit["amd"]["required_bytes"]
+    run = Mock(
+        side_effect=[
+            subprocess.CompletedProcess([], 0, response, "")
+            for response in [str(minimum - 1), "staged", str(minimum), "Queued"]
+        ]
+    )
+    assert check_storage_wake(tmp_path, invoke=run) == "waiting for AMD storage"
+    assert check_storage_wake(tmp_path, invoke=run) == "already staged"
+    assert run.call_count == 2
+    assert check_storage_wake(tmp_path, invoke=run) == "storage notification attempted"
+    assert check_storage_wake(tmp_path, invoke=run) == "already handled"
+    assert run.call_count == 4
+    for probe in run.call_args_list[:3]:
+        assert probe.args[0][0] == "ssh" and "df -B1" in probe.args[0][-1]
+    assert run.call_args.args[0][:4] == ["codex", "queue", "--thread", meta["session_uuid"]]
+    config.write_text(json.dumps({**owner, "thread_id": "other"}))
+    with pytest.raises(ValueError, match="owner has changed"):
+        check_storage_wake(tmp_path, invoke=run)
