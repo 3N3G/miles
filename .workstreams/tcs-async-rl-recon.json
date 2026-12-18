@@ -10628,15 +10628,22 @@
       "actor": "codex",
       "summary": "RL job 619291 is RUNNING",
       "revision": 1147
+    },
+    {
+      "id": "083415b7-41f6-4652-bdc8-6fd106fe0cde",
+      "at": "2026-12-18T23:50:32.413908Z",
+      "actor": "codex",
+      "summary": "AMD 619291 started on eight MI350 GPUs. Verified the first-update observer and two-hour review timer.",
+      "revision": 1148
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "RL job 619291 is RUNNING",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "AMD 619291 started on eight MI350 GPUs. Verified the first-update observer and two-hour review timer.",
+  "nextAction": "Check engine capacity, original weights, real grades and first-update metrics. First review covers all samples from allocation.",
   "owner": "Codex",
-  "revision": 1147,
-  "updatedAt": "2026-12-18T23:49:24.668014Z"
+  "revision": 1148,
+  "updatedAt": "2026-12-18T23:50:32.413908Z"
 }

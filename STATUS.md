@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): RL job 619291 is RUNNING Jobs: hpcfund/619291 RUNNING; hpcfund/618407 COMPLETED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): AMD 619291 started on eight MI350 GPUs. Verified the first-update observer and two-hour review timer. Jobs: hpcfund/619291 RUNNING; hpcfund/618407 COMPLETED
+  Next: Check engine capacity, original weights, real grades and first-update metrics. First review covers all samples from allocation.
 
 ## Next / blocked
 
