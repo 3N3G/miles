@@ -56,8 +56,16 @@ def provenance_config(directory, resolved, approved):
         "judge_runtime": {key: resolved.get("judge_runtime", {}).get(key) for key in PUBLIC_JUDGE_FIELDS},
         "reward_definition": "Sum original item weights for satisfied Boolean items; raw reward in [0,7].",
         "metric_axis": "audit/optimizer_step; _step counts publisher rows, not optimizer updates.",
-        "artifact_policy": "Full generation, final-answer extraction and judge receipts in private HF; no checkpoints uploaded.",
     }
+    archive = approved.get("artifact_archive", {})
+    if archive.get("backend") == "gcs":
+        result["artifact_policy"] = {
+            key: archive[key]
+            for key in ("backend", "project", "run_id", "raw_before_grading", "restore_before_vm_eviction", "final_weights_before_results")
+            if key in archive
+        }
+    else:
+        result["artifact_policy"] = "Full generations and grades in private Hugging Face storage. No checkpoints uploaded."
     if resolved.get("args", {}).get("custom_reward_post_process_path") == POST_PROCESS_PATH:
         result["advantage_definition"] = cap_penalty_settings()
     prompt_path = directory / "judge-system-prompt.txt"

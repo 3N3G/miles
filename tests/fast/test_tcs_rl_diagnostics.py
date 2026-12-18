@@ -166,6 +166,17 @@ class DiagnosticTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "prompt hash"):
                 training_log_config(root, resolved)
 
+    def test_training_log_uses_actual_gcs_policy_and_only_public_fields(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            archive = {"backend": "gcs", "final_weights_before_results": True, "raw_before_grading": True}
+            (root / "approved-config.json").write_text(
+                json.dumps({"artifact_archive": {**archive, "private_field": "excluded"}})
+            )
+            resolved = {"args": {}}
+            (root / "resolved-config.json").write_text(json.dumps(resolved))
+            self.assertEqual(training_log_config(root, resolved)["artifact_policy"], archive)
+
     def test_setup_files_and_console_do_not_add_history_or_repeat_on_heartbeat(self):
         config = {
             "resolved_config_sha256": "resolved",
