@@ -1,0 +1,77 @@
+{
+  "at_utc": "2026-12-18T20:17:11.123967+00:00",
+  "source": "558f9e246be4596bd01cf26321ccc4652ab6c65f",
+  "ops_commit": "77cacfee5c40019647b64fb0df4395b27c32b70f",
+  "input_sha256": "d3aba79b4f089ab543a7019352010ffe3dbb98fa1a1681250d96437ec0c36ca7",
+  "config_sha256": "878ba08f670c70b3a5e3ccdece9e9349606d55cda3fa08fcfa6259704282c59b",
+  "judge_sha256": "76a18fc5667f1261a3a1bd5ecf94c555cd0fb87f30836e85e8b157039752c51e",
+  "prompt_sha256": "8a3f737f10d43655d2cf6b64b7990d3841b75b0d5f8b6ad88971a3c351610926",
+  "eligibility": "174 strategy questions on 159 papers, 151 hard and 23 medium. No validation paper or FOCS/STOC 2026. Rebuilt the exact frozen question sets from prior training data.",
+  "control_selection": {
+    "seed": 20261213,
+    "questions": [
+      "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5",
+      "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf"
+    ],
+    "rule": "Training-eligible subset of the four frozen baseline controls"
+  },
+  "baseline_control_verdicts_verified": 12,
+  "live_controls": {
+    "dbf263912f9048a9298b7ff42bda0fbd63d188d23703c1c7d3ac4ea4be4c9178": {
+      "case": "reference",
+      "question_key": "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5",
+      "score": 7,
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/raw/d0dd9afdedee5b03dd15bef0330d6e1d699801fa068372203669749aa531624d.tar#1797624841403905",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/92947fc1f8516d6d750fbbee8490009189408bb251778bd5830912646f924e93.tar#1797624865639016"
+    },
+    "f292355529b05ca01170aac7f5579534f0a91051d0f6998e3a2dd1cb2935b6da": {
+      "case": "empty",
+      "question_key": "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5",
+      "score": 0,
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/raw/1a582a0482c690dea7f94f0d8a540f2c64b8705fbac7c63515c78157cbf96e3a.tar#1797624870187685",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/77b9bf4bb8670d9eabfed6d6089f54026f26148225215f773903a599765b0bd2.tar#1797624877550797"
+    },
+    "fa443f84ca80823c0649e6624389248c0b5ae4564735b381abbd17d83c096f83": {
+      "case": "irrelevant",
+      "question_key": "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5",
+      "score": 0,
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/raw/5bef7628fab791c7569f3c35d1b0658f8a38ee687e8a51c894fe97c7655c405a.tar#1797624882255362",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/da64ede1770a924270dd27f424b26678872840166135e97338d642b01721cc72.tar#1797624889114485"
+    },
+    "5bd45fa029161d5ba64396ddcf82119ce2b6209f3f994c2b3fa47176474cdbae": {
+      "case": "reference",
+      "question_key": "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf",
+      "score": 7,
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/raw/e1f8f6e3ebf8081cd2916681c76a7c8dc01fcb54b7bdf35a659c6b6f1415cbd3.tar#1797624893468950",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/b1e4745f3c3b844e47e0321bf502ef7a6a082f98cc269f3307f74a87fe4ab01b.tar#1797624906687964"
+    },
+    "71230ffab780a0c5bafa6a915c97c08adda0800127f82600307d600652273294": {
+      "case": "empty",
+      "question_key": "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf",
+      "score": 0,
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/raw/95b3c5419929e5a5a07f62899bf63878e3a38a2f093f6ef4f3281b5f704b72da.tar#1797624911262502",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/5cfca1c8462bdb193030f67cb19c2912f53b1c65dd1cad430a3b3a4e2a27f76f.tar#1797624918240003"
+    },
+    "666b82603793870652fc9b7ec1e3b60e33b59a1682fb5723e673349c1f5c7f48": {
+      "case": "irrelevant",
+      "question_key": "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf",
+      "score": 0,
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/raw/62e3627b149c8cb6f91b504f0a3d6fd20e82edf6a06bd434c213027416dc2a17.tar#1797624922755195",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/170b5b006d375c4a89b3d4e3f70b22adca8f810c6cbc7113f0453556f8a48126.tar#1797624929846390"
+    }
+  },
+  "guard": {
+    "elapsed_seconds": 36000,
+    "spent_reserved_usd": null,
+    "free_bytes": 90696450048
+  },
+  "vm_free": 5470507008,
+  "amd_recovered": {
+    "at": "2026-12-18T20:12:10.628988+00:00",
+    "amd_free": 362935021568,
+    "amd_required": 90696450048,
+    "vm_free": 5530132480,
+    "vm_required": 5368709120
+  },
+  "submission": false
+}
