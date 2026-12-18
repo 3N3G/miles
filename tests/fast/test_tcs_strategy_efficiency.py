@@ -3,6 +3,7 @@ import unittest
 from experiments.tcs_async_rl.strategy_efficiency import (
     Visit,
     estimate_cadence,
+    pilot_progress,
     preview,
     split_check,
     summarize,
@@ -47,6 +48,39 @@ class StrategyEfficiencyTests(unittest.TestCase):
             visits(rows[:-1], {0: {}}, {"a"})
         with self.assertRaisesRegex(ValueError, "real, finite"):
             visits(answers(0, "a", [None] * 8), {}, {"a"})
+
+    def test_pilot_counts_repeated_draws_separately_only_after_publication(self):
+        questions = {
+            "a": {"difficulty": "hard", "prompt_type": "proof_strategy"},
+            "b": {"difficulty": "hard", "prompt_type": "proof_writing"},
+        }
+        scores = [0] * 7 + [2]
+        rows = answers(0, "a", scores) + answers(1, "a", scores[::-1])
+        rows += answers(2, "b", [0] * 8) + answers(3, "b", [1] + [5] * 7) + answers(4, "a", [1])
+        with self.assertRaisesRegex(ValueError, "one visit"):
+            visits(rows, {}, questions)
+        batch = {
+            "rollout_ids": [0],
+            "prompt_groups": [{"group_index": i, "samples": 8, "varied_rewards": True} for i in (0, 1)],
+            "by_question": {"a": {"scores": scores * 2}},
+        }
+        cache = {"trace": {"summary": batch}}
+        pending = pilot_progress(rows, questions, cache, [], gpu_hours=1)
+        self.assertEqual(pending["complete"]["consumed"], 0)
+        self.assertEqual(pending["complete"]["retained"], 2)
+        result = pilot_progress(rows[::-1], questions, cache, [0], gpu_hours=0.5)
+        self.assertEqual(result["filter_rejections"], {"tcs_eight_exact_zeros": 1, "tcs_seven_or_more_five_plus": 1})
+        self.assertEqual(result["incomplete_groups"], 1)
+        self.assertEqual(result["hard_strategy"]["groups"], 2)
+        self.assertEqual(result["consumed_varied_hard_per_gpu_hour"], 4)
+        self.assertEqual(result["distinct_consumed_varied_hard_2_plus"], 1)
+        with self.assertRaisesRegex(ValueError, "Missing published"):
+            pilot_progress(rows, questions, cache, [0, 1], gpu_hours=1)
+        with self.assertRaisesRegex(ValueError, "incomplete consumed"):
+            pilot_progress(rows[1:], questions, cache, [0], gpu_hours=1)
+        batch["by_question"]["a"]["scores"][0] = 7
+        with self.assertRaisesRegex(ValueError, "generated grades"):
+            pilot_progress(rows, questions, cache, [0], gpu_hours=1)
 
     def test_history_ignores_constant_and_filtered_groups_and_separates_whole_papers(self):
         questions = {

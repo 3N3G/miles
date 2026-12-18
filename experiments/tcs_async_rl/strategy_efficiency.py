@@ -8,10 +8,11 @@ import argparse
 import collections
 import datetime
 import json
+import math
 import random
 import re
 import statistics
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from experiments.tcs_async_rl.medium_hard_filter import group_decision
@@ -59,7 +60,8 @@ def load_questions(runs, name):
     return {question_key(row): row for row in rows}
 
 
-def visits(rows, consumed, questions):
+def visits(rows, consumed, questions, *, allow_repeats=False):
+    """Audit whole draws. Historical selection needs unique questions, live training can revisit them."""
     groups = collections.defaultdict(list)
     seen = set()
     for row in rows:
@@ -67,7 +69,7 @@ def visits(rows, consumed, questions):
             raise ValueError("Duplicate sample or unknown question")
         seen.add(row["sample_index"])
         groups[row["group_index"]].append(row)
-    if len(groups) != len({row["question_key"] for row in rows}):
+    if not allow_repeats and len(groups) != len({row["question_key"] for row in rows}):
         raise ValueError("This audit requires one visit per question")
     output = []
     for index, samples in sorted(groups.items()):
@@ -101,6 +103,62 @@ def summarize(records):
         "consumed_varied": sum(varied(v.scores) for v in used),
         "consumed_varied_2_plus": sum(promising(v.scores) for v in used),
         "consumed_varied_3_plus": sum(varied(v.scores) and max(v.scores) >= 3 for v in used),
+    }
+
+
+def pilot_progress(rows, questions, cache, published_steps, *, gpu_hours):
+    """Reconcile live eight-answer draws with batches that have published weights.
+
+    One optimizer batch can straddle an epoch boundary and include the same
+    question twice. The monitor stores the scores by question across that
+    whole batch. Match those totals while measuring variation per draw.
+    """
+    if not math.isfinite(gpu_hours) or gpu_hours <= 0:
+        raise ValueError("Require positive elapsed GPU-hours")
+    batches = {}
+    for entry in cache.values():
+        batch = entry["summary"]
+        (step,) = batch["rollout_ids"]
+        if step in published_steps:
+            if step in batches:
+                raise ValueError("Duplicate published batch")
+            batches[step] = batch
+    if set(batches) != set(published_steps):
+        raise ValueError("Missing published batch")
+    complete = visits(rows, {}, questions, allow_repeats=True)
+    by_index = {v.index: v for v in complete}
+    used = set()
+    for batch in batches.values():
+        scores = collections.defaultdict(list)
+        for group in batch["prompt_groups"]:
+            index = group["group_index"]
+            if index in used or index not in by_index:
+                raise ValueError("Repeated or incomplete consumed draw")
+            v = by_index[index]
+            if not v.retained or group["samples"] != len(v.scores) or group["varied_rewards"] != varied(v.scores):
+                raise ValueError("Consumed draw differs from the original filter or group")
+            scores[v.key].extend(v.scores)
+            used.add(index)
+        expected = {k: sorted(d["scores"]) for k, d in batch["by_question"].items()}
+        if not scores or {k: sorted(s) for k, s in scores.items()} != expected:
+            raise ValueError("Consumed batch differs from the generated grades")
+    records = [replace(v, consumed=v.index in used) for v in complete]
+    hard = [
+        v for v in records if questions[v.key]["difficulty"] == "hard" and questions[v.key]["prompt_type"] == "proof_strategy"
+    ]
+    useful = [v for v in hard if v.consumed and varied(v.scores)]
+    return {
+        "graded_answers": len(rows),
+        "incomplete_groups": len({r["group_index"] for r in rows}) - len(records),
+        "filter_rejections": dict(collections.Counter(group_decision(v.scores)[1] for v in records if not v.retained)),
+        "complete": summarize(records),
+        "hard_strategy": summarize(hard),
+        "published_updates": len(batches),
+        "gpu_hours": gpu_hours,
+        "updates_per_gpu_hour": len(batches) / gpu_hours,
+        "consumed_varied_hard_per_gpu_hour": len(useful) / gpu_hours,
+        "distinct_consumed_varied_hard": len({v.key for v in useful}),
+        "distinct_consumed_varied_hard_2_plus": len({v.key for v in useful if promising(v.scores)}),
     }
 
 
