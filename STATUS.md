@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Storage recovered. Rechecking the approved 12-hour strategy pilot before submission. Jobs: hpcfund/618407 COMPLETED; hpcfund/618406 COMPLETED
-  Next: Run frozen training controls, verify receipts and submit once. Preserve every checkpoint.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Submitted strategy training job 619291 on eight MI350 GPUs for up to 12 hours. Jobs: hpcfund/619291 SUBMITTED; hpcfund/618407 COMPLETED
+  Next: Verify the supervisor, save guard, scorer, notifications and first update. Use two-hour reviews during training.
 
 ## Next / blocked
 

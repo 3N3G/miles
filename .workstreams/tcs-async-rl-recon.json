@@ -1431,6 +1431,11 @@
   ],
   "jobs": [
     {
+      "id": "619291",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "618407",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -10595,15 +10600,22 @@
       "actor": "codex",
       "summary": "Storage recovered. Rechecking the approved 12-hour strategy pilot before submission.",
       "revision": 1143
+    },
+    {
+      "id": "905a1e2d-9f3a-4ad6-af0d-2258758f592b",
+      "at": "2026-12-18T20:21:15.505664Z",
+      "actor": "codex",
+      "summary": "Submitted strategy training job 619291 on eight MI350 GPUs for up to 12 hours.",
+      "revision": 1144
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Storage recovered. Rechecking the approved 12-hour strategy pilot before submission.",
-  "nextAction": "Run frozen training controls, verify receipts and submit once. Preserve every checkpoint.",
+  "summary": "Submitted strategy training job 619291 on eight MI350 GPUs for up to 12 hours.",
+  "nextAction": "Verify the supervisor, save guard, scorer, notifications and first update. Use two-hour reviews during training.",
   "owner": "Codex",
-  "revision": 1143,
-  "updatedAt": "2026-12-18T20:13:16.035539Z"
+  "revision": 1144,
+  "updatedAt": "2026-12-18T20:21:15.505664Z"
 }
