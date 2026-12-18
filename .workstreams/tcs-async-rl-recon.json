@@ -10574,15 +10574,22 @@
       "actor": "codex",
       "summary": "Screen 618407 ended COMPLETED; acceptance True",
       "revision": 1140
+    },
+    {
+      "id": "7af73a4e-39d2-417c-9f86-4fed6884fce1",
+      "at": "2026-12-18T08:10:21.412205Z",
+      "actor": "codex",
+      "summary": "Verified all 640 original 4B answers, 12 controls and both restored results archives. Zero updates.",
+      "revision": 1141
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Screen 618407 ended COMPLETED; acceptance True",
-  "nextAction": "Review seeded raw proofs and per-question scores before the approved training phase.",
+  "summary": "Verified all 640 original 4B answers, 12 controls and both restored results archives. Zero updates.",
+  "nextAction": "Check for shared storage recovery. AMD has 49.23 GB free and needs 90.70 GB for the approved pilot. Preserve both checkpoints.",
   "owner": "Codex",
-  "revision": 1140,
-  "updatedAt": "2026-12-18T07:58:19.534515Z"
+  "revision": 1141,
+  "updatedAt": "2026-12-18T08:10:21.412205Z"
 }

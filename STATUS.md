@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Screen 618407 ended COMPLETED; acceptance True Jobs: hpcfund/618407 COMPLETED; hpcfund/618406 COMPLETED
-  Next: Review seeded raw proofs and per-question scores before the approved training phase.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Verified all 640 original 4B answers, 12 controls and both restored results archives. Zero updates. Jobs: hpcfund/618407 COMPLETED; hpcfund/618406 COMPLETED
+  Next: Check for shared storage recovery. AMD has 49.23 GB free and needs 90.70 GB for the approved pilot. Preserve both checkpoints.
 
 ## Next / blocked
 
