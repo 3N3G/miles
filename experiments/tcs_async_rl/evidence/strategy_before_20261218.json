@@ -1,0 +1,278 @@
+{
+  "run": "strategy-before-bedrock-v1",
+  "job_id": "618407",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "source_commit": "558f9e246be4596bd01cf26321ccc4652ab6c65f",
+  "config": "experiments/tcs_async_rl/checkpoint_screen_strategy_before_bedrock_v1.json",
+  "scheduler": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:45:33",
+    "start_cluster_time": "2026-12-18T01:10:39",
+    "end_cluster_time": "2026-12-18T01:56:12"
+  },
+  "gpu_hours": 6.073333333333333,
+  "native": {
+    "observed_at_utc": "2026-12-18T07:58:42.067138+00:00",
+    "job_id": "618407",
+    "source_commit": "558f9e246be4596bd01cf26321ccc4652ab6c65f",
+    "model": {
+      "repo_id": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+    },
+    "publication": {
+      "rollout_id": -1,
+      "source_kind": "pretrained_hf",
+      "engines": 3,
+      "matches_source": true,
+      "initial_hf_comparison_passed": true,
+      "checked_tensor_records_per_engine": 1416,
+      "new_publications_verified": 1
+    },
+    "optimizer_evidence": {
+      "valid_updates": [],
+      "skipped_or_discarded_updates": [],
+      "metrics": {}
+    },
+    "sampling": {
+      "rollout_seed": 20261213,
+      "seed": 20261213,
+      "eval_max_response_len": 90000,
+      "eval_top_k": -1,
+      "eval_top_p": 1.0,
+      "eval_temperature": 1.0,
+      "apply_chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "n_samples_per_eval_prompt": 8,
+      "sglang_max_running_requests": 56,
+      "sglang_context_length": 98304
+    },
+    "dataset_sha256": "feaaa3209665312c38cb8d2ab91fcea2ccc04561d02ee6188d83a7a76277f702",
+    "input_jsonl_sha256": "5cfcd8185286b5070b5852888b200d4326b0b460ae87f7bded7d22c40c090487",
+    "expected_answers": 640,
+    "matched_questions": 80,
+    "validation_papers": 64,
+    "fit_questions": 16,
+    "heldout_rows": 0,
+    "reconstructed_question_sets": true,
+    "use_wandb": false,
+    "generated_files": 640,
+    "verified_outcomes": 640,
+    "non_control_archives": {
+      "graded": 640,
+      "raw": 640
+    },
+    "excluded_controls": 12,
+    "checked_records_sha256": "87af0776d936491138667ad065101f328a3554aecd60ed38d92575a36e78c0fe"
+  },
+  "inventory": {
+    "at": "2026-12-18T08:02:39.576955+00:00",
+    "restored": {
+      "gcs_receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-before-bedrock-v1/results/e4911d4277c163393d52dcb7ac40d86520e55130959f04a2eb674b9711f9d6d2.tar#1797580690357691",
+      "verified_files": 3553,
+      "verified_bytes": 954587414,
+      "verified": true
+    },
+    "tar_bytes": 960706560,
+    "files_identical": 3552,
+    "appended_files_verified_prefixes": {
+      "supervisor.log": "prefix"
+    },
+    "merged_reconciled": 640,
+    "responses_sha256": "03cee0b145db6b7693c1edcc4d9f9416f7394cfc6fc5f1909dc506fac4217851",
+    "stats": {
+      "validation": {
+        "answers": 512,
+        "questions": 64,
+        "mean": 0.2265625,
+        "histogram": [
+          420,
+          72,
+          16,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "caps": 15,
+        "with_final": 501,
+        "mean_complete": 0.22132796780684105,
+        "mean_tokens": 44231.689453125,
+        "all_zero": 36,
+        "groups_reaching_two": 10,
+        "central_credit": 3,
+        "groups_central_credit": 2,
+        "descriptive_paper_bootstrap_95": [
+          0.140625,
+          0.3203125
+        ]
+      },
+      "fit": {
+        "answers": 128,
+        "questions": 16,
+        "mean": 0.7265625,
+        "histogram": [
+          66,
+          43,
+          10,
+          7,
+          1,
+          1,
+          0,
+          0
+        ],
+        "caps": 7,
+        "with_final": 124,
+        "mean_complete": 0.7603305785123967,
+        "mean_tokens": 50983.578125,
+        "all_zero": 2,
+        "groups_reaching_two": 7
+      }
+    },
+    "runtime": {
+      "scheduler_completed": true,
+      "launcher_completed": true,
+      "no_optimizer_updates": true,
+      "no_checkpoint_save": true,
+      "all_pinned_samples_verified": true
+    },
+    "scorer": {
+      "drained": true,
+      "pending": 0
+    },
+    "helpers_closed": true
+  },
+  "scorer_timing": {
+    "attempts_http_200": 652,
+    "unique_completed_verdicts_including_controls": 648,
+    "length_retries": 4,
+    "cached_empty_answers": [
+      102,
+      154,
+      157,
+      552
+    ],
+    "fresh_model_verdicts": 636,
+    "ledger_usd_estimate_including_controls": 1.0062503,
+    "all_matched_restore_receipts": 1304,
+    "model_timing_rows": 640,
+    "minimum_seconds_between_model_events": {
+      "raw_restore_to_reservation": 0.004595041275024414,
+      "reservation_to_settlement": 2.307691812515259,
+      "settlement_to_grade_restore": 4.03724217414856,
+      "raw_restore_to_grade_restore": 6.526044845581055
+    }
+  },
+  "judge_limits": "See strategy_bedrock_checks_20261217.json. One reference-guided Luna/high v5 verdict per distinct problem and candidate. No blinded human calibration on this panel.",
+  "scorer_notes": "Four length retries produced completed answers. Three duplicate blanks matched a prior model blank on the same question. Sample 552 matched the same empty control. Each generation has a separate raw archive and grade. Each raw archive restored before the service used or requested a score. Timing minima cover the 636 fresh requests.",
+  "w_and_b": "Disabled for this zero-update evaluation. No training rows expected.",
+  "score_interval": "Validation only. Exploratory 95% percentile interval for the original model mean. Draw 64 paper means with replacement 10000 times using Python Random(20261213). Use sorted draws 250 and 9750, one-based. The paired test remains pending.",
+  "eligibility": "These are development panels. All 64 validation papers are disjoint from training. The 16 fit questions are eligible for training. No FOCS or STOC 2026 rows.",
+  "examples": {
+    "selection": "Seed 20261213, uniform draw of one sample per panel in index order, excluding the 16 papers reserved for blinded review. Other examples are purposefully selected. Full formatted prompts and final answers are in examples.md inside the review archive.",
+    "validation_random_209": "0/7. Absence of a small normal quotient fails to exclude a nonnormal subgroup of small index. A degree r action may have image of size up to r factorial. The reply gave no quantitative exclusion.",
+    "fit_random_602": "0/7. Spectrum estimation question, token cap, no final answer.",
+    "validation_all_central_credits": {
+      "72": "3/7. A serialized bit can be obtained by projecting one simulated outer symbol. The proposal to check a hash of a whole block leaves constant query cost and soundness unjustified.",
+      "202": "1/7. Conditional on a global Lipschitz output, its disagreement upper-bounds distance to the closest Lipschitz function. Shifting the input by a constant never reduces its range. An arbitrarily large value at one vertex invalidates the claimed range even if distance is at most 2^-d.",
+      "203": "1/7. Same valid conditional bound. It assumes range about sqrt(d) without constructing the required reduction. Even the exact Lipschitz function equal to Hamming weight has full range d."
+    },
+    "validation_same_question_as_72": [
+      75,
+      77
+    ],
+    "fit_maximum_576": "5/7. Positive second derivative from squared simple roots supports multiplicity two. No justification for the scalar needed to obtain the specified integer polynomial factorization.",
+    "grade_changes": 0
+  },
+  "receipt_index": {
+    "path": "strategy_before_receipts_20261218.jsonl",
+    "sha256": "8b29c03d063a5dc5cbf837462d4549d02ef721a21100514fc4daeaac9215b475",
+    "generation_pairs": 640,
+    "control_pairs": 12
+  },
+  "independent_second_readbacks": {
+    "72": "8f4f0c8a3d7e50a7b36c4ce772b2353f62dd9eca4033f18ada752ea1893b58d5",
+    "202": "d9b3142afc5b8d568269958d0ad526b0cf236963dd1db65e85024896cb009e0e",
+    "203": "d848248e0f911c3a08a49e00f7db29702f6ec0fa0eff543237faeb03111a2233",
+    "209": "dffc02adcdba517718ea5e379e30cfc2b5e7ff103b733449c2ab10114fd4d58b",
+    "576": "5e74653a1fd3fd82cc640e2072afd7bcce1a0ec0787d5f7cd5c92a9b2b45231b",
+    "602": "fa3b9907353417fbfe668cda79fe62ece27281dacca463921b190b2241e75e49",
+    "102": "d2729bd810e3f042cc9c01d71c61be8fb51618c67728498119f89eb8ed6ac257",
+    "154": "808981987b69e6203e8e9c7749277b838656246760bb38c6d494546951d95ef8",
+    "157": "0fa1be970635d1c4234c4dab852064311279cb9cc1307c33063517b9db742aa7",
+    "552": "3541e1ce3295939b15dc22e9e6e806e6c4f5b6558888d7eb70575048f2b8a9f1"
+  },
+  "review_archive": {
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-before-bedrock-v1/results/dcf729d0ee05b1fda67b8a2757d2e497af55e3f7d3d0c46e257b309505056aeb.tar#1797581322231931",
+    "restore_verified": true,
+    "restored_file_count": 29,
+    "restored_file_bytes": 2746266,
+    "tar_sha256": "dcf729d0ee05b1fda67b8a2757d2e497af55e3f7d3d0c46e257b309505056aeb"
+  },
+  "vm_cache": {
+    "utc": "2026-12-18T08:04:31.262145+00:00",
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-before-bedrock-v1/results/e4911d4277c163393d52dcb7ac40d86520e55130959f04a2eb674b9711f9d6d2.tar#1797580690357691",
+    "vm_generated_duplicates": 640,
+    "bytes": 363863998,
+    "before": 5196836864,
+    "after": 5561692160,
+    "required": 5368709120,
+    "merged_preserved_sha256": "03cee0b145db6b7693c1edcc4d9f9416f7394cfc6fc5f1909dc506fac4217851",
+    "index_sha256": "97549c2c4be96e4fc982e7eff5ef7a811753031c01cb1c9034d3a09a54b3c912",
+    "amd_deleted": 0
+  },
+  "training_preflight": {
+    "training_config_sha256": "878ba08f670c70b3a5e3ccdece9e9349606d55cda3fa08fcfa6259704282c59b",
+    "input_sha256": "d3aba79b4f089ab543a7019352010ffe3dbb98fa1a1681250d96437ec0c36ca7",
+    "questions": 174,
+    "papers": 159,
+    "difficulties": {
+      "medium": 23,
+      "hard": 151
+    },
+    "question_set_key": "123ce0681e85eba01f580719267577938532ebb5af427ed392173f992e90b398",
+    "heldout": 0,
+    "baseline_controls": {
+      "reference_7": 4,
+      "empty_0": 4,
+      "irrelevant_0": 4,
+      "training_questions_in_controls": 2
+    },
+    "matching_prompt_sha256": "8a3f737f10d43655d2cf6b64b7990d3841b75b0d5f8b6ad88971a3c351610926",
+    "matching_judge_sha256": "76a18fc5667f1261a3a1bd5ecf94c555cd0fb87f30836e85e8b157039752c51e",
+    "validated_qualification": true,
+    "parameters": 4326350848,
+    "storage_required_bytes": 90696450048
+  },
+  "amd": {
+    "at_utc": "2026-12-18T08:04:03.864433+00:00",
+    "config_sha256": "878ba08f670c70b3a5e3ccdece9e9349606d55cda3fa08fcfa6259704282c59b",
+    "source_commit": "558f9e246be4596bd01cf26321ccc4652ab6c65f",
+    "input_sha256": "d3aba79b4f089ab543a7019352010ffe3dbb98fa1a1681250d96437ec0c36ca7",
+    "input_path": "/work1/aviralkumar/geney/tcs-async-rl/inputs/strategy-train-v1.json",
+    "run_exists": false,
+    "free_bytes": 49225355264,
+    "required_bytes": 90696450048,
+    "available_queues": "mi3508x up 4-00:00:00 4 alloc",
+    "protected": {
+      "easy-medium-group8-v3": {
+        "tracker": 22,
+        "files": 4,
+        "bytes": 60577362928
+      },
+      "medium-hard-group8-v1": {
+        "tracker": 7,
+        "files": 4,
+        "bytes": 60577362992
+      }
+    },
+    "pass": false,
+    "error": "Checkpoint saves require 90696450048 free bytes; found 49225355264"
+  },
+  "training_submitted": false,
+  "additional_gpu_submissions": 0,
+  "benchmark_retests": 0,
+  "checkpoint_changes": 0
+}

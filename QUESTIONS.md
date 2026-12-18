@@ -2,7 +2,9 @@
 
 ## 2026-12-17 — AMD storage for the strategy pilot
 
-The original-weight screen fits. Training needs 90.70 GB. CPU job 618406 rehashed all 136 approved rollout files before removal. Shared scratch had 57.59 GB free afterward, 33.11 GB short of training. Both checkpoints and their trackers remained in place. Shared space can change while baseline 618407 waits.
+The original-weight screen fits. Training needs 90.70 GB. CPU job 618406 rehashed all 136 approved rollout files before removal. Shared scratch had 57.59 GB free afterward, 33.11 GB short of training. Both checkpoints and their trackers remained in place.
+
+December 18. The [baseline and restore checks](experiments/tcs_async_rl/evidence/strategy_before_20261218.json) passed. The staged training file matches its hash. Shared space fell to 49.23 GB, leaving a 41.47 GB shortfall. Both AMD checkpoints remain intact. No training job is queued.
 
 May I also remove only the four AMD model and optimizer files in the December 9 medium/hard iteration 7? This requires a separate decision because the approved plan protects all checkpoints. I recommend verifying fresh hashes against the fully restored Flame generation before removing this 60.58 GB duplicate. Preserve checkpoint 22, all trackers and all other checkpoints. The alternative is to retain every checkpoint and recover space elsewhere or wait. This only blocks training if space still falls short.
 

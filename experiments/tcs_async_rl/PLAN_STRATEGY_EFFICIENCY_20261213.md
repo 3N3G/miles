@@ -46,3 +46,5 @@ Use the [original-weight screen](checkpoint_screen_strategy_before_v1.json), [tr
 ## Results
 
 The input checks passed. The first reference control returned HTTP 429 on six attempts, including a delayed diagnostic. No GPU submission, generated answers, valid grades or optimizer updates. See [preflight evidence](evidence/strategy_preflight_20261213.json).
+
+December 18 update. The [Bedrock route](evidence/strategy_bedrock_transition_20261217.json) passed all 12 controls. The [original-weight baseline](STRATEGY_BASELINE_20261218.md) finished with 640 graded answers and zero optimizer updates. [Verification and storage checks](evidence/strategy_before_20261218.json) cover both the completed evaluation and the staged training inputs. Training and the paired test remain pending.
