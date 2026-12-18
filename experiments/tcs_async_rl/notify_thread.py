@@ -19,6 +19,16 @@ def _write(path, value):
     _atomic_bytes(path, (json.dumps(value, indent=2) + "\n").encode())
 
 
+def strategy_review_instructions(directory):
+    return (
+        f"Read {directory}/matched-review-handoff.json and PLAN_STRATEGY_EFFICIENCY_20261213.md. "
+        "Preserve all checkpoints, the frozen strategy configuration and the FOCS/STOC 2026 exclusion. "
+        "Once training acceptance, scorer drain, W&B and full restores of both weights and results pass, "
+        "verify the actual saved iteration and check for prior submissions before the single approved matched final screen. "
+        "No further training, checkpoint deletion or benchmark retest."
+    )
+
+
 def notify(directory, scheduler, *, invoke=subprocess.run, event="allocation"):
     if event not in ("allocation", "completion"):
         raise ValueError("Unknown notification event")
@@ -67,9 +77,9 @@ def notify(directory, scheduler, *, invoke=subprocess.run, event="allocation"):
                 "Do not submit a duplicate or replacement GPU job. Verify actual optimizer updates and saved checkpoint "
                 "iteration, raw and graded GCS receipts, final weights, cloud restores and W&B rows/axes. "
                 "Diagnose failures within the approved repair scope and report remaining work. "
-                "Keep original4B,medium/hard,group8,batch256and the exact raw0–7group filter. "
+                "Preserve the frozen training recipe and group filter. "
                 "Do not launch an unselected evaluation panel. User authorized quiet owning-thread completion wake-ups."
-            ) if config.get("kind") == "training" else (
+            ) if config.get("kind") in ("training", "strategy_training") else (
                 f"Automatic evaluation completion notification: AMD job {submission['job_id']} is {state}. "
                 f"Resume tcs-async-rl-recon from {directory}/submission.json and matched-review-handoff.json. "
                 "The user explicitly requested this completion wake-up. Do not submit a duplicate GPU job "
@@ -90,6 +100,13 @@ def notify(directory, scheduler, *, invoke=subprocess.run, event="allocation"):
                 "and two matched two-hour screens. Verify storage and controls before training. "
                 "No benchmark retest, checkpoint deletion or additional training. User authorized quiet notifications."
             )
+        if config.get("kind") == "strategy_training":
+            if state == "RUNNING":
+                message += (
+                    " Verify the first-update observer and arm the two-hour owning-thread review timer. "
+                    "Check cache capacity, retractions, filter throughput and GPU memory inside this allocation."
+                )
+            message += " " + strategy_review_instructions(directory)
         intent = {"at_utc": datetime.datetime.now(datetime.UTC).isoformat(),
                   "job_id": submission["job_id"], "thread_id": config["thread_id"],
                   "scheduler": scheduler, "message": message}

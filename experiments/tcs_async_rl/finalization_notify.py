@@ -11,6 +11,7 @@ import subprocess
 from pathlib import Path
 
 from experiments.tcs_async_rl.auto_rl import save
+from experiments.tcs_async_rl.notify_thread import strategy_review_instructions
 
 
 def deliver(directory, *, invoke=subprocess.run):
@@ -22,7 +23,9 @@ def deliver(directory, *, invoke=subprocess.run):
     intent = directory / "finalization-notify-intent.json"
     if intent.exists():
         return
-    state = json.loads((directory / "handoff-state.json").read_text())
+    # A failed supervisor may exit before writing its first heartbeat.
+    heartbeat = directory / "handoff-state.json"
+    state = json.loads(heartbeat.read_text()) if heartbeat.exists() else {}
     phase = "FINISHED" if state.get("phase") == "finished" else "NEEDS_REVIEW"
     message = (
         f"Automatic finalization notification: AMD job {receipt['job_id']} supervisor exited, phase {phase}. "
@@ -37,6 +40,15 @@ def deliver(directory, *, invoke=subprocess.run):
         "Report that training-only returns do not establish improvement and no matched evaluation was selected. "
         "The user authorized quiet owning-thread completion notifications and finalization repair."
     )
+    if owner.get("kind") == "strategy_training":
+        message = (
+            f"Automatic strategy supervisor exit for AMD job {receipt['job_id']}, phase {phase}. "
+            f"Resume tcs-async-rl-recon from {directory}/submission.json. Verify current Slurm state. "
+            "If still active, restore monitoring without duplicating jobs or restarting healthy services. "
+            "If terminal, verify native metrics, three-engine publications, raw and graded receipts, "
+            "the saved checkpoint and archive integrity. Preserve the results in the report and registry. "
+            "The user authorized quiet notifications and operational repair. "
+        ) + strategy_review_instructions(directory)
     save(intent, {"thread_id": owner["thread_id"], "job_id": receipt["job_id"], "phase": phase, "message": message})
     result = invoke(["codex", "queue", "--thread", owner["thread_id"], "--message", message, "--resume"],
                     capture_output=True, text=True, timeout=30)
