@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Checkpoint 14 evaluation staged on VM and AMD. Verified all 2,951 training traces. Waiting for weights and results restores. Jobs: hpcfund/619291 FAILED; hpcfund/618407 COMPLETED
-  Next: After the supervisor exits, verify both restores and use /home/ubuntu/.cache/miles/tcs-async-rl/strategy-after-20261219/launch.json for the approved matched screen. Keep 619291 fai
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): RL job 619291 ended FAILED; acceptance False Jobs: hpcfund/619291 FAILED; hpcfund/618407 COMPLETED
+  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
 
 ## Next / blocked
 

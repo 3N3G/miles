@@ -10691,15 +10691,22 @@
       "actor": "codex",
       "summary": "Checkpoint 14 evaluation staged on VM and AMD. Verified all 2,951 training traces. Waiting for weights and results restores.",
       "revision": 1156
+    },
+    {
+      "id": "e665ef1b-19fb-4c4d-8d96-9f29d9b75473",
+      "at": "2026-12-19T05:52:05.316519Z",
+      "actor": "codex",
+      "summary": "RL job 619291 ended FAILED; acceptance False",
+      "revision": 1157
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Checkpoint 14 evaluation staged on VM and AMD. Verified all 2,951 training traces. Waiting for weights and results restores.",
-  "nextAction": "After the supervisor exits, verify both restores and use /home/ubuntu/.cache/miles/tcs-async-rl/strategy-after-20261219/launch.json for the approved matched screen. Keep 619291 failed. No more training or benchmark retest.",
+  "summary": "RL job 619291 ended FAILED; acceptance False",
+  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
   "owner": "Codex",
-  "revision": 1156,
-  "updatedAt": "2026-12-19T04:00:40.671215Z"
+  "revision": 1157,
+  "updatedAt": "2026-12-19T05:52:05.316519Z"
 }
