@@ -100,6 +100,14 @@ def notify(directory, scheduler, *, invoke=subprocess.run, event="allocation"):
                 "and two matched two-hour screens. Verify storage and controls before training. "
                 "No benchmark retest, checkpoint deletion or additional training. User authorized quiet notifications."
             )
+        if config.get("kind") == "strategy_after":
+            message += (
+                f" Read {directory}/matched-review-handoff.json and PLAN_STRATEGY_EFFICIENCY_20261213.md."
+                " Verify iteration 14 from the interrupted pilot after 15 updates against all three engines."
+                " Use the original 4B baseline, 64 validation papers and 16 fitting questions separately."
+                " Check training exposure and complete the blinded proof audit before unmasking paired results."
+                " Preserve the 2026 FOCS/STOC exclusion. No extra training or benchmark evaluation."
+            )
         if config.get("kind") == "strategy_training":
             if state == "RUNNING":
                 message += (

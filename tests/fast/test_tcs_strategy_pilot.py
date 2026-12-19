@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 from unittest.mock import Mock
@@ -7,6 +8,7 @@ import pytest
 from experiments.tcs_async_rl.amd_preflight import load_configs
 from experiments.tcs_async_rl.notify_thread import notify
 from experiments.tcs_async_rl.rl_smoke import resolved_args, validate_judge_qualification
+from experiments.tcs_async_rl.strategy_checkpoint import check_match, read, verify_source
 from experiments.tcs_async_rl.strategy_pilot import HERE, headings, write_once
 from experiments.tcs_async_rl.strategy_storage_wake import check as check_storage_wake
 
@@ -91,3 +93,103 @@ def test_strategy_space_wake_uses_one_read_only_check_and_only_alerts_once(tmp_p
     config.write_text(json.dumps({**owner, "thread_id": "other"}))
     with pytest.raises(ValueError, match="owner has changed"):
         check_storage_wake(tmp_path, invoke=run)
+
+
+def test_interrupted_strategy_screen_matches_baseline(tmp_path):
+    before, _ = load_configs(HERE / "checkpoint_screen_strategy_before_bedrock_v1.json")
+    after, training = load_configs(HERE / "checkpoint_screen_strategy_after_bedrock_v1.json")
+    audit = read(HERE / "evidence/strategy_terminal_20261219.json")
+    validate_judge_qualification(after, HERE)
+    check_match(after, before, audit)
+    assert after["evaluation_only"] and after["scope"]["optimizer_updates"] == after["scope"]["heldout_reads"] == 0
+    assert after["resume"]["iteration"] == 14
+    args, _ = resolved_args(after, training, work_dir=tmp_path, run_dir=tmp_path, run_id="check")
+    assert args["load"] == after["resume"]["checkpoint_root"]
+    assert args["reset_rollout_state"] and args["n_samples_per_eval_prompt"] == 8
+    for change in ({"resume": {**after["resume"], "iteration": 13}}, {"overrides": {**after["overrides"], "seed": 2}}):
+        with pytest.raises(ValueError, match="differs"):
+            check_match({**after, **change}, before, audit)
+
+
+def test_failure_checkpoint_needs_both_complete_restores(tmp_path):
+    audit = read(HERE / "evidence/strategy_terminal_20261219.json")
+    terminal = audit["terminal"]
+    run = tmp_path / audit["run"]
+    receipts = run / "gcs-receipts"
+    receipts.mkdir(parents=True)
+    state = run / "handoff-state.json"
+    state.write_text(json.dumps({"phase": "finalizing"}))
+    with pytest.raises(ValueError, match="finalization"):
+        verify_source(run, audit)
+    files = {
+        "submission.json": terminal["original_submission"],
+        "runtime-acceptance.json": {
+            "runtime_acceptance_passed": False,
+            "completed_updates": 15,
+            "training": {"valid_updates": [[step, 0, 0] for step in range(15)]},
+            "checks": {"finite_step_metrics": True, "no_skipped_updates": True},
+        },
+        "checkpoint-inventory.json": terminal["checkpoint"],
+        "scorer-drained.json": terminal["scorer_drained"],
+        "wandb-live-metrics.json": terminal["wandb_closure"],
+    }
+    for name, data in files.items():
+        write_once(run / name, data)
+
+    def snapshot(stage, filename, hashes, generation):
+        digest = "d" * 64
+        item = {
+            "id": stage,
+            "run": run.name,
+            "stage": stage,
+            "expected_files": {name: row["size"] for name, row in hashes.items()},
+        }
+        data = {
+            "item": item,
+            "restore_verified": True,
+            "tar_sha256": digest,
+            "files": hashes,
+            "restored_file_count": len(hashes),
+            "restored_file_bytes": sum(item["expected_files"].values()),
+            "receipt": f"gs://cmu-gpucloud-geney/research-artifacts/miles/{run.name}/{stage}/{digest}.tar#{generation}",
+        }
+        write_once(receipts / f"{stage}.verified.json", data)
+        write_once(run / filename, data)
+        return data["receipt"]
+
+    weights = {name: {"size": size, "sha256": "f" * 64} for name, size in audit["source_tree_inventory"].items()}
+    weights["latest_checkpointed_iteration.txt"]["sha256"] = hashlib.sha256(b"14").hexdigest()
+    source = snapshot("weights", "final-gcs-weights.json", weights, 123)
+    results = {
+        p.name: {"size": p.stat().st_size, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+        for p in run.glob("*.json")
+    }
+    receipt = snapshot("results", "archive-publication.json", results, 124)
+    state.write_text(
+        json.dumps(
+            {
+                "phase": "finished",
+                "job_id": audit["job_id"],
+                "status": "FAILED",
+                "runtime_acceptance_passed": False,
+                "gcs_results": receipt,
+            }
+        )
+    )
+    assert verify_source(run, audit) == {"weights": source, "results": receipt}
+    (receipts / "weights.verified.json").write_text("{}")
+    with pytest.raises(ValueError, match="weights restore"):
+        verify_source(run, audit)
+
+
+def test_strategy_final_notification_stops_after_paired_validation(tmp_path):
+    meta = {"job_id": "1", "session_uuid": "owner"}
+    write_once(tmp_path / "submission.json", meta)
+    write_once(
+        tmp_path / "thread-notification-config.json",
+        {**meta, "thread_id": "owner", "completion_enabled": True, "kind": "strategy_after"},
+    )
+    run = Mock(return_value=subprocess.CompletedProcess([], 0, "Queued message event-2 for thread owner.\n", ""))
+    assert notify(tmp_path, {"state": "COMPLETED"}, event="completion", invoke=run)["status"] == "queued"
+    message = run.call_args.args[0][-2]
+    assert "iteration 14" in message and "64 validation papers" in message and "No extra training" in message
