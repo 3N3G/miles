@@ -1,0 +1,948 @@
+{
+  "validation": {
+    "stats": {
+      "original": {
+        "questions": 64,
+        "answers": 512,
+        "mean": 0.2265625,
+        "total": 116,
+        "scores_0_through_7": [
+          420,
+          72,
+          16,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "positive": 92,
+        "points_above_first": 24,
+        "at_least_five": 0,
+        "all_zero_questions": 36,
+        "caps": 15,
+        "completed_mean": 0.22132796780684105,
+        "empty": 11,
+        "mean_tokens": 44231.689453125,
+        "median_tokens": 42753.0,
+        "mean_final_chars": 8086.36328125,
+        "central_indices": [
+          72,
+          202,
+          203
+        ],
+        "central_points": 4.0,
+        "central_questions": 2
+      },
+      "trained": {
+        "questions": 64,
+        "answers": 512,
+        "mean": 0.26953125,
+        "total": 138,
+        "scores_0_through_7": [
+          399,
+          91,
+          20,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "positive": 113,
+        "points_above_first": 25,
+        "at_least_five": 0,
+        "all_zero_questions": 28,
+        "caps": 13,
+        "completed_mean": 0.2745490981963928,
+        "empty": 14,
+        "mean_tokens": 48259.83984375,
+        "median_tokens": 46439.0,
+        "mean_final_chars": 8042.103515625,
+        "central_indices": [
+          200,
+          204
+        ],
+        "central_points": 2.0,
+        "central_questions": 1
+      },
+      "distinct_papers": 64,
+      "change": 0.04296875,
+      "improved": 23,
+      "tied": 34,
+      "declined": 7,
+      "primary": {
+        "questions": 64,
+        "before_mean": 0.2265625,
+        "after_mean": 0.26953125,
+        "change": 0.04296875,
+        "paired_question_bootstrap_95_interval": [
+          -0.001953125,
+          0.0859375
+        ],
+        "bootstrap_seed": 20261213,
+        "resamples": 10000,
+        "uncertainty_unit": "Original questions with averaged sampled answers. No training-seed uncertainty."
+      }
+    },
+    "by_question": {
+      "cfc2346183a5b32dc436056d5d7a81ae571f82b211bb1477a85fdbb0d359a7e9": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "AG_codes_have_no_list-decoding_friends_Approaching_the_generalized_Singleton_bound_requires_exponential_alphabets",
+        "optimizer_visits": 0
+      },
+      "22c2284a3c2b0802abf9985d8e3741da6c687d023b2616482cf49adbaa0660b4": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "A_Dichotomy_Hierarchy_for_Linear_Time_Subgraph_Counting_in_Bounded_Degeneracy_Graphs",
+        "optimizer_visits": 0
+      },
+      "3941bd290f334574702b4b83166a1d130382acfd098ae61a283eacc0cbc75cf5": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "A_Fast_Algorithm_for_Computing_Zigzag_Representatives",
+        "optimizer_visits": 0
+      },
+      "319e7d064264524d7fdde2478029270a70acf00dc12c190d37d4059f5e805c82": {
+        "original": 0,
+        "trained": 0.125,
+        "change": 0.125,
+        "paper": "A_Framework_for_Approximation_Schemes_on_Disk_Graphs",
+        "optimizer_visits": 0
+      },
+      "43f65d1d7e6d42daa1bd821cfc63ee0271c635049827b86103fdfaacb272d76f": {
+        "original": 1.0,
+        "trained": 1.0,
+        "change": 0.0,
+        "paper": "A_Multi-Dimensional_Online_Contention_Resolution_Scheme_for_Revenue_Maximization",
+        "optimizer_visits": 0
+      },
+      "50d47fb708f5818022a56042f811e5c41ab9be553f880753f89d94a5f5e9cbc3": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "A_New_Berry-Esseen_Theorem_for_Expander_Walks",
+        "optimizer_visits": 0
+      },
+      "3f1af89789bbaf55102ed097406b382f266446232094c1755dbb3dba308e1d5d": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "A_PTAS_for_Minimizing_Weighted_Flow_Time_on_a_Single_Machine",
+        "optimizer_visits": 0
+      },
+      "c036ee820af15003bcb89f957dc645e3e6cba24354d3a68bcc544e4fad5b5021": {
+        "original": 0.125,
+        "trained": 0.375,
+        "change": 0.25,
+        "paper": "A_Reduction_from_Multi-Parameter_to_Single-Parameter_Bayesian_Contract_Design",
+        "optimizer_visits": 0
+      },
+      "7e278ca79927fc9908c8076e0108b5c73a31bc1f5cd300e5c6d6cbec2d479634": {
+        "original": 0.125,
+        "trained": 0,
+        "change": -0.125,
+        "paper": "A_Subquadratic_n_ε_-approximation_for_the_Continuous_Fréchet_Distance",
+        "optimizer_visits": 0
+      },
+      "0a87f7bf4209685f9c8afe1e4fd70803db936b95f6df3f5e0c612ded493d9d56": {
+        "original": 0.5,
+        "trained": 0.125,
+        "change": -0.375,
+        "paper": "A_Zero-Knowledge_PCP_Theorem",
+        "optimizer_visits": 0
+      },
+      "a1f19a347a48fc9a62838d2248624b14662df0e373565aa1ff68419b687b0584": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Agnostically_Learning_Multi-index_Models_with_Queries",
+        "optimizer_visits": 0
+      },
+      "bd453f8ff2a884770af0959ae0715edf021667d97fd867385c9fc80d51957560": {
+        "original": 0.5,
+        "trained": 0.625,
+        "change": 0.125,
+        "paper": "Algorithmic_Applications_of_Hypergraph_and_Partition_Containers",
+        "optimizer_visits": 0
+      },
+      "f5ae3aadac17c2e2c66c0547a39d371727ad5122fbe50ebc8a94a1a47a9a2809": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "An_Lower_Bound_for_Steiner_Point_Removal",
+        "optimizer_visits": 0
+      },
+      "71ba2f929513a4a011368d93302d4ab87b7f751fd47a738166892f9d32a324c7": {
+        "original": 0.125,
+        "trained": 0.125,
+        "change": 0.0,
+        "paper": "Bandit_Algorithms_for_Prophet_Inequality_and_Pandoras_Box",
+        "optimizer_visits": 0
+      },
+      "acdb97399a8165b4f28256c09a9acb5d77491978c4581b3e23ab02208d6769da": {
+        "original": 0,
+        "trained": 0.125,
+        "change": 0.125,
+        "paper": "Better_coloring_of_3-colorable_graphs",
+        "optimizer_visits": 0
+      },
+      "cf56b5feba7de36bdd12ce103a0c7f52eadfd055156a21104b9a2a3572c44730": {
+        "original": 0.125,
+        "trained": 0.5,
+        "change": 0.375,
+        "paper": "Breaking_the_Omn-Time_Barrier_for_Vertex-Weighted_Global_Minimum_Cut",
+        "optimizer_visits": 0
+      },
+      "ec7e611f38ebe441cb41e03ccaed734e9df9a7252525ae0a1748e7840fffa8b1": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Breaking_the_Sorting_Barrier_for_Directed_Single-Source_Shortest_Paths",
+        "optimizer_visits": 0
+      },
+      "75dc309441952ed05de268de009382bb6fb9aad992c0019eb5e92738645a03c3": {
+        "original": 0.625,
+        "trained": 0.875,
+        "change": 0.25,
+        "paper": "Complexity-Theoretic_Implications_of_Multicalibration",
+        "optimizer_visits": 0
+      },
+      "80d8a5ff5326fa72b65ebde2d761eaadd7f1138ca975d6d0a350443ccb33b2aa": {
+        "original": 0.25,
+        "trained": 0.375,
+        "change": 0.125,
+        "paper": "Complexity_theory_of_orbit_closure_intersection_for_tensors_reductions_completeness_and_graph_isomorphism_hardness",
+        "optimizer_visits": 0
+      },
+      "c403b193f148e1ca5570c918cc77721d32d639c3a65806a9ffaa50b64617b6fb": {
+        "original": 1.25,
+        "trained": 0.625,
+        "change": -0.625,
+        "paper": "Computing_the_5-Edge-Connected_Components_in_Linear_Time",
+        "optimizer_visits": 0
+      },
+      "bbb289ae71300494349694b4718a0b6c0423cb3f90832a77008f542e9c019758": {
+        "original": 0.125,
+        "trained": 0.375,
+        "change": 0.25,
+        "paper": "Distribution_of_the_threshold_for_the_symmetric_perceptron",
+        "optimizer_visits": 0
+      },
+      "c452e109190c7b8d78b9f54c722ccd3c1f561e7d3c320851c1647c850a0d1ecc": {
+        "original": 1.25,
+        "trained": 1.25,
+        "change": 0.0,
+        "paper": "Dynamic_Algorithms_for_Maximum_Matching_Size",
+        "optimizer_visits": 0
+      },
+      "cfbae34452a3a1e75ddefa84465ad3a0a9477704a08f29c1ed2d7413fa8baee9": {
+        "original": 1.0,
+        "trained": 1.375,
+        "change": 0.375,
+        "paper": "Fast_Discrepancy_Minimization_with_Hereditary_Guarantees",
+        "optimizer_visits": 0
+      },
+      "2e25d0705b0d4dcab4aafd2007314cfd0b35b9e8df5dcb4bfcbdf9db125d1bef": {
+        "original": 0,
+        "trained": 0.125,
+        "change": 0.125,
+        "paper": "Finding_sparse_induced_subgraphs_on_graphs_of_bounded_induced_matching_treewidth",
+        "optimizer_visits": 0
+      },
+      "0e96f2e9ff84b5eb664dd6fd8b68c0fdca333cc54c830a573f404ec169b75057": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Lifting_uniform_learners_via_distributional_decomposition",
+        "optimizer_visits": 0
+      },
+      "2681a0687851ffa0111ccc7c74402740762776f9473b5562f8283f1e989abf81": {
+        "original": 0.25,
+        "trained": 0.25,
+        "change": 0.0,
+        "paper": "Local_Lipschitz_Filters_for_Bounded-Range_Functions_with_Applications_to_Arbitrary_Real-Valued_Functions",
+        "optimizer_visits": 0
+      },
+      "a44308da0e13333e0ca9a8686f99248bd7c0137c45873c0aad88a07b55f6bb5d": {
+        "original": 0,
+        "trained": 0.25,
+        "change": 0.25,
+        "paper": "Low_Acceptance_Agreement_Tests_via_Bounded-Degree_Symplectic_HDXs",
+        "optimizer_visits": 0
+      },
+      "7a3e006a76b7dd28809a533d1d5dcf26adb848c0aaf38180346cad8ee7e93033": {
+        "original": 0,
+        "trained": 0.125,
+        "change": 0.125,
+        "paper": "Low_Degree_Local_Correction_Over_the_Boolean_Cube",
+        "optimizer_visits": 0
+      },
+      "a7d5c99ad9d30bf061872acfbd6764e29961631c83519906c3539de57b9b1b3c": {
+        "original": 0.25,
+        "trained": 0.625,
+        "change": 0.375,
+        "paper": "Matching_Composition_and_Efficient_Weight_Reduction_in_Dynamic_Matching",
+        "optimizer_visits": 0
+      },
+      "362004d62fb8d16c138057a904368589e865b1b96808ee9f9ee4c216f78fd9d6": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Maximum_Flow_by_Augmenting_Paths_in_n2o1_Time",
+        "optimizer_visits": 0
+      },
+      "8c6daeec137b777be44597255958e0bfff8183c87366a6b4a7ecbb9ce1671442": {
+        "original": 0.5,
+        "trained": 0.25,
+        "change": -0.25,
+        "paper": "Mean_estimation_when_you_have_the_source_code_or_quantum_Monte_Carlo_methods",
+        "optimizer_visits": 0
+      },
+      "00ba617db6ff3ab32e7a039abf36d44dcd60f03c021cbf853f9535642013befb": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Memory-Sample_Lower_Bounds_for_Learning_with_Classical-Quantum_Hybrid_Memory",
+        "optimizer_visits": 0
+      },
+      "ac29bd763a95000720f359172ded83fd0e04e4970e84b729f4bc2025a46282fe": {
+        "original": 1.0,
+        "trained": 1.125,
+        "change": 0.125,
+        "paper": "Near-Optimal_Fault-Tolerant_Strong_Connectivity_Preservers",
+        "optimizer_visits": 0
+      },
+      "9d0fd368e3da1305423c2871f12dfb88d3af7a50ef548825920f88a4c4aa94c9": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Nearly_Tight_Bounds_on_Testing_of_Metric_Properties",
+        "optimizer_visits": 0
+      },
+      "7923168623eb422fa6ca204884851f76919949848793939993905e5c2b504de2": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Noisy_Gap_Cycle_Counting_Strikes_Back_Random_Order_Streaming_Lower_Bounds_for_Connected_Components_and_Beyond",
+        "optimizer_visits": 0
+      },
+      "4ec76197a5c53e77e3c9a0eecd8ca2738703b2a549fff571bab8e090f141a982": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "On_small-depth_Frege_proofs_for_PHP",
+        "optimizer_visits": 0
+      },
+      "6a48e07d335beb3fe29cd078531118d33afbb28aa55fe3588ea542e3ec9ba93e": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "On_the_Existence_of_Seedless_Condensers_Exploring_the_Terrain",
+        "optimizer_visits": 0
+      },
+      "2dfb4c915f775216b619451ab24dd82abfcca7a1ee7d044bd8e616ec32ce45ac": {
+        "original": 0,
+        "trained": 0.125,
+        "change": 0.125,
+        "paper": "One_Attack_to_Rule_Them_All_Tight_Quadratic_Bounds_for_Adaptive_Queries_on_Cardinality_Sketches",
+        "optimizer_visits": 0
+      },
+      "ab4c967604f7d5a1ae9659ece1ca6f947f14543a9bda3013dbdb5f05ad0dbc13": {
+        "original": 0,
+        "trained": 0.125,
+        "change": 0.125,
+        "paper": "Optimal_Eigenvalue_Approximation_via_Sketching",
+        "optimizer_visits": 0
+      },
+      "9b5fd9d52c65c36517afa0bb14df901b624106acaa380eb839c0749d58ac6625": {
+        "original": 0.5,
+        "trained": 0.125,
+        "change": -0.375,
+        "paper": "Optimal_Testing_of_Generalized_Reed-Muller_Codes_in_Fewer_Queries",
+        "optimizer_visits": 0
+      },
+      "311f24449f2291a4c201f77822bc5ef786af18a6fc0582bdbff23bc6b9f8efd4": {
+        "original": 0.375,
+        "trained": 1.0,
+        "change": 0.625,
+        "paper": "Optimal_mixing_of_the_down-up_walk_on_independent_sets_of_a_given_size",
+        "optimizer_visits": 0
+      },
+      "7b96182778eecd5e9c75b69dade0364199996928be9b36187341de0325c13ede": {
+        "original": 0.25,
+        "trained": 0.125,
+        "change": -0.125,
+        "paper": "Peeling_Rotten_Potatoes_for_a_Faster_Approximation_of_Convex_Cover",
+        "optimizer_visits": 0
+      },
+      "adcce8fe5a609eaf799f824ac436ded5000e2dfd9f5d2c973f801491d9e4bc16": {
+        "original": 0.875,
+        "trained": 1.125,
+        "change": 0.25,
+        "paper": "Planar_and_Minor-Free_Metrics_Embed_into_Metrics_of_Polylogarithmic_Treewidth_with_Expected_Multiplicative_Distortion_Ar",
+        "optimizer_visits": 0
+      },
+      "f34b7f279b14f96a4a1eeb44d5c63f4d574d0f7f7b25630f45f52ac3b74dedee": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Polynomial-Time_Approximation_Schemes_via_Utility_Alignment_Unit-Demand_Pricing_and_More",
+        "optimizer_visits": 0
+      },
+      "d8aea31130832175154c02a8829ecd9dd8ab442f1233327cb16bd0e815f8f97c": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Polynomial-Time_Pseudodeterministic_Construction_of_Primes",
+        "optimizer_visits": 0
+      },
+      "c5d84b8596a9447d9b93ea56bec7b5051bf8c9fddc7aec56fda980be7166fbbd": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Positive_bias_makes_tensor-network_contraction_tractable",
+        "optimizer_visits": 0
+      },
+      "1789cbc7cd2111c31a6feff67e723f272182c568fb3c7eb1d4780bcf99c00606": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Private_graphon_estimation_via_sum-of-squares",
+        "optimizer_visits": 0
+      },
+      "07d9c383cc11085f680b69c368b63904c509f4a14d637e903d2644c9aef9c80f": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "ReSQueing_Parallel_and_Private_Stochastic_Convex_Optimization",
+        "optimizer_visits": 0
+      },
+      "56318e3977e4367a715d4dab7e986c7b66a276bdfce67bc181a879fa8a41af0f": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Relative-error_monotonicity_testing",
+        "optimizer_visits": 0
+      },
+      "61dce7550628ec7a6d2349de0d4dc1ebc059175385bed70b11ae9c5e6ae28bc1": {
+        "original": 0.125,
+        "trained": 0.125,
+        "change": 0.0,
+        "paper": "Robustness_Implies_Privacy_in_Statistical_Estimation",
+        "optimizer_visits": 0
+      },
+      "6b81f00c43745009fd42b2195fa1151394f799d56961d58e1dacafbf64bf420e": {
+        "original": 0,
+        "trained": 0.125,
+        "change": 0.125,
+        "paper": "Selfish_local_and_online_scheduling_via_vector_fitting",
+        "optimizer_visits": 0
+      },
+      "4bf65790664e848da6014bd031c80c912ea13d071e0ed1948397a21afdc95754": {
+        "original": 0,
+        "trained": 0.125,
+        "change": 0.125,
+        "paper": "Sharp_threshold_sequence_and_universality_for_Ising_perceptron_models",
+        "optimizer_visits": 0
+      },
+      "f86157c795e9855fde49a6b1b0d1c7396dc41c37dce37046aa27863b6de57942": {
+        "original": 1.25,
+        "trained": 1.25,
+        "change": 0.0,
+        "paper": "Single-Source_Unsplittable_Flows_in_Planar_Graphs",
+        "optimizer_visits": 0
+      },
+      "48ca8ada797f4a00bb133f87d07d15117cf4d90010096dbd12e2e4805a228765": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Slicing_all_Edges_of_an_n-cube_Requires_n23_Hyperplanes",
+        "optimizer_visits": 0
+      },
+      "0f1b832f59471ed4f764d3bdcd566d0e8d7d1e94dfc15a29c4af9d91120fd131": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Stabilizer_bootstrapping_A_recipe_for_efficient_agnostic_tomography_and_magic_estimation",
+        "optimizer_visits": 0
+      },
+      "09f5cc3cb0c8690985c71075a42f7a167a6b761d920773ba767c2a3a22038a4b": {
+        "original": 0.125,
+        "trained": 0.25,
+        "change": 0.125,
+        "paper": "Streaming_and_Massively_Parallel_Algorithms_for_Euclidean_Max-Cut",
+        "optimizer_visits": 0
+      },
+      "341b3e4bec239ed90d19aad390de5524b0c87e21cb8f3abda5c7a7774efd3cb6": {
+        "original": 1.125,
+        "trained": 1.125,
+        "change": 0.0,
+        "paper": "Testing_Approximate_Stationarity_Concepts_for_Piecewise_Affine_Functions",
+        "optimizer_visits": 0
+      },
+      "166edf69ac2a29adb5860194424485ffdad9e78b683b486cf93e80d01a7f3bdc": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "The_Power_of_Adaptivity_in_Quantum_Query_Algorithms",
+        "optimizer_visits": 0
+      },
+      "fbf0ce2d5bccc1c8ba2e1ad3b156e79ac99b19b4bdf04470a2981b7bb4f1c719": {
+        "original": 0.625,
+        "trained": 0.75,
+        "change": 0.125,
+        "paper": "The_Power_of_Multi-Step_Vizing_chains",
+        "optimizer_visits": 0
+      },
+      "d6b0ff4acdec2b7689112e81466f1b5efb62156604f79c9281670c7da0e16523": {
+        "original": 0,
+        "trained": 0.125,
+        "change": 0.125,
+        "paper": "The_Power_of_Two-sided_Recruitment_in_Two-sided_Markets",
+        "optimizer_visits": 0
+      },
+      "f6d4020e3a648d6a3a9bcde1b02f7a74840f69c819973a7aa9c117e59c7100c0": {
+        "original": 0.125,
+        "trained": 0,
+        "change": -0.125,
+        "paper": "Three-edge-coloring_projective_planar_cubic_graphs_A_generalization_of_the_Four_Color_Theorem",
+        "optimizer_visits": 0
+      },
+      "7026a79e62fe6ee4bbb78540a30d15747a04fd4dcf2bdddd47878913b7c48509": {
+        "original": 0.125,
+        "trained": 0.125,
+        "change": 0.0,
+        "paper": "Tight_Bounds_for_Monotone_Minimal_Perfect_Hashing",
+        "optimizer_visits": 0
+      },
+      "8a8f3a6e58e27bb9c06b3632d286b2af7a7e65eeeccb68903b644ee3462a6518": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Towards_Instance-Optimal_Euclidean_Spanners",
+        "optimizer_visits": 0
+      },
+      "96cce628260c330f3b912ef0753a3a0a344df8522d7deb9281715db9bd07d5a2": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Two_prover_perfect_zero_knowledge_for_MIP",
+        "optimizer_visits": 0
+      }
+    }
+  },
+  "fit": {
+    "stats": {
+      "original": {
+        "questions": 16,
+        "answers": 128,
+        "mean": 0.7265625,
+        "total": 93,
+        "scores_0_through_7": [
+          66,
+          43,
+          10,
+          7,
+          1,
+          1,
+          0,
+          0
+        ],
+        "positive": 62,
+        "points_above_first": 31,
+        "at_least_five": 1,
+        "all_zero_questions": 2,
+        "caps": 7,
+        "completed_mean": 0.7603305785123967,
+        "empty": 4,
+        "mean_tokens": 50983.578125,
+        "median_tokens": 50162.0,
+        "mean_final_chars": 8537.0234375
+      },
+      "trained": {
+        "questions": 16,
+        "answers": 128,
+        "mean": 0.8828125,
+        "total": 113,
+        "scores_0_through_7": [
+          62,
+          32,
+          22,
+          11,
+          1,
+          0,
+          0,
+          0
+        ],
+        "positive": 66,
+        "points_above_first": 47,
+        "at_least_five": 0,
+        "all_zero_questions": 1,
+        "caps": 9,
+        "completed_mean": 0.9411764705882353,
+        "empty": 6,
+        "mean_tokens": 52020.9609375,
+        "median_tokens": 50002.5,
+        "mean_final_chars": 9169.28125
+      },
+      "distinct_papers": 15,
+      "change": 0.15625,
+      "improved": 7,
+      "tied": 4,
+      "declined": 5,
+      "consumed_only": {
+        "original": 0.775,
+        "trained": 0.9416666666666667,
+        "change": 0.16666666666666666
+      }
+    },
+    "by_question": {
+      "1eef723bae73bb5a6dc8e92a147c967e7a626268852ee787ee782680bac02bf7": {
+        "original": 0.75,
+        "trained": 0.75,
+        "change": 0.0,
+        "paper": "On_Supermodular_Contracts_and_Dense_Subgraphs",
+        "optimizer_visits": 2
+      },
+      "7f6450abb005a528706ad6d14fce81498377a020098f1a8e78052f5538a699ba": {
+        "original": 0,
+        "trained": 0,
+        "change": 0,
+        "paper": "Locality_Bounds_for_Sampling_Hamming_Slices",
+        "optimizer_visits": 0
+      },
+      "8cf4675212bfb04c70ec3962d4a02ff0c83f4d9d20d6d38fd495d963fdb81bc0": {
+        "original": 0,
+        "trained": 0.25,
+        "change": 0.25,
+        "paper": "Monotone_Contractions",
+        "optimizer_visits": 2
+      },
+      "1a6ad4d09732d9649885943576c9878a213add6715c78ad70355a765c3ad8835": {
+        "original": 1.0,
+        "trained": 0.875,
+        "change": -0.125,
+        "paper": "Breaking_the_VLB_Barrier_for_Oblivious_Reconfigurable_Networks",
+        "optimizer_visits": 2
+      },
+      "0e940ec374c967a3304da14e47f60a4bf841c4ca2a802cc57719b56bc275f8a6": {
+        "original": 0.375,
+        "trained": 0.375,
+        "change": 0.0,
+        "paper": "Deterministic_Almost-Linear-Time_Gomory-Hu_Trees",
+        "optimizer_visits": 1
+      },
+      "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5": {
+        "original": 0.25,
+        "trained": 0.125,
+        "change": -0.125,
+        "paper": "Constant-Depth_Arithmetic_Circuits_for_Linear_Algebra_Problems",
+        "optimizer_visits": 1
+      },
+      "35ef54ce185effc530500d9b4570064067ea92e2cccd4f6566ab7980a9627f79": {
+        "original": 0.625,
+        "trained": 2.25,
+        "change": 1.625,
+        "paper": "Optimal_Embedding_Dimension_for_Sparse_Subspace_Embeddings",
+        "optimizer_visits": 2
+      },
+      "1bc91f62e297365b0e1b256e6a693444714bee04129096aafcad27d03e5fe673": {
+        "original": 0.5,
+        "trained": 0.375,
+        "change": -0.125,
+        "paper": "A_Truly_Subcubic_Combinatorial_Algorithm_for_Induced_4-Cycle_Detection",
+        "optimizer_visits": 2
+      },
+      "7b65d9d360b7e3b8d14e3c90d804d0a2ecf7c6ac11c9913326b191cad4c3fa5b": {
+        "original": 3.25,
+        "trained": 3.125,
+        "change": -0.125,
+        "paper": "On_the_Hardness_of_PosSLP",
+        "optimizer_visits": 2
+      },
+      "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf": {
+        "original": 0.375,
+        "trained": 0.75,
+        "change": 0.375,
+        "paper": "Sub-quadratic_1eps-approximate_Euclidean_Spanner_with_Applications",
+        "optimizer_visits": 2
+      },
+      "185d0d2b9dd93afa58ddf77383b81974decc1e2e4e6ce47d44a0166d76d8cf71": {
+        "original": 0.625,
+        "trained": 0.875,
+        "change": 0.25,
+        "paper": "Maximally_Extendable_Product_Codes_are_Good_Coboundary_Expanders",
+        "optimizer_visits": 2
+      },
+      "f0a32149404f351cc3deddd95514b8b349677a69f1b2fb975e2376a162cccd54": {
+        "original": 1.5,
+        "trained": 0.75,
+        "change": -0.75,
+        "paper": "Numerical_Linear_Algebra_in_Linear_Space",
+        "optimizer_visits": 2
+      },
+      "091272322fe3ee7dbfacba44260d28ddd2e52c4dd9b08657a11d5abcfe5f6593": {
+        "original": 1.0,
+        "trained": 1.375,
+        "change": 0.375,
+        "paper": "Mind_the_gap_Achieving_a_super-Grover_quantum_speedup_by_jumping_to_the_end",
+        "optimizer_visits": 2
+      },
+      "254eb3d5febed9908575f7cb69011acbb5015331d6f297f9ae23f6157456dec2": {
+        "original": 0.25,
+        "trained": 0.375,
+        "change": 0.125,
+        "paper": "On_the_Hardness_of_PosSLP",
+        "optimizer_visits": 2
+      },
+      "253b431b8b11815c428b9a33ffbf9ce86fa360f7a8a092cbe6dcf6b00154816d": {
+        "original": 0.5,
+        "trained": 1.25,
+        "change": 0.75,
+        "paper": "Metric_Distortion_of_Small-group_Deliberation",
+        "optimizer_visits": 2
+      },
+      "fb9d732d3fb06ee1345fb4ecfc392a24c37e03bcda235ba95811808babd62792": {
+        "original": 0.625,
+        "trained": 0.625,
+        "change": 0.0,
+        "paper": "New_Lower_Bounds_for_Adaptive_Tolerant_Junta_Testing",
+        "optimizer_visits": 2
+      }
+    }
+  },
+  "proof_pairs": [
+    {
+      "pair": 1,
+      "index": 241,
+      "question_key": "8c6daeec137b777be44597255958e0bfff8183c87366a6b4a7ecbb9ce1671442",
+      "first_A": "trained",
+      "scores": [
+        0,
+        0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 2,
+      "index": 40,
+      "question_key": "50d47fb708f5818022a56042f811e5c41ab9be553f880753f89d94a5f5e9cbc3",
+      "first_A": "original",
+      "scores": [
+        0,
+        0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 3,
+      "index": 32,
+      "question_key": "43f65d1d7e6d42daa1bd821cfc63ee0271c635049827b86103fdfaacb272d76f",
+      "first_A": "trained",
+      "scores": [
+        1.0,
+        1.0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 4,
+      "index": 472,
+      "question_key": "d6b0ff4acdec2b7689112e81466f1b5efb62156604f79c9281670c7da0e16523",
+      "first_A": "original",
+      "scores": [
+        0,
+        0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 5,
+      "index": 65,
+      "question_key": "7e278ca79927fc9908c8076e0108b5c73a31bc1f5cd300e5c6d6cbec2d479634",
+      "first_A": "trained",
+      "scores": [
+        0,
+        0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 6,
+      "index": 99,
+      "question_key": "f5ae3aadac17c2e2c66c0547a39d371727ad5122fbe50ebc8a94a1a47a9a2809",
+      "first_A": "trained",
+      "scores": [
+        0,
+        0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 7,
+      "index": 277,
+      "question_key": "7923168623eb422fa6ca204884851f76919949848793939993905e5c2b504de2",
+      "first_A": "trained",
+      "scores": [
+        0,
+        0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 8,
+      "index": 504,
+      "question_key": "96cce628260c330f3b912ef0753a3a0a344df8522d7deb9281715db9bd07d5a2",
+      "first_A": "original",
+      "scores": [
+        0,
+        0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 9,
+      "index": 60,
+      "question_key": "c036ee820af15003bcb89f957dc645e3e6cba24354d3a68bcc544e4fad5b5021",
+      "first_A": "trained",
+      "scores": [
+        0,
+        0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 10,
+      "index": 137,
+      "question_key": "75dc309441952ed05de268de009382bb6fb9aad992c0019eb5e92738645a03c3",
+      "first_A": "original",
+      "scores": [
+        0,
+        1.0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 11,
+      "index": 130,
+      "question_key": "ec7e611f38ebe441cb41e03ccaed734e9df9a7252525ae0a1748e7840fffa8b1",
+      "first_A": "trained",
+      "scores": [
+        0,
+        0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 12,
+      "index": 368,
+      "question_key": "1789cbc7cd2111c31a6feff67e723f272182c568fb3c7eb1d4780bcf99c00606",
+      "first_A": "trained",
+      "scores": [
+        0,
+        0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 13,
+      "index": 382,
+      "question_key": "07d9c383cc11085f680b69c368b63904c509f4a14d637e903d2644c9aef9c80f",
+      "first_A": "original",
+      "scores": [
+        0,
+        0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 14,
+      "index": 417,
+      "question_key": "f86157c795e9855fde49a6b1b0d1c7396dc41c37dce37046aa27863b6de57942",
+      "first_A": "trained",
+      "scores": [
+        2.0,
+        1.0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 15,
+      "index": 29,
+      "question_key": "319e7d064264524d7fdde2478029270a70acf00dc12c190d37d4059f5e805c82",
+      "first_A": "original",
+      "scores": [
+        0,
+        0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    },
+    {
+      "pair": 16,
+      "index": 409,
+      "question_key": "4bf65790664e848da6014bd031c80c912ea13d071e0ed1948397a21afdc95754",
+      "first_A": "trained",
+      "scores": [
+        0,
+        0
+      ],
+      "central_points": [
+        0,
+        0
+      ]
+    }
+  ],
+  "fit_example": 535,
+  "original_responses_sha256": "03cee0b145db6b7693c1edcc4d9f9416f7394cfc6fc5f1909dc506fac4217851",
+  "trained_responses_sha256": "639006f21823d0ff197c20ef9a6bf689027c2ad01a0e6a2254e3ae19fbf9da6f"
+}

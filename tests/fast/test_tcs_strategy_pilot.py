@@ -240,3 +240,63 @@ def test_strategy_blind_packets_keep_empty_finals_and_hide_scores():
         assert a["question"] == b["question"] == keys[i]
         assert a["A"] == b["B"] == answers[i % 2][keys[i]]
         assert a["B"] == b["A"] == answers[1 - i % 2][keys[i]]
+
+
+def test_strategy_comparison_cannot_pool_fit_or_drop_partial_groups():
+    from experiments.tcs_async_rl.strategy_comparison import compare, panel_changes
+
+    validation = list(range(64))
+    fit = list(range(64, 80))
+    panel = {"keys": {"validation": validation, "fit": fit}, "screen_seed": 20261213}
+    questions = {k: {"paper_id": k} for k in validation + fit}
+    exposure = {k: int(k != 64) for k in fit}
+
+    def group(high):
+        return [
+            dict(score=high if j == 0 else 0, central_points=0, tokens=20, final_chars=5, capped=j == 0)
+            for j in range(8)
+        ]
+
+    before = {k: group(0) for k in questions}
+    after = {k: group(1 if k < 64 else 0 if k == 64 else 7) for k in questions}
+    result = compare(panel, before, after, questions, exposure)
+    stats = result["validation"]["stats"]
+    assert stats["primary"]["change"] == 1 / 8
+    assert stats["primary"]["paired_question_bootstrap_95_interval"] == [1 / 8, 1 / 8]
+    assert stats["trained"]["completed_mean"] == stats["trained"]["points_above_first"] == 0
+    assert stats["trained"]["positive"] == 64
+    assert result["fit"]["stats"]["change"] == 105 / 128
+    assert result["fit"]["stats"]["consumed_only"]["change"] == 7 / 8
+    questions[8]["paper_id"] = 7
+    with pytest.raises(ValueError, match="64 different"):
+        compare(panel, before, after, questions, exposure)
+    after[5].pop()
+    with pytest.raises(ValueError, match="eight answers"):
+        panel_changes(validation, before, after)
+
+
+def test_strategy_matched_effect_reproduces_from_questions():
+    from experiments.tcs_async_rl.strategy_comparison import illustrative_indices
+    from experiments.tcs_async_rl.toy_countdown_stochastic_analysis import paired_change
+
+    plan = read(HERE / "evidence/strategy_panels_20261213.json")
+    result = read(HERE / "evidence/strategy_comparison_20261219.json")
+    first = result["validation"]["by_question"]
+    assert set(first) == set(plan["keys"]["validation"])
+    assert set(result["fit"]["by_question"]) == set(plan["keys"]["fit"])
+    assert [r["index"] for r in result["proof_pairs"]] + [result["fit_example"]] == illustrative_indices(plan)
+    effect = paired_change(
+        {k: row["original"] for k, row in first.items()},
+        {k: row["trained"] for k, row in first.items()},
+        seed=plan["screen_seed"],
+        resamples=10000,
+    )
+    assert effect == result["validation"]["stats"]["primary"]
+    assert len({q["paper"] for q in first.values()}) == 64
+    assert all(row["optimizer_visits"] == 0 for row in first.values())
+    for name in ("validation", "fit"):
+        stats = result[name]["stats"]
+        for arm in ("original", "trained"):
+            group = stats[arm]
+            assert sum(group["scores_0_through_7"]) == group["answers"] == group["questions"] * 8
+            assert sum(i * count for i, count in enumerate(group["scores_0_through_7"])) == group["total"]
