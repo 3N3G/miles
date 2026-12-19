@@ -1,0 +1,86 @@
+{
+  "as_of": "2026-12-19T09:46:17.268954+00:00",
+  "submission": {
+    "job_id": "619900",
+    "submitted_at_utc": "2026-12-19T09:42:04.271372+00:00",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "source_commit": "969d573510222e59d9b29e380984aedf9d142793",
+    "remote_run_dir": "/work1/aviralkumar/geney/tcs-async-rl/runs/strategy-rl-bedrock-v2",
+    "checkout": "/work1/aviralkumar/geney/tcs-async-rl/checkouts/strategy-rl-bedrock-v2",
+    "config": "experiments/tcs_async_rl/rl_strategy_bedrock_v2.json"
+  },
+  "status": "PENDING",
+  "guard": {
+    "elapsed_seconds": 22560,
+    "spent_reserved_usd": null,
+    "free_bytes": 90696450048
+  },
+  "preflight": {
+    "free_bytes": 231318863872,
+    "required_bytes": 90696450048,
+    "parameters": 4326350848
+  },
+  "controls": {
+    "checks": 6,
+    "failures": 0,
+    "blocking_failures": 0,
+    "reference_warnings": [],
+    "selection": {
+      "seed": 20261213,
+      "questions": [
+        "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5",
+        "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf"
+      ],
+      "rule": "Training-eligible subset of the four frozen baseline controls"
+    }
+  },
+  "control_restore_count": 12,
+  "source": {
+    "inventory": {
+      "rollout/14/debug_events/inference_controller.jsonl": 1494616,
+      "rollout/14/debug_events/main.jsonl": 5266435,
+      "rollout/14/debug_events/actor_cell00000_rank00000.jsonl": 930568,
+      "rollout/14/debug_events/worker_manager.jsonl": 1007564,
+      "rollout/14/debug_events/actor_cell00000_rank00001.jsonl": 896251,
+      "rollout/14/debug_events/rollout_executor.jsonl": 863043,
+      "rollout/14/debug_events/trainer_controller_actor.jsonl": 824138,
+      "rollout/14/data_source/state.pt": 1325,
+      "rollout/14/executor/state.pt": 1261,
+      "rollout/14/generate_rollout/state.pt": 77646957,
+      "latest_checkpointed_iteration.txt": 2,
+      "iter_0000014/__1_0.distcp": 30287995046,
+      "iter_0000014/.metadata": 544956,
+      "iter_0000014/metadata.json": 63,
+      "iter_0000014/__0_0.distcp": 30288822928
+    },
+    "prior": {
+      "weights": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/weights/cf7dda7102deec167a026c28ac52808f993cf5261f1be065cb716428a4aedde3.tar#1797654279807104",
+      "results": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/results/f93bfac7cd82e7c55ecb983a7bd4c73076daf5c156bc015c2f2cc26dc1a75935.tar#1797659519648371"
+    },
+    "commit": "969d573510222e59d9b29e380984aedf9d142793",
+    "free": 5447495680
+  },
+  "capacity": {
+    "observed_at_utc": "2026-12-19T09:42:07.419315+00:00",
+    "job_id": "619900",
+    "cluster_time": "2026-12-19T03:42:07.374700-06:00",
+    "forecast": "619900 PENDING N/A (Priority)\n",
+    "capacity": "mi3008x up 4-00:00:00 1 down*\nmi3008x up 4-00:00:00 1 alloc\nmi3258x up 4-00:00:00 1 alloc\nmi3508x up 4-00:00:00 4 alloc\nmi3501x* up 4-00:00:00 1 down*\nmi3501x* up 4-00:00:00 3 alloc\nmi3501x* up 4-00:00:00 4 idle\n",
+    "qualified_partitions": [
+      "mi3508x"
+    ],
+    "comparison": "Only mi3508x fits the qualified eight-GPU topology. Other GPU types are unqualified; mi3501x has one GPU. No compatible alternative queue exists in this recipe.",
+    "job_changes": 0
+  },
+  "units": {
+    "miles-strategy-rl-bedrock-v2-scorer.service": 937547,
+    "miles-strategy-rl-bedrock-v2-supervisor.service": 939056,
+    "miles-strategy-rl-bedrock-v2-queued-capacity.service": 939065,
+    "miles-strategy-rl-bedrock-v2-first-update.service": 939060
+  },
+  "finalizer_on_success_and_failure": "miles-strategy-rl-bedrock-v2-finalization.service",
+  "first_expected_optimizer_id": 15,
+  "queued_notification_silent": true,
+  "verified_config_sha256": "f096cc373665e6e28466174ff35fb218ebec646ccbc76d519aa9edef7dfd8279",
+  "interpretation": "Queued only. Check restore, optimizer state and all three weight publications at allocation. No new evaluation authorized."
+}

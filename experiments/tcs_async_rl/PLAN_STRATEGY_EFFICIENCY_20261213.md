@@ -72,3 +72,5 @@ After the matched comparison, the researcher requested resumption. The earlier f
 Load iteration 14 read-only. Restore the optimizer, scheduler, random state, data cursor and asynchronous buffers. The first new update has ID 15. Retain the original absolute ceiling of 10,000 updates. Start separate logs, archives and checkpoints. Check carried groups against the original generation records. Keep the same 174 questions, exclusions, seed, group filter, reward, batch size, controls and judge. The archive scanner fix passed on the unchanged grade before the matched screen.
 
 Measure continued exposure and throughput with the original diagnostics. Training returns cannot establish transfer. The completed validation comparison remains specific to 15 updates. This amendment adds no evaluation or statistical test.
+
+The [first-credit audit](STRATEGY_FIRST_CREDIT_20261219.md) revisits the completed 15-update comparison only. The [continuation checks](evidence/strategy_continuation_queue_20261219.json) cover the source inventory, scorer controls, storage, queue and supervision before allocation.

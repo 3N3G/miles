@@ -1,0 +1,717 @@
+{
+  "scope": "Post hoc, score-visible. Order is original then iteration 14. No score changes.",
+  "validation": {
+    "questions": 64,
+    "thresholds": [
+      {
+        "minimum": 1,
+        "repeats": 1,
+        "original": 28,
+        "trained": 36,
+        "lost": 2,
+        "gained": 10,
+        "neither": 26
+      },
+      {
+        "minimum": 1,
+        "repeats": 2,
+        "original": 18,
+        "trained": 20,
+        "lost": 4,
+        "gained": 6,
+        "neither": 40
+      },
+      {
+        "minimum": 2,
+        "repeats": 1,
+        "original": 10,
+        "trained": 11,
+        "lost": 2,
+        "gained": 3,
+        "neither": 51
+      },
+      {
+        "minimum": 3,
+        "repeats": 1,
+        "original": 2,
+        "trained": 2,
+        "lost": 1,
+        "gained": 1,
+        "neither": 61
+      },
+      {
+        "minimum": 5,
+        "repeats": 1,
+        "original": 0,
+        "trained": 0,
+        "lost": 0,
+        "gained": 0,
+        "neither": 64
+      }
+    ],
+    "net_points_from_transitions": 9.0,
+    "all_net_points": 22.0,
+    "transitions": [
+      {
+        "question_key": "319e7d064264524d7fdde2478029270a70acf00dc12c190d37d4059f5e805c82",
+        "paper": "A_Framework_for_Approximation_Schemes_on_Disk_Graphs",
+        "optimizer_visits": 0,
+        "scores": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1.0
+          ]
+        ],
+        "capped": [
+          0,
+          0
+        ],
+        "empty": [
+          0,
+          0
+        ],
+        "central_item": 5,
+        "credited": [
+          {
+            "index": 31,
+            "score": 1.0,
+            "earned": {
+              "7": 1.0
+            },
+            "central_points": 0
+          }
+        ]
+      },
+      {
+        "question_key": "7e278ca79927fc9908c8076e0108b5c73a31bc1f5cd300e5c6d6cbec2d479634",
+        "paper": "A_Subquadratic_n_ε_-approximation_for_the_Continuous_Fréchet_Distance",
+        "optimizer_visits": 0,
+        "scores": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1.0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "capped": [
+          0,
+          0
+        ],
+        "empty": [
+          0,
+          0
+        ],
+        "central_item": 3,
+        "credited": [
+          {
+            "index": 71,
+            "score": 1.0,
+            "earned": {
+              "1": 1.0
+            },
+            "central_points": 0
+          }
+        ]
+      },
+      {
+        "question_key": "acdb97399a8165b4f28256c09a9acb5d77491978c4581b3e23ab02208d6769da",
+        "paper": "Better_coloring_of_3-colorable_graphs",
+        "optimizer_visits": 0,
+        "scores": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1.0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "capped": [
+          0,
+          0
+        ],
+        "empty": [
+          0,
+          0
+        ],
+        "central_item": 4,
+        "credited": [
+          {
+            "index": 112,
+            "score": 1.0,
+            "earned": {
+              "2": 1.0
+            },
+            "central_points": 0
+          }
+        ]
+      },
+      {
+        "question_key": "2e25d0705b0d4dcab4aafd2007314cfd0b35b9e8df5dcb4bfcbdf9db125d1bef",
+        "paper": "Finding_sparse_induced_subgraphs_on_graphs_of_bounded_induced_matching_treewidth",
+        "optimizer_visits": 0,
+        "scores": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1.0
+          ]
+        ],
+        "capped": [
+          0,
+          0
+        ],
+        "empty": [
+          0,
+          0
+        ],
+        "central_item": 3,
+        "credited": [
+          {
+            "index": 191,
+            "score": 1.0,
+            "earned": {
+              "1": 1.0
+            },
+            "central_points": 0
+          }
+        ]
+      },
+      {
+        "question_key": "a44308da0e13333e0ca9a8686f99248bd7c0137c45873c0aad88a07b55f6bb5d",
+        "paper": "Low_Acceptance_Agreement_Tests_via_Bounded-Degree_Symplectic_HDXs",
+        "optimizer_visits": 0,
+        "scores": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1.0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1.0
+          ]
+        ],
+        "capped": [
+          0,
+          0
+        ],
+        "empty": [
+          0,
+          0
+        ],
+        "central_item": 3,
+        "credited": [
+          {
+            "index": 208,
+            "score": 1.0,
+            "earned": {
+              "1": 1.0
+            },
+            "central_points": 0
+          },
+          {
+            "index": 215,
+            "score": 1.0,
+            "earned": {
+              "1": 1.0
+            },
+            "central_points": 0
+          }
+        ]
+      },
+      {
+        "question_key": "7a3e006a76b7dd28809a533d1d5dcf26adb848c0aaf38180346cad8ee7e93033",
+        "paper": "Low_Degree_Local_Correction_Over_the_Boolean_Cube",
+        "optimizer_visits": 0,
+        "scores": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "capped": [
+          0,
+          0
+        ],
+        "empty": [
+          0,
+          0
+        ],
+        "central_item": 3,
+        "credited": [
+          {
+            "index": 217,
+            "score": 1.0,
+            "earned": {
+              "1": 1.0
+            },
+            "central_points": 0
+          }
+        ]
+      },
+      {
+        "question_key": "2dfb4c915f775216b619451ab24dd82abfcca7a1ee7d044bd8e616ec32ce45ac",
+        "paper": "One_Attack_to_Rule_Them_All_Tight_Quadratic_Bounds_for_Adaptive_Queries_on_Cardinality_Sketches",
+        "optimizer_visits": 0,
+        "scores": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "capped": [
+          0,
+          0
+        ],
+        "empty": [
+          0,
+          0
+        ],
+        "central_item": 4,
+        "credited": [
+          {
+            "index": 298,
+            "score": 1.0,
+            "earned": {
+              "1": 1.0
+            },
+            "central_points": 0
+          }
+        ]
+      },
+      {
+        "question_key": "ab4c967604f7d5a1ae9659ece1ca6f947f14543a9bda3013dbdb5f05ad0dbc13",
+        "paper": "Optimal_Eigenvalue_Approximation_via_Sketching",
+        "optimizer_visits": 0,
+        "scores": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "capped": [
+          2,
+          1
+        ],
+        "empty": [
+          0,
+          1
+        ],
+        "central_item": 2,
+        "credited": [
+          {
+            "index": 305,
+            "score": 1.0,
+            "earned": {
+              "1": 1.0
+            },
+            "central_points": 0
+          }
+        ]
+      },
+      {
+        "question_key": "6b81f00c43745009fd42b2195fa1151394f799d56961d58e1dacafbf64bf420e",
+        "paper": "Selfish_local_and_online_scheduling_via_vector_fitting",
+        "optimizer_visits": 0,
+        "scores": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "capped": [
+          0,
+          0
+        ],
+        "empty": [
+          0,
+          0
+        ],
+        "central_item": 3,
+        "credited": [
+          {
+            "index": 401,
+            "score": 1.0,
+            "earned": {
+              "1": 1.0
+            },
+            "central_points": 0
+          }
+        ]
+      },
+      {
+        "question_key": "4bf65790664e848da6014bd031c80c912ea13d071e0ed1948397a21afdc95754",
+        "paper": "Sharp_threshold_sequence_and_universality_for_Ising_perceptron_models",
+        "optimizer_visits": 0,
+        "scores": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "capped": [
+          0,
+          0
+        ],
+        "empty": [
+          0,
+          0
+        ],
+        "central_item": 3,
+        "credited": [
+          {
+            "index": 412,
+            "score": 1.0,
+            "earned": {
+              "1": 1.0
+            },
+            "central_points": 0
+          }
+        ]
+      },
+      {
+        "question_key": "d6b0ff4acdec2b7689112e81466f1b5efb62156604f79c9281670c7da0e16523",
+        "paper": "The_Power_of_Two-sided_Recruitment_in_Two-sided_Markets",
+        "optimizer_visits": 0,
+        "scores": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1.0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "capped": [
+          0,
+          0
+        ],
+        "empty": [
+          0,
+          0
+        ],
+        "central_item": 4,
+        "credited": [
+          {
+            "index": 475,
+            "score": 1.0,
+            "earned": {
+              "2": 1.0
+            },
+            "central_points": 0
+          }
+        ]
+      },
+      {
+        "question_key": "f6d4020e3a648d6a3a9bcde1b02f7a74840f69c819973a7aa9c117e59c7100c0",
+        "paper": "Three-edge-coloring_projective_planar_cubic_graphs_A_generalization_of_the_Four_Color_Theorem",
+        "optimizer_visits": 0,
+        "scores": [
+          [
+            1.0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "capped": [
+          0,
+          0
+        ],
+        "empty": [
+          0,
+          0
+        ],
+        "central_item": 4,
+        "credited": [
+          {
+            "index": 480,
+            "score": 1.0,
+            "earned": {
+              "3": 1.0
+            },
+            "central_points": 0
+          }
+        ]
+      }
+    ]
+  },
+  "fit": {
+    "questions": 16,
+    "thresholds": [
+      {
+        "minimum": 1,
+        "repeats": 1,
+        "original": 14,
+        "trained": 15,
+        "lost": 0,
+        "gained": 1,
+        "neither": 1
+      },
+      {
+        "minimum": 1,
+        "repeats": 2,
+        "original": 14,
+        "trained": 13,
+        "lost": 1,
+        "gained": 0,
+        "neither": 2
+      },
+      {
+        "minimum": 2,
+        "repeats": 1,
+        "original": 7,
+        "trained": 10,
+        "lost": 0,
+        "gained": 3,
+        "neither": 6
+      },
+      {
+        "minimum": 3,
+        "repeats": 1,
+        "original": 3,
+        "trained": 3,
+        "lost": 1,
+        "gained": 1,
+        "neither": 12
+      },
+      {
+        "minimum": 5,
+        "repeats": 1,
+        "original": 1,
+        "trained": 0,
+        "lost": 1,
+        "gained": 0,
+        "neither": 15
+      }
+    ],
+    "net_points_from_transitions": 2.0,
+    "all_net_points": 20.0,
+    "transitions": [
+      {
+        "question_key": "8cf4675212bfb04c70ec3962d4a02ff0c83f4d9d20d6d38fd495d963fdb81bc0",
+        "paper": "Monotone_Contractions",
+        "optimizer_visits": 2,
+        "scores": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2.0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "capped": [
+          0,
+          0
+        ],
+        "empty": [
+          0,
+          0
+        ],
+        "central_item": null,
+        "credited": [
+          {
+            "index": 528,
+            "score": 2.0,
+            "earned": {
+              "3": 2.0
+            },
+            "central_points": null
+          }
+        ]
+      }
+    ]
+  }
+}
