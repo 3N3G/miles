@@ -1,13 +1,5 @@
 # Open questions
 
-## 2026-12-18 — Evaluate the strategy checkpoint saved after an interrupted run?
-
-The [strategy pilot](experiments/tcs_async_rl/PLAN_STRATEGY_EFFICIENCY_20261213.md) stopped after 3 hours 43 minutes and 58 seconds. A grade archive failed. The [training audit](experiments/tcs_async_rl/evidence/strategy_terminal_20261219.json) verified 15 optimizer updates and the tracker for iteration 14. The run failed its planned completion checks.
-
-- One option is to stop after verifying the archives and preserve the unused validation screen.
-- I recommend allowing the one matched screen on iteration 14 after both archives pass full restore checks. This would test a shorter training exposure. Keep the same 64 validation papers, 16 fitting questions and eight answers each.
-- The decision blocks only the screen. No further training or benchmark test is included.
-
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 
 - Question: use the prepared32-question training-eligible development panel with8answers per question before and after training?
@@ -511,3 +503,13 @@ December 18. The [baseline and restore checks](experiments/tcs_async_rl/evidence
 May I also remove only the four AMD model and optimizer files in the December 9 medium/hard iteration 7? This requires a separate decision because the approved plan protects all checkpoints. I recommend verifying fresh hashes against the fully restored Flame generation before removing this 60.58 GB duplicate. Preserve checkpoint 22, all trackers and all other checkpoints. The alternative is to retain every checkpoint and recover space elsewhere or wait. This only blocks training if space still falls short.
 
 Resolution on December 18. Shared space recovered to 362.94 GB. The [training checks](experiments/tcs_async_rl/evidence/strategy_training_preflight_20261218.json) passed. The user requires preservation of every checkpoint. No deletion is needed or authorized.
+
+## Answered 2026-12-18 — Evaluate the strategy checkpoint saved after an interrupted run?
+
+The [strategy pilot](experiments/tcs_async_rl/PLAN_STRATEGY_EFFICIENCY_20261213.md) stopped after 3 hours 43 minutes and 58 seconds. A grade archive failed. The [training audit](experiments/tcs_async_rl/evidence/strategy_terminal_20261219.json) verified 15 optimizer updates and the tracker for iteration 14. The run failed its planned completion checks.
+
+- One option is to stop after verifying the archives and preserve the unused validation screen.
+- I recommend allowing the one matched screen on iteration 14 after both archives pass full restore checks. This would test a shorter training exposure. Keep the same 64 validation papers, 16 fitting questions and eight answers each.
+- The decision blocks only the screen. No further training or benchmark test is included.
+
+Answer on December 18, 2026. “ok continue with 14” authorizes the matched screen on the shorter run after both full cloud restores. The training failure remains recorded. There is no additional training or benchmark evaluation.
