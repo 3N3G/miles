@@ -10974,15 +10974,22 @@
       "actor": "codex",
       "summary": "RL job 620431 is PENDING",
       "revision": 1188
+    },
+    {
+      "id": "d7552875-65f3-4830-988c-a82e075504ba",
+      "at": "2026-12-19T18:39:29.913497Z",
+      "actor": "codex",
+      "summary": "AMD 620431 is queued for iteration 14 recovery. Six judge controls and 410 CPU tests passed. Supervisor, guard, health and wake hooks verified.",
+      "revision": 1189
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "RL job 620431 is PENDING",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "AMD 620431 is queued for iteration 14 recovery. Six judge controls and 410 CPU tests passed. Supervisor, guard, health and wake hooks verified.",
+  "nextAction": "On allocation check GPU head parity, memory, restored state and update 15. Arm the two-hour reviews. Follow the December 19 repair and cumulative 24-hour plateau rule. No additional evaluation.",
   "owner": "Codex",
-  "revision": 1188,
-  "updatedAt": "2026-12-19T18:37:00.235090Z"
+  "revision": 1189,
+  "updatedAt": "2026-12-19T18:39:29.913497Z"
 }
