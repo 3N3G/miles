@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Screen 619562 is running. All three engines match iteration 14. Zero updates. First three grades verified with scores hidden. Jobs: hpcfund/619562 RUNNING; hpcfund/619291 FAILED
-  Next: Completion wake is armed. Verify 640 answers, zero updates, scorer drain and restore. Read the 16 validation pairs both ways before unmasking. Report 64 validation papers separatel
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Inference-only screen 619562 is COMPLETED Jobs: hpcfund/619562 COMPLETED; hpcfund/619291 FAILED
+  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
 
 ## Next / blocked
 

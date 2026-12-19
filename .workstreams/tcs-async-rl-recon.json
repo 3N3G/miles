@@ -1433,7 +1433,7 @@
     {
       "id": "619562",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     },
     {
       "id": "619291",
@@ -10745,15 +10745,22 @@
       "actor": "codex",
       "summary": "Screen 619562 is running. All three engines match iteration 14. Zero updates. First three grades verified with scores hidden.",
       "revision": 1163
+    },
+    {
+      "id": "ee2a1d68-7da4-49a0-8d63-de3b9fa9a82a",
+      "at": "2026-12-19T07:26:13.952593Z",
+      "actor": "codex",
+      "summary": "Inference-only screen 619562 is COMPLETED",
+      "revision": 1164
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Screen 619562 is running. All three engines match iteration 14. Zero updates. First three grades verified with scores hidden.",
-  "nextAction": "Completion wake is armed. Verify 640 answers, zero updates, scorer drain and restore. Read the 16 validation pairs both ways before unmasking. Report 64 validation papers separately from 16 fit questions.",
+  "summary": "Inference-only screen 619562 is COMPLETED",
+  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
   "owner": "Codex",
-  "revision": 1163,
-  "updatedAt": "2026-12-19T06:42:35.423014Z"
+  "revision": 1164,
+  "updatedAt": "2026-12-19T07:26:13.952593Z"
 }
