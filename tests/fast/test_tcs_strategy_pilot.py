@@ -218,3 +218,25 @@ def test_wandb_closure_after_results_archive_retry():
                      ("wandb_state", "running"), ("verified_points", 14), ("native_metrics_sha256", "changed"),
                      ("judge_attempts_without_receipts", 1), ("finalization_pending", True)):
         assert not matches_wandb_closure({**later, key: bad}, original)
+
+
+def test_strategy_blind_packets_keep_empty_finals_and_hide_scores():
+    from experiments.tcs_async_rl.strategy_blind_pairs import blind_orders, select_indices
+
+    plan = read(HERE / "evidence/strategy_panels_20261213.json")
+    selected = select_indices(plan)
+    assert len(selected) == 16
+    assert all(plan["keys"]["validation"][i // 8] == k for k, i in selected.items())
+    assert not set(plan["keys"]["fit"]).intersection(selected)
+    keys = list(selected)
+    questions = {k: {"problem": k, "answer": "reference", "rubric": "criterion", "score": 3} for k in keys}
+    focus = {"index": 1, "rubric_sha256": hashlib.sha256(b"criterion").hexdigest()}
+    partial = {"blind_pairs": keys, "validation_central_item": dict.fromkeys(keys, focus)}
+    answers = [dict.fromkeys(keys, ""), dict.fromkeys(keys, "attempt")]
+    flips = {k: i % 2 for i, k in enumerate(keys)}
+    first, second = blind_orders(questions, partial, answers, flips)
+    for i, (a, b) in enumerate(zip(first, reversed(second), strict=True)):
+        assert set(a) == {"question", "reference", "rubric", "central_item", "A", "B"}
+        assert a["question"] == b["question"] == keys[i]
+        assert a["A"] == b["B"] == answers[i % 2][keys[i]]
+        assert a["B"] == b["A"] == answers[1 - i % 2][keys[i]]
