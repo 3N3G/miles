@@ -69,7 +69,7 @@ def upload_run(directory, *, log_name="upload.log", invoke=invoke_upload):
     from experiments.tcs_async_rl.gcs_run_archive import enabled, snapshot
 
     if enabled(directory):
-        result = snapshot(directory, artifact_entries(directory, log_name=log_name), stage="results")
+        result = snapshot(directory, gcs_result_entries(directory, log_name), stage="results")
         _atomic_bytes(directory / PUBLICATION_RECEIPT, (json.dumps(result, indent=2) + "\n").encode())
         return result["receipt"]
     upload_cache = directory / ".cache/xet-upload"
@@ -152,15 +152,19 @@ def artifact_entries(directory, *, log_name="final-upload.log"):
     return entries
 
 
+def gcs_result_entries(directory, log_name):
+    """Keep generic CLI option listings local for both training and evaluation."""
+    entries = artifact_entries(directory, log_name=log_name)
+    entries.pop("training-help.log", None)
+    return entries
+
+
 def archive_snapshot(directory, *, log_name="final-upload.log", invoke=invoke_upload, verify=verify_uploaded):
     """Upload and verify one frozen snapshot without deleting any source file."""
     from experiments.tcs_async_rl.gcs_run_archive import enabled, snapshot
 
     if enabled(directory):
-        entries = artifact_entries(directory, log_name=log_name)
-        # The generic CLI help lists credential-like options. Preserve it locally only.
-        entries.pop("training-help.log", None)
-        publication = snapshot(directory, entries, stage="results")
+        publication = snapshot(directory, gcs_result_entries(directory, log_name), stage="results")
         result = {"gcs_receipt": publication["receipt"], "verified_files": publication["restored_file_count"],
                   "verified_bytes": publication["restored_file_bytes"], "verified": True}
         _atomic_bytes(directory / PUBLICATION_RECEIPT, (json.dumps(result, indent=2) + "\n").encode())

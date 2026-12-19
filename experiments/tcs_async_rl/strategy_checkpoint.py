@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import re
 
 from experiments.tcs_async_rl.heldout_submit import WORK
@@ -51,6 +52,18 @@ def restored(directory, filename, stage):
     return snapshot
 
 
+def matches_wandb_closure(current, audited):
+    """Terminal retries refresh the time since the last scorer write. All other fields are fixed."""
+    time_key = "judge_ledger_quiet_seconds"
+    elapsed = current.get(time_key)
+    return (
+        isinstance(elapsed, (float, int))
+        and math.isfinite(elapsed)
+        and elapsed >= audited[time_key]
+        and current == {**audited, time_key: elapsed}
+    )
+
+
 def verify_source(directory, audit):
     """Keep the failed status. Only the audited interruption qualifies for the exception."""
     state = read(directory / "handoff-state.json")
@@ -75,7 +88,7 @@ def verify_source(directory, audit):
         or not runtime["checks"]["no_skipped_updates"]
         or read(directory / "checkpoint-inventory.json") != terminal["checkpoint"]
         or read(directory / "scorer-drained.json") != {"drained": True, "pending": 0}
-        or read(directory / "wandb-live-metrics.json") != terminal["wandb_closure"]
+        or not matches_wandb_closure(read(directory / "wandb-live-metrics.json"), terminal["wandb_closure"])
     ):
         raise ValueError("Checkpoint, optimizer, scorer or W&B differs from the audited run")
     weights = restored(directory, "final-gcs-weights.json", "weights")

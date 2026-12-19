@@ -10,7 +10,7 @@ import pytest
 
 from experiments.tcs_async_rl.gcs_run_archive import AnswerArchive
 from experiments.tcs_async_rl.reward_service import make_app
-from experiments.tcs_async_rl.rl_archive import archive_chunks
+from experiments.tcs_async_rl.rl_archive import archive_chunks, archive_snapshot, upload_run
 from experiments.tcs_async_rl.supervise import supervise
 from tests.fast import test_tcs_reward_service as service_tests
 
@@ -140,3 +140,16 @@ def test_supervisor_adopts_only_the_exact_prestarted_scorer(tmp_path, matching):
                 supervise(cli)
             watch.assert_not_called()
         start.assert_not_called()
+
+
+@pytest.mark.parametrize("publish", [upload_run, archive_snapshot])
+def test_gcs_excludes_only_cli_help_from_both_result_paths(tmp_path, publish):
+    (tmp_path / "approved-config.json").write_text(json.dumps({"artifact_archive": {"backend": "gcs"}}))
+    (tmp_path / "training-help.log").write_text("generic argument list")
+    (tmp_path / "training-arguments.log").write_text("actual arguments")
+    with patch("experiments.tcs_async_rl.gcs_run_archive.snapshot") as snapshot:
+        snapshot.return_value = {"receipt": "test", "restored_file_count": 2, "restored_file_bytes": 50}
+        publish(tmp_path)
+        assert set(snapshot.call_args.args[1]) == {"approved-config.json", "training-arguments.log"}
+        assert snapshot.call_args.kwargs == {"stage": "results"}
+    assert (tmp_path / "training-help.log").read_text() == "generic argument list"

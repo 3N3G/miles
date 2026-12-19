@@ -8,7 +8,7 @@ import pytest
 from experiments.tcs_async_rl.amd_preflight import load_configs
 from experiments.tcs_async_rl.notify_thread import notify
 from experiments.tcs_async_rl.rl_smoke import resolved_args, validate_judge_qualification
-from experiments.tcs_async_rl.strategy_checkpoint import check_match, read, verify_source
+from experiments.tcs_async_rl.strategy_checkpoint import check_match, matches_wandb_closure, read, verify_source
 from experiments.tcs_async_rl.strategy_pilot import HERE, headings, write_once
 from experiments.tcs_async_rl.strategy_storage_wake import check as check_storage_wake
 
@@ -208,3 +208,13 @@ def test_strategy_exit_requires_explicit_failure_checkpoint_decision(tmp_path):
     message = run.call_args.args[0][-2]
     assert "explicit researcher decision" in message and "exact failure checkpoint" in message
     assert "full restores of weights then results" in message and "prior submissions" in message
+
+
+def test_wandb_closure_after_results_archive_retry():
+    original = read(HERE / "evidence/strategy_terminal_20261219.json")["terminal"]["wandb_closure"]
+    later = {**original, "judge_ledger_quiet_seconds": original["judge_ledger_quiet_seconds"] + 60}
+    assert matches_wandb_closure(later, original)
+    for key, bad in (("judge_ledger_quiet_seconds", 1), ("judge_ledger_quiet_seconds", float("inf")),
+                     ("wandb_state", "running"), ("verified_points", 14), ("native_metrics_sha256", "changed"),
+                     ("judge_attempts_without_receipts", 1), ("finalization_pending", True)):
+        assert not matches_wandb_closure({**later, key: bad}, original)
