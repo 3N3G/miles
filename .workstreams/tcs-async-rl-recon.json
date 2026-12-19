@@ -10698,15 +10698,22 @@
       "actor": "codex",
       "summary": "RL job 619291 ended FAILED; acceptance False",
       "revision": 1157
+    },
+    {
+      "id": "307c776d-4576-47c9-a1bb-95eae28e87e3",
+      "at": "2026-12-19T05:56:09.557694Z",
+      "actor": "codex",
+      "summary": "Restored all 15 checkpoint files and 12,325 results files. All 1,606 W&B values match. Preparing the approved iteration 14 evaluation.",
+      "revision": 1158
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "RL job 619291 ended FAILED; acceptance False",
-  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
+  "summary": "Restored all 15 checkpoint files and 12,325 results files. All 1,606 W&B values match. Preparing the approved iteration 14 evaluation.",
+  "nextAction": "Run the frozen controls and recheck prior submissions for the one matched screen. Verify the paired validation results and blind proof audit. No additional training.",
   "owner": "Codex",
-  "revision": 1157,
-  "updatedAt": "2026-12-19T05:52:05.316519Z"
+  "revision": 1158,
+  "updatedAt": "2026-12-19T05:56:09.557694Z"
 }

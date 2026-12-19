@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): RL job 619291 ended FAILED; acceptance False Jobs: hpcfund/619291 FAILED; hpcfund/618407 COMPLETED
-  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Restored all 15 checkpoint files and 12,325 results files. All 1,606 W&B values match. Preparing the approved iteration 14 evaluation. Jobs: hpcfund/619291 FAILED; hpcfund/618407 COMPLETED
+  Next: Run the frozen controls and recheck prior submissions for the one matched screen. Verify the paired validation results and blind proof audit. No additional training.
 
 ## Next / blocked
 
