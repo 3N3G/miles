@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): AMD 619291 started on eight MI350 GPUs. Verified the first-update observer and two-hour review timer. Jobs: hpcfund/619291 RUNNING; hpcfund/618407 COMPLETED
-  Next: Check engine capacity, original weights, real grades and first-update metrics. First review covers all samples from allocation.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): AMD 619291 verified original weights on three engines and 73 live grades. One of four complete groups passed. Jobs: hpcfund/619291 RUNNING; hpcfund/618407 COMPLETED
+  Next: Check first update, weight changes and W&B on publication. Full review at 8:48:59 p.m. Eastern from allocation start. Preserve all checkpoints.
 
 ## Next / blocked
 
