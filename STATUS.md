@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Resume the strategy pilot and audit first-credit answers](.workstreams/tcs-async-rl-recon.json): Job 619900 queued on AMD from iteration 14 with all six controls passed and supervision verified. Of 10 newly scoring validation questions, nine had one positive answer. All 11 positives scored 1/7 wi Jobs: hpcfund/619900 PENDING; hpcfund/619562 COMPLETED
-  Next: Wait for allocation notification. Verify trainer and rollout state, inherited grades, three-engine weights and first resumed step 15. Arm the two-hour review on allocation. No extr
+- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): User approved up to 24 total training hours conditional on progress. Job 619900 remains queued under its original limits. No duplicate submission. Jobs: hpcfund/619900 PENDING; hpcfund/619562 COMPLETED
+  Next: Freeze a matched prefilter progress check, verify it against the interrupted run and update the owning-thread handoff. Preserve the completed validation screen.
 
 ## Next / blocked
 

@@ -10852,15 +10852,22 @@
       "actor": "codex",
       "summary": "Audit all first-credit changes and verify continuation monitoring",
       "revision": 1173
+    },
+    {
+      "id": "f6b44e64-6f5f-4f99-8f8d-d0f09c152215",
+      "at": "2026-12-19T10:04:43.845726Z",
+      "actor": "codex",
+      "summary": "Record conditional 24-hour strategy training approval",
+      "revision": 1174
     }
   ],
   "projectId": "understanding",
-  "title": "Resume the strategy pilot and audit first-credit answers",
+  "title": "Supervise strategy training for up to 24 hours while improving",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "Job 619900 queued on AMD from iteration 14 with all six controls passed and supervision verified. Of 10 newly scoring validation questions, nine had one positive answer. All 11 positives scored 1/7 with zero central credit.",
-  "nextAction": "Wait for allocation notification. Verify trainer and rollout state, inherited grades, three-engine weights and first resumed step 15. Arm the two-hour review on allocation. No extra evaluation.",
+  "summary": "User approved up to 24 total training hours conditional on progress. Job 619900 remains queued under its original limits. No duplicate submission.",
+  "nextAction": "Freeze a matched prefilter progress check, verify it against the interrupted run and update the owning-thread handoff. Preserve the completed validation screen.",
   "owner": "Codex",
-  "revision": 1173,
-  "updatedAt": "2026-12-19T09:46:41.899505Z"
+  "revision": 1174,
+  "updatedAt": "2026-12-19T10:04:43.845726Z"
 }
