@@ -10812,15 +10812,22 @@
       "actor": "codex",
       "summary": "Close the strategy experiment with the matched report, blinded checks and verified archives.",
       "revision": 1168
+    },
+    {
+      "id": "7ac5d8a2-5e86-42f1-ac8d-6e0e846f8a58",
+      "at": "2026-12-19T09:32:43.105230Z",
+      "actor": "codex",
+      "summary": "Resume iteration 14 under the original pilot budget and audit zero-to-positive validation papers",
+      "revision": 1169
     }
   ],
   "projectId": "understanding",
-  "title": "Speed up Qwen 4B proof training and measure strategy gains",
-  "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
-  "state": "finished",
-  "summary": "Validation rose 0.043/7 across 64 papers. The 95% interval includes zero. Central credit fell from 3 to 2 of 512.",
-  "nextAction": "Matched strategy comparison complete. No further training or benchmark evaluation selected.",
+  "title": "Resume the strategy pilot and audit first-credit answers",
+  "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
+  "state": "running",
+  "summary": "The user requested training continuation. Ten validation questions gained their first credit and two lost all credit.",
+  "nextAction": "Check saved optimizer and sampler state, archive protection, storage and controls. Review the credited arguments against original answers.",
   "owner": "Codex",
-  "revision": 1168,
-  "updatedAt": "2026-12-19T07:37:58.214492Z"
+  "revision": 1169,
+  "updatedAt": "2026-12-19T09:32:43.105230Z"
 }
