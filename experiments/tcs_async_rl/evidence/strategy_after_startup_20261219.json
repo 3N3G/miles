@@ -1,0 +1,357 @@
+{
+  "job_id": "619562",
+  "commit": "7342d9c8506c4b911ee7abc7691c8f86e763313a",
+  "controls_passed": 12,
+  "validation_distinct_papers": 64,
+  "validation_training_overlap": 0,
+  "excluded_2026_rows_present": 0,
+  "fit_exposure": {
+    "1eef723bae73bb5a6dc8e92a147c967e7a626268852ee787ee782680bac02bf7": 2,
+    "7f6450abb005a528706ad6d14fce81498377a020098f1a8e78052f5538a699ba": 0,
+    "8cf4675212bfb04c70ec3962d4a02ff0c83f4d9d20d6d38fd495d963fdb81bc0": 2,
+    "1a6ad4d09732d9649885943576c9878a213add6715c78ad70355a765c3ad8835": 2,
+    "0e940ec374c967a3304da14e47f60a4bf841c4ca2a802cc57719b56bc275f8a6": 1,
+    "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5": 1,
+    "35ef54ce185effc530500d9b4570064067ea92e2cccd4f6566ab7980a9627f79": 2,
+    "1bc91f62e297365b0e1b256e6a693444714bee04129096aafcad27d03e5fe673": 2,
+    "7b65d9d360b7e3b8d14e3c90d804d0a2ecf7c6ac11c9913326b191cad4c3fa5b": 2,
+    "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf": 2,
+    "185d0d2b9dd93afa58ddf77383b81974decc1e2e4e6ce47d44a0166d76d8cf71": 2,
+    "f0a32149404f351cc3deddd95514b8b349677a69f1b2fb975e2376a162cccd54": 2,
+    "091272322fe3ee7dbfacba44260d28ddd2e52c4dd9b08657a11d5abcfe5f6593": 2,
+    "254eb3d5febed9908575f7cb69011acbb5015331d6f297f9ae23f6157456dec2": 2,
+    "253b431b8b11815c428b9a33ffbf9ce86fa360f7a8a092cbe6dcf6b00154816d": 2,
+    "fb9d732d3fb06ee1345fb4ecfc392a24c37e03bcda235ba95811808babd62792": 2
+  },
+  "training_groups": 240,
+  "training_questions": 137,
+  "training_pool": 174,
+  "fit_count_histogram": {
+    "2": 13,
+    "0": 1,
+    "1": 2
+  },
+  "fit_consumed": 15,
+  "inference": {
+    "seed": 20261213,
+    "rollout_seed": 20261213,
+    "eval_max_response_len": 90000,
+    "eval_temperature": 1.0,
+    "eval_top_p": 1.0,
+    "eval_top_k": -1,
+    "n_samples_per_eval_prompt": 8,
+    "rollout_skip_special_tokens": false,
+    "sglang_max_running_requests": 56,
+    "sglang_server_concurrency": 56,
+    "apply_chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "rollout_max_context_len": 98304,
+    "sglang_context_length": 98304,
+    "sglang_enable_deterministic_inference": false,
+    "check_weight_update_equal": true,
+    "reset_rollout_state": true,
+    "use_wandb": false,
+    "group_rm": false
+  },
+  "dataset_sha256": "feaaa3209665312c38cb8d2ab91fcea2ccc04561d02ee6188d83a7a76277f702",
+  "input_jsonl_sha256": "5cfcd8185286b5070b5852888b200d4326b0b460ae87f7bded7d22c40c090487",
+  "expected_answers": 640,
+  "restored_archives": {
+    "weights": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/weights/cf7dda7102deec167a026c28ac52808f993cf5261f1be065cb716428a4aedde3.tar#1797654279807104",
+    "results": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/results/f93bfac7cd82e7c55ecb983a7bd4c73076daf5c156bc015c2f2cc26dc1a75935.tar#1797659519648371"
+  },
+  "selection": {
+    "seed": 20261213,
+    "index_rule": "Continue the panel RNG after drawing the 16 validation keys. Draw one zero-based position from range(8) per key in manifest order. Use this index in each run. Keep empty or capped answers.",
+    "pairs": [
+      {
+        "question_key": "8c6daeec137b777be44597255958e0bfff8183c87366a6b4a7ecbb9ce1671442",
+        "index": 241
+      },
+      {
+        "question_key": "50d47fb708f5818022a56042f811e5c41ab9be553f880753f89d94a5f5e9cbc3",
+        "index": 40
+      },
+      {
+        "question_key": "43f65d1d7e6d42daa1bd821cfc63ee0271c635049827b86103fdfaacb272d76f",
+        "index": 32
+      },
+      {
+        "question_key": "d6b0ff4acdec2b7689112e81466f1b5efb62156604f79c9281670c7da0e16523",
+        "index": 472
+      },
+      {
+        "question_key": "7e278ca79927fc9908c8076e0108b5c73a31bc1f5cd300e5c6d6cbec2d479634",
+        "index": 65
+      },
+      {
+        "question_key": "f5ae3aadac17c2e2c66c0547a39d371727ad5122fbe50ebc8a94a1a47a9a2809",
+        "index": 99
+      },
+      {
+        "question_key": "7923168623eb422fa6ca204884851f76919949848793939993905e5c2b504de2",
+        "index": 277
+      },
+      {
+        "question_key": "96cce628260c330f3b912ef0753a3a0a344df8522d7deb9281715db9bd07d5a2",
+        "index": 504
+      },
+      {
+        "question_key": "c036ee820af15003bcb89f957dc645e3e6cba24354d3a68bcc544e4fad5b5021",
+        "index": 60
+      },
+      {
+        "question_key": "75dc309441952ed05de268de009382bb6fb9aad992c0019eb5e92738645a03c3",
+        "index": 137
+      },
+      {
+        "question_key": "ec7e611f38ebe441cb41e03ccaed734e9df9a7252525ae0a1748e7840fffa8b1",
+        "index": 130
+      },
+      {
+        "question_key": "1789cbc7cd2111c31a6feff67e723f272182c568fb3c7eb1d4780bcf99c00606",
+        "index": 368
+      },
+      {
+        "question_key": "07d9c383cc11085f680b69c368b63904c509f4a14d637e903d2644c9aef9c80f",
+        "index": 382
+      },
+      {
+        "question_key": "f86157c795e9855fde49a6b1b0d1c7396dc41c37dce37046aa27863b6de57942",
+        "index": 417
+      },
+      {
+        "question_key": "319e7d064264524d7fdde2478029270a70acf00dc12c190d37d4059f5e805c82",
+        "index": 29
+      },
+      {
+        "question_key": "4bf65790664e848da6014bd031c80c912ea13d071e0ed1948397a21afdc95754",
+        "index": 409
+      }
+    ]
+  },
+  "baseline_job_id": "618407",
+  "observed_utc": "2026-12-19T06:42:16.699239+00:00",
+  "source_iteration": 14,
+  "source_optimizer_updates": 15,
+  "source_digest": "3073de0df0a435b0f18cfbf4c4331f7b54487cca2763276dc53efd2974855754",
+  "publication": {
+    "rollout_id": 14,
+    "engines": 3,
+    "matches_source": true,
+    "checked_tensor_records_per_engine": 1416,
+    "new_publications_verified": 2,
+    "restored_event_prefix_bytes": 5266435
+  },
+  "restored_event_prefixes": {
+    "actor_cell00000_rank00000.jsonl": {
+      "size": 930568,
+      "sha256": "3292d0c847672eb1a07debbf27cce49df89f7ede245f153dedabc5f41cf39634"
+    },
+    "actor_cell00000_rank00001.jsonl": {
+      "size": 896251,
+      "sha256": "5a5b2515451455a64964aa9e2f22e0677e18ed611707888041b3c75f389b05a0"
+    },
+    "inference_controller.jsonl": {
+      "size": 1494616,
+      "sha256": "93594b0fecf1aa78102867db54997efcd62b36575c65d08c06279c9b95efaf7b"
+    },
+    "main.jsonl": {
+      "size": 5266435,
+      "sha256": "503db0a7454b0c041686ef0ca933b57641441f5cb5ef99db36b178142ff08cb9"
+    },
+    "rollout_executor.jsonl": {
+      "size": 863043,
+      "sha256": "e41ac5ea5934602c6f3df88de12401af44fa3428dcfab529218b0bb243b919df"
+    },
+    "trainer_controller_actor.jsonl": {
+      "size": 824138,
+      "sha256": "5b1e7acbb404510267f9149f21c87c6163be244fc7e9dec8f25d5783aa84ac8d"
+    },
+    "worker_manager.jsonl": {
+      "size": 1007564,
+      "sha256": "30c4e2d384d00fdb74f9e66c25f50c9e8aff1680fa7571757e74198461cef464"
+    }
+  },
+  "screen_event_counts": {
+    "env_report": 16,
+    "engine_env_report": 3,
+    "inference_engine_weight_checksum": 2
+  },
+  "screen_optimizer_updates": 0,
+  "training_evidence": {
+    "valid_updates": [],
+    "skipped_or_discarded_updates": [],
+    "metrics": {}
+  },
+  "submission": {
+    "job_id": "619562",
+    "submitted_at_utc": "2026-12-19T05:59:41.701075+00:00",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "source_commit": "7342d9c8506c4b911ee7abc7691c8f86e763313a",
+    "remote_run_dir": "/work1/aviralkumar/geney/tcs-async-rl/runs/strategy-after-bedrock-v1",
+    "checkout": "/work1/aviralkumar/geney/tcs-async-rl/checkouts/strategy-after-bedrock-v1",
+    "config": "experiments/tcs_async_rl/checkpoint_screen_strategy_after_bedrock_v1.json"
+  },
+  "config_sha256": "5e31f5be79eac9382af2f4a0fa4562a9e86ad89451380d21f9e515ae141c5ff1",
+  "screen_monitor": {
+    "observed_at_utc": "2026-12-19T06:41:50.080875+00:00",
+    "job_id": "619562",
+    "scheduler": {
+      "state": "RUNNING",
+      "exit_code": "0:0",
+      "elapsed": "00:06:54",
+      "start_cluster_time": "2026-12-19T00:34:56",
+      "end_cluster_time": "Unknown"
+    },
+    "monitor_pid": 813203,
+    "vm_free_bytes": 5376528384
+  },
+  "completion_observer": {
+    "observed_at_utc": "2026-12-19T06:42:13.929857+00:00",
+    "job_id": "619562",
+    "screen_monitor_observed_at_utc": "2026-12-19T06:41:50.080875+00:00",
+    "screen_scheduler_state": "RUNNING",
+    "notification_status": "waiting",
+    "extra_scheduler_queries": 0
+  },
+  "services_verified": {
+    "miles-strategy-after-bedrock-v1-supervisor.service": 813203,
+    "miles-strategy-after-bedrock-v1-completion.service": 813207,
+    "miles-strategy-after-bedrock-v1-scorer.service": 810462,
+    "miles-strategy-after-bedrock-v1-tunnel.service": 813199
+  },
+  "tunnel_verified": {
+    "checked_at": "2026-12-19T06:41:45.676148+00:00",
+    "target": "geney@k007-002",
+    "health": {
+      "ready": true,
+      "protocol_version": 4,
+      "question_key": "efe49923f1faa3453c3eceab877d1c68d2158b34cf8c5181aca05b7858a52306",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high"
+    }
+  },
+  "gpu_snapshot": {
+    "scheduler": "619562|RUNNING|00:05:26|2026-12-19T00:34:56|k007-002|02:00:00",
+    "scratch_free_bytes": 289111560192,
+    "devices": [
+      {
+        "device": "card0",
+        "GPU use (%)": "0",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "47174098944"
+      },
+      {
+        "device": "card1",
+        "GPU use (%)": "100",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "198780502016"
+      },
+      {
+        "device": "card2",
+        "GPU use (%)": "100",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "198797271040"
+      },
+      {
+        "device": "card3",
+        "GPU use (%)": "0",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "48449277952"
+      },
+      {
+        "device": "card4",
+        "GPU use (%)": "100",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "198698729472"
+      },
+      {
+        "device": "card5",
+        "GPU use (%)": "100",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "198717607936"
+      },
+      {
+        "device": "card6",
+        "GPU use (%)": "100",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "198692454400"
+      },
+      {
+        "device": "card7",
+        "GPU use (%)": "100",
+        "VRAM Total Memory (B)": "309220868096",
+        "VRAM Total Used Memory (B)": "198673555456"
+      }
+    ]
+  },
+  "engine_cache_tokens": [
+    5732351
+  ],
+  "max_running_requests_observed": 56,
+  "max_full_token_usage_observed": 0.19,
+  "log_occurrences": {
+    "retract requests": 0,
+    "retracting": 0,
+    "out of memory": 0,
+    "outofmemoryerror": 0,
+    "raytaskerror": 0,
+    "failed to collect git info for tilelang": 1
+  },
+  "generated_files": 7,
+  "verified_outcomes": 3,
+  "non_control_archives": {
+    "graded": 9,
+    "raw": 11
+  },
+  "excluded_controls": 12,
+  "checked_records_sha256": "6e5d03188e6ce3b592a768bd464014e3bc3bb3dca482a3d554fabafdd8935d4e",
+  "receipts_sha256": "894c76684b33667355b463298c7f0b048b352db852096e4c296111c249ac8b40",
+  "matched_sample_indices": [
+    12,
+    18,
+    19
+  ],
+  "blind_preparation_commit": "64883d524",
+  "audit_policy": "Only identities, evidence and integrity were checked. Keep both model labels and paired scores hidden until both proof readings are recorded.",
+  "non_control_receipts": {
+    "graded": {
+      "056eea15dc730b8396faf8190eb9f94e6afb336e177df826d04cdfe3cc32758d": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/graded/360d522471dd942989b09aefebb8a490c8bc3543a8143d34495b3df28c6d1f27.tar#1797662498365972",
+      "24eecc9bc3149ebcdf4992a51aec0bb06f2b38a8569f2162f22a9281cb06c7f2": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/graded/df42a94e89453946e30212a24371cfa8d4a0da16264ac2da0be6b9f9d2278860.tar#1797662511839467",
+      "37fa1113449fbb16403f9b30cab8042f394da88f8cd0d8be1972a41929f8d765": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/graded/de8308c26120d4744c183257bc230ea23923de01352ba3e53c15951c74a9f84b.tar#1797662533748664",
+      "383f189f02b46d9183af11ac59ce43f7e443141de5152e5d08430cdc7bda385f": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/graded/c44482e971ece7f435a3ae178f7340bf19c7ba3398ee7df302243dda75affdbc.tar#1797662530861645",
+      "3877bfe5a7da10f52c6947ff851970a47f45694eef03e6de70f2e3dff83427db": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/graded/dd61f71254c60d1d8e8bb7b5a51ecd8797adeb6d6ed440d6bd95d0b57b91aabd.tar#1797662483746476",
+      "464ffff367988bc49001e05b69a3ec7756411a6d6d1a9afd83d5bf7bcfda9647": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/graded/94ed36e3467e06768afba21ddcfe2ad1566203796ce53abe5d72265e75c648df.tar#1797662515905796",
+      "770a5b6c9395d5f734fc6d20798bc4685a8ee8f2a8a0ac752609886b7b35c1d3": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/graded/e6d45a09e7528322c7b917a802028285cb6fe5936cdb54a2ec883ac7cdf99653.tar#1797662525220238",
+      "b8d69d5a5e7df0b821caeaecd05e47a1842d32570c30d6dd7ad005630630915c": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/graded/1e7e37c40bef1197409875cae5800dd560de7b9d105137dfc8f2b3e4113cab2c.tar#1797662477237980",
+      "c53960b50e05bb58c011550bf93ab7c137e64aba39ef75833e16bdd87ac04f69": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/graded/bc9ae5ed381ebc0a34fff74c1e6dd39a58931368fe71197d49a40548fcee306d.tar#1797662520330906"
+    },
+    "raw": {
+      "056eea15dc730b8396faf8190eb9f94e6afb336e177df826d04cdfe3cc32758d": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/raw/9435dfec50acbae81c8abc93dbb4f308e2295e8dbd41ca9a1ecf35e74c6cd3bf.tar#1797662486133569",
+      "24eecc9bc3149ebcdf4992a51aec0bb06f2b38a8569f2162f22a9281cb06c7f2": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/raw/ad4440d5679a06f6d4ca838f1fd7f1daaa4f9585c6104b6619a5478ce79a778e.tar#1797662500568621",
+      "37fa1113449fbb16403f9b30cab8042f394da88f8cd0d8be1972a41929f8d765": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/raw/e28d1b532196ee7116d50c5d88dceba0fcca872bc91dbece8d5ccc86ea414866.tar#1797662523957884",
+      "383f189f02b46d9183af11ac59ce43f7e443141de5152e5d08430cdc7bda385f": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/raw/37967bb73b5b5fc0b36c8b442b706a0bd4cbe08e4d7adaf6caecb1c736cf013f.tar#1797662519952547",
+      "3877bfe5a7da10f52c6947ff851970a47f45694eef03e6de70f2e3dff83427db": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/raw/7e69293f276a66c6cd7530e35cd9cf226140ea16996ae242490ad79ce63d0ba6.tar#1797662471007039",
+      "464ffff367988bc49001e05b69a3ec7756411a6d6d1a9afd83d5bf7bcfda9647": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/raw/1c84c6781eccfdd09c42ac2f8bbed300c2399ee9331c1bc7ad4f9cb93a4ecfde.tar#1797662503650360",
+      "770a5b6c9395d5f734fc6d20798bc4685a8ee8f2a8a0ac752609886b7b35c1d3": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/raw/f14b9a9d8f8e119d7764810db6580c3d8e56c8456509237f0e6d15fadda7717c.tar#1797662512277629",
+      "7fd19dbdee03b5b637642668c4728ed3454f86478a235b06983231813c1f635a": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/raw/499fc6121be196e0df28b561621fc4644833d44d26a036839eff3c24f214c388.tar#1797662523842614",
+      "acf18e168ef9aec0b13d22c8cf51bddf38d2a8e92ac95e99fbf9c070858a380f": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/raw/229ed030691a7c7c25b26f52f4784aa7c8a781d122e3f0f8d77587bf40773be2.tar#1797662533000446",
+      "b8d69d5a5e7df0b821caeaecd05e47a1842d32570c30d6dd7ad005630630915c": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/raw/59d5362a79a21d8142c1fc26118b5bef16e5662de18fb20c3318c2f5840abaea.tar#1797662456652330",
+      "c53960b50e05bb58c011550bf93ab7c137e64aba39ef75833e16bdd87ac04f69": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/raw/842faa70c189d04c7e60b07c92a8fcc16c1bc30089c31857cb5f34a31e8cab89.tar#1797662510085087"
+    }
+  },
+  "audit_coverage": "A live snapshot. Only outcomes with local judge responses and both verified raw and graded restores count as verified outcomes. Other receipts may arrive before the next file sync.",
+  "gpu_scope": "One memory and utilization snapshot during decoding. Engine cache usage is the maximum in synchronized logs through the startup check.",
+  "notification": {
+    "job_id": "619562",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "thread_id": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "completion_enabled": true,
+    "kind": "strategy_after"
+  },
+  "exposure_basis": "Count consumed groups by question across the 15 optimizer updates. Validation papers are disjoint from the 174 training questions.",
+  "training_source_status": "FAILED",
+  "test_summary": "31 tests passed. All 640 original baseline indices, the 16 shared answer positions and the 16 central rubric fingerprints were checked without displaying grades."
+}
