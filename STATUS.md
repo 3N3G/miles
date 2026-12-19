@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Replayed 16 batches and preserved every token. The repair tiles the BF16 output layer and lowers the packing target. The VM suite passed 409 tests. The remaining training budget is 1,202 whole minutes Jobs: hpcfund/619900 FAILED; hpcfund/619562 COMPLETED
-  Next: Recheck iteration 14, the frozen input and all six Bedrock controls. Queue one monitored 12-hour attempt. Require GPU parity checks before training.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Submitted supervised strategy repair 620431 from iteration 14 for up to 12 hours Jobs: hpcfund/620431 SUBMITTED; hpcfund/619900 FAILED
+  Next: Verify supervised queue and start hook. Audit first resumed update 15, inherited groups, publications, W&B and two-hour reviews. No new evaluation.
 
 ## Next / blocked
 

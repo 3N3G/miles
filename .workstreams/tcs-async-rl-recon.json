@@ -1475,6 +1475,11 @@
   ],
   "jobs": [
     {
+      "id": "620431",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "619900",
       "cluster": "hpcfund",
       "status": "FAILED"
@@ -10955,15 +10960,22 @@
       "actor": "codex",
       "summary": "Verify the supervised repair and retain the optimizer batch",
       "revision": 1186
+    },
+    {
+      "id": "47a6d17f-60fd-482d-86db-ae7c1878fea7",
+      "at": "2026-12-19T18:36:57.301359Z",
+      "actor": "codex",
+      "summary": "Submitted supervised strategy repair 620431 from iteration 14 for up to 12 hours",
+      "revision": 1187
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "Replayed 16 batches and preserved every token. The repair tiles the BF16 output layer and lowers the packing target. The VM suite passed 409 tests. The remaining training budget is 1,202 whole minutes.",
-  "nextAction": "Recheck iteration 14, the frozen input and all six Bedrock controls. Queue one monitored 12-hour attempt. Require GPU parity checks before training.",
+  "summary": "Submitted supervised strategy repair 620431 from iteration 14 for up to 12 hours",
+  "nextAction": "Verify supervised queue and start hook. Audit first resumed update 15, inherited groups, publications, W&B and two-hour reviews. No new evaluation.",
   "owner": "Codex",
-  "revision": 1186,
-  "updatedAt": "2026-12-19T18:34:39.199751Z"
+  "revision": 1187,
+  "updatedAt": "2026-12-19T18:36:57.301359Z"
 }
