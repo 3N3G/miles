@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Submitted supervised strategy repair 620431 from iteration 14 for up to 12 hours Jobs: hpcfund/620431 SUBMITTED; hpcfund/619900 FAILED
-  Next: Verify supervised queue and start hook. Audit first resumed update 15, inherited groups, publications, W&B and two-hour reviews. No new evaluation.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 620431 is PENDING Jobs: hpcfund/620431 PENDING; hpcfund/619900 FAILED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 
