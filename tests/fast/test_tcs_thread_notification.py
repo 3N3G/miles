@@ -163,3 +163,36 @@ def test_owned_repair_wakes_include_cumulative_budget_and_recovery(directory):
         message = call.args[0][-2]
         assert "24 hours TOTAL" in message and "retry" in message and "strategy_progress" in message
         assert "No additional training" not in message
+
+
+def test_repair_health_alerts_use_only_owned_local_state_and_ignore_queue_duration(directory):
+    from experiments.tcs_async_rl.strategy_health import inspect, owner
+
+    path = directory / "thread-notification-config.json"
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"kind": "strategy_resume"}))
+    budget = json.loads((directory / "submission.json").read_text()) | dict(repair_authorized=True, run=directory.name)
+    (directory / "conditional-budget.json").write_text(json.dumps(budget))
+    job, thread = owner(directory)
+    assert thread == THREAD
+    for item in ("resource-guard-state", "reward-tunnel-state", "thread-notification-receipt",
+                 "first-update-wake-heartbeat"):
+        (directory / (item + ".json")).write_text("{}")
+
+    def check(phase, updates, last):
+        state = directory / "handoff-state.json"
+        state.write_text(json.dumps(dict(job_id=job, scheduler=dict(state=phase), training=dict(valid_updates=updates))))
+        return inspect(directory, job, now=state.stat().st_mtime, last=last, free=3 * 2**30)
+
+    waiting = check("PENDING", 0, dict(phase="PENDING", since=0, updates=0))
+    assert not waiting["issues"]
+    started = check("RUNNING", 0, waiting)
+    assert not started["issues"] and started["since"] > 0
+    stalled = check("RUNNING", 0, dict(started, since=0))
+    assert stalled["issues"] == ["no new optimizer update for one hour"]
+    assert not check("RUNNING", 1, stalled)["issues"]
+    (directory / "resource-guard-state.json").unlink()
+    assert "missing or stale resource-guard-state.json" in check("RUNNING", 1, started)["issues"]
+    assert check("FAILED", 1, stalled) is None
+    (directory / "conditional-budget.json").write_text(json.dumps(budget | {"session_uuid": "wrong"}))
+    with pytest.raises(ValueError):
+        owner(directory)
