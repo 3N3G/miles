@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): AMD 619291 completed its first update. Three engines matched and W&B verified all 114 scalars. Training continues. Jobs: hpcfund/619291 RUNNING; hpcfund/618407 COMPLETED
-  Next: Review all steps from zero and all new grades at 8:48:59 p.m. Eastern. Keep the original review cutoff and save guard.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): AMD 619291 used 78 hard questions with varied scores in six updates, 4.85 per GPU-hour. Update seven passed live checks. Jobs: hpcfund/619291 RUNNING; hpcfund/618407 COMPLETED
+  Next: Review from ID 6 and the exact generation cutoff at 10:48:59 p.m. Eastern. Preserve the save guard and all checkpoints.
 
 ## Next / blocked
 

@@ -10649,15 +10649,22 @@
       "actor": "codex",
       "summary": "AMD 619291 completed its first update. Three engines matched and W&B verified all 114 scalars. Training continues.",
       "revision": 1150
+    },
+    {
+      "id": "b456e98b-127d-44c8-96ff-ba10212137b9",
+      "at": "2026-12-19T01:59:08.690147Z",
+      "actor": "codex",
+      "summary": "AMD 619291 used 78 hard questions with varied scores in six updates, 4.85 per GPU-hour. Update seven passed live checks.",
+      "revision": 1151
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "AMD 619291 completed its first update. Three engines matched and W&B verified all 114 scalars. Training continues.",
-  "nextAction": "Review all steps from zero and all new grades at 8:48:59 p.m. Eastern. Keep the original review cutoff and save guard.",
+  "summary": "AMD 619291 used 78 hard questions with varied scores in six updates, 4.85 per GPU-hour. Update seven passed live checks.",
+  "nextAction": "Review from ID 6 and the exact generation cutoff at 10:48:59 p.m. Eastern. Preserve the save guard and all checkpoints.",
   "owner": "Codex",
-  "revision": 1150,
-  "updatedAt": "2026-12-19T00:39:49.054619Z"
+  "revision": 1151,
+  "updatedAt": "2026-12-19T01:59:08.690147Z"
 }
