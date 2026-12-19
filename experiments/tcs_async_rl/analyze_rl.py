@@ -1,4 +1,4 @@
-"""Descriptive figures for the actual trainer-consumed groups, without learning claims."""
+"""Distinguish exported rollouts from completed updates in training diagnostics."""
 
 import argparse
 import json
@@ -39,6 +39,12 @@ def setup_paragraphs(directory):
         f"{judge['primary_model']} at {judge['reasoning_effort']} effort grades the supplied seven-point rubric, "
         f"using {presentations[method]}.\n",
     ]
+
+
+def batch_label(group):
+    ids = ", ".join(map(str, group["rollout_ids"]))
+    status = "update recorded" if group["optimizer_update_observed"] else "no update recorded"
+    return f"Rollout {ids} ({status})"
 
 
 def analyze(directory):
@@ -89,8 +95,9 @@ def analyze(directory):
             else f"Recorded stop reason: {result.get('stop_reason', 'not recorded')}."
         ),
         f"Automated runtime acceptance passed: **{result['runtime_acceptance_passed']}**.",
-        f"The saved evidence contains {len(result.get('training', {}).get('valid_updates', []))} valid optimizer-step records",
-        f"and {len(groups)} exported trainer-consumed optimizer batches. See [all checks](runtime-acceptance.json).\n",
+        f"The run exported {len(groups)} batch{'es' if len(groups) != 1 else ''}. "
+        f"The trainer recorded {len(trained_ids)} successful update{'s' if len(trained_ids) != 1 else ''}.",
+        "See [all checks](runtime-acceptance.json).\n",
         f"Observed updates cover {len(trajectories)} distinct question identities. Prepared inputs alone do not imply training coverage.",
         "[Per-question visits and model versions](question-trajectories.json) distinguish early and later training observations.\n",
     ]
@@ -160,6 +167,7 @@ def analyze(directory):
             ]
         )
     for index, group in enumerate(groups):
+        label = batch_label(group)
         scores = sorted((float(score), count) for score, count in group["reward_histogram"].items())
         fig, ax = plt.subplots(figsize=(6, 4))
         ax.bar([x[0] for x in scores], [x[1] for x in scores], width=0.4, color="#0072B2")
@@ -167,7 +175,7 @@ def analyze(directory):
             xlabel="Provisional rubric points (0–7)",
             ylabel="Responses",
             xlim=(-0.5, 7.5),
-            title=f"Optimizer batch {index}: observed reward distribution",
+            title=f"Scores for {label}",
         )
         ax.set_ylim(bottom=0)
         fig.tight_layout()
@@ -177,7 +185,7 @@ def analyze(directory):
         ax.hist(group["response_lengths"], bins=8, color="#0072B2")
         if output_limit is not None:
             ax.axvline(output_limit, color="#D55E00", linestyle="--", label="Output limit")
-        ax.set(xlabel="Generated tokens", ylabel="Responses", title=f"Optimizer batch {index}: generation cost")
+        ax.set(xlabel="Generated tokens", ylabel="Responses", title=f"Answer lengths for {label}")
         ax.set_ylim(bottom=0)
         ax.legend()
         fig.tight_layout()
@@ -186,7 +194,7 @@ def analyze(directory):
         if len(groups) <= 2 or index == 0:
             paragraphs.extend(
                 [
-                    f"Optimizer batch {index} consumed {group['samples']} answers. Score counts were {dict(scores)}.",
+                    f"{label} included {group['samples']} answers. Score counts were {dict(scores)}.",
                     f"[Reward plot](consumed-{index}-rewards.png), [token-count plot](consumed-{index}-lengths.png),",
                     f"and [seed-selected raw answer with its reward]({group['example_file']}).\n",
                 ]
@@ -198,7 +206,7 @@ def analyze(directory):
             "The plots describe individual responses, with no error bars or significance test.",
             "Human judge calibration and an independent-provider audit remain pending. Grade differences can include judge error.",
             "Inspect actual per-token weight versions before claiming generation used updated weights.",
-            "Use the planned matched fixed-question evaluation to assess learning, after verifying runtime checks and raw answers.",
+            "Training rewards alone cannot establish improvement on held-out questions.",
         ]
     )
     (directory / "REPORT.md").write_text("\n".join(paragraphs) + "\n")

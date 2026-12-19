@@ -1,6 +1,13 @@
 import json
 
-from experiments.tcs_async_rl.analyze_rl import setup_paragraphs
+from experiments.tcs_async_rl.analyze_rl import batch_label, setup_paragraphs
+
+
+def test_resumed_batch_labels_keep_the_native_id_and_distinguish_export_from_update():
+    batch = {"rollout_ids": [15], "optimizer_update_observed": False}
+    assert batch_label(batch) == "Rollout 15 (no update recorded)"
+    batch["optimizer_update_observed"] = True
+    assert batch_label(batch) == "Rollout 15 (update recorded)"
 
 
 def write_setup(directory, *, answers, effort, method):
