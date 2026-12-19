@@ -1,0 +1,130 @@
+{
+  "at": "2026-12-19T05:55:26.800854+00:00",
+  "job_id": "619291",
+  "status": "FAILED",
+  "runtime_acceptance_passed": false,
+  "source_commit": "558f9e246be4596bd01cf26321ccc4652ab6c65f",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "updates": 15,
+  "checkpoint_iteration": 14,
+  "changed_publications_per_engine": 15,
+  "engines": 3,
+  "scorer": {
+    "drained": true,
+    "pending": 0
+  },
+  "weights": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/weights/cf7dda7102deec167a026c28ac52808f993cf5261f1be065cb716428a4aedde3.tar#1797654279807104",
+  "weight_files": 15,
+  "weight_bytes": 60666295153,
+  "results": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/results/f93bfac7cd82e7c55ecb983a7bd4c73076daf5c156bc015c2f2cc26dc1a75935.tar#1797659519648371",
+  "result_files": 12325,
+  "result_bytes": 253437625,
+  "changed_since_results_snapshot": [
+    "handoff-state.json",
+    "supervisor.log"
+  ],
+  "receipt_index": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/a78654f5ffcc96c57a22c183f447bd0eb0fa303028bd54a1d102502189e1d4ae.tar#1797651945213059",
+  "answer_pairs": 2936,
+  "controls": 6,
+  "restored_raw_graded": 5884,
+  "secondary_files": 2951,
+  "secondary_archives": 120,
+  "archive_index_sha256": "2a4797da8ebc18970cd1ee9975b3c242fac39e942f1755c45f54fcc398b6c8bf",
+  "wandb": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261218-235004-725-native",
+    "checked": 1606,
+    "state": "failed",
+    "history_rows": 15,
+    "optimizer_rows": 15,
+    "errors": [],
+    "observed_at_utc": "2026-12-19T05:53:40.830459+00:00"
+  },
+  "help": [
+    {
+      "at": "2026-12-19T05:50:13.612446+00:00",
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/strategy-rl-bedrock-v1/training-help.log",
+      "preserved": "/work1/aviralkumar/geney/tcs-async-rl/runs/strategy-rl-bedrock-v1/.cache/archive-quarantine/training-help.log",
+      "size": 601854,
+      "sha256": "610609df8ae9ca34249c7fbb9a1c591943e09052ae2f895f5513c9f798ae7c1a"
+    },
+    {
+      "at": "2026-12-19T05:50:13.659879+00:00",
+      "path": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/strategy-rl-bedrock-v1/training-help.log",
+      "preserved": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/strategy-rl-bedrock-v1/.cache/archive-quarantine/training-help.log",
+      "size": 601854,
+      "sha256": "610609df8ae9ca34249c7fbb9a1c591943e09052ae2f895f5513c9f798ae7c1a"
+    }
+  ],
+  "archive_retries": 42,
+  "fix": "7342d9c8506c4b911ee7abc7691c8f86e763313a",
+  "supervisor_restarted": false,
+  "prior_comparison": {
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/results/e9915f30d86c13827f8e0d067ffb8d5784e953913fef8e8b6150b71b73ece5eb.tar#1796837572427290",
+    "hashes": {
+      "events/main.jsonl": "3604d282887dfa2348ae96548350ff1a570191a2cbc8b081bf266ff8438091cd",
+      "consumed-summary-cache.json": "80308606f5700d6ef54b1fe9631bb46d0028c8c3a8b7c5d41c7426f91362be16"
+    },
+    "started": "2026-12-09T04:24:03+00:00",
+    "published": [
+      {
+        "step": 0,
+        "publication": "2026-12-09T06:01:00.806569Z",
+        "gpu_hours": 12.928459042222222,
+        "varied_hard": 17,
+        "varied_hard_ge2": 4
+      },
+      {
+        "step": 1,
+        "publication": "2026-12-09T07:31:12.603497Z",
+        "gpu_hours": 24.95467443777778,
+        "varied_hard": 20,
+        "varied_hard_ge2": 10
+      },
+      {
+        "step": 2,
+        "publication": "2026-12-09T08:49:35.815653Z",
+        "gpu_hours": 35.406257006666664,
+        "varied_hard": 25,
+        "varied_hard_ge2": 11
+      },
+      {
+        "step": 3,
+        "publication": "2026-12-09T10:04:51.870820Z",
+        "gpu_hours": 45.441935155555555,
+        "varied_hard": 18,
+        "varied_hard_ge2": 7
+      },
+      {
+        "step": 4,
+        "publication": "2026-12-09T11:14:20.808219Z",
+        "gpu_hours": 54.706240486666665,
+        "varied_hard": 21,
+        "varied_hard_ge2": 8
+      },
+      {
+        "step": 5,
+        "publication": "2026-12-09T12:24:55.768690Z",
+        "gpu_hours": 64.11726375555556,
+        "varied_hard": 17,
+        "varied_hard_ge2": 6
+      },
+      {
+        "step": 6,
+        "publication": "2026-12-09T13:34:18.308266Z",
+        "gpu_hours": 73.36735170222222,
+        "varied_hard": 17,
+        "varied_hard_ge2": 6
+      },
+      {
+        "step": 7,
+        "publication": "2026-12-09T14:29:20.836191Z",
+        "gpu_hours": 80.70630264666667,
+        "varied_hard": 15,
+        "varied_hard_ge2": 6
+      }
+    ]
+  },
+  "hooks_retired": "2026-12-19T05:55:50.369362+00:00",
+  "vm_cache_backup": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-vm-cold-cache-20261219-v2/results/eaa2c83bd138e7079ec80578779e9714755dc5d83e6ac5ba27bbb24fbaed2378.tar#1797659654167275",
+  "archive_notes": "The final handoff state was written after the results snapshot. The supervisor appended 272 bytes to its log. Its archived prefix matches. Every other results file matched at verification. Generic CLI help is preserved outside the export. No checkpoint files were removed."
+}

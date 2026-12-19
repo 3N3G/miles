@@ -54,3 +54,9 @@ December 18 update. The [Bedrock route](evidence/strategy_bedrock_transition_202
 The [training audit](evidence/strategy_terminal_20261219.json) verified 15 completed updates and a synchronized failure save at iteration 14. A grade archive preflight rejected ordinary mathematical prose. The job failed after 3 hours 43 minutes and 58 seconds. Runtime acceptance remains false.
 
 The [researcher decision](../../QUESTIONS.md#answered-2026-12-18--evaluate-the-strategy-checkpoint-saved-after-an-interrupted-run) permits the [single matched final screen](checkpoint_screen_strategy_after_bedrock_v1.json) on this checkpoint. First verify the original weights and results archives by full restore, scorer drain and W&B closure. Compare with the completed original-weight baseline. Keep all 80 questions, including the one fitting question that did not reach training. Report actual exposure separately. The primary endpoint, proof checks and sampling plan above remain unchanged. This measures the shorter exposure only. No new training or benchmark evaluation is authorized.
+
+### December 19 verification
+
+The [training report](STRATEGY_TRAINING_20261219.md) covers the interrupted exposure only. The pilot used 193 varied hard strategy groups in 29.86 GPU-hours. These groups covered 114 distinct questions. The [archive checks](evidence/strategy_finalization_20261219.json) verified iteration 14 and the results by full readback. All 1,606 logged values matched the 15 native optimizer updates.
+
+The operational repair keeps the generic CLI help file local for both archive paths. At the evaluation gate, a retry may increase the elapsed time since the scorer ledger last changed. Every other W&B field and the archived file hash must still match. The screen configuration, model, questions, sampling, judge and analysis stayed fixed.
