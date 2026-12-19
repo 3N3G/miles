@@ -10738,15 +10738,22 @@
       "actor": "codex",
       "summary": "Inference-only screen 619562 is RUNNING",
       "revision": 1162
+    },
+    {
+      "id": "0a193e9e-f74d-480f-a159-9651c24d94ae",
+      "at": "2026-12-19T06:42:35.423014Z",
+      "actor": "codex",
+      "summary": "Screen 619562 is running. All three engines match iteration 14. Zero updates. First three grades verified with scores hidden.",
+      "revision": 1163
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Inference-only screen 619562 is RUNNING",
-  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
+  "summary": "Screen 619562 is running. All three engines match iteration 14. Zero updates. First three grades verified with scores hidden.",
+  "nextAction": "Completion wake is armed. Verify 640 answers, zero updates, scorer drain and restore. Read the 16 validation pairs both ways before unmasking. Report 64 validation papers separately from 16 fit questions.",
   "owner": "Codex",
-  "revision": 1162,
-  "updatedAt": "2026-12-19T06:35:24.417830Z"
+  "revision": 1163,
+  "updatedAt": "2026-12-19T06:42:35.423014Z"
 }
