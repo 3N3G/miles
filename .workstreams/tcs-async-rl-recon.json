@@ -10724,15 +10724,22 @@
       "actor": "codex",
       "summary": "Inference-only screen 619562 is PENDING",
       "revision": 1160
+    },
+    {
+      "id": "b687d628-d5bc-463c-b043-6788c22104d2",
+      "at": "2026-12-19T06:00:14.302464Z",
+      "actor": "codex",
+      "summary": "Matched evaluation 619562 is queued. All 12 controls passed. Allocation and completion notifications are armed.",
+      "revision": 1161
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Inference-only screen 619562 is PENDING",
-  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
+  "summary": "Matched evaluation 619562 is queued. All 12 controls passed. Allocation and completion notifications are armed.",
+  "nextAction": "Use the existing supervisor. Verify iteration 14 across three engines, zero updates and 640 grades. Complete blinded proof checks and the paired 64-paper analysis. No additional GPU jobs.",
   "owner": "Codex",
-  "revision": 1160,
-  "updatedAt": "2026-12-19T05:59:45.352038Z"
+  "revision": 1161,
+  "updatedAt": "2026-12-19T06:00:14.302464Z"
 }

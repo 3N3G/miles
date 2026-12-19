@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Inference-only screen 619562 is PENDING Jobs: hpcfund/619562 PENDING; hpcfund/619291 FAILED
-  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Matched evaluation 619562 is queued. All 12 controls passed. Allocation and completion notifications are armed. Jobs: hpcfund/619562 PENDING; hpcfund/619291 FAILED
+  Next: Use the existing supervisor. Verify iteration 14 across three engines, zero updates and 640 grades. Complete blinded proof checks and the paired 64-paper analysis. No additional GP
 
 ## Next / blocked
 
