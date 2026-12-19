@@ -397,7 +397,14 @@ def finish(*, job_id, config_path, directory, remote_directory, checkout, schedu
     if gcs:
         from experiments.tcs_async_rl.gcs_run_archive import weights
 
-        save(directory / "final-gcs-weights.json", weights(directory, remote_directory))
+        snapshot = weights(directory, remote_directory, scheduler_state=scheduler["state"], acceptance=result)
+        if snapshot is None:
+            save(directory / "checkpoint-absence.json", {
+                "job_id": job_id, "output": str(remote_directory / "checkpoints"),
+                "reason": "Failed before an optimizer update. No checkpoint directory on AMD.",
+            })
+        else:
+            save(directory / "final-gcs-weights.json", snapshot)
     receipt = upload_run(directory)
     publication = ({"gcs_results": receipt} if gcs else {
         "hf_results": receipt.replace("/commit/", "/tree/") + "/miles/" + directory.name})

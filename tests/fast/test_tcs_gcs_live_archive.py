@@ -8,11 +8,51 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from experiments.tcs_async_rl.gcs_run_archive import AnswerArchive
+from experiments.tcs_async_rl.gcs_run_archive import AnswerArchive, weights
 from experiments.tcs_async_rl.reward_service import make_app
 from experiments.tcs_async_rl.rl_archive import archive_chunks, archive_snapshot, upload_run
 from experiments.tcs_async_rl.supervise import supervise
 from tests.fast import test_tcs_reward_service as service_tests
+
+
+def test_only_confirmed_absence_after_zero_updates_allows_failed_results(tmp_path):
+    inventory = {"tracker": None, "iterations": []}
+    result = {"runtime_acceptance_passed": False, "completed_updates": 0, "checkpoints": inventory}
+    remote = tmp_path / "run"
+    remote.mkdir()
+
+    def inspect(state="FAILED", **changes):
+        return weights(tmp_path, remote, scheduler_state=state, acceptance={**result, **changes})
+
+    # Execute the actual remote inventory command on a temporary local tree.
+    import subprocess
+
+    run = subprocess.check_output
+    with patch("experiments.tcs_async_rl.gcs_run_archive.subprocess.check_output",
+               side_effect=lambda argv, **kw: run(["sh", "-c", argv[-1]], **kw)):
+        with pytest.raises(ValueError, match="checkpoint"):
+            inspect()
+        (tmp_path / "checkpoint-inventory.json").write_text(json.dumps(inventory))
+        assert inspect() is None
+        assert not (tmp_path / "gcs-receipts/final-weights.verified.json").exists()
+        for changes in ({"state": "COMPLETED"}, {"completed_updates": 1}, {"runtime_acceptance_passed": True},
+                        {"checkpoints": {"tracker": "14", "iterations": []}}):
+            with pytest.raises(ValueError, match="checkpoint"):
+                inspect(**changes)
+        output = remote / "checkpoints"
+        output.mkdir()
+        with pytest.raises(ValueError, match="checkpoint"):
+            inspect()
+        (output / "latest_checkpointed_iteration.txt").write_text("15")
+        with pytest.raises(ValueError, match="checkpoint"):
+            inspect()
+        (output / "iter_0000015").mkdir()
+        (output / "iter_0000015/.metadata").write_text("metadata")
+        with patch("experiments.tcs_async_rl.gcs_run_archive.archive_one") as publish:
+            assert inspect() is publish.return_value
+            assert publish.call_args.args[0]["expected_files"] == {
+                "latest_checkpointed_iteration.txt": 2, "iter_0000015/.metadata": 8
+            }
 
 
 def test_raw_precedes_judge_and_full_generation_survives(tmp_path):
