@@ -10677,15 +10677,22 @@
       "actor": "codex",
       "summary": "AMD 619291 failed after 15 updates. Verified 2,936 grade pairs and 1,920 training answers. Checkpoint 14 and results are awaiting full cloud restores.",
       "revision": 1154
+    },
+    {
+      "id": "359babcc-832f-49eb-be04-f822cafd3d17",
+      "at": "2026-12-19T03:50:40.685996Z",
+      "actor": "codex",
+      "summary": "The user selected checkpoint 14 for the matched 640-answer screen after the interrupted run. The archive supervisor is still active.",
+      "revision": 1155
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "AMD 619291 failed after 15 updates. Verified 2,936 grade pairs and 1,920 training answers. Checkpoint 14 and results are awaiting full cloud restores.",
-  "nextAction": "Verify the supervisor archives on exit or by 12:49 a.m. Eastern. The failed run blocks evaluation. See QUESTIONS.md for the shorter pilot decision.",
+  "summary": "The user selected checkpoint 14 for the matched 640-answer screen after the interrupted run. The archive supervisor is still active.",
+  "nextAction": "Prepare the matched strategy screen. Verify the complete weights and results restores and check for a previous submission before launch.",
   "owner": "Codex",
-  "revision": 1154,
-  "updatedAt": "2026-12-19T03:47:16.288865Z"
+  "revision": 1155,
+  "updatedAt": "2026-12-19T03:50:40.685996Z"
 }

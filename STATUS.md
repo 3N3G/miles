@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): AMD 619291 failed after 15 updates. Verified 2,936 grade pairs and 1,920 training answers. Checkpoint 14 and results are awaiting full cloud restores. Jobs: hpcfund/619291 FAILED; hpcfund/618407 COMPLETED
-  Next: Verify the supervisor archives on exit or by 12:49 a.m. Eastern. The failed run blocks evaluation. See QUESTIONS.md for the shorter pilot decision.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): The user selected checkpoint 14 for the matched 640-answer screen after the interrupted run. The archive supervisor is still active. Jobs: hpcfund/619291 FAILED; hpcfund/618407 COMPLETED
+  Next: Prepare the matched strategy screen. Verify the complete weights and results restores and check for a previous submission before launch.
 
 ## Next / blocked
 
