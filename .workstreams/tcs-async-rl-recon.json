@@ -10670,15 +10670,22 @@
       "actor": "codex",
       "summary": "AMD 619291 failed on a grade archive false positive. Recovered that grade. Verified 15 updates, checkpoint tracker 14 and all 1,606 W&B values.",
       "revision": 1153
+    },
+    {
+      "id": "105edae1-8b2b-4ecb-b6cf-a85353aea45d",
+      "at": "2026-12-19T03:47:16.288865Z",
+      "actor": "codex",
+      "summary": "AMD 619291 failed after 15 updates. Verified 2,936 grade pairs and 1,920 training answers. Checkpoint 14 and results are awaiting full cloud restores.",
+      "revision": 1154
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "AMD 619291 failed on a grade archive false positive. Recovered that grade. Verified 15 updates, checkpoint tracker 14 and all 1,606 W&B values.",
-  "nextAction": "Verify final traces and both cloud restores. The failed training run blocks the planned evaluation.",
+  "summary": "AMD 619291 failed after 15 updates. Verified 2,936 grade pairs and 1,920 training answers. Checkpoint 14 and results are awaiting full cloud restores.",
+  "nextAction": "Verify the supervisor archives on exit or by 12:49 a.m. Eastern. The failed run blocks evaluation. See QUESTIONS.md for the shorter pilot decision.",
   "owner": "Codex",
-  "revision": 1153,
-  "updatedAt": "2026-12-19T03:39:44.233060Z"
+  "revision": 1154,
+  "updatedAt": "2026-12-19T03:47:16.288865Z"
 }
