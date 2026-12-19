@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Screen 619562 ended COMPLETED; acceptance True Jobs: hpcfund/619562 COMPLETED; hpcfund/619291 FAILED
-  Next: Compare the matched before/after scores, review raw proofs and report uncertainty.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): All 640 answers and their grades verified. Both blinded readings recorded. The paired comparison is in progress. Jobs: hpcfund/619562 COMPLETED; hpcfund/619291 FAILED
+  Next: Check central rubric decisions, paper-level uncertainty, fitting exposure and raw examples. Finish the report and plots.
 
 ## Next / blocked
 
