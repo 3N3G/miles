@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Resume the strategy pilot and audit first-credit answers](.workstreams/tcs-async-rl-recon.json): Submitted strategy continuation 619900 from iteration 14 for 496 minutes Jobs: hpcfund/619900 SUBMITTED; hpcfund/619562 COMPLETED
-  Next: Verify supervised queue and start hook. Audit first resumed update 15, inherited groups, publications, W&B and two-hour reviews. No new evaluation.
+- [Resume the strategy pilot and audit first-credit answers](.workstreams/tcs-async-rl-recon.json): RL job 619900 is PENDING Jobs: hpcfund/619900 PENDING; hpcfund/619562 COMPLETED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 

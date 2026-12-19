@@ -1465,7 +1465,7 @@
     {
       "id": "619900",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "PENDING"
     },
     {
       "id": "619562",
@@ -10838,15 +10838,22 @@
       "actor": "codex",
       "summary": "Submitted strategy continuation 619900 from iteration 14 for 496 minutes",
       "revision": 1171
+    },
+    {
+      "id": "63a11ffe-a403-4e9f-8507-d3f1840d7af2",
+      "at": "2026-12-19T09:42:07.571002Z",
+      "actor": "codex",
+      "summary": "RL job 619900 is PENDING",
+      "revision": 1172
     }
   ],
   "projectId": "understanding",
   "title": "Resume the strategy pilot and audit first-credit answers",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "Submitted strategy continuation 619900 from iteration 14 for 496 minutes",
-  "nextAction": "Verify supervised queue and start hook. Audit first resumed update 15, inherited groups, publications, W&B and two-hour reviews. No new evaluation.",
+  "summary": "RL job 619900 is PENDING",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 1171,
-  "updatedAt": "2026-12-19T09:42:04.448447Z"
+  "revision": 1172,
+  "updatedAt": "2026-12-19T09:42:07.571002Z"
 }
