@@ -409,6 +409,10 @@
   ],
   "evidence": [
     {
+      "path": "experiments/tcs_async_rl/evidence/strategy_resume_startup_20261219.json",
+      "label": "Iteration 14 restore, original grades, fresh outputs and review timer"
+    },
+    {
       "path": "experiments/tcs_async_rl/STRATEGY_COMPARISON_20261219.md",
       "label": "Matched strategy results after 15 updates"
     },
@@ -10887,15 +10891,22 @@
       "actor": "codex",
       "summary": "Audit the running strategy continuation and arm deep reviews",
       "revision": 1178
+    },
+    {
+      "id": "df6025a9-1539-4587-b27d-42f0d11b3372",
+      "at": "2026-12-19T11:44:58.312956Z",
+      "actor": "codex",
+      "summary": "Verify the three-engine restore, inherited groups, new grade identities and two-hour timer",
+      "revision": 1179
     }
   ],
   "projectId": "understanding",
   "title": "Supervise strategy training for up to 24 hours while improving",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "AMD 619900 started at 06:33 Eastern. The scorer tunnel and checkpoint guard are healthy. Startup audit in progress.",
-  "nextAction": "Arm the 08:33 Eastern review and check the restore from iteration 14, new optimizer ID 15, inherited grades, inference memory and W&B. Keep the conditional budget.",
+  "summary": "AMD 619900 restored iteration 14 on all three engines. Verified 104 buffered grades and 45 new grades. The first resumed update is pending.",
+  "nextAction": "Verify optimizer ID 15, consumed identities, changed weights and W&B on the first-update wake. Review all new data at 08:33 Eastern against the conditional 24-hour plan.",
   "owner": "Codex",
-  "revision": 1178,
-  "updatedAt": "2026-12-19T11:34:48.025582Z"
+  "revision": 1179,
+  "updatedAt": "2026-12-19T11:44:58.312956Z"
 }

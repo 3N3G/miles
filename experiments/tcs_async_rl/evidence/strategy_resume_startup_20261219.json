@@ -1,0 +1,609 @@
+{
+  "stage": "Startup before the first new optimizer update",
+  "launch": {
+    "job_id": "619900",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "commit": "969d573510222e59d9b29e380984aedf9d142793",
+    "source": {
+      "weights": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/weights/cf7dda7102deec167a026c28ac52808f993cf5261f1be065cb716428a4aedde3.tar#1797654279807104",
+      "results": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/results/f93bfac7cd82e7c55ecb983a7bd4c73076daf5c156bc015c2f2cc26dc1a75935.tar#1797659519648371"
+    },
+    "source_run": "strategy-rl-bedrock-v1",
+    "run": "strategy-rl-bedrock-v2",
+    "source_checkpoint": 14,
+    "source_tree_hashes": {
+      "data_source": "87ce9af2a5b452b5112bdfba5b8ed40b2f6061524d51d584dfce84c73d20b1fc",
+      "executor": "07c7431cf6005e7d8f367d79e995f63e2f9b981a37e3437b795d058f9af4308b",
+      "generate_rollout": "16e6820c72574c79fe7eb35dd4d72f0bb654f951be07a114d762d079eb0da54e"
+    },
+    "cursor": {
+      "sample_index": 2960,
+      "sample_group_index": 370,
+      "epoch_id": 2,
+      "sample_offset": 22
+    },
+    "previously_consumed": 1920,
+    "buffered_groups": 13,
+    "buffered_ids": [
+      324,
+      328,
+      323,
+      330,
+      342,
+      343,
+      339,
+      337,
+      345,
+      348,
+      336,
+      355,
+      340
+    ],
+    "original_grades_linked": 104,
+    "buffered_score_counts": {
+      "0.0": 41,
+      "2.0": 19,
+      "1.0": 38,
+      "3.0": 6
+    },
+    "buffered_tokens_by_version": {
+      "12": 791508,
+      "13": 4057763,
+      "14": 302626
+    },
+    "buffered_reused_consumed": 0,
+    "running_at_save": 26,
+    "other_retry_groups": 0,
+    "retry_samples_with_prior_grade": 184,
+    "limits": "Saved buffer inventory. Compare against the actual exported optimizer batch before counting any as consumed. Retry sample IDs can recur with different answers. Match by identity, source and index.",
+    "config": "f096cc373665e6e28466174ff35fb218ebec646ccbc76d519aa9edef7dfd8279",
+    "dataset": "d3aba79b4f089ab543a7019352010ffe3dbb98fa1a1681250d96437ec0c36ca7",
+    "train_jsonl": "3d0f0652a138aea7fc42468333c4a47b6c79d77fb26a4a728efb932f251a442c",
+    "judge_prompt_sha256": "8a3f737f10d43655d2cf6b64b7990d3841b75b0d5f8b6ad88971a3c351610926",
+    "questions": 174,
+    "difficulty": {
+      "medium": 23,
+      "hard": 151
+    },
+    "papers": 159,
+    "validation_overlap": 0,
+    "heldout_rows": 0,
+    "all_overrides_verified": true,
+    "changed_args": [
+      "prompt_data",
+      "reset_rollout_state",
+      "save",
+      "save_debug_event_data",
+      "save_debug_rollout_data",
+      "save_trigger_sentinel",
+      "tb_experiment_name",
+      "tb_project_name",
+      "wandb_dir",
+      "wandb_group",
+      "wandb_run_id"
+    ],
+    "optimizer_reset": false,
+    "rollout_reset": false,
+    "run_id": "261219-113435-995"
+  },
+  "health": {
+    "at": "2026-12-19T11:44:32.450096+00:00",
+    "handoff": {
+      "phase": "watching_rl",
+      "job_id": "619900",
+      "scheduler": {
+        "state": "RUNNING",
+        "exit_code": "0:0",
+        "elapsed": "00:10:02",
+        "start_cluster_time": "2026-12-19T05:33:31",
+        "end_cluster_time": "Unknown"
+      },
+      "observed_at_utc": "2026-12-19T11:43:33.258644+00:00",
+      "reward_service_alive": true,
+      "reward_tunnel_alive": true,
+      "monitor_pid": 939056,
+      "vm_free_bytes": 5121511424,
+      "training": {
+        "valid_updates": 0,
+        "skipped_updates": 0,
+        "nonfinite_steps": []
+      }
+    },
+    "resource_guard": {
+      "at_utc": "2026-12-19T11:44:25.368564+00:00",
+      "scheduler": {
+        "state": "RUNNING",
+        "exit_code": "0:0",
+        "elapsed": "00:10:54",
+        "start_cluster_time": "2026-12-19T05:33:31",
+        "end_cluster_time": "Unknown"
+      },
+      "job_id": "619900",
+      "observed": {
+        "elapsed_seconds": 654,
+        "spent_reserved_usd": 0.10581175000000001,
+        "free_bytes": 226772049920
+      },
+      "limits": {
+        "elapsed_seconds": 22560,
+        "spent_reserved_usd": null,
+        "free_bytes": 90696450048
+      },
+      "reason": null
+    },
+    "vm_free_bytes": 5063286784,
+    "service_pids": {
+      "supervisor": 939056,
+      "first-update": 939060,
+      "scorer": 937547,
+      "gpu-memory": 966136,
+      "resource_guard": 939069,
+      "reward_tunnel": 939068
+    },
+    "scorer": {
+      "checked_at": "2026-12-19T11:44:07.463777+00:00",
+      "target": "geney@k007-001",
+      "health": {
+        "ready": true,
+        "protocol_version": 4,
+        "question_key": "123ce0681e85eba01f580719267577938532ebb5af427ed392173f992e90b398",
+        "model": "gpt-6-luna",
+        "reasoning_effort": "high"
+      }
+    },
+    "supervisor_exit_hook": true,
+    "first_observer": {
+      "observed_at_utc": "2026-12-19T11:44:07.806743+00:00",
+      "job_id": "619900",
+      "training": {
+        "valid_updates": 0,
+        "skipped_updates": 0,
+        "nonfinite_steps": []
+      },
+      "scheduler_queries": 0,
+      "gpu_jobs_submitted": 0
+    },
+    "review_timer": "miles-strategy-rl-bedrock-v2-review-20261219-133331.timer",
+    "review_local": "Sat 2026-12-19 08:33:31 EST",
+    "review_cutoff": 14,
+    "save_request_due_utc": "2026-12-19T17:49:31+00:00",
+    "slurm_deadline_utc": "2026-12-19T19:49:31+00:00",
+    "gpu": {
+      "samples": 10,
+      "at": "2026-12-19T11:44:01.740111+00:00",
+      "total_GiB_per_device": 287.98,
+      "peak_used_GiB_by_device": [
+        45.12,
+        43.93,
+        185.08,
+        185.06,
+        185.05,
+        185.07,
+        185.03,
+        185.06
+      ],
+      "busy_percent_latest": [
+        0,
+        0,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    "engine": {
+      "decode_log_rows": 66,
+      "min_running": 46,
+      "max_running": 56,
+      "peak_token_fraction": 0.3,
+      "peak_mamba_fraction": 0.05,
+      "peak_decode_queue": 1,
+      "post_serving_log_hits": {
+        "retract": 0,
+        "out of memory": 0,
+        "traceback": 0,
+        "connectionerror": 0,
+        "oomerror": 0
+      },
+      "startup_retry": "Connection refused at /freeze_gc before all three entered service. Later decode confirmed.",
+      "limits": "Ray deduplicates log lines. Memory and running requests are samples.",
+      "tokens_per_engine": 5732351,
+      "extra_slots_over_full_contexts": 227327,
+      "context": 98304,
+      "concurrency": 168
+    },
+    "history": {
+      "actor_cell00000_rank00000.jsonl": {
+        "size": 930568,
+        "sha256": "3292d0c847672eb1a07debbf27cce49df89f7ede245f153dedabc5f41cf39634",
+        "events": 55
+      },
+      "actor_cell00000_rank00001.jsonl": {
+        "size": 896251,
+        "sha256": "5a5b2515451455a64964aa9e2f22e0677e18ed611707888041b3c75f389b05a0",
+        "events": 6
+      },
+      "inference_controller.jsonl": {
+        "size": 1494616,
+        "sha256": "93594b0fecf1aa78102867db54997efcd62b36575c65d08c06279c9b95efaf7b",
+        "events": 18
+      },
+      "main.jsonl": {
+        "size": 5266435,
+        "sha256": "503db0a7454b0c041686ef0ca933b57641441f5cb5ef99db36b178142ff08cb9",
+        "events": 21
+      },
+      "rollout_executor.jsonl": {
+        "size": 863043,
+        "sha256": "e41ac5ea5934602c6f3df88de12401af44fa3428dcfab529218b0bb243b919df",
+        "events": 35
+      },
+      "trainer_controller_actor.jsonl": {
+        "size": 824138,
+        "sha256": "5b1e7acbb404510267f9149f21c87c6163be244fc7e9dec8f25d5783aa84ac8d",
+        "events": 20
+      },
+      "worker_manager.jsonl": {
+        "size": 1007564,
+        "sha256": "30c4e2d384d00fdb74f9e66c25f50c9e8aff1680fa7571757e74198461cef464",
+        "events": 6
+      }
+    },
+    "excluded_ids": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "source_last": {
+      "at": "2026-12-19T03:32:07.358247Z",
+      "id": 14,
+      "tensor_records": [
+        1416,
+        1416,
+        1416
+      ],
+      "sha256": "3073de0df0a435b0f18cfbf4c4331f7b54487cca2763276dc53efd2974855754"
+    },
+    "restore_checks": [
+      {
+        "at": "2026-12-19T11:37:54.343691Z",
+        "id": 14,
+        "tensor_records": [
+          1416,
+          1416,
+          1416
+        ],
+        "sha256": "3073de0df0a435b0f18cfbf4c4331f7b54487cca2763276dc53efd2974855754"
+      },
+      {
+        "at": "2026-12-19T11:37:56.431167Z",
+        "id": 14,
+        "tensor_records": [
+          1416,
+          1416,
+          1416
+        ],
+        "sha256": "3073de0df0a435b0f18cfbf4c4331f7b54487cca2763276dc53efd2974855754"
+      }
+    ],
+    "wandb": {
+      "phase": "waiting_for_first_complete_update",
+      "verified_points": 0,
+      "finalization_pending": false
+    },
+    "wandb_native_id": "261219-113435-995-native",
+    "offline_writers": 3
+  },
+  "throughput": {
+    "graded_answers": 45,
+    "incomplete_groups": 10,
+    "filter_rejections": {},
+    "complete": {
+      "groups": 2,
+      "tokens": 386735,
+      "rejected_tokens": 0,
+      "retained": 2,
+      "retained_varied": 2,
+      "consumed": 0,
+      "consumed_max_score_counts": {},
+      "consumed_answers_5_plus": 0,
+      "consumed_varied": 0,
+      "consumed_varied_2_plus": 0,
+      "consumed_varied_3_plus": 0
+    },
+    "hard_strategy": {
+      "groups": 1,
+      "tokens": 211012,
+      "rejected_tokens": 0,
+      "retained": 1,
+      "retained_varied": 1,
+      "consumed": 0,
+      "consumed_max_score_counts": {},
+      "consumed_answers_5_plus": 0,
+      "consumed_varied": 0,
+      "consumed_varied_2_plus": 0,
+      "consumed_varied_3_plus": 0
+    },
+    "published_updates": 0,
+    "gpu_hours": 1.462977408888889,
+    "updates_per_gpu_hour": 0.0,
+    "consumed_varied_hard_per_gpu_hour": 0.0,
+    "distinct_consumed_varied_hard": 0,
+    "distinct_consumed_varied_hard_2_plus": 0,
+    "observed_at_utc": "2026-12-19T11:44:29.339834+00:00",
+    "pending_at_scan": 2,
+    "errors": [],
+    "real_scores_including_incomplete": {
+      "0": 22,
+      "7": 3,
+      "1": 7,
+      "4": 4,
+      "5": 1,
+      "6": 3,
+      "2": 3,
+      "3": 2
+    },
+    "real_complete_draws": [
+      {
+        "group": 347,
+        "difficulty": "hard",
+        "subset": "history",
+        "scores": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.0038265306122448974
+      },
+      {
+        "group": 363,
+        "difficulty": "medium",
+        "subset": "history",
+        "scores": [
+          7.0,
+          4.0,
+          7.0,
+          4.0,
+          4.0,
+          4.0,
+          5.0,
+          7.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.039540816326530615
+      }
+    ],
+    "graded_tokens": 1336902,
+    "empty_finals": 1,
+    "caps": 0,
+    "all_linked_to_gcs": true,
+    "controls_excluded": 6,
+    "all_restored_receipt_counts_excluding_controls": {
+      "graded": 45,
+      "raw": 46
+    },
+    "linked_to_native_grade_files": 45,
+    "graded_ids_sha256": "d44c5dc065b41ad9285e0d052923603987c05dacd78e06c1a5b4f2324d5bdd74",
+    "note": "The live scan spans a moving directory. Receipts can lead native grades. Group decisions replay the frozen predicate. Require published updates and trace summaries for actual consumption.",
+    "including_incomplete_by_difficulty_and_source": {
+      "hard_history": {
+        "answers": 26,
+        "tokens": 786508,
+        "points": 16,
+        "at_least_two": 4
+      },
+      "medium_history": {
+        "answers": 12,
+        "tokens": 320993,
+        "points": 63,
+        "at_least_two": 12
+      },
+      "hard_fresh": {
+        "answers": 7,
+        "tokens": 229401,
+        "points": 0,
+        "at_least_two": 0
+      }
+    },
+    "papers_seen_including_incomplete": 11,
+    "retry_sample_indices": 45,
+    "reused_indices_with_parent_grades": 42,
+    "different_final_answer_identities": 42,
+    "prior_example_ids_reused": 0,
+    "buffer_indices_reused": 0,
+    "repetition_flags": 0,
+    "complete_groups_per_gpu_hour": 1.367075108506954,
+    "retained_groups_per_gpu_hour": 1.367075108506954
+  },
+  "grade_checks": {
+    "archive_readbacks": "Re-read each pinned raw and graded tar for these three outputs. Verified content hashes, request identities, item decisions and exact candidate text.",
+    "same_index": [
+      {
+        "run": "strategy-rl-bedrock-v1",
+        "sample_id": 2904,
+        "example_id": "b2dd76dc986cfbd6b2529efb88b3302a43763be66e18192fad959dbac3895407",
+        "question_key": "255ff182c38d3627b86932ac96233e7dd3caa31b96024e3a2a75ba14cf7c815c",
+        "candidate_sha256": "6a1d2e520d2891c9fa9a118919776cc3dbdbfde0f8807a6d8058c57c47b53e72",
+        "response_tokens": 23787,
+        "raw_score": 7.0,
+        "item_decisions": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/raw/b226ffe21e3c17f035b4b73703e180fceaa4ff3d0082306ba6da5a95faa54f06.tar#1797651040332611",
+        "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/f244361795ca5af494dd3387edb165b9d0342da09b834ee7c6c27d82d6192974.tar#1797651166107288"
+      },
+      {
+        "run": "strategy-rl-bedrock-v2",
+        "sample_id": 2904,
+        "example_id": "b8ef67b478d497ef1db2b092657a8b4ef6584bad52fa8dd64b52f717604ae664",
+        "question_key": "255ff182c38d3627b86932ac96233e7dd3caa31b96024e3a2a75ba14cf7c815c",
+        "candidate_sha256": "5b98bb8165564256ff609f530a3b940fce8c81d2173df55f87274c1cf295d34e",
+        "response_tokens": 17167,
+        "raw_score": 7.0,
+        "item_decisions": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v2/raw/715d5d6b69ee9d053fc1e12b3571ba489a2b1b886662f666627c258cbe30577a.tar#1797680402116194",
+        "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v2/graded/5513cc8fb34371c1f55fdd022193439df3246d562c09e903d3a388b4a44096d4.tar#1797680429485215"
+      }
+    ],
+    "full_credit_review": "First graded answer. The sorted adjacent constraints telescope and piecewise linear interpolation with flat tails works. One earlier sign is wrong. The judge flags the sign and infers the missing duplicate-point argument from the constraints. The strategy works but the answer has gaps. Both runs scored 7 on these distinct answers.",
+    "score_hidden": {
+      "sample_index": 2781,
+      "as_of_utc": "2026-12-19T11:43:08.580780+00:00",
+      "selection": "Seed 619900. First after shuffling all nonempty finals outside group 363 sorted by example ID at the 11:42:37 scan. Reviewed without the grade.",
+      "hidden_input": "e45a729714153b103fd8af21affaeca473a2c1de2d568c537c71feefa2e5b1e8",
+      "prelabel": 0,
+      "items": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "why": "The outline discusses indistinguishability but switches to empirical risk minimization. It supplies no identification constraint for every proper output. It never specifies a normalized distribution or a class with verified dimension d. It asserts the logarithmic factor and the probability. There is no calibration or averaging argument."
+    },
+    "judge": {
+      "run": "strategy-rl-bedrock-v2",
+      "sample_id": 2781,
+      "example_id": "9a75b27df50718025dfcdf32eca0ebf3fb02cf8f4f2f8dbf5da3402ea82c986d",
+      "question_key": "04a08183109ee440439daa9cf2ad7e3358f08ee27907b8dc9c040f65390c6394",
+      "candidate_sha256": "0b1768103bd1bb62b4b696ee642adcaa0a9d46ff17fada18d50239ae817b5b4c",
+      "response_tokens": 26943,
+      "raw_score": 1.0,
+      "item_decisions": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v2/raw/bd521596dae7210fd7b1ae986b3738e045d8047392459c7253f7a1dc5c105844.tar#1797680501321874",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v2/graded/6470f8f2c52727c7da89538b7ca3b699a74cd53a2f13920b195de5929ed95397.tar#1797680515516127"
+    },
+    "one_point_review": "Luna credited recognition of indistinguishability and the restriction to proper outputs. My score required a mechanism that forces identification. Both reviews deny all six remaining points. Track first points separately when assessing progress. These examples cannot estimate judge accuracy.",
+    "grades_changed": 0
+  },
+  "progress_monitor": {
+    "passes": [
+      {
+        "run": "strategy-rl-bedrock-v1",
+        "pass_index": 0,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.5736754966887417,
+          "two_plus_fraction": 0.13327814569536423,
+          "five_plus_fraction": 0.004966887417218543
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 2.032608695652174,
+          "two_plus_fraction": 0.47282608695652173,
+          "five_plus_fraction": 0.15217391304347827
+        }
+      },
+      {
+        "run": "strategy-rl-bedrock-v1",
+        "pass_index": 1,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.6109271523178808,
+          "two_plus_fraction": 0.14652317880794702,
+          "five_plus_fraction": 0.0024834437086092716
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 2.4130434782608696,
+          "two_plus_fraction": 0.592391304347826,
+          "five_plus_fraction": 0.1956521739130435
+        }
+      }
+    ],
+    "current_run": "strategy-rl-bedrock-v2",
+    "windows": [],
+    "action": "insufficient_evidence_to_extend",
+    "limit": "Training only. Overlapping windows and one seed. No inference about transfer or authorization to submit.",
+    "scan_hashes": {
+      "strategy-rl-bedrock-v1": "628afef1308a7ce665e846a96ab23c2f19aa86243c6e84e0553568e73b715ae0",
+      "strategy-rl-bedrock-v2": "9e355ee9464aee096dbd685362942d2fe764b6efd6996f5714b00c8b63be199f"
+    },
+    "allocation_seconds": {
+      "619291": 13438,
+      "619900": 602
+    },
+    "remaining_whole_minutes_after_finalization": null
+  },
+  "operation": {
+    "directory": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/strategy-rl-bedrock-v2/startup-review",
+    "allocation_start_utc": "2026-12-19T11:33:31+00:00",
+    "next_review_utc": "2026-12-19T13:33:31+00:00",
+    "first_new_optimizer_id": 15,
+    "full_budget_seconds": 86400,
+    "first_observer_enabled": true,
+    "inherited_optimizer_updates_excluded": 15,
+    "model_log_iteration": 14,
+    "reference_log_iteration": 0,
+    "loaded_rollout_files": [
+      "executor",
+      "data_source",
+      "generate_rollout"
+    ],
+    "verified_event_prefixes": 7,
+    "code_provenance": "The TileLang Git metadata query timed out during startup. Ray continued. The checkout on AMD matched the frozen Miles commit.",
+    "jobs_submitted": 0,
+    "training_changed": false,
+    "checkpoints_deleted": 0,
+    "local_hashes": {
+      "scheduled-review.json": "238ce317fcd364f9fa410b478c395af2d5b849baf5d144e73e2f305b05118734",
+      "all-completed.json": "9e355ee9464aee096dbd685362942d2fe764b6efd6996f5714b00c8b63be199f",
+      "carried.json": "99a16d2f7fff430cd512720b1dd3cee931143f33577b362e3ae745f8a0a15579",
+      "async-state.json": "9b51379f58177a45ba224638f18f8428af7e4356e9dcd31fd317bdb1e722383b",
+      "hidden-selection.json": "90eefbb2463eebab3d503edeb4e8833b599c2a464cd47bcbaad49b654809048d",
+      "scan.py": "2754d2a1206ed193e3643828ede653b7cab2f0d294526356c3308405696c33aa",
+      "progress.py": "81256e241ca3123127016be0704da7aa87b08167fa925c835c59d893bf591e92",
+      "health.py": "8ac99c501c4a1ab9968dc55e37cfdca8fb91f2e3a4543a754c90bcd52068db66",
+      "check_async.py": "4a6d6c88858fdf168b573338dd64ec7255fe5dc6c37b765884b5115495828d26",
+      "verify_source.py": "6fe28ae37a4829810209304fdde1889e74768e4aadb9495e3392b16808458d8e",
+      "restore.py": "d7b540a747d756c6cbb05e1b41fc4e2695a9926773248c75c44eab28da896237",
+      "compile.py": "37c4f2a511954c52d7fb46fa56b3b317108119c86624fd8b79ce9216b77d120a"
+    }
+  },
+  "limits": [
+    "The trainer reported a successful load. The flags enable optimizer, scheduler and random state restoration. I did not compare their in-memory tensors or random streams.",
+    "Generation version 15 labels the first resumed cycle using iteration 14 weights. Neither the restored history nor the two matching start checks count as new updates.",
+    "This live snapshot includes early answers. Filter counts exclude the saved buffer. Verify actual consumption against the exported optimizer batch.",
+    "No new weights or W&B rows were due. The first-update observer and full two-hour review remain separate. Check the actual saved iteration and full restores at termination.",
+    "The two complete passes belong to the interrupted training run. Training rewards cannot establish transfer."
+  ]
+}

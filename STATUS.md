@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): AMD 619900 started at 06:33 Eastern. The scorer tunnel and checkpoint guard are healthy. Startup audit in progress. Jobs: hpcfund/619900 RUNNING; hpcfund/619562 COMPLETED
-  Next: Arm the 08:33 Eastern review and check the restore from iteration 14, new optimizer ID 15, inherited grades, inference memory and W&B. Keep the conditional budget.
+- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): AMD 619900 restored iteration 14 on all three engines. Verified 104 buffered grades and 45 new grades. The first resumed update is pending. Jobs: hpcfund/619900 RUNNING; hpcfund/619562 COMPLETED
+  Next: Verify optimizer ID 15, consumed identities, changed weights and W&B on the first-update wake. Review all new data at 08:33 Eastern against the conditional 24-hour plan.
 
 ## Next / blocked
 
