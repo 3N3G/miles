@@ -193,3 +193,18 @@ def test_strategy_final_notification_stops_after_paired_validation(tmp_path):
     assert notify(tmp_path, {"state": "COMPLETED"}, event="completion", invoke=run)["status"] == "queued"
     message = run.call_args.args[0][-2]
     assert "iteration 14" in message and "64 validation papers" in message and "No extra training" in message
+
+
+def test_strategy_exit_requires_explicit_failure_checkpoint_decision(tmp_path):
+    from experiments.tcs_async_rl.finalization_notify import deliver
+
+    meta = {"job_id": "1", "session_uuid": "owner"}
+    write_once(tmp_path / "submission.json", meta)
+    write_once(
+        tmp_path / "thread-notification-config.json", {**meta, "thread_id": "owner", "kind": "strategy_training"}
+    )
+    run = Mock(return_value=subprocess.CompletedProcess([], 0, "queued", ""))
+    deliver(tmp_path, invoke=run)
+    message = run.call_args.args[0][-2]
+    assert "explicit researcher decision" in message and "exact failure checkpoint" in message
+    assert "full restores of weights then results" in message and "prior submissions" in message

@@ -23,8 +23,10 @@ def strategy_review_instructions(directory):
     return (
         f"Read {directory}/matched-review-handoff.json and PLAN_STRATEGY_EFFICIENCY_20261213.md. "
         "Preserve all checkpoints, the frozen strategy configuration and the FOCS/STOC 2026 exclusion. "
-        "Once training acceptance, scorer drain, W&B and full restores of both weights and results pass, "
-        "verify the actual saved iteration and check for prior submissions before the single approved matched final screen. "
+        "Check training acceptance. For an interrupted run require an explicit researcher decision in the plan "
+        "and matching handoff for that exact failure checkpoint. Preserve the failed status. "
+        "Verify the actual iteration, scorer drain, W&B closure and full restores of weights then results. "
+        "Check prior submissions and controls before the single approved matched final screen. "
         "No further training, checkpoint deletion or benchmark retest."
     )
 
