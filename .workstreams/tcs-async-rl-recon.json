@@ -10663,15 +10663,22 @@
       "actor": "codex",
       "summary": "RL job 619291 is FAILED",
       "revision": 1152
+    },
+    {
+      "id": "a92abfc2-a56c-4a21-8da6-ae71fddf6bab",
+      "at": "2026-12-19T03:39:44.233060Z",
+      "actor": "codex",
+      "summary": "AMD 619291 failed on a grade archive false positive. Recovered that grade. Verified 15 updates, checkpoint tracker 14 and all 1,606 W&B values.",
+      "revision": 1153
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "RL job 619291 is FAILED",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "AMD 619291 failed on a grade archive false positive. Recovered that grade. Verified 15 updates, checkpoint tracker 14 and all 1,606 W&B values.",
+  "nextAction": "Verify final traces and both cloud restores. The failed training run blocks the planned evaluation.",
   "owner": "Codex",
-  "revision": 1152,
-  "updatedAt": "2026-12-19T03:33:19.964233Z"
+  "revision": 1153,
+  "updatedAt": "2026-12-19T03:39:44.233060Z"
 }

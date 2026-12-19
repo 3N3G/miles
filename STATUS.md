@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): RL job 619291 is FAILED Jobs: hpcfund/619291 FAILED; hpcfund/618407 COMPLETED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): AMD 619291 failed on a grade archive false positive. Recovered that grade. Verified 15 updates, checkpoint tracker 14 and all 1,606 W&B values. Jobs: hpcfund/619291 FAILED; hpcfund/618407 COMPLETED
+  Next: Verify final traces and both cloud restores. The failed training run blocks the planned evaluation.
 
 ## Next / blocked
 
