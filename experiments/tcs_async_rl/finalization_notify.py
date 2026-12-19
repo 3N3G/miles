@@ -40,7 +40,7 @@ def deliver(directory, *, invoke=subprocess.run):
         "Report that training-only returns do not establish improvement and no matched evaluation was selected. "
         "The user authorized quiet owning-thread completion notifications and finalization repair."
     )
-    if owner.get("kind") == "strategy_training":
+    if owner.get("kind") in ("strategy_training", "strategy_resume"):
         message = (
             f"Automatic strategy supervisor exit for AMD job {receipt['job_id']}, phase {phase}. "
             f"Resume tcs-async-rl-recon from {directory}/submission.json. Verify current Slurm state. "
@@ -48,7 +48,7 @@ def deliver(directory, *, invoke=subprocess.run):
             "If terminal, verify native metrics, three-engine publications, raw and graded receipts, "
             "the saved checkpoint and archive integrity. Preserve the results in the report and registry. "
             "The user authorized quiet notifications and operational repair. "
-        ) + strategy_review_instructions(directory)
+        ) + strategy_review_instructions(directory, continuation=owner["kind"] == "strategy_resume")
     save(intent, {"thread_id": owner["thread_id"], "job_id": receipt["job_id"], "phase": phase, "message": message})
     result = invoke(["codex", "queue", "--thread", owner["thread_id"], "--message", message, "--resume"],
                     capture_output=True, text=True, timeout=30)

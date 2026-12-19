@@ -10819,15 +10819,22 @@
       "actor": "codex",
       "summary": "Resume iteration 14 under the original pilot budget and audit zero-to-positive validation papers",
       "revision": 1169
+    },
+    {
+      "id": "b2c7a676-d3d6-4a7f-9a67-7fa68c00294b",
+      "at": "2026-12-19T09:39:49.073329Z",
+      "actor": "codex",
+      "summary": "Verify strategy source and freeze the approved continuation",
+      "revision": 1170
     }
   ],
   "projectId": "understanding",
   "title": "Resume the strategy pilot and audit first-credit answers",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "The user requested training continuation. Ten validation questions gained their first credit and two lost all credit.",
-  "nextAction": "Check saved optimizer and sampler state, archive protection, storage and controls. Review the credited arguments against original answers.",
+  "summary": "Verified the interrupted strategy checkpoint at iteration 14. Prepared one continuation within the remaining 496 minutes. Ten validation questions gained only single-point answers.",
+  "nextAction": "Run the same six controls, check available storage and the exact source inventory, submit once with wake hooks, and audit the first-credit answers.",
   "owner": "Codex",
-  "revision": 1169,
-  "updatedAt": "2026-12-19T09:32:43.105230Z"
+  "revision": 1170,
+  "updatedAt": "2026-12-19T09:39:49.073329Z"
 }

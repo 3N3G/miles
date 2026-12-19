@@ -29,12 +29,18 @@ def ready(directory):
     events = directory / "events/main.jsonl"
     if not events.exists():
         return False
+    config = directory / "approved-config.json"
+    initial = 0
+    if config.exists():
+        from experiments.tcs_async_rl.rl_smoke import initial_optimizer_updates
+
+        initial = initial_optimizer_updates(json.loads(config.read_text()))
     for line in events.read_text().splitlines():
         try:
             row = json.loads(line)
         except ValueError:
             continue
-        if row.get("type") == "inference_engine_weight_checksum" and row.get("rollout_id", -1) >= 0:
+        if row.get("type") == "inference_engine_weight_checksum" and row.get("rollout_id", -1) >= initial:
             return True
     return False
 

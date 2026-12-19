@@ -118,3 +118,18 @@ def test_strategy_notifications_preserve_matched_screen_and_detect_early_exit(di
     for message in (start, end, exit_notice):
         assert "single approved matched final screen" in message
         assert "No further training" in message
+
+
+def test_continuation_never_requests_another_screen(directory):
+    path = directory / "thread-notification-config.json"
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"kind": "strategy_resume", "completion_enabled": True}))
+    run = Mock(return_value=subprocess.CompletedProcess([], 0, f"Queued message event-8 for thread {THREAD}.\n", ""))
+    for event, state in (("allocation", "RUNNING"), ("completion", "COMPLETED")):
+        message = notify(directory, {"state": state}, invoke=run, event=event)["message"]
+        assert "starting at ID 15" in message and "previous matched screen is complete" in message
+        if event == "completion":
+            assert "training completion" in message
+        else:
+            assert "two-hour" in message
+    deliver(directory, invoke=run)
+    assert "previous matched screen is complete" in run.call_args.args[0][-2]

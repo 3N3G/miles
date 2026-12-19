@@ -513,3 +513,7 @@ The [strategy pilot](experiments/tcs_async_rl/PLAN_STRATEGY_EFFICIENCY_20261213.
 - The decision blocks only the screen. No further training or benchmark test is included.
 
 Answer on December 18, 2026. “ok continue with 14” authorizes the matched screen on the shorter run after both full cloud restores. The training failure remains recorded. There is no additional training or benchmark evaluation.
+
+## Answered 2026-12-19 — resume the interrupted strategy pilot
+
+After seeing the matched result, the researcher requested “resume the training”. Continue from iteration 14 within the remaining original budget. Preserve the failed attempt and the matched comparison. See the [continuation amendment](experiments/tcs_async_rl/PLAN_STRATEGY_EFFICIENCY_20261213.md#december-19-continuation-amendment).

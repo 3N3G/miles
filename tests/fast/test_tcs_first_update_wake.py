@@ -37,3 +37,14 @@ def test_one_delivery_only_to_exact_owner(tmp_path):
     deliver(tmp_path, invoke=invoke)
     invoke.assert_called_once()
     assert invoke.call_args.args[0][:4] == ["codex", "queue", "--thread", "owner"]
+
+
+def test_waits_for_publication_beyond_restored_checkpoint(tmp_path):
+    (tmp_path / "approved-config.json").write_text(json.dumps({"resume": {"iteration": 14}}))
+    (tmp_path / "handoff-state.json").write_text(json.dumps({"training": {"valid_updates": 1}}))
+    events = tmp_path / "events/main.jsonl"
+    events.parent.mkdir()
+    for step in (14, 15):
+        with events.open("a") as output:
+            output.write(json.dumps({"type": "inference_engine_weight_checksum", "rollout_id": step}) + "\n")
+        assert ready(tmp_path) is (step == 15)

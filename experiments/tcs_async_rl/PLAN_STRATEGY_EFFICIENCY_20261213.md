@@ -64,3 +64,11 @@ The operational repair keeps the generic CLI help file local for both archive pa
 ### Matched comparison after 15 updates
 
 The [paired report](STRATEGY_COMPARISON_20261219.md) covers the approved interruption checkpoint. The 64 validation papers gained 0.043 points out of 7. The 95% paired interval was −0.002 to +0.086. The preselected central items earned credit in three original answers and two trained answers out of 512 each. The separate 16 fitting questions gained 0.156 points. See [examples and limits](STRATEGY_COMPARISON_DETAILS_20261219.md). The study stopped here. No new training, proof-writing screen or benchmark retest ran.
+
+### December 19 continuation amendment
+
+After the matched comparison, the researcher requested resumption. The earlier failure and its comparison stay recorded. The [continuation](rl_strategy_bedrock_v2.json) uses the remaining 496 whole minutes of the original 12 training hours. Request the final save after 376 minutes. Keep the two-hour reserve. One eight-GPU MI350 allocation leaves two seconds unused.
+
+Load iteration 14 read-only. Restore the optimizer, scheduler, random state, data cursor and asynchronous buffers. The first new update has ID 15. Retain the original absolute ceiling of 10,000 updates. Start separate logs, archives and checkpoints. Check carried groups against the original generation records. Keep the same 174 questions, exclusions, seed, group filter, reward, batch size, controls and judge. The archive scanner fix passed on the unchanged grade before the matched screen.
+
+Measure continued exposure and throughput with the original diagnostics. Training returns cannot establish transfer. The completed validation comparison remains specific to 15 updates. This amendment adds no evaluation or statistical test.

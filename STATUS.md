@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Resume the strategy pilot and audit first-credit answers](.workstreams/tcs-async-rl-recon.json): The user requested training continuation. Ten validation questions gained their first credit and two lost all credit. Jobs: hpcfund/619562 COMPLETED; hpcfund/619291 FAILED
-  Next: Check saved optimizer and sampler state, archive protection, storage and controls. Review the credited arguments against original answers.
+- [Resume the strategy pilot and audit first-credit answers](.workstreams/tcs-async-rl-recon.json): Verified the interrupted strategy checkpoint at iteration 14. Prepared one continuation within the remaining 496 minutes. Ten validation questions gained only single-point answers. Jobs: hpcfund/619562 COMPLETED; hpcfund/619291 FAILED
+  Next: Run the same six controls, check available storage and the exact source inventory, submit once with wake hooks, and audit the first-credit answers.
 
 ## Next / blocked
 

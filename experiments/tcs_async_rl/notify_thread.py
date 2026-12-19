@@ -19,7 +19,16 @@ def _write(path, value):
     _atomic_bytes(path, (json.dumps(value, indent=2) + "\n").encode())
 
 
-def strategy_review_instructions(directory):
+def strategy_review_instructions(directory, *, continuation=False):
+    if continuation:
+        return (
+            f"Read {directory}/matched-review-handoff.json and the December 19 continuation amendment "
+            "in PLAN_STRATEGY_EFFICIENCY_20261213.md. Verify iteration 14 restored from the interrupted "
+            "pilot, with native updates starting at ID 15. Exclude inherited history. Trace any carried "
+            "groups to their original grades. Preserve all checkpoints and the FOCS/STOC 2026 exclusion. "
+            "Verify the actual new checkpoint, scorer drain, W&B and full restores of weights then results. "
+            "The previous matched screen is complete. No additional training, screen or benchmark retest."
+        )
     return (
         f"Read {directory}/matched-review-handoff.json and PLAN_STRATEGY_EFFICIENCY_20261213.md. "
         "Preserve all checkpoints, the frozen strategy configuration and the FOCS/STOC 2026 exclusion. "
@@ -81,7 +90,7 @@ def notify(directory, scheduler, *, invoke=subprocess.run, event="allocation"):
                 "Diagnose failures within the approved repair scope and report remaining work. "
                 "Preserve the frozen training recipe and group filter. "
                 "Do not launch an unselected evaluation panel. User authorized quiet owning-thread completion wake-ups."
-            ) if config.get("kind") in ("training", "strategy_training") else (
+            ) if config.get("kind") in ("training", "strategy_training", "strategy_resume") else (
                 f"Automatic evaluation completion notification: AMD job {submission['job_id']} is {state}. "
                 f"Resume tcs-async-rl-recon from {directory}/submission.json and matched-review-handoff.json. "
                 "The user explicitly requested this completion wake-up. Do not submit a duplicate GPU job "
@@ -110,13 +119,13 @@ def notify(directory, scheduler, *, invoke=subprocess.run, event="allocation"):
                 " Check training exposure and complete the blinded proof audit before unmasking paired results."
                 " Preserve the 2026 FOCS/STOC exclusion. No extra training or benchmark evaluation."
             )
-        if config.get("kind") == "strategy_training":
+        if config.get("kind") in ("strategy_training", "strategy_resume"):
             if state == "RUNNING":
                 message += (
                     " Verify the first-update observer and arm the two-hour owning-thread review timer. "
                     "Check cache capacity, retractions, filter throughput and GPU memory inside this allocation."
                 )
-            message += " " + strategy_review_instructions(directory)
+            message += " " + strategy_review_instructions(directory, continuation=config["kind"] == "strategy_resume")
         intent = {"at_utc": datetime.datetime.now(datetime.UTC).isoformat(),
                   "job_id": submission["job_id"], "thread_id": config["thread_id"],
                   "scheduler": scheduler, "message": message}

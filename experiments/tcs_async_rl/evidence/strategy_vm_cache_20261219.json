@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-19T09:37:27.694265+00:00",
+  "files": 13348,
+  "before": 3428696064,
+  "after": 5066899456,
+  "allocated": {
+    "strategy-before-bedrock-v1": 413782016,
+    "strategy-after-bedrock-v1": 1008119808,
+    "strategy-rl-bedrock-v1": 216305664
+  },
+  "sha256": "d73574710d1554467a4683678db4cb23c5f06f2b1d35f41a1ec767b23f256688",
+  "verified_gcs": {
+    "strategy-before-bedrock-v1": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-before-bedrock-v1/results/e4911d4277c163393d52dcb7ac40d86520e55130959f04a2eb674b9711f9d6d2.tar#1797580690357691",
+    "strategy-after-bedrock-v1": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/results/851e68133a793b1c9372d82886e78b116fd829de655363211b2382dec1a8ab59.tar#1797665284483381",
+    "strategy-rl-bedrock-v1": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/results/f93bfac7cd82e7c55ecb983a7bd4c73076daf5c156bc015c2f2cc26dc1a75935.tar#1797659519648371",
+    "medium-hard-group8-v1": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/results/e9915f30d86c13827f8e0d067ffb8d5784e953913fef8e8b6150b71b73ece5eb.tar#1796837572427290"
+  },
+  "scope": "VM-only copies of closed strategy and prior medium-hard responses, sampled examples and judge details. All original inputs, summaries, checkpoints and GCS archives preserved."
+}
