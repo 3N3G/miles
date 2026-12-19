@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): AMD 619900 failed during reference scoring before update 15. All 84 grades and the results archive were verified. Jobs: hpcfund/619900 FAILED; hpcfund/619562 COMPLETED
-  Next: Close the failure audit. Iteration 14 is intact. No further training or evaluation.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -17,5 +16,6 @@
 
 ## Finished
 
+- [Verify the interrupted Qwen 4B proof-strategy continuation](.workstreams/tcs-async-rl-recon.json): AMD 619900 failed before a new update. Iteration 14 is intact. Verified all 84 grades and restored the results. Jobs: hpcfund/619900 FAILED; hpcfund/619562 COMPLETED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.
+- 1 more records in `.workstreams/`.

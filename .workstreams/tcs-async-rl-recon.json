@@ -409,6 +409,14 @@
   ],
   "evidence": [
     {
+      "path": "experiments/tcs_async_rl/STRATEGY_RESUME_20261219.md",
+      "label": "What the interrupted continuation measured"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/strategy_resume_terminal_20261219.json",
+      "label": "Reference scoring failure, batch reconstruction and verified archives"
+    },
+    {
       "path": "experiments/tcs_async_rl/evidence/strategy_resume_startup_20261219.json",
       "label": "Iteration 14 restore, original grades, fresh outputs and review timer"
     },
@@ -10926,15 +10934,22 @@
       "actor": "codex",
       "summary": "AMD 619900 failed during reference scoring before update 15. All 84 grades and the results archive were verified.",
       "revision": 1183
+    },
+    {
+      "id": "f26426ce-3e03-4ddd-9e3f-b22c1eadde8a",
+      "at": "2026-12-19T12:00:59.775064Z",
+      "actor": "codex",
+      "summary": "Close the verified failure audit without new training or evaluation",
+      "revision": 1184
     }
   ],
   "projectId": "understanding",
-  "title": "Supervise strategy training for up to 24 hours while improving",
+  "title": "Verify the interrupted Qwen 4B proof-strategy continuation",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
-  "state": "running",
-  "summary": "AMD 619900 failed during reference scoring before update 15. All 84 grades and the results archive were verified.",
-  "nextAction": "Close the failure audit. Iteration 14 is intact. No further training or evaluation.",
+  "state": "finished",
+  "summary": "AMD 619900 failed before a new update. Iteration 14 is intact. Verified all 84 grades and restored the results.",
+  "nextAction": "No jobs remain. The memory failure is unresolved. A GPU replay needs a separate decision.",
   "owner": "Codex",
-  "revision": 1183,
-  "updatedAt": "2026-12-19T12:00:58.144323Z"
+  "revision": 1184,
+  "updatedAt": "2026-12-19T12:00:59.775064Z"
 }
