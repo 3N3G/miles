@@ -90,3 +90,9 @@ The [December 19 instruction](../../QUESTIONS.md#answered-2026-12-19--conditiona
 **Conditional next allocation.** Only after progress, runtime acceptance, scorer drain, W&B reconciliation and full restores of original weights then results may the owner continue once. Confirm the actual tracker and final publication. Check prior submissions, queue forecasts, storage and the six controls again. Record the exact continuation configuration and available whole minutes before submitting. Keep the original two-hour save reserve. Do not allocate a job if the remaining time cannot cover startup, a training cycle and a safe save.
 
 Use the same checkpoint lineage, optimizer, asynchronous state, data, filter, judge, rewards, budgets per answer and seed. Preserve all checkpoints. The 64 validation papers and FOCS/STOC 2026 stay excluded. Do not rerun a screen or change the earlier paired endpoint. Inspect progress in the last allocation under the same rule, then stop. No further continuation.
+
+### December 19 continuation result
+
+The [continuation](STRATEGY_RESUME_20261219.md) restored iteration 14. It exported rollout 15 but failed during reference scoring before an optimizer update. No new checkpoint exists. The [terminal audit](evidence/strategy_resume_terminal_20261219.json) verified the original grades for all 104 buffered answers and linked all 84 new generations to restored grades. The 24 new answers selected for the batch were distinct from the buffered answers.
+
+The two training attempts used 3 hours 57 minutes 13 seconds of allocation time. No new complete pass qualified for the progress check. Runtime acceptance failed. The continuation rule therefore stopped here. No replacement, additional training or evaluation ran. The pending diagnostic would replay the exported batch with finer trainer memory measurements, subject to a separate GPU decision.
