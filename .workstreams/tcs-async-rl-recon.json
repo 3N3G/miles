@@ -1463,6 +1463,11 @@
   ],
   "jobs": [
     {
+      "id": "619900",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "619562",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -10826,15 +10831,22 @@
       "actor": "codex",
       "summary": "Verify strategy source and freeze the approved continuation",
       "revision": 1170
+    },
+    {
+      "id": "b1df1882-dad9-47d5-9d27-cd97a8631d5a",
+      "at": "2026-12-19T09:42:04.448447Z",
+      "actor": "codex",
+      "summary": "Submitted strategy continuation 619900 from iteration 14 for 496 minutes",
+      "revision": 1171
     }
   ],
   "projectId": "understanding",
   "title": "Resume the strategy pilot and audit first-credit answers",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "Verified the interrupted strategy checkpoint at iteration 14. Prepared one continuation within the remaining 496 minutes. Ten validation questions gained only single-point answers.",
-  "nextAction": "Run the same six controls, check available storage and the exact source inventory, submit once with wake hooks, and audit the first-credit answers.",
+  "summary": "Submitted strategy continuation 619900 from iteration 14 for 496 minutes",
+  "nextAction": "Verify supervised queue and start hook. Audit first resumed update 15, inherited groups, publications, W&B and two-hour reviews. No new evaluation.",
   "owner": "Codex",
-  "revision": 1170,
-  "updatedAt": "2026-12-19T09:39:49.073329Z"
+  "revision": 1171,
+  "updatedAt": "2026-12-19T09:42:04.448447Z"
 }

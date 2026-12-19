@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Resume the strategy pilot and audit first-credit answers](.workstreams/tcs-async-rl-recon.json): Verified the interrupted strategy checkpoint at iteration 14. Prepared one continuation within the remaining 496 minutes. Ten validation questions gained only single-point answers. Jobs: hpcfund/619562 COMPLETED; hpcfund/619291 FAILED
-  Next: Run the same six controls, check available storage and the exact source inventory, submit once with wake hooks, and audit the first-credit answers.
+- [Resume the strategy pilot and audit first-credit answers](.workstreams/tcs-async-rl-recon.json): Submitted strategy continuation 619900 from iteration 14 for 496 minutes Jobs: hpcfund/619900 SUBMITTED; hpcfund/619562 COMPLETED
+  Next: Verify supervised queue and start hook. Audit first resumed update 15, inherited groups, publications, W&B and two-hour reviews. No new evaluation.
 
 ## Next / blocked
 
