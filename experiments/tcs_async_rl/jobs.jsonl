@@ -895,3 +895,4 @@
 {"recorded_at_utc": "2026-12-19T09:42:07.430468+00:00", "job_id": "619900", "status": "PENDING", "phase": "monitoring"}
 {"recorded_at_utc": "2026-12-19T11:33:55.816208+00:00", "job_id": "619900", "status": "RUNNING", "phase": "monitoring"}
 {"recorded_at_utc": "2026-12-19T11:46:47.623621+00:00", "job_id": "619900", "status": "FAILED", "phase": "monitoring"}
+{"recorded_at_utc": "2026-12-19T11:55:10.163673+00:00", "phase": "finished", "job_id": "619900", "status": "FAILED", "scheduler": {"state": "FAILED", "exit_code": "1:0", "elapsed": "00:13:15", "start_cluster_time": "2026-12-19T05:33:31", "end_cluster_time": "2026-12-19T05:46:46"}, "runtime_acceptance_passed": false, "gcs_results": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v2/results/aab7d36b54a9215e14af4912728f76fb4d9710163c0d90a5e509fb1f54650593.tar#1797681307631605", "wandb_sync": [{"source": "native_vm", "verified_points": 0}]}

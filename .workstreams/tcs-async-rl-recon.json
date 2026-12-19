@@ -10912,15 +10912,22 @@
       "actor": "codex",
       "summary": "Audit the failed continuation and verify final artifacts",
       "revision": 1181
+    },
+    {
+      "id": "7e647e68-4073-42cb-9561-46fed950cf78",
+      "at": "2026-12-19T11:55:10.303312Z",
+      "actor": "codex",
+      "summary": "RL job 619900 ended FAILED; acceptance False",
+      "revision": 1182
     }
   ],
   "projectId": "understanding",
   "title": "Supervise strategy training for up to 24 hours while improving",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "AMD 619900 failed during the first resumed batch. Rank 1 reported a GPU resource error. No optimizer update or new checkpoint is visible.",
-  "nextAction": "Reconcile the 128 exported answers and shutdown grades. Verify scorer drain, failed-run archives and W&B. No new job.",
+  "summary": "RL job 619900 ended FAILED; acceptance False",
+  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
   "owner": "Codex",
-  "revision": 1181,
-  "updatedAt": "2026-12-19T11:47:20.070160Z"
+  "revision": 1182,
+  "updatedAt": "2026-12-19T11:55:10.303312Z"
 }
