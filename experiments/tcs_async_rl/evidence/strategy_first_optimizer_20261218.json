@@ -1,0 +1,1310 @@
+{
+  "observed_at_utc": "2026-12-19T00:39:20.220835+00:00",
+  "job_id": "619291",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "source_commit": "558f9e246be4596bd01cf26321ccc4652ab6c65f",
+  "run": "strategy-rl-bedrock-v1",
+  "stage": "First optimizer update",
+  "native_step_outcome": {
+    "timestamp": "2026-12-19T00:31:47.214814Z",
+    "source": {
+      "component": "trainer_controller",
+      "trainer_id": "actor",
+      "model_id": null
+    },
+    "type": "train_group_step_end",
+    "rollout_id": 0,
+    "attempt": 0,
+    "role": "actor",
+    "cell_outcomes": {
+      "0": [
+        "normal",
+        "normal"
+      ]
+    }
+  },
+  "metrics": {
+    "optimizer_step": 0,
+    "rollout/response_lengths": 48711.6171875,
+    "rollout/rewards": 9.313225772175637e-10,
+    "rollout/truncated": 0.015625,
+    "rollout/rollout_log_probs": -0.7214270234107971,
+    "rollout/raw_reward": 1.2421875,
+    "rollout/total_lengths": 49264.4921875,
+    "rollout/ref_log_probs": -0.7218760848045349,
+    "rollout/advantages": -4.936009645462036e-08,
+    "rollout/returns": -4.936009645462036e-08,
+    "rollout/step": 0,
+    "train/loss": 0.00012919306755065918,
+    "train/pg_loss": 0.00012919306755065918,
+    "train/entropy_loss": 0.722374439239502,
+    "train/pg_clipfrac": 0.0,
+    "train/ppo_kl": 0.00044916768092662096,
+    "train/ess_ratio": 0.9991556406021118,
+    "train/train_rollout_logprob_abs_diff": 0.012062151916325092,
+    "train/train_rollout_kl": 0.0004219337133690715,
+    "train/kl_loss": -3.997573973235635e-12,
+    "train/full_policy_entropy": 0.722374439239502,
+    "train/grad_norm": 0.11510344594717026,
+    "train/num_microbatches": 72,
+    "train/mtp_loss": 0.834798276424408,
+    "train/lr-pg_0": 1e-06,
+    "train/lr-pg_1": 1e-06,
+    "train/step": 0,
+    "train/update_direction/samples": 128,
+    "train/update_direction/positive_advantage_samples": 52,
+    "train/update_direction/negative_advantage_samples": 64,
+    "train/update_direction/surrogate_gain": 0.00017983381075836746,
+    "train/update_direction/positive_advantage_mean_logprob_change": 0.00018304149666356842,
+    "train/update_direction/negative_advantage_mean_logprob_change": -0.00017013025965439965,
+    "perf/update_weights_implementation_time": 0.6341824531555176,
+    "perf/finalize_and_resume_engines_time": 0.014247417449951172,
+    "perf/update_weights_time": 0.719205379486084,
+    "perf/data_preprocess_time": 1.1936724185943604,
+    "perf/train_wait_time": 1384.517496585846,
+    "perf/ref_log_probs_time": 118.56094360351562,
+    "perf/log_probs_time": 234.9912247657776,
+    "perf/actor_train_time": 569.7315254211426,
+    "perf/train_time": 925.9041562080383,
+    "perf/log_probs_tflops": 215.64440466484973,
+    "perf/ref_log_probs_tflops": 427.4134569605211,
+    "perf/actor_train_tflops": 266.83380068509445,
+    "perf/actor_train_tok_per_s": 11068.116680639614,
+    "perf/step_time": 2310.4216527938843,
+    "perf/wait_time_ratio": 0.5992488405359316,
+    "rollout/cap_penalty/coefficient": 0.05,
+    "rollout/cap_penalty/quality_normalized": 0.17745535714285712,
+    "rollout/cap_penalty/quality_within_group_variance": 0.011658960459183673,
+    "rollout/cap_penalty/cap_fraction": 0.015625,
+    "rollout/cap_penalty/cap_cost_mean": 0.00078125,
+    "rollout/cap_penalty/quality_advantage_mean": 9.313225746154785e-10,
+    "rollout/cap_penalty/quality_advantage_std": 0.9057095112443232,
+    "rollout/cap_penalty/cap_advantage_mean": -2.710505431213761e-20,
+    "rollout/cap_penalty/cap_advantage_abs_mean": 0.0013671875000000001,
+    "rollout/cap_penalty/cap_advantage_abs_max": 0.043750000000000004,
+    "rollout/cap_penalty/combined_advantage_mean": 9.313225772175637e-10,
+    "rollout/cap_penalty/combined_advantage_std": 0.9060671438803888,
+    "rollout/fully_async/queue_size": 0,
+    "rollout/fully_async/aborted_groups_filtered": 0,
+    "rollout/fully_async/stale_groups_filtered": 0,
+    "rollout/dynamic_filter/drop_tcs_eight_exact_zeros": 13,
+    "rollout/raw_reward_unfiltered": 0.6853448275862069,
+    "rollout/fully_async/avg_staleness": 0.0,
+    "rollout/fully_async/max_staleness": 0,
+    "rollout/fully_async/avg_post_generation_staleness": 0.0,
+    "rollout/fully_async/max_post_generation_staleness": 0,
+    "rollout/fully_async/avg_generation_version_span": 0.0,
+    "rollout/fully_async/max_generation_version_span": 0,
+    "rollout/fully_async/token_weighted_staleness": 0.0,
+    "rollout/fully_async/weight_version_sample_coverage": 1.0,
+    "rollout/num_training_samples": 128,
+    "rollout/episode_raw_reward": 1.2421875,
+    "rollout/episode_response_length/mean": 48711.6171875,
+    "rollout/episode_response_length/median": 49905.5,
+    "rollout/episode_response_length/max": 90000,
+    "rollout/episode_response_length/min": 9873,
+    "rollout/episode_total_response_length/mean": 48711.6171875,
+    "rollout/response_len/mean": 48711.6171875,
+    "rollout/response_len/median": 49905.5,
+    "rollout/response_len/max": 90000,
+    "rollout/response_len/min": 9873,
+    "rollout/zero_std/count_1.0": 1,
+    "rollout/zero_std/all_zero_percentage": 0.0,
+    "rollout/zero_std/all_one_percentage": 0.0625,
+    "rollout/prefix_cache_hit_rate": 0.07234908433190143,
+    "rollout/avg_cached_tokens_per_sample": 40.0,
+    "rollout/repetition_frac": 0.0,
+    "rollout/truncated_ratio": 0.015625,
+    "rollout/weight_version/mean": 0.0,
+    "rollout/weight_version/median": 0.0,
+    "rollout/weight_version/max": 0,
+    "rollout/weight_version/min": 0,
+    "rollout/weight_version/mixed_version_ratio": 0.0,
+    "perf/rollout_time": 1371.469727754593,
+    "perf/tokens_per_gpu_per_sec": 757.7135285137077,
+    "perf/longest_sample_tokens_per_sec": 65.62303066459252,
+    "perf/effective_tokens_per_gpu_per_sec": 757.7135285137077,
+    "perf/longest_effective_sample_tokens_per_sec": 65.62303066459252,
+    "rollout/by_difficulty/hard/raw_reward": 0.96875,
+    "rollout/by_difficulty/hard/samples": 96,
+    "rollout/by_difficulty/hard/full_credit_fraction": 0.0,
+    "rollout/by_difficulty/hard/zero_fraction": 0.2916666666666667,
+    "rollout/by_difficulty/hard/cap_fraction": 0.020833333333333332,
+    "rollout/by_difficulty/medium/raw_reward": 2.0625,
+    "rollout/by_difficulty/medium/samples": 32,
+    "rollout/by_difficulty/medium/full_credit_fraction": 0.0,
+    "rollout/by_difficulty/medium/zero_fraction": 0.28125,
+    "rollout/by_difficulty/medium/cap_fraction": 0.0,
+    "rollout/constant_reward_group_fraction": 0.0625,
+    "rollout/unique_questions_seen": 16,
+    "rollout/corpus_coverage_fraction": 0.09195402298850575
+  },
+  "publication": {
+    "utc": "2026-12-19T00:31:47.746571Z",
+    "initial_utc": "2026-12-18T23:53:17.375320Z",
+    "previous_digest": "c4cf3903c634f02220317b78354b8a67265b0bdb2ef3dd5f5cd8ab58b54d972d",
+    "new_digest": "770914dd1cc52d4c26f20914f67aa0f36de8aa8ec72a0b2bf9d51e82900a97e6",
+    "engines_identical": true,
+    "checked_records_per_engine": [
+      1416,
+      1416,
+      1416
+    ],
+    "changed_records_per_engine": [
+      470,
+      470,
+      470
+    ],
+    "changed_by_rank_each": {
+      "rank0": 235,
+      "rank1": 235
+    },
+    "changed_visual_records": 0
+  },
+  "consumed_trace": {
+    "optimizer_id": 0,
+    "cutoff_utc": "2026-12-19T00:16:09.610856Z",
+    "pre_filter": {
+      "all": {
+        "groups": 29,
+        "answers": 232,
+        "mean": 0.6853448275862069,
+        "score_counts": {
+          "0": 141,
+          "1": 53,
+          "2": 22,
+          "3": 8,
+          "4": 3,
+          "5": 4,
+          "6": 1
+        },
+        "variance_01": 0.00643252990851513,
+        "constant": 14,
+        "caps": 7,
+        "empty_final": 6,
+        "tokens": 10887507,
+        "questions": 29,
+        "papers": 28
+      },
+      "hard": {
+        "groups": 25,
+        "answers": 200,
+        "mean": 0.465,
+        "score_counts": {
+          "0": 132,
+          "1": 46,
+          "2": 19,
+          "3": 3
+        },
+        "variance_01": 0.0028954081632653057,
+        "constant": 14,
+        "caps": 7,
+        "empty_final": 6,
+        "tokens": 9178988,
+        "questions": 25,
+        "papers": 24
+      },
+      "medium": {
+        "groups": 4,
+        "answers": 32,
+        "mean": 2.0625,
+        "score_counts": {
+          "0": 9,
+          "1": 7,
+          "2": 3,
+          "3": 5,
+          "4": 3,
+          "5": 4,
+          "6": 1
+        },
+        "variance_01": 0.02853954081632653,
+        "constant": 0,
+        "caps": 0,
+        "empty_final": 0,
+        "tokens": 1708519,
+        "questions": 4,
+        "papers": 4
+      },
+      "fresh": {
+        "groups": 17,
+        "answers": 136,
+        "mean": 0.21323529411764705,
+        "score_counts": {
+          "0": 111,
+          "1": 23,
+          "3": 2
+        },
+        "variance_01": 0.0015943877551020406,
+        "constant": 13,
+        "caps": 5,
+        "empty_final": 5,
+        "tokens": 5876979,
+        "questions": 17,
+        "papers": 16
+      },
+      "history": {
+        "groups": 12,
+        "answers": 96,
+        "mean": 1.3541666666666667,
+        "score_counts": {
+          "0": 30,
+          "1": 30,
+          "2": 22,
+          "3": 6,
+          "4": 3,
+          "5": 4,
+          "6": 1
+        },
+        "variance_01": 0.01328656462585034,
+        "constant": 1,
+        "caps": 2,
+        "empty_final": 1,
+        "tokens": 5010528,
+        "questions": 12,
+        "papers": 12
+      }
+    },
+    "consumed": {
+      "all": {
+        "groups": 16,
+        "answers": 128,
+        "mean": 1.2421875,
+        "score_counts": {
+          "0": 37,
+          "1": 53,
+          "2": 22,
+          "3": 8,
+          "4": 3,
+          "5": 4,
+          "6": 1
+        },
+        "variance_01": 0.011658960459183673,
+        "constant": 1,
+        "caps": 2,
+        "empty_final": 1,
+        "tokens": 6235087,
+        "questions": 16,
+        "papers": 16
+      },
+      "hard": {
+        "groups": 12,
+        "answers": 96,
+        "mean": 0.96875,
+        "score_counts": {
+          "0": 28,
+          "1": 46,
+          "2": 19,
+          "3": 3
+        },
+        "variance_01": 0.006032100340136053,
+        "constant": 1,
+        "caps": 2,
+        "empty_final": 1,
+        "tokens": 4526568,
+        "questions": 12,
+        "papers": 12
+      },
+      "medium": {
+        "groups": 4,
+        "answers": 32,
+        "mean": 2.0625,
+        "score_counts": {
+          "0": 9,
+          "1": 7,
+          "2": 3,
+          "3": 5,
+          "4": 3,
+          "5": 4,
+          "6": 1
+        },
+        "variance_01": 0.02853954081632653,
+        "constant": 0,
+        "caps": 0,
+        "empty_final": 0,
+        "tokens": 1708519,
+        "questions": 4,
+        "papers": 4
+      },
+      "fresh": {
+        "groups": 5,
+        "answers": 40,
+        "mean": 0.725,
+        "score_counts": {
+          "0": 15,
+          "1": 23,
+          "3": 2
+        },
+        "variance_01": 0.005420918367346938,
+        "constant": 1,
+        "caps": 0,
+        "empty_final": 0,
+        "tokens": 1453986,
+        "questions": 5,
+        "papers": 5
+      },
+      "history": {
+        "groups": 11,
+        "answers": 88,
+        "mean": 1.4772727272727273,
+        "score_counts": {
+          "0": 22,
+          "1": 30,
+          "2": 22,
+          "3": 6,
+          "4": 3,
+          "5": 4,
+          "6": 1
+        },
+        "variance_01": 0.01449443413729128,
+        "constant": 0,
+        "caps": 2,
+        "empty_final": 1,
+        "tokens": 4781101,
+        "questions": 11,
+        "papers": 11
+      }
+    },
+    "eligible_group_order": [
+      4,
+      1,
+      17,
+      11,
+      18,
+      5,
+      7,
+      0,
+      15,
+      6,
+      14,
+      16,
+      13,
+      3,
+      10,
+      9,
+      19,
+      2,
+      20,
+      24,
+      12,
+      23,
+      8,
+      30,
+      25,
+      42,
+      34,
+      40,
+      32
+    ],
+    "accepted_ids": [
+      0,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      13,
+      14,
+      18,
+      19,
+      30,
+      32,
+      42
+    ],
+    "advantages": {
+      "zero": 12,
+      "negative": 64,
+      "positive": 52
+    },
+    "status": {
+      "completed": 126,
+      "truncated": 2
+    },
+    "validated_token_count": 6235087,
+    "export": {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/strategy-rl-bedrock-v1/rollout_data/rollout-0.jsonl.gz",
+      "samples": 128,
+      "sha256": "8f8d828af17df629d3075f9a7ccd5b4b03c31e615496ec10dcba07f98b8f88d5"
+    },
+    "draws": [
+      {
+        "group": 0,
+        "difficulty": "medium",
+        "subset": "history",
+        "scores": [
+          4.0,
+          4.0,
+          3.0,
+          3.0,
+          5.0,
+          3.0,
+          5.0,
+          5.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.015306122448979597
+      },
+      {
+        "group": 2,
+        "difficulty": "hard",
+        "subset": "history",
+        "scores": [
+          3.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.002232142857142857
+      },
+      {
+        "group": 3,
+        "difficulty": "hard",
+        "subset": "history",
+        "scores": [
+          2.0,
+          2.0,
+          1.0,
+          2.0,
+          2.0,
+          2.0,
+          1.0,
+          2.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.0038265306122448974
+      },
+      {
+        "group": 5,
+        "difficulty": "hard",
+        "subset": "fresh",
+        "scores": [
+          1.0,
+          1.0,
+          3.0,
+          1.0,
+          1.0,
+          3.0,
+          1.0,
+          1.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.01530612244897959
+      },
+      {
+        "group": 6,
+        "difficulty": "medium",
+        "subset": "history",
+        "scores": [
+          1.0,
+          1.0,
+          2.0,
+          4.0,
+          6.0,
+          2.0,
+          5.0,
+          2.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.06345663265306122
+      },
+      {
+        "group": 7,
+        "difficulty": "hard",
+        "subset": "history",
+        "scores": [
+          2.0,
+          1.0,
+          1.0,
+          2.0,
+          1.0,
+          2.0,
+          1.0,
+          0.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.008928571428571428
+      },
+      {
+        "group": 8,
+        "difficulty": "hard",
+        "subset": "history",
+        "scores": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.00510204081632653
+      },
+      {
+        "group": 10,
+        "difficulty": "medium",
+        "subset": "history",
+        "scores": [
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.004783163265306122
+      },
+      {
+        "group": 11,
+        "difficulty": "hard",
+        "subset": "fresh",
+        "scores": [
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.004783163265306122
+      },
+      {
+        "group": 13,
+        "difficulty": "hard",
+        "subset": "history",
+        "scores": [
+          1.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.0038265306122448974
+      },
+      {
+        "group": 14,
+        "difficulty": "hard",
+        "subset": "fresh",
+        "scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.002232142857142857
+      },
+      {
+        "group": 18,
+        "difficulty": "hard",
+        "subset": "fresh",
+        "scores": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.004783163265306122
+      },
+      {
+        "group": 19,
+        "difficulty": "hard",
+        "subset": "history",
+        "scores": [
+          0.0,
+          1.0,
+          2.0,
+          1.0,
+          0.0,
+          2.0,
+          1.0,
+          0.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.012436224489795917
+      },
+      {
+        "group": 30,
+        "difficulty": "hard",
+        "subset": "history",
+        "scores": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0,
+          2.0,
+          1.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.008928571428571428
+      },
+      {
+        "group": 32,
+        "difficulty": "medium",
+        "subset": "history",
+        "scores": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          3.0,
+          3.0,
+          0.0,
+          1.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.03061224489795918
+      },
+      {
+        "group": 42,
+        "difficulty": "hard",
+        "subset": "fresh",
+        "scores": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "keep": true,
+        "rejection": null,
+        "variance_0_1": 0.0
+      }
+    ],
+    "all_judge_inputs_and_decisions_verified": 128
+  },
+  "context": {
+    "wall_seconds_including_startup": 2568.746571,
+    "gpu_hours_through_publication": 5.708325713333334,
+    "varied_hard_consumed": 11,
+    "varied_hard_ge2": 6,
+    "varied_hard_per_gpu_hour_at_publication": 1.9270098716172648,
+    "second_batch_reported_utc": "2026-12-19T00:31:51.155961Z",
+    "note": "Startup, the initial rollout wait and the direction probe are included. One update cannot estimate steady throughput. The scan rate below uses its own later observation time."
+  },
+  "metrics_notes": [
+    "All 128 scored answers used initial weights. The reported unfiltered and filtered means differ because 13 zero groups were removed.",
+    "The reference diagnostic uses pre-update actor scores. Its tiny negative estimate is consistent with zero within numerical precision. The coefficient is zero.",
+    "The direction probe rescores the same training answers. A positive gain checks the update direction. Generalization requires the approved matched final screen.",
+    "The first 29 complete groups in judge completion order reproduce every consumed sample index and both reward means. Later answers reflect overlapped generation."
+  ],
+  "proof_checks": [
+    {
+      "example_id": "3b3badfb913764703233f066a8025474a0eaa9432fd2fec8ee10e4b03f10abb7",
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/raw/2e31ede6fcc458ddf38b917c58983dc1ad2c4e4f1e3f19e1cbe46ee7d512490d.tar#1797638420879765",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/035a699191d3b05af093794c3ad1e79f83362c13827f2eae62dc06098df3057f.tar#1797638477591820",
+      "fully_restored_and_linked": true,
+      "question_key": "ebfd2630f084add9825784d937d19a6c3474d2b97f8af4af4309098a70d460dd",
+      "sample_index": 52,
+      "group_index": 6,
+      "difficulty": "medium",
+      "trace": {
+        "response_tokens": 42926,
+        "active_loss_tokens": 42926,
+        "mean_sampled_log_probability": -0.7392241776145131,
+        "support_ids": null,
+        "tokens_with_support_size_one": null,
+        "decode_tokens_by_version": {
+          "0": 42926
+        },
+        "response_characters": 140240,
+        "final_characters": 7463
+      },
+      "raw_score": 6.0,
+      "seed": 20261213,
+      "eligible_at_draw": 1,
+      "selection": "Only 6/7 in this batch.",
+      "check": "The proposed shortest path algorithm checks each reachable strongly connected component and propagates the effects of negative cycles. The probability argument uses a bound in the component size. A constant size component makes that bound insufficient for a guarantee in the size of the whole graph. Luna denied item 6. The notation for the reachable residual graph is inconsistent, though the intended restriction is stated."
+    },
+    {
+      "example_id": "673db680f225587fc51a3fd8ddcbd3354ac0b97bded93ed368a9175ef7cbbbe4",
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/raw/71f3fa8278fbfa876588039fc98a9156b7a0ebc06823037e6630cf79b90ace6e.tar#1797638764545941",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/7120eccf393b82a8ccca2852cd1f069ad4c9d614a4ea1a5592cad9fd1f34feb1.tar#1797638813220761",
+      "fully_restored_and_linked": true,
+      "question_key": "5bf1d8c65f5e71f98fe14301e1e438c1a2cdfa7888cf4d7bddf3833a16578a73",
+      "sample_index": 157,
+      "group_index": 19,
+      "difficulty": "hard",
+      "trace": {
+        "response_tokens": 70844,
+        "active_loss_tokens": 70844,
+        "mean_sampled_log_probability": -0.6848362424326625,
+        "support_ids": null,
+        "tokens_with_support_size_one": null,
+        "decode_tokens_by_version": {
+          "0": 70844
+        },
+        "response_characters": 208873,
+        "final_characters": 6583
+      },
+      "raw_score": 2.0,
+      "seed": 20261213,
+      "eligible_at_draw": 22,
+      "selection": "Seeded sample among 22 consumed hard answers scoring at least 2.",
+      "check": "The answer identifies loss by a factor of d when distance sits on one coordinate and gives an upper bound. It returns to the same coordinate caps without a compression guarantee. The grader gave 2/7 for items 1 and 4. The first item could be stricter about cancellation."
+    },
+    {
+      "example_id": "ee6fee64a0eccf3ed4e27d7131775e91b61a6abdac9ceee268b428d96a61ae0c",
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/raw/1bcb55c5cafc2d43ddc73ab305f4a473fb2f1be970d950932d9fb02fc5902118.tar#1797639043597569",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/074a4c6f015864acbb25a55033a35a6562d380dfb21768d460d1c7cee487fb3b.tar#1797639064867717",
+      "fully_restored_and_linked": true,
+      "question_key": "fce272df553cf2f4026bb583c37724cc5f99d8d8ca98f71fe464e4097e9da6fa",
+      "sample_index": 64,
+      "group_index": 8,
+      "difficulty": "hard",
+      "trace": {
+        "response_tokens": 90000,
+        "active_loss_tokens": 90000,
+        "mean_sampled_log_probability": -0.5841786903803701,
+        "support_ids": null,
+        "tokens_with_support_size_one": null,
+        "decode_tokens_by_version": {
+          "0": 90000
+        },
+        "response_characters": 247324,
+        "final_characters": 0
+      },
+      "raw_score": 0.0,
+      "seed": 20261213,
+      "eligible_at_draw": 2,
+      "selection": "Seeded sample among the two capped answers in the batch.",
+      "check": "The model reached 90,000 tokens with an empty final answer on a graph spanner problem. Luna awarded zero on every item. The cap contributed a separate centered adjustment."
+    }
+  ],
+  "proof_limit": "Targeted, score-aware checks cannot estimate judge agreement. No grades were changed.",
+  "later_generation_inventory": {
+    "graded_answers": 558,
+    "incomplete_groups": 8,
+    "filter_rejections": {
+      "tcs_eight_exact_zeros": 22
+    },
+    "complete": {
+      "groups": 66,
+      "tokens": 24882723,
+      "rejected_tokens": 7683855,
+      "retained": 44,
+      "retained_varied": 42,
+      "consumed": 16,
+      "consumed_max_score_counts": {
+        "1": 7,
+        "2": 4,
+        "3": 3,
+        "5": 1,
+        "6": 1
+      },
+      "consumed_answers_5_plus": 5,
+      "consumed_varied": 15,
+      "consumed_varied_2_plus": 9,
+      "consumed_varied_3_plus": 5
+    },
+    "hard_strategy": {
+      "groups": 56,
+      "tokens": 20771832,
+      "rejected_tokens": 7683855,
+      "retained": 34,
+      "retained_varied": 33,
+      "consumed": 12,
+      "consumed_max_score_counts": {
+        "1": 6,
+        "2": 4,
+        "3": 2
+      },
+      "consumed_answers_5_plus": 0,
+      "consumed_varied": 11,
+      "consumed_varied_2_plus": 6,
+      "consumed_varied_3_plus": 2
+    },
+    "published_updates": 1,
+    "gpu_hours": 5.9237337666666665,
+    "updates_per_gpu_hour": 0.16881244826144645,
+    "consumed_varied_hard_per_gpu_hour": 1.8569369308759112,
+    "distinct_consumed_varied_hard": 11,
+    "distinct_consumed_varied_hard_2_plus": 6,
+    "observed_at_utc": "2026-12-19T00:33:24.680195+00:00",
+    "pending_at_scan": 5,
+    "errors": [],
+    "real_scores_including_incomplete": {
+      "0": 350,
+      "2": 50,
+      "1": 120,
+      "3": 17,
+      "5": 8,
+      "7": 4,
+      "4": 7,
+      "6": 2
+    },
+    "graded_tokens": 26259749,
+    "empty_finals": 20,
+    "caps": 26,
+    "all_linked_to_gcs": true,
+    "controls_excluded": 6,
+    "all_restored_receipt_counts_excluding_controls": {
+      "graded": 569,
+      "raw": 575
+    },
+    "linked_to_native_grade_files": 558,
+    "graded_ids_sha256": "aea248ebc93b8d3a6f79bdebf8008b952e297973b7cdad50752505ec9616ca19",
+    "note": "The live scan spans a moving directory. Receipts can lead native grades. Group decisions replay the frozen predicate. Require published updates and trace summaries for actual consumption."
+  },
+  "archive_timing": {
+    "real_graded_samples": 558,
+    "distinct_linked_receipts": 558,
+    "calls": 558,
+    "raw_restored_before_first_reservation": 549,
+    "minimum_lead_seconds": 0.004422426223754883,
+    "minimum_graded_restore_after_payment_seconds": 4.240391492843628,
+    "median_call_seconds": 13.187472105026245,
+    "max_call_seconds": 118.53610897064209,
+    "length_retries": [
+      {
+        "sample": 3,
+        "budgets": [
+          8192,
+          16384
+        ],
+        "consumed": true
+      },
+      {
+        "sample": 66,
+        "budgets": [
+          8192,
+          16384
+        ],
+        "consumed": true
+      },
+      {
+        "sample": 238,
+        "budgets": [
+          8192,
+          16384
+        ],
+        "consumed": false
+      },
+      {
+        "sample": 235,
+        "budgets": [
+          8192,
+          16384
+        ],
+        "consumed": false
+      },
+      {
+        "sample": 239,
+        "budgets": [
+          8192,
+          16384
+        ],
+        "consumed": false
+      },
+      {
+        "sample": 356,
+        "budgets": [
+          8192,
+          16384
+        ],
+        "consumed": false
+      },
+      {
+        "sample": 403,
+        "budgets": [
+          8192,
+          16384
+        ],
+        "consumed": false
+      },
+      {
+        "sample": 234,
+        "budgets": [
+          8192,
+          16384
+        ],
+        "consumed": false
+      },
+      {
+        "sample": 357,
+        "budgets": [
+          8192,
+          16384
+        ],
+        "consumed": false
+      }
+    ],
+    "reused_identical_empty_finals": [
+      {
+        "first": 160,
+        "repeat": 164,
+        "consumed": false
+      },
+      {
+        "first": 160,
+        "repeat": 167,
+        "consumed": false
+      },
+      {
+        "first": 160,
+        "repeat": 162,
+        "consumed": false
+      },
+      {
+        "first": 169,
+        "repeat": 172,
+        "consumed": false
+      },
+      {
+        "first": 169,
+        "repeat": 168,
+        "consumed": false
+      },
+      {
+        "first": 226,
+        "repeat": 229,
+        "consumed": false
+      },
+      {
+        "first": 226,
+        "repeat": 228,
+        "consumed": false
+      },
+      {
+        "first": 249,
+        "repeat": 254,
+        "consumed": false
+      },
+      {
+        "first": 352,
+        "repeat": 359,
+        "consumed": false
+      }
+    ],
+    "valid_grade_changes": 0,
+    "consumed": 128
+  },
+  "graded_link_index": {
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/84bdeda5e807ffbb56600ad79bd6038d978f780d02a34714ef000b4947b45f09.tar#1797640720593133",
+    "restore_verified": true,
+    "tar_sha256": "84bdeda5e807ffbb56600ad79bd6038d978f780d02a34714ef000b4947b45f09",
+    "restored_file_count": 5,
+    "restored_file_bytes": 695832,
+    "files": {
+      "first-update-audit/all-completed.json": {
+        "size": 398508,
+        "sha256": "945a68b6a2435321010546149952fecabd99329041c667dbb9c69f6852547b1e"
+      },
+      "first-update-audit/consumed-summary-cache.json": {
+        "size": 11776,
+        "sha256": "87b8c68ac738915f7b064ff4f14357e5ebc0c31907f658de8fc9abcec32c3a37"
+      },
+      "first-update-audit/paired-receipts.json": {
+        "size": 283149,
+        "sha256": "8042074c49acb609c89bf68c1e533c9db3050a3c7fa1afd486c2689718aae72a"
+      },
+      "first-update-audit/receipt-order.json": {
+        "size": 2173,
+        "sha256": "97fc7bca3418a8c54ded10a9fd806d5a7a5a2809dd733dc8e999a519a92cb608"
+      },
+      "first-update-audit/rollout-export.json": {
+        "size": 226,
+        "sha256": "569734183a1443491657473001ac15b0e1b35eb3abe7638be50a87a04a0041dc"
+      }
+    }
+  },
+  "secondary_archive_readbacks": {
+    "rechecked_at_utc": "2026-12-19T00:36:47.421294+00:00",
+    "receipts": {
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/9727e08144fdd076ec6a20857ebd611b7eea1319a81b4a93e4abf716f8e8fbcf.tar#1797638601239719": {
+        "bytes": 16742400,
+        "files": 43
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/5862474e60b0bf467c75f8c5b75567be78ef99a0f7fa03de9bed0cc0446f8305.tar#1797640505642322": {
+        "bytes": 77967360,
+        "files": 1
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/bb9a89a2834b6484212019f86c0d42eb4c076b9340ebc03b49513fb89a0e157b.tar#1797639244990929": {
+        "bytes": 16824320,
+        "files": 27
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/60537fc091d004159c672ba75fc59d51ab2c06661ac2c97b808f822dcbd3ed19.tar#1797639901379216": {
+        "bytes": 16721920,
+        "files": 31
+      }
+    },
+    "checked_files": 102,
+    "rollout_0": {
+      "sha256": "8f8d828af17df629d3075f9a7ccd5b4b03c31e615496ec10dcba07f98b8f88d5",
+      "bytes": 77957667,
+      "gcs_receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/graded/5862474e60b0bf467c75f8c5b75567be78ef99a0f7fa03de9bed0cc0446f8305.tar#1797640505642322"
+    },
+    "readback_tar_bytes": 128256000
+  },
+  "wandb": {
+    "observed_at_utc": "2026-12-19T00:33:58.186877+00:00",
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261218-235004-725-native",
+    "state": "running",
+    "history_rows": 1,
+    "optimizer_rows": 1,
+    "checked": 114,
+    "errors": [],
+    "axes": [
+      {
+        "_step": 0,
+        "audit/optimizer_step": 0,
+        "audit/train/step": 0,
+        "audit/rollout/step": 0,
+        "audit/rollout/episode_raw_reward": 1.2421875,
+        "audit/perf/train_time": 925.9041562080383,
+        "audit/perf/rollout_time": 1371.469727754593,
+        "audit/perf/step_time": 2310.4216527938843
+      }
+    ],
+    "metric_metadata": [
+      {
+        "1": "audit/optimizer_step",
+        "6": [
+          3
+        ],
+        "7": []
+      },
+      {
+        "2": "audit/*",
+        "5": 1,
+        "6": [
+          1
+        ],
+        "7": []
+      }
+    ],
+    "config_keys": [
+      "advantage_definition",
+      "allocation",
+      "artifact_policy",
+      "code_commit",
+      "container_uri",
+      "data",
+      "dataset_sha256",
+      "gradient_accumulation",
+      "inference_engine",
+      "inference_repair",
+      "judge",
+      "judge_prompt_sha256",
+      "judge_runtime",
+      "judge_system_prompt",
+      "metric_axis",
+      "model",
+      "native_metrics_source",
+      "question_count",
+      "question_set_key",
+      "resolved_config_sha256",
+      "resume",
+      "reward_definition",
+      "run_limits",
+      "runtime_versions",
+      "training",
+      "training_arguments_source"
+    ]
+  },
+  "health": {
+    "at": "2026-12-19T00:39:20.220835+00:00",
+    "handoff": {
+      "phase": "watching_rl",
+      "job_id": "619291",
+      "scheduler": {
+        "state": "RUNNING",
+        "exit_code": "0:0",
+        "elapsed": "00:49:40",
+        "start_cluster_time": "2026-12-18T17:48:59",
+        "end_cluster_time": "Unknown"
+      },
+      "observed_at_utc": "2026-12-19T00:38:39.323953+00:00",
+      "reward_service_alive": true,
+      "reward_tunnel_alive": true,
+      "monitor_pid": 326507,
+      "vm_free_bytes": 5143220224,
+      "training": {
+        "valid_updates": 1,
+        "skipped_updates": 0,
+        "nonfinite_steps": []
+      }
+    },
+    "resource_guard": {
+      "at_utc": "2026-12-19T00:38:49.984160+00:00",
+      "scheduler": {
+        "state": "RUNNING",
+        "exit_code": "0:0",
+        "elapsed": "00:49:50",
+        "start_cluster_time": "2026-12-18T17:48:59",
+        "end_cluster_time": "Unknown"
+      },
+      "job_id": "619291",
+      "observed": {
+        "elapsed_seconds": 2990,
+        "spent_reserved_usd": 1.20429177,
+        "free_bytes": 354492116992
+      },
+      "limits": {
+        "elapsed_seconds": 36000,
+        "spent_reserved_usd": null,
+        "free_bytes": 90696450048
+      },
+      "reason": null
+    },
+    "vm_free_bytes": 5143076864,
+    "service_pids": {
+      "supervisor": 326507,
+      "scorer": 324377,
+      "gpu-memory": 347189,
+      "resource_guard": 326518,
+      "reward_tunnel": 326517
+    },
+    "scorer": {
+      "checked_at": "2026-12-19T00:39:13.450231+00:00",
+      "target": "geney@k007-002",
+      "health": {
+        "ready": true,
+        "protocol_version": 4,
+        "question_key": "123ce0681e85eba01f580719267577938532ebb5af427ed392173f992e90b398",
+        "model": "gpt-6-luna",
+        "reasoning_effort": "high"
+      }
+    },
+    "supervisor_exit_hook": true,
+    "first_observer": {
+      "observed_at_utc": "2026-12-19T00:32:10.200394+00:00",
+      "job_id": "619291",
+      "training": {
+        "valid_updates": 1,
+        "skipped_updates": 0,
+        "nonfinite_steps": []
+      },
+      "scheduler_queries": 0,
+      "gpu_jobs_submitted": 0
+    },
+    "review_timer": "miles-strategy-rl-bedrock-v1-review-20261219-014859.timer",
+    "review_local": "Fri 2026-12-18 20:48:59 EST",
+    "review_cutoff": -1,
+    "save_request_due_utc": "2026-12-19T09:48:59+00:00",
+    "slurm_deadline_utc": "2026-12-19T11:48:59+00:00",
+    "gpu": {
+      "samples": 49,
+      "at": "2026-12-19T00:39:02.260249+00:00",
+      "total_GiB_per_device": 287.98,
+      "peak_used_GiB_by_device": [
+        232.45,
+        231.86,
+        185.12,
+        185.1,
+        185.08,
+        185.1,
+        185.08,
+        185.1
+      ],
+      "busy_percent_latest": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    "engine": {
+      "decode_log_rows": 532,
+      "min_running": 9,
+      "max_running": 56,
+      "peak_token_fraction": 0.36,
+      "peak_mamba_fraction": 0.05,
+      "peak_decode_queue": 3,
+      "post_serving_log_hits": {
+        "retract": 0,
+        "out of memory": 0,
+        "traceback": 0,
+        "connectionerror": 0,
+        "oomerror": 0
+      },
+      "startup_retry": "Connection refused at /freeze_gc before all three entered service. Later decode confirmed.",
+      "limits": "Ray deduplicates log lines. Memory and running requests are samples."
+    },
+    "publication_ids": [
+      -1,
+      0
+    ],
+    "wandb": {
+      "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261218-235004-725-native",
+      "verified_points": 1,
+      "history_rows": 1,
+      "last_verified_optimizer_step": 0,
+      "scheduler_state": "RUNNING",
+      "wandb_state": "running",
+      "native_metrics_sha256": "a8629c3e493dabea76730d655d87ad8233c77cbaca26393d63c6d48ad86f1edc",
+      "finalization_pending": false
+    },
+    "wandb_native_id": "261218-235004-725-native",
+    "offline_writers": 3
+  },
+  "two_hour_review": {
+    "schedule_sha256": "4eba861e1daee6992d3d5b09e44a50fea783d60a37b5b6960c134c352dd7d510",
+    "cutoff_optimizer_id": -1,
+    "cutoff_utc": "2026-12-18T23:48:59+00:00",
+    "due_utc": "2026-12-19T01:48:59+00:00",
+    "verified_unchanged": true
+  },
+  "actions": {
+    "new_jobs": 0,
+    "restarts": 0,
+    "grading_changes": 0,
+    "checkpoint_changes": 0,
+    "training_configuration_changes": 0,
+    "temporary_vm_audit_link_removed_after_complete_readback": true,
+    "original_amd_consumed_trace_preserved": true,
+    "first_update_one_shot_notified": true
+  },
+  "audit_path": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/strategy-rl-bedrock-v1/first-update-audit"
+}
