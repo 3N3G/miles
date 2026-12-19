@@ -1,0 +1,98 @@
+{
+  "reverified_utc": "2026-12-19T07:28:46.379106+00:00",
+  "job_id": "619562",
+  "native": {
+    "valid_updates": [],
+    "skipped_or_discarded_updates": [],
+    "metrics": {}
+  },
+  "publication": {
+    "rollout_id": 14,
+    "engines": 3,
+    "matches_source": true,
+    "checked_tensor_records_per_engine": 1416,
+    "new_publications_verified": 2,
+    "restored_event_prefix_bytes": 5266435
+  },
+  "source_digest": "3073de0df0a435b0f18cfbf4c4331f7b54487cca2763276dc53efd2974855754",
+  "fresh_events": {
+    "env_report": 23,
+    "engine_env_report": 3,
+    "inference_engine_weight_checksum": 2,
+    "metric": 1
+  },
+  "inherited_bytes": 11282615,
+  "log_signals": {
+    "retract requests": 0,
+    "retracting": 0,
+    "out of memory": 0,
+    "outofmemoryerror": 0,
+    "raytaskerror": 0,
+    "failed to collect git info for tilelang": 1
+  },
+  "max_usage": 0.38,
+  "real_complete": 640,
+  "extra_controls": 12,
+  "max_active": 56,
+  "responses": {
+    "optimizer_updates": 0,
+    "checkpoint_rollout_id": 14,
+    "answers": 640,
+    "questions": 80,
+    "samples_per_question": 8,
+    "dataset_sha256": "feaaa3209665312c38cb8d2ab91fcea2ccc04561d02ee6188d83a7a76277f702",
+    "responses": "/work1/aviralkumar/geney/tcs-async-rl/runs/strategy-after-bedrock-v1/rollout_data/rollout-eval_14.jsonl.gz",
+    "responses_sha256": "639006f21823d0ff197c20ef9a6bf689027c2ad01a0e6a2254e3ae19fbf9da6f",
+    "publication": {
+      "rollout_id": 14,
+      "engines": 3,
+      "matches_source": true,
+      "checked_tensor_records_per_engine": 1416,
+      "new_publications_verified": 2,
+      "restored_event_prefix_bytes": 5266435
+    }
+  },
+  "scorer_drained": true,
+  "checkpoint_saved": false,
+  "sample_identities_sha256": "ad154cf2c1f825616bf43d09087caf75150a3a265a1d4917f991eb02135e48ce",
+  "strategy-before-bedrock-v1": {
+    "gcs_receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-before-bedrock-v1/results/e4911d4277c163393d52dcb7ac40d86520e55130959f04a2eb674b9711f9d6d2.tar#1797580690357691",
+    "verified_files": 3553,
+    "verified_bytes": 954587414,
+    "verified": true
+  },
+  "strategy-after-bedrock-v1": {
+    "gcs_receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/results/851e68133a793b1c9372d82886e78b116fd829de655363211b2382dec1a8ab59.tar#1797665284483381",
+    "verified_files": 3525,
+    "verified_bytes": 1023117576,
+    "verified": true
+  },
+  "verified_identical_files_after": 3524,
+  "appended_logs_verified_prefix": {
+    "supervisor.log": "prefix"
+  },
+  "receipt_index_sha256": "d205e81ca141f7fc87fc95fa783a68d147bca071311d6b77f8f82bee6bdc607a",
+  "job": {
+    "observed_at_utc": "2026-12-19T07:26:13.809869+00:00",
+    "job_id": "619562",
+    "scheduler": {
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:51:12",
+      "start_cluster_time": "2026-12-19T00:34:56",
+      "end_cluster_time": "2026-12-19T01:26:08"
+    },
+    "monitor_pid": 813203,
+    "vm_free_bytes": 4884332544,
+    "phase": "finished",
+    "status": "COMPLETED",
+    "runtime_acceptance_passed": true,
+    "archive": {
+      "gcs_receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-after-bedrock-v1/results/851e68133a793b1c9372d82886e78b116fd829de655363211b2382dec1a8ab59.tar#1797665284483381",
+      "verified_files": 3525,
+      "verified_bytes": 1023117576,
+      "verified": true
+    }
+  },
+  "controls_passed": true
+}
