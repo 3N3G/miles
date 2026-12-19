@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Submitted strategy final screen 619562 Jobs: hpcfund/619562 SUBMITTED; hpcfund/619291 FAILED
-  Next: Verify the restored policy, 640 answers, zero updates and archives. Complete the paired strategy audit.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Inference-only screen 619562 is PENDING Jobs: hpcfund/619562 PENDING; hpcfund/619291 FAILED
+  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
 
 ## Next / blocked
 
