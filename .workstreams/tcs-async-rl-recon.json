@@ -1433,7 +1433,7 @@
     {
       "id": "619291",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "FAILED"
     },
     {
       "id": "618407",
@@ -10656,15 +10656,22 @@
       "actor": "codex",
       "summary": "AMD 619291 used 78 hard questions with varied scores in six updates, 4.85 per GPU-hour. Update seven passed live checks.",
       "revision": 1151
+    },
+    {
+      "id": "a4f716fe-165c-4bb7-ae46-25d0ac4e59ff",
+      "at": "2026-12-19T03:33:19.964233Z",
+      "actor": "codex",
+      "summary": "RL job 619291 is FAILED",
+      "revision": 1152
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "AMD 619291 used 78 hard questions with varied scores in six updates, 4.85 per GPU-hour. Update seven passed live checks.",
-  "nextAction": "Review from ID 6 and the exact generation cutoff at 10:48:59 p.m. Eastern. Preserve the save guard and all checkpoints.",
+  "summary": "RL job 619291 is FAILED",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 1151,
-  "updatedAt": "2026-12-19T01:59:08.690147Z"
+  "revision": 1152,
+  "updatedAt": "2026-12-19T03:33:19.964233Z"
 }

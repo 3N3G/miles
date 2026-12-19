@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): AMD 619291 used 78 hard questions with varied scores in six updates, 4.85 per GPU-hour. Update seven passed live checks. Jobs: hpcfund/619291 RUNNING; hpcfund/618407 COMPLETED
-  Next: Review from ID 6 and the exact generation cutoff at 10:48:59 p.m. Eastern. Preserve the save guard and all checkpoints.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): RL job 619291 is FAILED Jobs: hpcfund/619291 FAILED; hpcfund/618407 COMPLETED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 
