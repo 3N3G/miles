@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Validation rose 0.043/7 across 64 papers. The 95% interval includes zero. Central credit fell from 3 to 2 of 512. Jobs: hpcfund/619562 COMPLETED; hpcfund/619291 FAILED
-  Next: Matched strategy comparison complete. No further training or benchmark evaluation selected.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -17,5 +16,6 @@
 
 ## Finished
 
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Validation rose 0.043/7 across 64 papers. The 95% interval includes zero. Central credit fell from 3 to 2 of 512. Jobs: hpcfund/619562 COMPLETED; hpcfund/619291 FAILED
 - [Investigate lenses for Inkling 2 Mini](.workstreams/inkling-looped-lens.json): Moved the Inkling investigation to the separate local repository /home/ubuntu/inkling-interp at the user's request.
-- [Compare Ian's Miles fork with RadixArk](.workstreams/ian-radixark-comparison.json): Compared Ian’s fork with the pinned RadixArk snapshot. Ian added five code commits across 43 files. Findings and workstream records are now published in 3N3G/miles.
+- 1 more records in `.workstreams/`.

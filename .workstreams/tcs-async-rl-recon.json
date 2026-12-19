@@ -409,6 +409,38 @@
   ],
   "evidence": [
     {
+      "path": "experiments/tcs_async_rl/STRATEGY_COMPARISON_20261219.md",
+      "label": "Matched strategy results after 15 updates"
+    },
+    {
+      "path": "experiments/tcs_async_rl/STRATEGY_COMPARISON_DETAILS_20261219.md",
+      "label": "Item decisions, raw examples, distributions and archives"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/strategy_comparison_20261219.json",
+      "label": "Paired estimates, exposure and decoded audit positions"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/strategy_validation_changes_20261219.pdf",
+      "label": "Score changes across the 64 validation papers"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/strategy_fit_changes_20261219.pdf",
+      "label": "Fitting change across 16 training questions"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/strategy_blind_review_20261219.json",
+      "label": "Both blinded central-claim readings"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/strategy_after_20261219.json",
+      "label": "Final restores, 640 grades and engine checks"
+    },
+    {
+      "path": "experiments/tcs_async_rl/evidence/strategy_after_receipts_20261219.jsonl",
+      "label": "Generation-pinned raw and grade receipts"
+    },
+    {
       "path": "experiments/tcs_async_rl/STRATEGY_EFFICIENCY_20261213.md",
       "label": "Historical throughput, split-half check and three high-scoring answers"
     },
@@ -10773,15 +10805,22 @@
       "actor": "codex",
       "summary": "Validation rose 0.043/7 across 64 papers. The 95% interval includes zero. Central credit fell from 3 to 2 of 512.",
       "revision": 1167
+    },
+    {
+      "id": "f61c0968-9aee-4173-b4cb-9462362aa64d",
+      "at": "2026-12-19T07:37:58.214492Z",
+      "actor": "codex",
+      "summary": "Close the strategy experiment with the matched report, blinded checks and verified archives.",
+      "revision": 1168
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
-  "state": "running",
+  "state": "finished",
   "summary": "Validation rose 0.043/7 across 64 papers. The 95% interval includes zero. Central credit fell from 3 to 2 of 512.",
   "nextAction": "Matched strategy comparison complete. No further training or benchmark evaluation selected.",
   "owner": "Codex",
-  "revision": 1167,
-  "updatedAt": "2026-12-19T07:37:56.511204Z"
+  "revision": 1168,
+  "updatedAt": "2026-12-19T07:37:58.214492Z"
 }
