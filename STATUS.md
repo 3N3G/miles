@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): RL job 619900 ended FAILED; acceptance False Jobs: hpcfund/619900 FAILED; hpcfund/619562 COMPLETED
-  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
+- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): AMD 619900 failed during reference scoring before update 15. All 84 grades and the results archive were verified. Jobs: hpcfund/619900 FAILED; hpcfund/619562 COMPLETED
+  Next: Close the failure audit. Iteration 14 is intact. No further training or evaluation.
 
 ## Next / blocked
 

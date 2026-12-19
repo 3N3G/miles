@@ -10919,15 +10919,22 @@
       "actor": "codex",
       "summary": "RL job 619900 ended FAILED; acceptance False",
       "revision": 1182
+    },
+    {
+      "id": "79668841-31d6-4ed5-868a-ccc6f0430603",
+      "at": "2026-12-19T12:00:58.144323Z",
+      "actor": "codex",
+      "summary": "AMD 619900 failed during reference scoring before update 15. All 84 grades and the results archive were verified.",
+      "revision": 1183
     }
   ],
   "projectId": "understanding",
   "title": "Supervise strategy training for up to 24 hours while improving",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "RL job 619900 ended FAILED; acceptance False",
-  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
+  "summary": "AMD 619900 failed during reference scoring before update 15. All 84 grades and the results archive were verified.",
+  "nextAction": "Close the failure audit. Iteration 14 is intact. No further training or evaluation.",
   "owner": "Codex",
-  "revision": 1182,
-  "updatedAt": "2026-12-19T11:55:10.303312Z"
+  "revision": 1183,
+  "updatedAt": "2026-12-19T12:00:58.144323Z"
 }
