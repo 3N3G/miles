@@ -1465,7 +1465,7 @@
     {
       "id": "619900",
       "cluster": "hpcfund",
-      "status": "PENDING"
+      "status": "RUNNING"
     },
     {
       "id": "619562",
@@ -10873,15 +10873,22 @@
       "actor": "codex",
       "summary": "Verify the 24-hour budget handoff without changing the queued job",
       "revision": 1176
+    },
+    {
+      "id": "d050bd79-af84-4740-8578-1e158042a7c1",
+      "at": "2026-12-19T11:33:55.958623Z",
+      "actor": "codex",
+      "summary": "RL job 619900 is RUNNING",
+      "revision": 1177
     }
   ],
   "projectId": "understanding",
   "title": "Supervise strategy training for up to 24 hours while improving",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "AMD 619900 queued. Verified 24-hour budget handoff, supervisor, first-update watcher and exit hook. Training time already used 3h43m58s. Only extend if hard-question progress holds.",
-  "nextAction": "At allocation read conditional-budget.json and arm two-hour reviews. Run strategy_progress on all prefilter grades each review. If still improving after successful finalization, resume once within 24 total hours. No new screen.",
+  "summary": "RL job 619900 is RUNNING",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 1176,
-  "updatedAt": "2026-12-19T10:08:56.692974Z"
+  "revision": 1177,
+  "updatedAt": "2026-12-19T11:33:55.958623Z"
 }

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): AMD 619900 queued. Verified 24-hour budget handoff, supervisor, first-update watcher and exit hook. Training time already used 3h43m58s. Only extend if hard-question progress holds. Jobs: hpcfund/619900 PENDING; hpcfund/619562 COMPLETED
-  Next: At allocation read conditional-budget.json and arm two-hour reviews. Run strategy_progress on all prefilter grades each review. If still improving after successful finalization, re
+- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): RL job 619900 is RUNNING Jobs: hpcfund/619900 RUNNING; hpcfund/619562 COMPLETED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 
