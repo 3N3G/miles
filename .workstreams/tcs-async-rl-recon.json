@@ -10866,15 +10866,22 @@
       "actor": "codex",
       "summary": "Define matched training progress and timing checks for one conditional continuation",
       "revision": 1175
+    },
+    {
+      "id": "a4cdf010-afff-44b8-8fc1-3be1a4f975ed",
+      "at": "2026-12-19T10:08:56.692974Z",
+      "actor": "codex",
+      "summary": "Verify the 24-hour budget handoff without changing the queued job",
+      "revision": 1176
     }
   ],
   "projectId": "understanding",
   "title": "Supervise strategy training for up to 24 hours while improving",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "The user approved 24 total training hours while improving. Monitor all 151 hard questions before filtering. Two full original passes scored 0.574 and 0.611. Job 619900 is queued.",
-  "nextAction": "Use the conditional 24-hour amendment and strategy_progress.py at two-hour reviews. Verify the owning-thread finalization hook. Never extend on partial or mixed evidence.",
+  "summary": "AMD 619900 queued. Verified 24-hour budget handoff, supervisor, first-update watcher and exit hook. Training time already used 3h43m58s. Only extend if hard-question progress holds.",
+  "nextAction": "At allocation read conditional-budget.json and arm two-hour reviews. Run strategy_progress on all prefilter grades each review. If still improving after successful finalization, resume once within 24 total hours. No new screen.",
   "owner": "Codex",
-  "revision": 1175,
-  "updatedAt": "2026-12-19T10:08:12.758283Z"
+  "revision": 1176,
+  "updatedAt": "2026-12-19T10:08:56.692974Z"
 }

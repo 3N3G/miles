@@ -1,0 +1,26 @@
+{
+  "job_id": "619900",
+  "observed_utc": "2026-12-19T10:08:47.087789+00:00",
+  "scheduler": {
+    "state": "PENDING",
+    "exit_code": "0:0",
+    "elapsed": "00:00:00",
+    "start_cluster_time": "Unknown",
+    "end_cluster_time": "Unknown"
+  },
+  "ops_commit": "3875c481f72792ac09feed6e6bd044852587fa4d",
+  "verified_original_supervisor_pid": 939056,
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "finalization_unit": "miles-strategy-rl-bedrock-v2-finalization.service",
+  "finalization_service_dropin": "/home/ubuntu/.config/systemd/user/miles-strategy-rl-bedrock-v2-finalization.service.d/24h.conf",
+  "checks": [
+    "same supervisor and helpers",
+    "separate frozen exit hook for success and failure",
+    "mocked delivery to same owner",
+    "scheduler pending remains silent",
+    "original recipe unchanged",
+    "earlier handoff retained"
+  ],
+  "finalizer_preview": "Automatic strategy supervisor exit for AMD job 619900, phase FINISHED. Resume tcs-async-rl-recon from /tmp/tmpldn846pj/submission.json. Verify current Slurm state. If still active, restore monitoring without duplicating jobs or restarting healthy services. If terminal, verify native metrics, three-engine publications, raw and graded receipts, the saved checkpoint and archive integrity. Preserve the results in the report and registry. The user authorized quiet notifications and operational repair. Read /tmp/tmpldn846pj/conditional-budget.json, matched-review-handoff.json and the updated PLAN_STRATEGY_EFFICIENCY_20261213.md in the main checkout. The user approved up to 24 training hours TOTAL while improving. This supersedes the earlier limit. Verify runtime acceptance, source and actual final checkpoint, scorer drain, W&B and complete restores of weights then results. Run strategy_progress on reconciled prefilter scans and inspect the proof evidence. Only if progress and all gates pass, resume once from the verified checkpoint within the remaining whole minutes after subtracting both Slurm elapsed times. Check for prior submissions first. Preserve all checkpoints, recipe, and FOCS/STOC 2026 exclusion. No additional screen or benchmark test. On plateau stop and report.",
+  "policy_sha256": "ea647db1d509f38a70f386aeb1196dce472e0a355613149baab4b262b9009f39"
+}

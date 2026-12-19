@@ -1,0 +1,22 @@
+{
+  "job_id": "619900",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "authority": "Cool keep it going for up to 24 hours if not plateauing",
+  "plan": "/home/ubuntu/miles/experiments/tcs_async_rl/PLAN_STRATEGY_EFFICIENCY_20261213.md",
+  "revision": "3875c481f72792ac09feed6e6bd044852587fa4d",
+  "plan_section": "Conditional 24-hour training budget",
+  "charged_initial_seconds": 13438,
+  "maximum_total_allocation_seconds": 86400,
+  "training_only": true,
+  "prior_job": "619291",
+  "submitted_config_sha256": "f096cc373665e6e28466174ff35fb218ebec646ccbc76d519aa9edef7dfd8279",
+  "original_handoff_sha256": "e611c34533566b94bf07d119b45e8f84ad08efb472c97c4edb3dea63b101d559",
+  "actions": [
+    "At allocation use the existing two-hour cadence and the frozen trainer. No second allocation while active. Verify restore of iteration 14 and new native IDs starting at 15. No screening.",
+    "On each deep review run the helper from the main VM repo against the parent terminal scan and the current all-completed.json. Repeat this directive in each next scheduled review. Audit proof quality, W&B and complete restores as in the plan.",
+    "At a confirmed plateau use the owned earlier-save helper and document why. At finalization compare actual Slurm elapsed seconds with stored charges and review the terminal scans. If still improving and all gates pass, submit a single sequential continuation within the remaining whole minutes. No concurrent job, checkpoint deletion or evaluation.",
+    "The original frozen notification text predates this approval. It still applies to the running allocation. The conditional follow-on applies only after successful finalization."
+  ],
+  "analysis_command": "cd /home/ubuntu/miles && /home/ubuntu/.cache/miles/tcs-async-rl/judge-service-venv/bin/python -m experiments.tcs_async_rl.strategy_progress /home/ubuntu/.cache/miles/tcs-async-rl/runs/strategy-rl-bedrock-v1/terminal-audit/all-completed.json /home/ubuntu/.cache/miles/tcs-async-rl/runs/strategy-rl-bedrock-v2/REVIEW/all-completed.json",
+  "prior_operational_scripts": "/home/ubuntu/.cache/miles/tcs-async-rl/strategy-resume-20261219"
+}

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): The user approved 24 total training hours while improving. Monitor all 151 hard questions before filtering. Two full original passes scored 0.574 and 0.611. Job 619900 is queued. Jobs: hpcfund/619900 PENDING; hpcfund/619562 COMPLETED
-  Next: Use the conditional 24-hour amendment and strategy_progress.py at two-hour reviews. Verify the owning-thread finalization hook. Never extend on partial or mixed evidence.
+- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): AMD 619900 queued. Verified 24-hour budget handoff, supervisor, first-update watcher and exit hook. Training time already used 3h43m58s. Only extend if hard-question progress holds. Jobs: hpcfund/619900 PENDING; hpcfund/619562 COMPLETED
+  Next: At allocation read conditional-budget.json and arm two-hour reviews. Run strategy_progress on all prefilter grades each review. If still improving after successful finalization, re
 
 ## Next / blocked
 
