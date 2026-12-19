@@ -1431,6 +1431,11 @@
   ],
   "jobs": [
     {
+      "id": "619562",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "619291",
       "cluster": "hpcfund",
       "status": "FAILED"
@@ -10705,15 +10710,22 @@
       "actor": "codex",
       "summary": "Restored all 15 checkpoint files and 12,325 results files. All 1,606 W&B values match. Preparing the approved iteration 14 evaluation.",
       "revision": 1158
+    },
+    {
+      "id": "7222b45a-acae-43cb-811b-6843b3e334e5",
+      "at": "2026-12-19T05:59:41.879042Z",
+      "actor": "codex",
+      "summary": "Submitted strategy final screen 619562",
+      "revision": 1159
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Restored all 15 checkpoint files and 12,325 results files. All 1,606 W&B values match. Preparing the approved iteration 14 evaluation.",
-  "nextAction": "Run the frozen controls and recheck prior submissions for the one matched screen. Verify the paired validation results and blind proof audit. No additional training.",
+  "summary": "Submitted strategy final screen 619562",
+  "nextAction": "Verify the restored policy, 640 answers, zero updates and archives. Complete the paired strategy audit.",
   "owner": "Codex",
-  "revision": 1158,
-  "updatedAt": "2026-12-19T05:56:09.557694Z"
+  "revision": 1159,
+  "updatedAt": "2026-12-19T05:59:41.879042Z"
 }
