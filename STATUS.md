@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Inference-only screen 619562 is COMPLETED Jobs: hpcfund/619562 COMPLETED; hpcfund/619291 FAILED
-  Next: Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Screen 619562 ended COMPLETED; acceptance True Jobs: hpcfund/619562 COMPLETED; hpcfund/619291 FAILED
+  Next: Compare the matched before/after scores, review raw proofs and report uncertainty.
 
 ## Next / blocked
 

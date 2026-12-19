@@ -10752,15 +10752,22 @@
       "actor": "codex",
       "summary": "Inference-only screen 619562 is COMPLETED",
       "revision": 1164
+    },
+    {
+      "id": "e6b33dac-e2eb-4194-9670-cc9ad7d42298",
+      "at": "2026-12-19T07:28:15.594492Z",
+      "actor": "codex",
+      "summary": "Screen 619562 ended COMPLETED; acceptance True",
+      "revision": 1165
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "Inference-only screen 619562 is COMPLETED",
-  "nextAction": "Inspect screen weights, raw answers and rewards. Preserve zero optimizer updates.",
+  "summary": "Screen 619562 ended COMPLETED; acceptance True",
+  "nextAction": "Compare the matched before/after scores, review raw proofs and report uncertainty.",
   "owner": "Codex",
-  "revision": 1164,
-  "updatedAt": "2026-12-19T07:26:13.952593Z"
+  "revision": 1165,
+  "updatedAt": "2026-12-19T07:28:15.594492Z"
 }
