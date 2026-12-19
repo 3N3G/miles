@@ -1469,7 +1469,7 @@
     {
       "id": "619900",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "FAILED"
     },
     {
       "id": "619562",
@@ -10898,15 +10898,22 @@
       "actor": "codex",
       "summary": "Verify the three-engine restore, inherited groups, new grade identities and two-hour timer",
       "revision": 1179
+    },
+    {
+      "id": "73f7701f-09d6-4b5c-b296-559033851857",
+      "at": "2026-12-19T11:46:47.777480Z",
+      "actor": "codex",
+      "summary": "RL job 619900 is FAILED",
+      "revision": 1180
     }
   ],
   "projectId": "understanding",
   "title": "Supervise strategy training for up to 24 hours while improving",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "AMD 619900 restored iteration 14 on all three engines. Verified 104 buffered grades and 45 new grades. The first resumed update is pending.",
-  "nextAction": "Verify optimizer ID 15, consumed identities, changed weights and W&B on the first-update wake. Review all new data at 08:33 Eastern against the conditional 24-hour plan.",
+  "summary": "RL job 619900 is FAILED",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 1179,
-  "updatedAt": "2026-12-19T11:44:58.312956Z"
+  "revision": 1180,
+  "updatedAt": "2026-12-19T11:46:47.777480Z"
 }
