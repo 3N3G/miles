@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): The user selected checkpoint 14 for the matched 640-answer screen after the interrupted run. The archive supervisor is still active. Jobs: hpcfund/619291 FAILED; hpcfund/618407 COMPLETED
-  Next: Prepare the matched strategy screen. Verify the complete weights and results restores and check for a previous submission before launch.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Checkpoint 14 evaluation staged on VM and AMD. Verified all 2,951 training traces. Waiting for weights and results restores. Jobs: hpcfund/619291 FAILED; hpcfund/618407 COMPLETED
+  Next: After the supervisor exits, verify both restores and use /home/ubuntu/.cache/miles/tcs-async-rl/strategy-after-20261219/launch.json for the approved matched screen. Keep 619291 fai
 
 ## Next / blocked
 

@@ -10684,15 +10684,22 @@
       "actor": "codex",
       "summary": "The user selected checkpoint 14 for the matched 640-answer screen after the interrupted run. The archive supervisor is still active.",
       "revision": 1155
+    },
+    {
+      "id": "6ee30b02-e244-4cfa-ac29-afb3e904bd60",
+      "at": "2026-12-19T04:00:40.671215Z",
+      "actor": "codex",
+      "summary": "Checkpoint 14 evaluation staged on VM and AMD. Verified all 2,951 training traces. Waiting for weights and results restores.",
+      "revision": 1156
     }
   ],
   "projectId": "understanding",
   "title": "Speed up Qwen 4B proof training and measure strategy gains",
   "endpoint": "Complete the approved strategy pilot and compare before and after on 64 hard papers and 16 training questions. No continuation or benchmark retest selected.",
   "state": "running",
-  "summary": "The user selected checkpoint 14 for the matched 640-answer screen after the interrupted run. The archive supervisor is still active.",
-  "nextAction": "Prepare the matched strategy screen. Verify the complete weights and results restores and check for a previous submission before launch.",
+  "summary": "Checkpoint 14 evaluation staged on VM and AMD. Verified all 2,951 training traces. Waiting for weights and results restores.",
+  "nextAction": "After the supervisor exits, verify both restores and use /home/ubuntu/.cache/miles/tcs-async-rl/strategy-after-20261219/launch.json for the approved matched screen. Keep 619291 failed. No more training or benchmark retest.",
   "owner": "Codex",
-  "revision": 1155,
-  "updatedAt": "2026-12-19T03:50:40.685996Z"
+  "revision": 1156,
+  "updatedAt": "2026-12-19T04:00:40.671215Z"
 }
