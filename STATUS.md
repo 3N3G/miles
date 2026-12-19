@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): RL job 619900 is RUNNING Jobs: hpcfund/619900 RUNNING; hpcfund/619562 COMPLETED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): AMD 619900 started at 06:33 Eastern. The scorer tunnel and checkpoint guard are healthy. Startup audit in progress. Jobs: hpcfund/619900 RUNNING; hpcfund/619562 COMPLETED
+  Next: Arm the 08:33 Eastern review and check the restore from iteration 14, new optimizer ID 15, inherited grades, inference memory and W&B. Keep the conditional budget.
 
 ## Next / blocked
 
