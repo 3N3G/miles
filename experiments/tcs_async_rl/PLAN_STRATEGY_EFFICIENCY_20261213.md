@@ -60,3 +60,7 @@ The [researcher decision](../../QUESTIONS.md#answered-2026-12-18--evaluate-the-s
 The [training report](STRATEGY_TRAINING_20261219.md) covers the interrupted exposure only. The pilot used 193 varied hard strategy groups in 29.86 GPU-hours. These groups covered 114 distinct questions. The [archive checks](evidence/strategy_finalization_20261219.json) verified iteration 14 and the results by full readback. All 1,606 logged values matched the 15 native optimizer updates.
 
 The operational repair keeps the generic CLI help file local for both archive paths. At the evaluation gate, a retry may increase the elapsed time since the scorer ledger last changed. Every other W&B field and the archived file hash must still match. The screen configuration, model, questions, sampling, judge and analysis stayed fixed.
+
+### Matched comparison after 15 updates
+
+The [paired report](STRATEGY_COMPARISON_20261219.md) covers the approved interruption checkpoint. The 64 validation papers gained 0.043 points out of 7. The 95% paired interval was −0.002 to +0.086. The preselected central items earned credit in three original answers and two trained answers out of 512 each. The separate 16 fitting questions gained 0.156 points. See [examples and limits](STRATEGY_COMPARISON_DETAILS_20261219.md). The study stopped here. No new training, proof-writing screen or benchmark retest ran.
