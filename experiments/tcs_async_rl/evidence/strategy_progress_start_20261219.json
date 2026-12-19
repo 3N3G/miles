@@ -1,0 +1,47 @@
+{
+  "passes": [
+    {
+      "run": "strategy-rl-bedrock-v1",
+      "pass_index": 0,
+      "hard": {
+        "answers": 1208,
+        "raw_reward": 0.5736754966887417,
+        "two_plus_fraction": 0.13327814569536423,
+        "five_plus_fraction": 0.004966887417218543
+      },
+      "medium": {
+        "answers": 184,
+        "raw_reward": 2.032608695652174,
+        "two_plus_fraction": 0.47282608695652173,
+        "five_plus_fraction": 0.15217391304347827
+      }
+    },
+    {
+      "run": "strategy-rl-bedrock-v1",
+      "pass_index": 1,
+      "hard": {
+        "answers": 1208,
+        "raw_reward": 0.6109271523178808,
+        "two_plus_fraction": 0.14652317880794702,
+        "five_plus_fraction": 0.0024834437086092716
+      },
+      "medium": {
+        "answers": 184,
+        "raw_reward": 2.4130434782608696,
+        "two_plus_fraction": 0.592391304347826,
+        "five_plus_fraction": 0.1956521739130435
+      }
+    }
+  ],
+  "current_run": "strategy-rl-bedrock-v1",
+  "windows": [],
+  "action": "insufficient_evidence_to_extend",
+  "limit": "Training only. Overlapping windows and one seed. No inference about transfer or authorization to submit.",
+  "scan_hashes": {
+    "strategy-rl-bedrock-v1": "628afef1308a7ce665e846a96ab23c2f19aa86243c6e84e0553568e73b715ae0"
+  },
+  "allocation_seconds": {
+    "619291": 13438
+  },
+  "remaining_whole_minutes_after_finalization": 1216
+}

@@ -133,3 +133,16 @@ def test_continuation_never_requests_another_screen(directory):
             assert "two-hour" in message
     deliver(directory, invoke=run)
     assert "previous matched screen is complete" in run.call_args.args[0][-2]
+
+
+def test_only_this_approved_continuation_can_wake_for_budget_review(directory):
+    path = directory / "thread-notification-config.json"
+    for file in [path, directory / "submission.json"]:
+        file.write_text(json.dumps(json.loads(file.read_text()) | {"job_id": "619900", "kind": "strategy_resume"}))
+    budget = directory / "conditional-budget.json"
+    budget.write_text(json.dumps({"job_id": "619900", "session_uuid": THREAD}))
+    run = Mock(return_value=subprocess.CompletedProcess([], 0, "queued", ""))
+    deliver(directory, invoke=run)
+    text = run.call_args.args[0][-2]
+    assert "24 training hours TOTAL" in text and "Only if progress" in text
+    assert "No additional screen" in text

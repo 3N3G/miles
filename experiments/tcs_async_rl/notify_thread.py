@@ -20,6 +20,25 @@ def _write(path, value):
 
 
 def strategy_review_instructions(directory, *, continuation=False):
+    if continuation and (directory / "conditional-budget.json").is_file():
+        budget = json.loads((directory / "conditional-budget.json").read_text())
+        receipt = json.loads((directory / "submission.json").read_text())
+        if (
+            budget["job_id"] == receipt["job_id"]
+            and budget["session_uuid"] == receipt["session_uuid"]
+            and budget["job_id"] == "619900"
+        ):
+            return (
+                f"Read {directory}/conditional-budget.json, matched-review-handoff.json and the updated "
+                "PLAN_STRATEGY_EFFICIENCY_20261213.md in the main checkout. The user approved up to 24 "
+                "training hours TOTAL while improving. This supersedes the earlier limit. Verify runtime "
+                "acceptance, source and actual final checkpoint, scorer drain, W&B and complete restores "
+                "of weights then results. Run strategy_progress on reconciled prefilter scans and inspect "
+                "the proof evidence. Only if progress and all gates pass, resume once from the verified "
+                "checkpoint within the remaining whole minutes after subtracting both Slurm elapsed times. "
+                "Check for prior submissions first. Preserve all checkpoints, recipe, and FOCS/STOC 2026 "
+                "exclusion. No additional screen or benchmark test. On plateau stop and report."
+            )
     if continuation:
         return (
             f"Read {directory}/matched-review-handoff.json and the December 19 continuation amendment "

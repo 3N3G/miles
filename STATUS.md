@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): User approved up to 24 total training hours conditional on progress. Job 619900 remains queued under its original limits. No duplicate submission. Jobs: hpcfund/619900 PENDING; hpcfund/619562 COMPLETED
-  Next: Freeze a matched prefilter progress check, verify it against the interrupted run and update the owning-thread handoff. Preserve the completed validation screen.
+- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): The user approved 24 total training hours while improving. Monitor all 151 hard questions before filtering. Two full original passes scored 0.574 and 0.611. Job 619900 is queued. Jobs: hpcfund/619900 PENDING; hpcfund/619562 COMPLETED
+  Next: Use the conditional 24-hour amendment and strategy_progress.py at two-hour reviews. Verify the owning-thread finalization hook. Never extend on partial or mixed evidence.
 
 ## Next / blocked
 

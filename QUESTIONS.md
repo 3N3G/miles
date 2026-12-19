@@ -517,3 +517,7 @@ Answer on December 18, 2026. “ok continue with 14” authorizes the matched sc
 ## Answered 2026-12-19 — resume the interrupted strategy pilot
 
 After seeing the matched result, the researcher requested “resume the training”. Continue from iteration 14 within the remaining original budget. Preserve the failed attempt and the matched comparison. See the [continuation amendment](experiments/tcs_async_rl/PLAN_STRATEGY_EFFICIENCY_20261213.md#december-19-continuation-amendment).
+
+## Answered 2026-12-19 — conditional extension of the strategy pilot
+
+“Cool keep it going for up to 24 hours if not plateauing” authorizes more time for this training trajectory. I count the original interrupted run and the current continuation toward 24 hours total. Queue time and the completed screens are separate. No further screen is included. The [operational progress check](experiments/tcs_async_rl/PLAN_STRATEGY_EFFICIENCY_20261213.md#conditional-24-hour-training-budget) uses repeated training questions. The researcher set the budget and condition. I chose the monitoring rule.

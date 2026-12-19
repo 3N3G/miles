@@ -10859,15 +10859,22 @@
       "actor": "codex",
       "summary": "Record conditional 24-hour strategy training approval",
       "revision": 1174
+    },
+    {
+      "id": "a65276d3-32a6-497f-a78d-6ba37d64ee45",
+      "at": "2026-12-19T10:08:12.758283Z",
+      "actor": "codex",
+      "summary": "Define matched training progress and timing checks for one conditional continuation",
+      "revision": 1175
     }
   ],
   "projectId": "understanding",
   "title": "Supervise strategy training for up to 24 hours while improving",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "User approved up to 24 total training hours conditional on progress. Job 619900 remains queued under its original limits. No duplicate submission.",
-  "nextAction": "Freeze a matched prefilter progress check, verify it against the interrupted run and update the owning-thread handoff. Preserve the completed validation screen.",
+  "summary": "The user approved 24 total training hours while improving. Monitor all 151 hard questions before filtering. Two full original passes scored 0.574 and 0.611. Job 619900 is queued.",
+  "nextAction": "Use the conditional 24-hour amendment and strategy_progress.py at two-hour reviews. Verify the owning-thread finalization hook. Never extend on partial or mixed evidence.",
   "owner": "Codex",
-  "revision": 1174,
-  "updatedAt": "2026-12-19T10:04:43.845726Z"
+  "revision": 1175,
+  "updatedAt": "2026-12-19T10:08:12.758283Z"
 }
