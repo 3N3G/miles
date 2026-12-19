@@ -10948,15 +10948,22 @@
       "actor": "codex",
       "summary": "Reopen the strategy job for the requested repair and continued supervision",
       "revision": 1185
+    },
+    {
+      "id": "25d32160-d40b-45f2-8f50-bbc2d0270ff2",
+      "at": "2026-12-19T18:34:39.199751Z",
+      "actor": "codex",
+      "summary": "Verify the supervised repair and retain the optimizer batch",
+      "revision": 1186
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "The researcher authorized repair and continued training after the failed reference pass. Keep the cumulative 24-hour limit.",
-  "nextAction": "Reduce trainer memory pressure, check the frozen checkpoint and controls, and submit one supervised repair. Check the first published update and all later reviews.",
+  "summary": "Replayed 16 batches and preserved every token. The repair tiles the BF16 output layer and lowers the packing target. The VM suite passed 409 tests. The remaining training budget is 1,202 whole minutes.",
+  "nextAction": "Recheck iteration 14, the frozen input and all six Bedrock controls. Queue one monitored 12-hour attempt. Require GPU parity checks before training.",
   "owner": "Codex",
-  "revision": 1185,
-  "updatedAt": "2026-12-19T18:24:41.627624Z"
+  "revision": 1186,
+  "updatedAt": "2026-12-19T18:34:39.199751Z"
 }

@@ -20,6 +20,7 @@ TRACE_BATCH_BYTES = 16 * 2**20
 TRACE_DIRECTORIES = ("rollout_data", "evaluations")
 VM_RESERVE_BYTES = 2**30
 VM_STARTUP_RESERVE_BYTES = 5 * 2**30
+VM_SAVE_RESERVE_BYTES = VM_RESERVE_BYTES + 512 * 2**20
 VERIFICATION_REQUEST = "artifact-verification-request.json"
 VERIFICATION_LOG = "artifact-verification.log"
 PUBLICATION_RECEIPT = "archive-publication.json"
@@ -39,12 +40,22 @@ def invoke_upload(argv, *, capture_output, text, timeout, env):
         return subprocess.CompletedProcess(argv, child.returncode, stdout, stderr)
 
 
-def require_vm_startup_space(directory):
+def require_vm_startup_space(directory, *, config=None):
     """Reject a new GPU submission before the VM lacks room for monitoring."""
+    minimum = VM_STARTUP_RESERVE_BYTES
+    if config and config.get("resource_stop", {}).get("monitor_vm_storage"):
+        archive = config["artifact_archive"]
+        if not (archive["backend"] == "gcs" and archive["restore_before_vm_eviction"]
+                and archive["raw_before_grading"] and config["incremental_archive"]
+                and config["overrides"]["stop_after_save_trigger"]):
+            raise ValueError("Bounded staging requires restored cloud traces and the live save guard")
+        # The strategy pilot used about 387 MiB in 13,438 seconds. Budget 1,280 MiB for
+        # 12 hours, plus room for the synchronized save and the trace transfer floor.
+        minimum = VM_SAVE_RESERVE_BYTES + 1280 * 2**20
     free = shutil.disk_usage(directory).free
-    if free < VM_STARTUP_RESERVE_BYTES:
+    if free < minimum:
         raise RuntimeError(
-            f"VM monitoring needs at least {VM_STARTUP_RESERVE_BYTES} free bytes before submission; "
+            f"VM monitoring needs at least {minimum} free bytes before submission; "
             f"found {free}. Free verified cache space before allocating GPUs."
         )
     return free

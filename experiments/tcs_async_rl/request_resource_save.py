@@ -9,6 +9,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -46,6 +47,8 @@ def request(cli):
         "spent_reserved_usd": sum(json.loads(line)["usd_delta"] for line in budget if line.endswith("\n")),
         "free_bytes": int(remote(["df", "-B1", "--output=avail", cli.remote_directory]).stdout.splitlines()[-1]),
     }
+    if "vm_free_bytes" in limits:
+        observed["vm_free_bytes"] = shutil.disk_usage(cli.directory).free
     reason = stop_reason(limits, observed)
     if reason is None:
         raise ValueError("The planned earlier save limit has not been crossed")

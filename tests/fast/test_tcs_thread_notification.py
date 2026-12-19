@@ -146,3 +146,20 @@ def test_only_this_approved_continuation_can_wake_for_budget_review(directory):
     text = run.call_args.args[0][-2]
     assert "24 training hours TOTAL" in text and "Only if progress" in text
     assert "No additional screen" in text
+
+
+def test_owned_repair_wakes_include_cumulative_budget_and_recovery(directory):
+    path = directory / "thread-notification-config.json"
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"kind": "strategy_resume", "completion_enabled": True}))
+    budget = json.loads((directory / "submission.json").read_text()) | dict(
+        repair_authorized=True, run=directory.name, maximum_total_allocation_seconds=86400)
+    (directory / "conditional-budget.json").write_text(json.dumps(budget))
+    run = Mock(return_value=subprocess.CompletedProcess([], 0, f"Queued message event-1 for thread {THREAD}.\n", ""))
+    notify(directory, {"state": "RUNNING"}, invoke=run)
+    notify(directory, {"state": "FAILED"}, event="completion", invoke=run)
+    deliver(directory, invoke=run)
+    assert run.call_count == 3
+    for call in run.call_args_list:
+        message = call.args[0][-2]
+        assert "24 hours TOTAL" in message and "retry" in message and "strategy_progress" in message
+        assert "No additional training" not in message

@@ -19,6 +19,7 @@ import os
 import shlex
 import shutil
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -310,6 +311,20 @@ def run_in_allocation(*, config_path, work_dir, run_dir, expected_commit=None):
     )
 
 
+def _sample_vram(run_dir, stop, *, drm=Path("/sys/class/drm")):
+    """Read the allocation's local counters without repeatedly launching Slurm steps."""
+    cards = sorted(drm.glob("card[0-9]*/device/mem_info_vram_used"))
+    with (run_dir / "trainer-vram.jsonl").open("a", buffering=1) as output:
+        while not stop.is_set():
+            row = {"at_utc": datetime.datetime.now(datetime.UTC).isoformat()}
+            try:
+                row["used_bytes"] = {path.parents[1].name: int(path.read_text()) for path in cards}
+            except (OSError, ValueError) as error:
+                row["error"] = type(error).__name__
+            print(json.dumps(row), file=output)
+            stop.wait(2)
+
+
 def _run_gpu_checks(*, sandbox, work_dir, run_dir, config_path, qualification, training, env):
     runtime_dir = None
     isolate_processes = qualification.get("mode") in ("rl_smoke", "training_arguments")
@@ -458,7 +473,28 @@ def _run_gpu_checks(*, sandbox, work_dir, run_dir, config_path, qualification, t
             str(run_dir),
         ]
         _run("training-arguments", command + ["--validate-arguments-only"], run_dir=run_dir, env=env)
-        _run("rl-smoke", command, run_dir=run_dir, env=env)
+        if not qualification.get("verify_tiled_head"):
+            _run("rl-smoke", command, run_dir=run_dir, env=env)
+            return
+        args = training["miles_args"] | qualification["overrides"]
+        if (args["log_probs_backend"], args["tensor_model_parallel_size"], args["sequence_parallel"]) != (
+            "fused_lm_head", 2, True
+        ):
+            raise ValueError("Expected a tiled head with two-way tensor and sequence parallelism")
+        _run(
+            "tiled-head-parity",
+            prefix + ["python3", "-m", "pytest", "-q", "--noconftest", "-p", "no:cacheprovider",
+                      "tests/fast-gpu/test_fused_lm_head.py::test_fused_lm_head[tp2_sp]"],
+            run_dir=run_dir, env=env,
+        )
+        stop = threading.Event()
+        sampler = threading.Thread(target=_sample_vram, args=(run_dir, stop), daemon=True)
+        sampler.start()
+        try:
+            _run("rl-smoke", command, run_dir=run_dir, env=env)
+        finally:
+            stop.set()
+            sampler.join(timeout=5)
         return
     module = ["python3", "-m", "experiments.tcs_async_rl.gpu_qualification"]
     _run(

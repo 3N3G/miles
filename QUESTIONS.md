@@ -521,3 +521,7 @@ After seeing the matched result, the researcher requested “resume the training
 ## Answered 2026-12-19 — conditional extension of the strategy pilot
 
 “Cool keep it going for up to 24 hours if not plateauing” authorizes more time for this training trajectory. I count the original interrupted run and the current continuation toward 24 hours total. Queue time and the completed screens are separate. No further screen is included. The [operational progress check](experiments/tcs_async_rl/PLAN_STRATEGY_EFFICIENCY_20261213.md#conditional-24-hour-training-budget) uses repeated training questions. The researcher set the budget and condition. I chose the monitoring rule.
+
+## Answered 2026-12-19 — repair and supervise the failed strategy continuation
+
+The researcher requested automatic repairs and continued training while away, allowing batch changes if needed. Keep the cumulative 24-hour ceiling and the existing plateau check. The [repair](experiments/tcs_async_rl/PLAN_STRATEGY_EFFICIENCY_20261213.md#december-19-supervised-repair) changes how the trainer processes tokens. It preserves 16 groups of eight answers per update. No new evaluation is included.

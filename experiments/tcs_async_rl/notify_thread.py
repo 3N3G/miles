@@ -23,6 +23,23 @@ def strategy_review_instructions(directory, *, continuation=False):
     if continuation and (directory / "conditional-budget.json").is_file():
         budget = json.loads((directory / "conditional-budget.json").read_text())
         receipt = json.loads((directory / "submission.json").read_text())
+        if budget.get("repair_authorized") is True:
+            if (budget["job_id"] != receipt["job_id"] or budget["session_uuid"] != receipt["session_uuid"]
+                    or budget["run"] != directory.name or budget["maximum_total_allocation_seconds"] != 86400):
+                raise ValueError("Repair handoff does not match this allocation")
+            return (
+                f"Read {directory}/conditional-budget.json, matched-review-handoff.json and the December 19 "
+                "supervised repair amendment in PLAN_STRATEGY_EFFICIENCY_20261213.md in the main checkout. "
+                "The researcher asked for active repair and continued training up to 24 hours TOTAL unless plateauing. "
+                "Verify the parity test, actual restored weights, optimizer, carried grades, memory, first new update "
+                "and all three engine publications. Review every two hours. Use strategy_progress on reconciled "
+                "prefilter scans across all attempts. Inspect actual proofs before any plateau or progress decision. "
+                "At termination verify Slurm, acceptance, actual saved iteration, scorer drain, W&B and full original "
+                "weights restore before results. If a failure blocks training, diagnose, validate, document and retry "
+                "from the last verified checkpoint within the remaining budget. Check prior submissions first. "
+                "Charge all elapsed training attempts. Keep one job at a time, preserve every checkpoint, all 2026 "
+                "FOCS/STOC and validation exclusions, and the recipe. No screen or benchmark retest."
+            )
         if (
             budget["job_id"] == receipt["job_id"]
             and budget["session_uuid"] == receipt["session_uuid"]
@@ -144,7 +161,12 @@ def notify(directory, scheduler, *, invoke=subprocess.run, event="allocation"):
                     " Verify the first-update observer and arm the two-hour owning-thread review timer. "
                     "Check cache capacity, retractions, filter throughput and GPU memory inside this allocation."
                 )
-            message += " " + strategy_review_instructions(directory, continuation=config["kind"] == "strategy_resume")
+            instructions = strategy_review_instructions(directory, continuation=config["kind"] == "strategy_resume")
+            if config["kind"] == "strategy_resume" and (directory / "conditional-budget.json").is_file():
+                budget = json.loads((directory / "conditional-budget.json").read_text())
+                if budget.get("repair_authorized") is True:
+                    message = message.replace("duplicate or replacement GPU job", "duplicate GPU job")
+            message += " " + instructions
         intent = {"at_utc": datetime.datetime.now(datetime.UTC).isoformat(),
                   "job_id": submission["job_id"], "thread_id": config["thread_id"],
                   "scheduler": scheduler, "message": message}

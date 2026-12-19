@@ -1,0 +1,318 @@
+{
+  "source_runs": [
+    "strategy-rl-bedrock-v1",
+    "strategy-rl-bedrock-v2"
+  ],
+  "sha256": "d3acf8e427e796affac006b282d96e6d061b4e98fe39a7597edb7129503ab77b",
+  "progress": {
+    "passes": [
+      {
+        "run": "strategy-rl-bedrock-v1",
+        "pass_index": 0,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.5736754966887417,
+          "two_plus_fraction": 0.13327814569536423,
+          "five_plus_fraction": 0.004966887417218543
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 2.032608695652174,
+          "two_plus_fraction": 0.47282608695652173,
+          "five_plus_fraction": 0.15217391304347827
+        }
+      },
+      {
+        "run": "strategy-rl-bedrock-v1",
+        "pass_index": 1,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.6109271523178808,
+          "two_plus_fraction": 0.14652317880794702,
+          "five_plus_fraction": 0.0024834437086092716
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 2.4130434782608696,
+          "two_plus_fraction": 0.592391304347826,
+          "five_plus_fraction": 0.1956521739130435
+        }
+      }
+    ],
+    "current_run": "strategy-rl-bedrock-v2",
+    "windows": [],
+    "action": "insufficient_evidence_to_extend",
+    "limit": "Training only. Overlapping windows and one seed. No inference about transfer or authorization to submit.",
+    "scan_hashes": {
+      "strategy-rl-bedrock-v1": "628afef1308a7ce665e846a96ab23c2f19aa86243c6e84e0553568e73b715ae0",
+      "strategy-rl-bedrock-v2": "a2b880b1c1ea961d898100489e4252885ed50f8cf9e69e885690445a6b2294e0"
+    },
+    "allocation_seconds": {
+      "619291": 13438,
+      "619900": 795
+    },
+    "remaining_whole_minutes_after_finalization": 1202
+  },
+  "vocab_size": 248320,
+  "padded_vocab_size": 248320,
+  "tile_bytes_per_rank": 127139840,
+  "full_98304_bytes_per_rank": 24410849280,
+  "packing_replay": [
+    {
+      "step": 0,
+      "total_tokens": 6305855,
+      "before": {
+        "microbatches": 72,
+        "max_unpadded_tokens": 98301,
+        "oversized_singletons": 0,
+        "over_96000": 45
+      },
+      "after": {
+        "microbatches": 104,
+        "max_unpadded_tokens": 90416,
+        "oversized_singletons": 23,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 1,
+      "total_tokens": 6413572,
+      "before": {
+        "microbatches": 68,
+        "max_unpadded_tokens": 98278,
+        "oversized_singletons": 0,
+        "over_96000": 42
+      },
+      "after": {
+        "microbatches": 101,
+        "max_unpadded_tokens": 90826,
+        "oversized_singletons": 34,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 2,
+      "total_tokens": 6365500,
+      "before": {
+        "microbatches": 67,
+        "max_unpadded_tokens": 98298,
+        "oversized_singletons": 0,
+        "over_96000": 44
+      },
+      "after": {
+        "microbatches": 110,
+        "max_unpadded_tokens": 90873,
+        "oversized_singletons": 19,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 3,
+      "total_tokens": 7375125,
+      "before": {
+        "microbatches": 87,
+        "max_unpadded_tokens": 98297,
+        "oversized_singletons": 0,
+        "over_96000": 36
+      },
+      "after": {
+        "microbatches": 117,
+        "max_unpadded_tokens": 90955,
+        "oversized_singletons": 50,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 4,
+      "total_tokens": 6155064,
+      "before": {
+        "microbatches": 64,
+        "max_unpadded_tokens": 98303,
+        "oversized_singletons": 0,
+        "over_96000": 47
+      },
+      "after": {
+        "microbatches": 109,
+        "max_unpadded_tokens": 90640,
+        "oversized_singletons": 16,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 5,
+      "total_tokens": 6919274,
+      "before": {
+        "microbatches": 79,
+        "max_unpadded_tokens": 98301,
+        "oversized_singletons": 0,
+        "over_96000": 44
+      },
+      "after": {
+        "microbatches": 111,
+        "max_unpadded_tokens": 90687,
+        "oversized_singletons": 37,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 6,
+      "total_tokens": 5318392,
+      "before": {
+        "microbatches": 57,
+        "max_unpadded_tokens": 98303,
+        "oversized_singletons": 0,
+        "over_96000": 38
+      },
+      "after": {
+        "microbatches": 92,
+        "max_unpadded_tokens": 90977,
+        "oversized_singletons": 5,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 7,
+      "total_tokens": 6021850,
+      "before": {
+        "microbatches": 65,
+        "max_unpadded_tokens": 98301,
+        "oversized_singletons": 0,
+        "over_96000": 33
+      },
+      "after": {
+        "microbatches": 88,
+        "max_unpadded_tokens": 90791,
+        "oversized_singletons": 31,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 8,
+      "total_tokens": 6181574,
+      "before": {
+        "microbatches": 66,
+        "max_unpadded_tokens": 98282,
+        "oversized_singletons": 0,
+        "over_96000": 42
+      },
+      "after": {
+        "microbatches": 100,
+        "max_unpadded_tokens": 90684,
+        "oversized_singletons": 24,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 9,
+      "total_tokens": 6455039,
+      "before": {
+        "microbatches": 69,
+        "max_unpadded_tokens": 98284,
+        "oversized_singletons": 0,
+        "over_96000": 41
+      },
+      "after": {
+        "microbatches": 101,
+        "max_unpadded_tokens": 90955,
+        "oversized_singletons": 31,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 10,
+      "total_tokens": 5806783,
+      "before": {
+        "microbatches": 61,
+        "max_unpadded_tokens": 98300,
+        "oversized_singletons": 0,
+        "over_96000": 41
+      },
+      "after": {
+        "microbatches": 95,
+        "max_unpadded_tokens": 90791,
+        "oversized_singletons": 17,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 11,
+      "total_tokens": 6439105,
+      "before": {
+        "microbatches": 69,
+        "max_unpadded_tokens": 98302,
+        "oversized_singletons": 0,
+        "over_96000": 41
+      },
+      "after": {
+        "microbatches": 107,
+        "max_unpadded_tokens": 90873,
+        "oversized_singletons": 26,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 12,
+      "total_tokens": 6652748,
+      "before": {
+        "microbatches": 72,
+        "max_unpadded_tokens": 98300,
+        "oversized_singletons": 0,
+        "over_96000": 46
+      },
+      "after": {
+        "microbatches": 110,
+        "max_unpadded_tokens": 90699,
+        "oversized_singletons": 27,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 13,
+      "total_tokens": 7069402,
+      "before": {
+        "microbatches": 78,
+        "max_unpadded_tokens": 98303,
+        "oversized_singletons": 0,
+        "over_96000": 40
+      },
+      "after": {
+        "microbatches": 112,
+        "max_unpadded_tokens": 90602,
+        "oversized_singletons": 41,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 14,
+      "total_tokens": 6433998,
+      "before": {
+        "microbatches": 69,
+        "max_unpadded_tokens": 98301,
+        "oversized_singletons": 0,
+        "over_96000": 42
+      },
+      "after": {
+        "microbatches": 108,
+        "max_unpadded_tokens": 90477,
+        "oversized_singletons": 26,
+        "over_96000": 0
+      }
+    },
+    {
+      "step": 15,
+      "total_tokens": 5900362,
+      "before": {
+        "microbatches": 62,
+        "max_unpadded_tokens": 98294,
+        "oversized_singletons": 0,
+        "over_96000": 44
+      },
+      "after": {
+        "microbatches": 95,
+        "max_unpadded_tokens": 90406,
+        "oversized_singletons": 22,
+        "over_96000": 0
+      }
+    }
+  ]
+}

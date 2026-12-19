@@ -285,3 +285,24 @@ class ResourceGuardTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_monitored_vm_staging_has_its_own_live_save_limit(tmp_path):
+    import pytest
+    from experiments.tcs_async_rl.rl_archive import VM_SAVE_RESERVE_BYTES, require_vm_startup_space
+
+    root = Path(__file__).resolve().parents[2] / "experiments/tcs_async_rl"
+    config, training = load_configs(root / "rl_strategy_bedrock_v3.json")
+    run = Path(config["overrides"]["save_trigger_sentinel"]).parent
+    limits = resource_limits(config, training, root, run)
+    assert limits["vm_free_bytes"] == VM_SAVE_RESERVE_BYTES
+    sample = dict(elapsed_seconds=5, spent_reserved_usd=1, free_bytes=limits["free_bytes"], vm_free_bytes=VM_SAVE_RESERVE_BYTES)
+    assert stop_reason(limits, sample) is None
+    sample["vm_free_bytes"] -= 1
+    assert stop_reason(limits, sample) == "monitor_storage"
+    with patch("experiments.tcs_async_rl.rl_archive.shutil.disk_usage", return_value=SimpleNamespace(free=3 * 2**30)):
+        assert require_vm_startup_space(tmp_path, config=config) == 3 * 2**30
+        with pytest.raises(RuntimeError):
+            require_vm_startup_space(tmp_path)
+        with pytest.raises(ValueError):
+            require_vm_startup_space(tmp_path, config={**config, "incremental_archive": False})

@@ -5,6 +5,7 @@ import datetime
 import hashlib
 import json
 import math
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -14,6 +15,7 @@ from experiments.tcs_async_rl.auto_rl import remote, save
 from experiments.tcs_async_rl.checkpoint_policy import storage_required
 from experiments.tcs_async_rl.resource_estimate import model_inputs
 from experiments.tcs_async_rl.reward_tunnel import allocation
+from experiments.tcs_async_rl.rl_archive import VM_SAVE_RESERVE_BYTES
 from experiments.tcs_async_rl.watch_group import ACTIVE, remote_state
 
 
@@ -45,6 +47,7 @@ def resource_limits(config, training, config_dir, remote_directory):
         raise ValueError("Resource guard requires a scoped graceful-stop recipe and final-save reserves")
     inputs = model_inputs(training, base_dir=config_dir)
     return {
+        **({"vm_free_bytes": VM_SAVE_RESERVE_BYTES} if settings.get("monitor_vm_storage") else {}),
         "elapsed_seconds": maximum - margin,
         "spent_reserved_usd": judge_stop,
         "free_bytes": storage_required(
@@ -71,6 +74,8 @@ def stop_reason(limits, observed):
         return "walltime_save_margin"
     if observed["free_bytes"] < limits["free_bytes"]:
         return "checkpoint_storage"
+    if "vm_free_bytes" in limits and observed["vm_free_bytes"] < limits["vm_free_bytes"]:
+        return "monitor_storage"
     return None
 
 
@@ -151,6 +156,8 @@ def watch(cli):
                     "spent_reserved_usd": spent,
                     "free_bytes": int(output.splitlines()[-1]),
                 }
+                if "vm_free_bytes" in limits:
+                    observed["vm_free_bytes"] = shutil.disk_usage(cli.directory).free
                 reason = stop_reason(limits, observed)
                 status.update(observed=observed, limits=limits, reason=reason)
                 marker = cli.directory / "resource-stop-request.json"
