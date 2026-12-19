@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): RL job 619900 is FAILED Jobs: hpcfund/619900 FAILED; hpcfund/619562 COMPLETED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Supervise strategy training for up to 24 hours while improving](.workstreams/tcs-async-rl-recon.json): AMD 619900 failed during the first resumed batch. Rank 1 reported a GPU resource error. No optimizer update or new checkpoint is visible. Jobs: hpcfund/619900 FAILED; hpcfund/619562 COMPLETED
+  Next: Reconcile the 128 exported answers and shutdown grades. Verify scorer drain, failed-run archives and W&B. No new job.
 
 ## Next / blocked
 
