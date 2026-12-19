@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): All 640 answers and their grades verified. Both blinded readings recorded. The paired comparison is in progress. Jobs: hpcfund/619562 COMPLETED; hpcfund/619291 FAILED
-  Next: Check central rubric decisions, paper-level uncertainty, fitting exposure and raw examples. Finish the report and plots.
+- [Speed up Qwen 4B proof training and measure strategy gains](.workstreams/tcs-async-rl-recon.json): Validation rose 0.043/7 across 64 papers. The 95% interval includes zero. Central credit fell from 3 to 2 of 512. Jobs: hpcfund/619562 COMPLETED; hpcfund/619291 FAILED
+  Next: Matched strategy comparison complete. No further training or benchmark evaluation selected.
 
 ## Next / blocked
 
