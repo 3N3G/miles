@@ -1,0 +1,239 @@
+{
+  "scope": "One assistant inspected central claims, selected reasoning and bounds in both orders. The same reader saw both orders. A tie concerns the central claim alone. This is not an independent replication or a full rubric regrade.",
+  "first": [
+    {
+      "paper_index": "1",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A conjectures a dominant phase and gives an outcome tail bound. At s = M = 1/16 its Chebyshev bound is 1, not 1/256. B allows O(s²) bias, potentially larger than ε. Neither controls both spectral tails."
+    },
+    {
+      "paper_index": "2",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A centers a dependent walk by its unconditional mean and calls it a martingale. Its Taylor estimate omits skew. B asserts a λ/√t bound to the independent binomial despite possible variance mismatch. Neither exhibits signed cancellation at shorter scales."
+    },
+    {
+      "paper_index": "3",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A discards types that bought an outside item. Restricting their valuation keeps them in the distribution. B compares total value with value on S without uniformly controlling payments relative to the original revenue credited to S."
+    },
+    {
+      "paper_index": "4",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A assumes bounded values and linear growth of optimal surplus. B claims recruit averaging controls the marginal loss, with no welfare-weighted inequality for small trade counts. The exceptional optimum can be large."
+    },
+    {
+      "paper_index": "5",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A mentions the 5δ margin but never bounds the residual bridge. B treats the first hit as an upper bound on the bridge end. Neither rules out traversal into the next outgoing bridge for an arbitrary matching."
+    },
+    {
+      "paper_index": "6",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A assumes the contracted graph preserves enough diameter to accumulate pendant costs. B extrapolates from the identity minor via unsupported monotonicity. Neither turns a boundary density into Ω(L) crossings along a short path."
+    },
+    {
+      "paper_index": "7",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A requires recovery of an entire cycle. B requires verification of the topology. A one-bit decision need not recover either. Neither bounds the distinguishing bias conditioned on a short message."
+    },
+    {
+      "paper_index": "8",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A appeals to a named quantum structure and repetition. B asserts multiplicative decay s^k. Neither constructs approximately joint measurements from an arbitrary almost-winning small-context strategy."
+    },
+    {
+      "paper_index": "9",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A assumes the principal must serve every type. B infers a factor n loss from different optimal corners. Neither rules out intermediate payments earning utility on many types, including payments on unrewarded outcomes."
+    },
+    {
+      "paper_index": "10",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A restates the required mass without showing existence. B defines the desired set by the conclusion. Neither justifies the simultaneous claim."
+    },
+    {
+      "paper_index": "11",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A amortizes periodic sorts over n log^(1/3) n updates without a valid minimum between sorts. B posits dyadic amortization without controlling occupancy or the cost of exact extraction. Neither supports the claimed exponent."
+    },
+    {
+      "paper_index": "12",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A considers two matrices and treats the loss as entrywise distance. B invokes k² degrees of freedom. Neither gives an exponentially large separated family after fractional matching."
+    },
+    {
+      "paper_index": "13",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A confuses zero variance of a deterministic addend with zero second moment. B absorbs the regularizer without a bound. Neither obtains fresh local gradients from a parallel batch at a fixed center."
+    },
+    {
+      "paper_index": "14",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A picks the largest mass in each block. B picks the first. On the nested unit-weight pairs (1,6), (2,5), (3,4), put 0.6 on each first index. Both select 1,2,3. Prefix error 3−1.8 = 1.2 exceeds 1."
+    },
+    {
+      "paper_index": "15",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "Both infer bounded treewidth from local radius alone, omitting the grid-exclusion hypothesis. Neither covers all obstructions or charges an overlap to the optimum."
+    },
+    {
+      "paper_index": "16",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A upgrades a survival bound to concentration. B presumes a representative bulk set with average close to one. Neither controls nonuniform weights or exceptional contributions to the truncated logarithm."
+    }
+  ],
+  "second": [
+    {
+      "paper_index": "1",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A treats the hard gate as smooth and concludes moment matching suffices. B invokes linearization. Capping the logarithm still leaves a dimension-dependent loss to control over many replacements."
+    },
+    {
+      "paper_index": "2",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A and B each use one global decomposition without showing why a sufficiently large grid is absent. Dynamic programming conditional on small width gives no approximation bound on its own."
+    },
+    {
+      "paper_index": "3",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A tests first occurrence on a singleton plus one pair. B minimizes each individual deficit. Three nested unit pairs with first mass 3/5 make both prefix deficits 6/5, of the same sign."
+    },
+    {
+      "paper_index": "4",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A assumes the local calls can be batched. B composes the two routines. Neither explains how the next adaptive point can receive an unbiased estimate using a new precomputed sample."
+    },
+    {
+      "paper_index": "5",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A counts unknowns. B relies on sensitivity and two alternatives. Neither shows separation after matching the blocks or why the logarithm of the packing size is order k²."
+    },
+    {
+      "paper_index": "6",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A assumes a heap height. B prices sorting but leaves partial reordering after decreases unspecified. Neither gives the required exactness and operation count together."
+    },
+    {
+      "paper_index": "7",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A asserts a set with the required property. B explicitly invokes the target lemma. Neither justifies the central step."
+    },
+    {
+      "paper_index": "8",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A gives reward one against costs at least one for positive actions in its example. B requires the hardest type to participate. Neither establishes a positive menu advantage of order n over an optimized single contract."
+    },
+    {
+      "paper_index": "9",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A discusses the simulator and amplification. B asserts synchrony. Neither recovers a joint strategy with quantitative error for arbitrary near-optimal play."
+    },
+    {
+      "paper_index": "10",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A discusses information in a local view. B assumes independent views and requires reconstruction. Neither analyzes the receiver’s information after a short message."
+    },
+    {
+      "paper_index": "11",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A compares with one fixed minor. B postulates a path in the contracted graph mimicking the base diameter. No uniform localized witness follows from the base diameter alone."
+    },
+    {
+      "paper_index": "12",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A turns an endpoint at or after the first hit into an upper bound. B allows lag but gives no residual distance bound preventing exit past the next cut."
+    },
+    {
+      "paper_index": "13",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A assumes averaging controls the size of the marginal trade. B uses count concentration. A probability bound alone does not bound the share of expected optimum on those events."
+    },
+    {
+      "paper_index": "14",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A assumes other bundles cannot recover revenue. B removes buyers, then proposes an unquantified refinement. Neither controls the replacement price vector uniformly."
+    },
+    {
+      "paper_index": "15",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A optimizes a tail cutoff without treating variance mismatch in the bulk. B assigns a Berry–Esseen rate without a shorter-scale estimate preserving the λ factor."
+    },
+    {
+      "paper_index": "16",
+      "A_central": "no",
+      "B_central": "no",
+      "preference_on_central_claim": "tie",
+      "reason": "A estimates a nonlinear average without a uniform error at the promise scale. B uses expected phase information without controlling spectral mass near zero. Neither yields the two-sided decision guarantee."
+    }
+  ],
+  "verified_reverse_order_pairs": 16,
+  "prior_to_unmask": true,
+  "manifest": "strategy_panels_20261213.json",
+  "indices": "strategy_after_startup_20261219.json",
+  "notes_sha256": [
+    "e73abfc69e4074c048c029aa1af79048516d1e0457227918517b1e472866e806",
+    "297f9f24609ad4ed6dbd6682843fc8a56df483bd4fbae61cde15c26034964198"
+  ]
+}
