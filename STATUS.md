@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 has seven new updates through ID 21. All 744 metrics agree with W&B. Step 20 passed the direction check. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
-  Next: Reconcile every generated and consumed group, cloud restore and item score. Check cap frequency, remaining storage and the two-hour timer.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 through step 21. Verified 1,464 new grades and 896 consumed answers. No complete new pass yet. Next review 06:50 Eastern. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
+  Next: Audit IDs 22 onward and exact new generation IDs against review-01. Track caps, length, storage and proof quality. Apply the full-pass progress rule within 24 total hours.
 
 ## Next / blocked
 
