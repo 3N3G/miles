@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 published updates 22–29 to all three engines. W&B caught up and matched all 1,585 scalars. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
-  Next: Verify generated and consumed scores, cap rates, cloud receipts and the complete-pass rule. Preserve the two-hour cadence.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 through step 29. Verified 2,708 grades. Matched cap rate rose to 14.9%. Next review 08:50 Eastern. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
+  Next: Audit IDs 30 onward and exact new generations against review-02. Check caps, proofs, storage and all complete passes within 24 total hours.
 
 ## Next / blocked
 
