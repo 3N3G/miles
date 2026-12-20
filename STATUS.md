@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 running. VM recovered to 2.54 GiB free. All 2,106 W&B values through ID 34 agree. Review at 08:50 Eastern. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
-  Next: Review IDs 30 onward and exact new generations from review-02. Watch caps, disk, proof quality and full passes within 24 total hours.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 through ID 35. All three engines agree. W&B matched 2,206 native values. The latest batch capped 42 of 128 answers. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
+  Next: Reconcile generation IDs, filter rates, proof samples and completed passes. Verify storage and the next review timer.
 
 ## Next / blocked
 
