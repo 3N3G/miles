@@ -10995,15 +10995,22 @@
       "actor": "codex",
       "summary": "620431 passed GPU head parity. The 104 buffered grades match the original run. Review timer verified for 04:50 Eastern.",
       "revision": 1191
+    },
+    {
+      "id": "0ebf3671-5ff0-449a-a3f3-e5cb9289713a",
+      "at": "2026-12-20T08:04:47.041825Z",
+      "actor": "codex",
+      "summary": "620431 cleared reference scoring. All 3 engines matched iteration 14. Verified 104 carried and 24 new rewards for update 15.",
+      "revision": 1192
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "620431 passed GPU head parity. The 104 buffered grades match the original run. Review timer verified for 04:50 Eastern.",
-  "nextAction": "Verify live restore, cache, first grades and publication 15 on all three engines. Check W&B and the two-hour progress rule.",
+  "summary": "620431 cleared reference scoring. All 3 engines matched iteration 14. Verified 104 carried and 24 new rewards for update 15.",
+  "nextAction": "Check actual optimizer completion, new weights, memory and W&B. Keep the 04:50 Eastern review cutoff at 14.",
   "owner": "Codex",
-  "revision": 1191,
-  "updatedAt": "2026-12-20T07:54:29.149083Z"
+  "revision": 1192,
+  "updatedAt": "2026-12-20T08:04:47.041825Z"
 }

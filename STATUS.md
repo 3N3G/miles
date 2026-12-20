@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 passed GPU head parity. The 104 buffered grades match the original run. Review timer verified for 04:50 Eastern. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
-  Next: Verify live restore, cache, first grades and publication 15 on all three engines. Check W&B and the two-hour progress rule.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 cleared reference scoring. All 3 engines matched iteration 14. Verified 104 carried and 24 new rewards for update 15. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
+  Next: Check actual optimizer completion, new weights, memory and W&B. Keep the 04:50 Eastern review cutoff at 14.
 
 ## Next / blocked
 
