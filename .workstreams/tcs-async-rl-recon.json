@@ -1477,7 +1477,7 @@
     {
       "id": "621589",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "PENDING"
     },
     {
       "id": "621582",
@@ -11206,15 +11206,22 @@
       "actor": "codex",
       "summary": "Submitted final strategy allocation 621589 from iteration 50 for up to 9h58m",
       "revision": 1219
+    },
+    {
+      "id": "78b4531e-55e3-4719-883a-a66255d05385",
+      "at": "2026-12-20T23:15:39.489113Z",
+      "actor": "codex",
+      "summary": "RL job 621589 is PENDING",
+      "revision": 1220
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "Submitted final strategy allocation 621589 from iteration 50 for up to 9h58m",
-  "nextAction": "Verify supervised queue and start hook. Audit first resumed update 51, inherited groups, publications, W&B and two-hour reviews. No new evaluation.",
+  "summary": "RL job 621589 is PENDING",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 1219,
-  "updatedAt": "2026-12-20T23:15:36.480987Z"
+  "revision": 1220,
+  "updatedAt": "2026-12-20T23:15:39.489113Z"
 }
