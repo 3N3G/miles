@@ -52,3 +52,31 @@ def test_extension_recheck_cannot_cross_archive_or_follow_checkpoint_paths(tmp_p
     with pytest.raises(ValueError, match="changed"):
         remove_verified(tmp_path, records, archive_name=EXTENSION)
     assert source.read_bytes() == b"edit"
+
+
+def test_extension_evidence_pins_every_restored_file_and_generation(tmp_path, monkeypatch):
+    import json
+    from experiments.tcs_async_rl import strategy_extension_cleanup as cleanup
+    from experiments.tcs_async_rl.rl_artifacts import file_sha256
+
+    proof = cleanup.read(cleanup.EVIDENCE)
+    approval = cleanup.read(cleanup.APPROVAL)
+    scope = cleanup.read(cleanup.PROPOSAL)
+    files = proof["matched_files"]
+    folder = tmp_path / cleanup.EXTENSION
+    folder.mkdir()
+    (folder / "source.json").write_text(json.dumps(files, indent=2) + "\n")
+    monkeypatch.setattr(cleanup, "AMD", tmp_path)
+    monkeypatch.setattr(cleanup, "extension_inventory", lambda *_: {k: v["size"] for k, v in files.items()})
+    intent = dict(run=cleanup.CLEANUP, metadata=proof["pinned_metadata"], receipt=approval["receipt"],
+                  session_uuid=approval["session_uuid"], approval_sha256=file_sha256(cleanup.APPROVAL))
+    checked, runs = cleanup.checked_files(intent)
+    assert checked == files and set(runs) == set(scope["runs"])
+    for field in ["approval_sha256", "session_uuid", "receipt"]:
+        with pytest.raises(ValueError):
+            cleanup.checked_files({**intent, field: "wrong"})
+    with pytest.raises(ValueError):
+        cleanup.checked_files({**intent, "metadata": {**intent["metadata"], "generation": "0"}})
+    (folder / "source.json").write_text("{}")
+    with pytest.raises(ValueError):
+        cleanup.checked_files(intent)
