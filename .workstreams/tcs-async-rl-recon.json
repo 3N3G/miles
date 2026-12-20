@@ -1475,6 +1475,11 @@
   ],
   "jobs": [
     {
+      "id": "621582",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "621570",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -11175,15 +11180,22 @@
       "actor": "codex",
       "summary": "User approved removal after the verified 29.89 GB backup.",
       "revision": 1216
+    },
+    {
+      "id": "56a154be-112d-485e-a374-5970ffedf0af",
+      "at": "2026-12-20T23:10:06.327415Z",
+      "actor": "codex",
+      "summary": "Submitted CPU 621582 to rehash and remove only the 8,040 approved, restored AMD batches.",
+      "revision": 1217
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "Approved cleanup of 8,040 backed-up batches. Rechecking all source hashes before removal.",
-  "nextAction": "Verify protected files and space, then check the six controls and launch gates for the last 598 minutes.",
+  "summary": "Submitted CPU 621582 to rehash and remove only the 8,040 approved, restored AMD batches.",
+  "nextAction": "Verify all protected files and recovered space. Recheck source, queues, budget and controls before the final training launch.",
   "owner": "Codex",
-  "revision": 1216,
-  "updatedAt": "2026-12-20T23:08:33.864877Z"
+  "revision": 1217,
+  "updatedAt": "2026-12-20T23:10:06.327415Z"
 }

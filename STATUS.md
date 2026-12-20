@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Approved cleanup of 8,040 backed-up batches. Rechecking all source hashes before removal. Jobs: hpcfund/621570 COMPLETED; hpcfund/620431 COMPLETED
-  Next: Verify protected files and space, then check the six controls and launch gates for the last 598 minutes.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Submitted CPU 621582 to rehash and remove only the 8,040 approved, restored AMD batches. Jobs: hpcfund/621582 SUBMITTED; hpcfund/621570 COMPLETED
+  Next: Verify all protected files and recovered space. Recheck source, queues, budget and controls before the final training launch.
 
 ## Next / blocked
 
