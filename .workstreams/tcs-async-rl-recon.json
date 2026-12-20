@@ -11065,15 +11065,22 @@
       "actor": "codex",
       "summary": "620431 audited through 35. First complete resumed hard pass 0.71/7. Two false positives on one question. Next review 10:50 Eastern.",
       "revision": 1201
+    },
+    {
+      "id": "13a06dbd-19ed-4ce8-a10e-185e582e12c4",
+      "at": "2026-12-20T15:51:20.013943Z",
+      "actor": "codex",
+      "summary": "620431 through 42. W&B matched 2,947 scalars. Update 40 raised log probabilities for positive advantages and lowered them for negative advantages.",
+      "revision": 1202
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "620431 audited through 35. First complete resumed hard pass 0.71/7. Two false positives on one question. Next review 10:50 Eastern.",
-  "nextAction": "Review IDs 36 onward and new answers against review-03. Inspect the graph error, caps and partial credit before judging the first eligible window. Preserve 24 total hours.",
+  "summary": "620431 through 42. W&B matched 2,947 scalars. Update 40 raised log probabilities for positive advantages and lowered them for negative advantages.",
+  "nextAction": "Verify new generation IDs, proof credit, caps, the first complete paired window and all restored archives. Keep the two-hour review schedule.",
   "owner": "Codex",
-  "revision": 1201,
-  "updatedAt": "2026-12-20T13:57:54.255492Z"
+  "revision": 1202,
+  "updatedAt": "2026-12-20T15:51:20.013943Z"
 }

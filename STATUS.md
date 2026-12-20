@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 audited through 35. First complete resumed hard pass 0.71/7. Two false positives on one question. Next review 10:50 Eastern. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
-  Next: Review IDs 36 onward and new answers against review-03. Inspect the graph error, caps and partial credit before judging the first eligible window. Preserve 24 total hours.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 through 42. W&B matched 2,947 scalars. Update 40 raised log probabilities for positive advantages and lowered them for negative advantages. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
+  Next: Verify new generation IDs, proof credit, caps, the first complete paired window and all restored archives. Keep the two-hour review schedule.
 
 ## Next / blocked
 
