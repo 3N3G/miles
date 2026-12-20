@@ -1477,7 +1477,7 @@
     {
       "id": "621570",
       "cluster": "hpcfund",
-      "status": "SUBMITTED"
+      "status": "COMPLETED"
     },
     {
       "id": "620431",
@@ -11154,15 +11154,22 @@
       "actor": "codex",
       "summary": "Submitted CPU 621570 to verify 29.89 GB of closed rollout batches for Flame. No AMD files removed.",
       "revision": 1213
+    },
+    {
+      "id": "45f9e40f-d350-481c-9eea-f72e3084633a",
+      "at": "2026-12-20T22:43:32.140251Z",
+      "actor": "codex",
+      "summary": "CPU 621570 hashed all 8,040 rollout files. Flame backup in progress. AMD copies intact. Training needs another 13.25 GB.",
+      "revision": 1214
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "Submitted CPU 621570 to verify 29.89 GB of closed rollout batches for Flame. No AMD files removed.",
-  "nextAction": "Verify the full Flame restore. Check explicit scope before removing AMD copies. Keep all checkpoints and the space watcher.",
+  "summary": "CPU 621570 hashed all 8,040 rollout files. Flame backup in progress. AMD copies intact. Training needs another 13.25 GB.",
+  "nextAction": "Verify the complete 29.89 GB Flame restore and record its generation. Remove only explicitly approved copies after a second hash check. Recheck storage and controls before the final 598 minutes.",
   "owner": "Codex",
-  "revision": 1213,
-  "updatedAt": "2026-12-20T22:41:06.149538Z"
+  "revision": 1214,
+  "updatedAt": "2026-12-20T22:43:32.140251Z"
 }

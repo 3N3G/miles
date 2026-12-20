@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Submitted CPU 621570 to verify 29.89 GB of closed rollout batches for Flame. No AMD files removed. Jobs: hpcfund/621570 SUBMITTED; hpcfund/620431 COMPLETED
-  Next: Verify the full Flame restore. Check explicit scope before removing AMD copies. Keep all checkpoints and the space watcher.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): CPU 621570 hashed all 8,040 rollout files. Flame backup in progress. AMD copies intact. Training needs another 13.25 GB. Jobs: hpcfund/621570 COMPLETED; hpcfund/620431 COMPLETED
+  Next: Verify the complete 29.89 GB Flame restore and record its generation. Remove only explicitly approved copies after a second hash check. Recheck storage and controls before the fina
 
 ## Next / blocked
 
