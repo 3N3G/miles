@@ -11009,15 +11009,22 @@
       "actor": "codex",
       "summary": "620431 published update 15 on all 3 engines. All 104 W&B scalars and 128 grades matched. Update 16 started.",
       "revision": 1193
+    },
+    {
+      "id": "12180557-5c74-4f7e-ae63-4c67ef9e8e3b",
+      "at": "2026-12-20T09:51:58.819279Z",
+      "actor": "codex",
+      "summary": "620431 has seven new updates through ID 21. All 744 metrics agree with W&B. Step 20 passed the direction check.",
+      "revision": 1194
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "620431 published update 15 on all 3 engines. All 104 W&B scalars and 128 grades matched. Update 16 started.",
-  "nextAction": "The verified 04:50 Eastern timer covers every new ID from 15 and all generation records since allocation. Include the 104 carried answers only for consumption. Check proofs and full passes for progress within 24 hours total.",
+  "summary": "620431 has seven new updates through ID 21. All 744 metrics agree with W&B. Step 20 passed the direction check.",
+  "nextAction": "Reconcile every generated and consumed group, cloud restore and item score. Check cap frequency, remaining storage and the two-hour timer.",
   "owner": "Codex",
-  "revision": 1193,
-  "updatedAt": "2026-12-20T08:20:02.400711Z"
+  "revision": 1194,
+  "updatedAt": "2026-12-20T09:51:58.819279Z"
 }

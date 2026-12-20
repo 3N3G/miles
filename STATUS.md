@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 published update 15 on all 3 engines. All 104 W&B scalars and 128 grades matched. Update 16 started. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
-  Next: The verified 04:50 Eastern timer covers every new ID from 15 and all generation records since allocation. Include the 104 carried answers only for consumption. Check proofs and ful
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 has seven new updates through ID 21. All 744 metrics agree with W&B. Step 20 passed the direction check. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
+  Next: Reconcile every generated and consumed group, cloud restore and item score. Check cap frequency, remaining storage and the two-hour timer.
 
 ## Next / blocked
 
