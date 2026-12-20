@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 620431 ended COMPLETED; acceptance True Jobs: hpcfund/620431 COMPLETED; hpcfund/619900 FAILED
-  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 passed all checks. Restored checkpoint 50 and results. Hard training score rose 0.116/7. AMD is 13.24 GB short. Jobs: hpcfund/620431 COMPLETED; hpcfund/619900 FAILED
+  Next: Prepare the final 598 minutes from iteration 50. Recheck storage, registry, controls and queues. Keep all checkpoints. No evaluation.
 
 ## Next / blocked
 

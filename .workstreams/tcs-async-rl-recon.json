@@ -11128,15 +11128,22 @@
       "actor": "codex",
       "summary": "RL job 620431 ended COMPLETED; acceptance True",
       "revision": 1210
+    },
+    {
+      "id": "f43d791e-4f92-4131-bd5c-f1b30cc7cc25",
+      "at": "2026-12-20T19:46:06.296561Z",
+      "actor": "codex",
+      "summary": "620431 passed all checks. Restored checkpoint 50 and results. Hard training score rose 0.116/7. AMD is 13.24 GB short.",
+      "revision": 1211
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "RL job 620431 ended COMPLETED; acceptance True",
-  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
+  "summary": "620431 passed all checks. Restored checkpoint 50 and results. Hard training score rose 0.116/7. AMD is 13.24 GB short.",
+  "nextAction": "Prepare the final 598 minutes from iteration 50. Recheck storage, registry, controls and queues. Keep all checkpoints. No evaluation.",
   "owner": "Codex",
-  "revision": 1210,
-  "updatedAt": "2026-12-20T19:32:54.684282Z"
+  "revision": 1211,
+  "updatedAt": "2026-12-20T19:46:06.296561Z"
 }
