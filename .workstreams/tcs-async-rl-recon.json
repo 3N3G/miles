@@ -1475,6 +1475,11 @@
   ],
   "jobs": [
     {
+      "id": "621570",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "620431",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -11142,15 +11147,22 @@
       "actor": "codex",
       "summary": "Checkpoint 50 verified. Final 9h58m prepared. AMD has 77.46 of 90.70 GB needed. Space watcher active every 10 minutes.",
       "revision": 1212
+    },
+    {
+      "id": "5e6c5e50-9800-4a5a-a1c6-a0720fa65174",
+      "at": "2026-12-20T22:41:06.149538Z",
+      "actor": "codex",
+      "summary": "Submitted CPU 621570 to verify 29.89 GB of closed rollout batches for Flame. No AMD files removed.",
+      "revision": 1213
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "Checkpoint 50 verified. Final 9h58m prepared. AMD has 77.46 of 90.70 GB needed. Space watcher active every 10 minutes.",
-  "nextAction": "On space recovery check queues and all launch gates including six controls. Optional rollout eviction needs approval. No extra evaluation.",
+  "summary": "Submitted CPU 621570 to verify 29.89 GB of closed rollout batches for Flame. No AMD files removed.",
+  "nextAction": "Verify the full Flame restore. Check explicit scope before removing AMD copies. Keep all checkpoints and the space watcher.",
   "owner": "Codex",
-  "revision": 1212,
-  "updatedAt": "2026-12-20T19:50:20.437758Z"
+  "revision": 1213,
+  "updatedAt": "2026-12-20T22:41:06.149538Z"
 }

@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Checkpoint 50 verified. Final 9h58m prepared. AMD has 77.46 of 90.70 GB needed. Space watcher active every 10 minutes. Jobs: hpcfund/620431 COMPLETED; hpcfund/619900 FAILED
-  Next: On space recovery check queues and all launch gates including six controls. Optional rollout eviction needs approval. No extra evaluation.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Submitted CPU 621570 to verify 29.89 GB of closed rollout batches for Flame. No AMD files removed. Jobs: hpcfund/621570 SUBMITTED; hpcfund/620431 COMPLETED
+  Next: Verify the full Flame restore. Check explicit scope before removing AMD copies. Keep all checkpoints and the space watcher.
 
 ## Next / blocked
 
