@@ -128,3 +128,9 @@ Restore the verified iteration 50, optimizer, scheduler, random state and asynch
 Before submitting, check all prior receipts, current scheduler state, available space and queue forecasts. Verify the source inventory, frozen input and six live controls again. The [preflight](evidence/strategy_extension_preflight_20261220.json) found 77.46 GB free on AMD against 90.70 GB required. The [storage observer](strategy_storage_wake.py) can notify the original owner on recovery. It submits no jobs. The [cleanup decision](../../QUESTIONS.md#2026-12-20--amd-rollout-copies-for-the-last-strategy-allocation) covers the verified batch copies only.
 
 The [Flame backup and readback](evidence/strategy_rollout_archive_20261220.json) verified 4,020 pairs of batch files. Every restored size and SHA256 digest matched the CPU inventory. At verification all AMD originals were in place and the storage check still failed. The six live controls remain due before submission. No additional GPU time was used.
+
+### December 20 storage recovery and launch
+
+The [cleanup receipt](evidence/strategy_rollout_cleanup_20261220.json) records the removal of 8,040 backed-up AMD batch files and their staging links. Every source hash matched the Flame readback. The same 2,048 protected entries remained. The cleanup released 29.89 GB. AMD reported 107.42 GB free at submission, above the 90.70 GB requirement.
+
+The [launch checks](evidence/strategy_extension_launch_20261220.json) confirmed the 15 source files, input identity and exclusions. Both reference answers scored 7/7. Both empty and both irrelevant answers scored 0/7. The [registry](jobs.jsonl) records the 12 restored control archives. Job 621589 queued for 598 minutes. The supervisor, guard, scorer, tunnel and notification checks passed. Start the two-hour reviews from allocation. A queued job provides no new training result.

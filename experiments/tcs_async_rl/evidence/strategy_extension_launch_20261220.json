@@ -1,0 +1,129 @@
+{
+  "time": "2026-12-20T23:16:08.658785+00:00",
+  "job_id": "621589",
+  "scheduler": {
+    "state": "PENDING",
+    "exit_code": "0:0",
+    "elapsed": "00:00:00",
+    "start_cluster_time": "Unknown",
+    "end_cluster_time": "Unknown"
+  },
+  "source_commit": "948419a68ace0560a873c10f03c7454187308dd6",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "units": {
+    "supervisor": 2196024,
+    "first-update": 2196029,
+    "queued-capacity": 2196033,
+    "scorer": 2194404,
+    "health": 2196105
+  },
+  "health_commit": "948419a68ace0560a873c10f03c7454187308dd6",
+  "vm_free": 3152998400,
+  "hardware": {
+    "free_bytes": 107421462528,
+    "required_bytes": 90696450048,
+    "parameters": 4326350848
+  },
+  "control_scores": [
+    7.0,
+    0.0,
+    0.0,
+    7.0,
+    0.0,
+    0.0
+  ],
+  "paired_controls": 6,
+  "hooks_dry_run": [
+    "allocation",
+    "first_update",
+    "terminal",
+    "exit"
+  ],
+  "on_success_and_failure": true,
+  "queue_comparison": {
+    "observed_at_utc": "2026-12-20T23:15:39.350442+00:00",
+    "job_id": "621589",
+    "cluster_time": "2026-12-20T17:15:39.309438-06:00",
+    "forecast": "621589 PENDING 2026-12-21T07:18:00 (Priority)\n",
+    "capacity": "mi3008x up 4-00:00:00 1 down*\nmi3008x up 4-00:00:00 1 alloc\nmi3258x up 4-00:00:00 1 alloc\nmi3508x up 4-00:00:00 3 alloc\nmi3508x up 4-00:00:00 1 down\nmi3501x* up 4-00:00:00 1 down*\nmi3501x* up 4-00:00:00 7 alloc\n",
+    "qualified_partitions": [
+      "mi3508x"
+    ],
+    "comparison": "Only mi3508x fits the qualified eight-GPU topology. Other GPU types are unqualified; mi3501x has one GPU. No compatible alternative queue exists in this recipe.",
+    "job_changes": 0
+  },
+  "guard": {
+    "at_utc": "2026-12-20T23:15:39.435122+00:00",
+    "scheduler": {
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "start_cluster_time": "Unknown",
+      "end_cluster_time": "Unknown"
+    },
+    "job_id": "621589"
+  },
+  "training": {
+    "valid_updates": 0,
+    "skipped_updates": 0,
+    "nonfinite_steps": []
+  },
+  "observer": {
+    "job_id": "621589",
+    "phase": "PENDING",
+    "updates": 0,
+    "since": 1797808540.51603,
+    "checked": 1797808540.51603,
+    "issues": [],
+    "free": 3153272832
+  },
+  "run": "strategy-rl-bedrock-v4",
+  "prior_seconds": {
+    "619291": 13438,
+    "619900": 795,
+    "620431": 36244
+  },
+  "requested_seconds": 35880,
+  "first_new_id": 51,
+  "source_iteration": 50,
+  "source_files": 15,
+  "source_bytes": 60735411147,
+  "heldout_rows": 0,
+  "validation_overlap": 0,
+  "recipe_sha256": "2a8a2216246223c6bdff0ff763b9539b08002971490817e98f4ed9ef85d623a2",
+  "resolved_sha256": "c067dd48bfffd1ef97c39223d214e3a368b7b651a55d81c6e6f1a849b921f657",
+  "control_acceptance": {
+    "checks": 6,
+    "failures": 0,
+    "blocking_failures": 0,
+    "reference_warnings": [],
+    "selection": {
+      "seed": 20261213,
+      "questions": [
+        "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5",
+        "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf"
+      ],
+      "rule": "Training-eligible subset of the four frozen baseline controls"
+    }
+  },
+  "restored_control_archives": 12,
+  "control_pins_in_registry": true,
+  "first_update_observer": {
+    "observed_at_utc": "2026-12-20T23:16:38.468419+00:00",
+    "job_id": "621589",
+    "training": {
+      "valid_updates": 0,
+      "skipped_updates": 0,
+      "nonfinite_steps": []
+    },
+    "scheduler_queries": 0,
+    "gpu_jobs_submitted": 0
+  },
+  "timer": "Arm two-hour reviews on allocation from the actual start time.",
+  "tests": {
+    "passed": 415,
+    "warnings": [
+      "Unknown pytest option asyncio_mode"
+    ]
+  }
+}

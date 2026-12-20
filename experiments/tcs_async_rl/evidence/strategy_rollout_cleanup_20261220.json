@@ -1,0 +1,70 @@
+{
+  "phase": "verified_batch_cleanup",
+  "status": "COMPLETED",
+  "run": "strategy-rollout-cleanup-20261220-v1",
+  "sacct": "621582|COMPLETED|0:0|00:01:43|cpu=16,mem=1M,node=1",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "job_id": "621582",
+  "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rollouts-20261220-v1/graded/b528778716e5ca808bdae70eca25664e80e0d8c046f7f4f50f9c6feca58dbb8a.tar#1797807519036762",
+  "all_sha256_match": true,
+  "closed_rollouts": 8040,
+  "removed_bytes": 29888590757,
+  "staging_links_removed": 8040,
+  "free_bytes_before": 77348532224,
+  "free_bytes_after": 106728411136,
+  "protected_before": {
+    "protected_entries": 2048,
+    "inventory_sha256": "bd375e622ad3d9decc75a06976526149b4e2cc18dfba20f6955103793571970c"
+  },
+  "protected_after": {
+    "protected_entries": 2048,
+    "inventory_sha256": "bd375e622ad3d9decc75a06976526149b4e2cc18dfba20f6955103793571970c"
+  },
+  "at_utc": "2026-12-20T23:11:49.217667+00:00",
+  "protected": {
+    "easy-medium-group8-v3": {
+      "iteration": 22,
+      "files": {
+        ".metadata": 544955,
+        "__1_0.distcp": 30287995046,
+        "metadata.json": 63,
+        "__0_0.distcp": 30288822864
+      }
+    },
+    "medium-hard-group8-v1": {
+      "iteration": 7,
+      "files": {
+        "__0_0.distcp": 30288822928,
+        "metadata.json": 63,
+        ".metadata": 544955,
+        "__1_0.distcp": 30287995046
+      }
+    },
+    "strategy-rl-bedrock-v1": {
+      "iteration": 14,
+      "files": {
+        "__1_0.distcp": 30287995046,
+        ".metadata": 544956,
+        "metadata.json": 63,
+        "__0_0.distcp": 30288822928
+      }
+    },
+    "strategy-rl-bedrock-v3": {
+      "iteration": 50,
+      "files": {
+        "metadata.json": 63,
+        "__0_0.distcp": 30288822928,
+        "__1_0.distcp": 30287995046,
+        ".metadata": 544956
+      }
+    }
+  },
+  "free": 107421462528,
+  "verified_absent_rollouts": 8040,
+  "results": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rollout-cleanup-20261220-v1/results/a17717ab4881b5a5348f4d8fce9b4b726aec69d5b357480aa4e392503c5bc598.tar#1797808334491070",
+  "results_restore_verified": true,
+  "approval_sha256": "bf2964c168a59385f60167fda39756b264fb464eb236b02ac8878f0c55016bbc",
+  "original_archive": "strategy-rollouts-20261220-v1",
+  "source_commit": "948419a68ace0560a873c10f03c7454187308dd6",
+  "evidence_sha256": "dcb4a2c1e81738d175ee7467d428590785e2aa678b5411bfee594c1645e5d666"
+}
