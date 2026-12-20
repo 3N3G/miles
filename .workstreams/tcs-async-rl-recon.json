@@ -1475,6 +1475,11 @@
   ],
   "jobs": [
     {
+      "id": "621589",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "621582",
       "cluster": "hpcfund",
       "status": "COMPLETED"
@@ -11194,15 +11199,22 @@
       "actor": "codex",
       "summary": "Removed 8,040 verified AMD batches, freeing 29.89 GB. All protected entries and checkpoints matched. Cleanup evidence restored.",
       "revision": 1218
+    },
+    {
+      "id": "b2e5acb6-4def-44e4-9e5a-cc9c62ed75c0",
+      "at": "2026-12-20T23:15:36.480987Z",
+      "actor": "codex",
+      "summary": "Submitted final strategy allocation 621589 from iteration 50 for up to 9h58m",
+      "revision": 1219
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "Removed 8,040 verified AMD batches, freeing 29.89 GB. All protected entries and checkpoints matched. Cleanup evidence restored.",
-  "nextAction": "Recheck the 598-minute budget, iteration 50, space, queues and six live controls before submitting the single remaining allocation.",
+  "summary": "Submitted final strategy allocation 621589 from iteration 50 for up to 9h58m",
+  "nextAction": "Verify supervised queue and start hook. Audit first resumed update 51, inherited groups, publications, W&B and two-hour reviews. No new evaluation.",
   "owner": "Codex",
-  "revision": 1218,
-  "updatedAt": "2026-12-20T23:12:17.201249Z"
+  "revision": 1219,
+  "updatedAt": "2026-12-20T23:15:36.480987Z"
 }

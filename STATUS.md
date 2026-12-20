@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Removed 8,040 verified AMD batches, freeing 29.89 GB. All protected entries and checkpoints matched. Cleanup evidence restored. Jobs: hpcfund/621582 COMPLETED; hpcfund/621570 COMPLETED
-  Next: Recheck the 598-minute budget, iteration 50, space, queues and six live controls before submitting the single remaining allocation.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Submitted final strategy allocation 621589 from iteration 50 for up to 9h58m Jobs: hpcfund/621589 SUBMITTED; hpcfund/621582 COMPLETED
+  Next: Verify supervised queue and start hook. Audit first resumed update 51, inherited groups, publications, W&B and two-hour reviews. No new evaluation.
 
 ## Next / blocked
 
