@@ -11135,15 +11135,22 @@
       "actor": "codex",
       "summary": "620431 passed all checks. Restored checkpoint 50 and results. Hard training score rose 0.116/7. AMD is 13.24 GB short.",
       "revision": 1211
+    },
+    {
+      "id": "411edd2b-3957-4a13-b16f-1c5c67a6739a",
+      "at": "2026-12-20T19:50:20.437758Z",
+      "actor": "codex",
+      "summary": "Checkpoint 50 verified. Final 9h58m prepared. AMD has 77.46 of 90.70 GB needed. Space watcher active every 10 minutes.",
+      "revision": 1212
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "620431 passed all checks. Restored checkpoint 50 and results. Hard training score rose 0.116/7. AMD is 13.24 GB short.",
-  "nextAction": "Prepare the final 598 minutes from iteration 50. Recheck storage, registry, controls and queues. Keep all checkpoints. No evaluation.",
+  "summary": "Checkpoint 50 verified. Final 9h58m prepared. AMD has 77.46 of 90.70 GB needed. Space watcher active every 10 minutes.",
+  "nextAction": "On space recovery check queues and all launch gates including six controls. Optional rollout eviction needs approval. No extra evaluation.",
   "owner": "Codex",
-  "revision": 1211,
-  "updatedAt": "2026-12-20T19:46:06.296561Z"
+  "revision": 1212,
+  "updatedAt": "2026-12-20T19:50:20.437758Z"
 }

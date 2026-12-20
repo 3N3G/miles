@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 passed all checks. Restored checkpoint 50 and results. Hard training score rose 0.116/7. AMD is 13.24 GB short. Jobs: hpcfund/620431 COMPLETED; hpcfund/619900 FAILED
-  Next: Prepare the final 598 minutes from iteration 50. Recheck storage, registry, controls and queues. Keep all checkpoints. No evaluation.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Checkpoint 50 verified. Final 9h58m prepared. AMD has 77.46 of 90.70 GB needed. Space watcher active every 10 minutes. Jobs: hpcfund/620431 COMPLETED; hpcfund/619900 FAILED
+  Next: On space recovery check queues and all launch gates including six controls. Optional rollout eviction needs approval. No extra evaluation.
 
 ## Next / blocked
 
