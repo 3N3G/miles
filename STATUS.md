@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 saved iteration 50 after 36 updates. All 6,267 grades and 3,786 W&B values verified. Hard training score rose 0.116/7. Archiving continues. Jobs: hpcfund/620431 COMPLETED; hpcfund/619900 FAILED
-  Next: Verify 6,303 secondary traces, official acceptance and full checkpoint then results restores. Check storage, controls and queues before any conditional 598-minute continuation. Pre
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 saved iteration 50. All 12,754 answer upload and restore records match, including 104 carried answers. Trace archiving continues. Jobs: hpcfund/620431 COMPLETED; hpcfund/619900 FAILED
+  Next: Keep the 14:50 Eastern fallback and exit hook. Verify 6,303 traces and full weights then results with terminal-verify.py. Recheck storage and controls before any 598-minute extensi
 
 ## Next / blocked
 
