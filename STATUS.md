@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 through step 29. Verified 2,708 grades. Matched cap rate rose to 14.9%. Next review 08:50 Eastern. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
-  Next: Audit IDs 30 onward and exact new generations against review-02. Check caps, proofs, storage and all complete passes within 24 total hours.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 continues after a VM storage alert. Free space rose above 2.4 GiB. The 1.5 GiB save threshold held. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
+  Next: Add space from verified inactive Miles copies. Preserve the 08:50 Eastern review and its cutoff at 29.
 
 ## Next / blocked
 
