@@ -11,7 +11,7 @@ import subprocess
 from pathlib import Path
 
 from experiments.tcs_async_rl.gcs_checkpoint_backup import save
-from experiments.tcs_async_rl.strategy_rollout_archive import AMD, NAME, RUNS
+from experiments.tcs_async_rl.strategy_rollout_archive import AMD, EXTENSION, NAME, RUNS
 
 CLEANUP = "strategy-rollout-cleanup-20261217-v1"
 EVIDENCE = Path(__file__).parent / "evidence/strategy_rollout_archive_20261213.json"
@@ -31,8 +31,19 @@ def _snapshot(source, staged):
     return a.st_dev, a.st_ino, a.st_size, a.st_mtime_ns, a.st_ctime_ns
 
 
-def verify_sources(root, expected, *, runs):
-    view = root / NAME / "closed"
+def _verified_view(root, archive_name, paths):
+    if archive_name not in (NAME, EXTENSION) or not paths:
+        raise ValueError("Unknown or empty archive")
+    view = root / archive_name / "closed"
+    if view.resolve() != view or not all(
+        re.fullmatch(r"[a-z0-9-]+/rollout_data/rollout-[0-9]+\.(pt|jsonl\.gz)", path) for path in paths
+    ):
+        raise ValueError("Expected direct, top-level rollout paths")
+    return view
+
+
+def verify_sources(root, expected, *, runs, archive_name=NAME):
+    view = _verified_view(root, archive_name, expected)
     if set(expected) != {str(p.relative_to(view)) for p in view.rglob("*") if p.is_file()}:
         raise ValueError("Staging inventory differs from the restored archive")
     records = {}
@@ -54,8 +65,8 @@ def verify_sources(root, expected, *, runs):
     return records
 
 
-def remove_verified(root, records):
-    view = root / NAME / "closed"
+def remove_verified(root, records, *, archive_name=NAME):
+    view = _verified_view(root, archive_name, records)
     for relative, previous in records.items():
         if _snapshot(root / relative, view / relative) != previous:
             raise ValueError("File changed after hashing")

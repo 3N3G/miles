@@ -31,3 +31,24 @@ def test_scope_and_failed_checks(tmp_path):
     assert not any((tmp_path / NAME / "closed" / k).exists() for k in evidence)
     assert list(folder.iterdir()) == [protected]
     assert protected.read_bytes() == b"data"
+
+
+def test_extension_recheck_cannot_cross_archive_or_follow_checkpoint_paths(tmp_path):
+    from experiments.tcs_async_rl.strategy_rollout_archive import EXTENSION
+
+    source = tmp_path / "old/rollout_data/rollout-1.pt"
+    source.parent.mkdir(parents=True)
+    source.write_bytes(b"data")
+    runs = {"old": (1, 4)}
+    hashes = stage(tmp_path, runs, archive_name=EXTENSION)
+    with pytest.raises(ValueError, match="Staging inventory"):
+        verify_sources(tmp_path, hashes, runs=runs)
+    with pytest.raises(ValueError, match="top-level"):
+        verify_sources(tmp_path, {"old/checkpoints/rollout-1.pt": {}}, runs=runs, archive_name=EXTENSION)
+    with pytest.raises(ValueError, match="Unknown"):
+        verify_sources(tmp_path, hashes, runs=runs, archive_name="../other")
+    records = verify_sources(tmp_path, hashes, runs=runs, archive_name=EXTENSION)
+    source.write_bytes(b"edit")
+    with pytest.raises(ValueError, match="changed"):
+        remove_verified(tmp_path, records, archive_name=EXTENSION)
+    assert source.read_bytes() == b"edit"
