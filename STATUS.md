@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 620431 is RUNNING Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 passed GPU head parity. The 104 buffered grades match the original run. Review timer verified for 04:50 Eastern. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
+  Next: Verify live restore, cache, first grades and publication 15 on all three engines. Check W&B and the two-hour progress rule.
 
 ## Next / blocked
 
