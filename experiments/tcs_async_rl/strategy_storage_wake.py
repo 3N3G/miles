@@ -1,14 +1,19 @@
-"""Read the shared AMD quota and wake the approved pilot's owner once space returns."""
+"""Read the shared AMD quota and wake the approved strategy run's owner once space returns."""
 
+import argparse
 import datetime
 import json
 import shlex
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
-from experiments.tcs_async_rl.rl_archive import VM_STARTUP_RESERVE_BYTES
+from experiments.tcs_async_rl.checkpoint_policy import storage_required
+from experiments.tcs_async_rl.resource_estimate import model_inputs
+from experiments.tcs_async_rl.rl_archive import vm_startup_reserve
 from experiments.tcs_async_rl.rl_artifacts import _atomic_bytes, file_sha256
+from experiments.tcs_async_rl.strategy_health import owner as repair_owner
 
 HERE = Path(__file__).parent
 BASE = Path.home() / ".cache/miles/tcs-async-rl"
@@ -36,6 +41,58 @@ def check(base, *, invoke=subprocess.run):
     pilot = json.loads(config.read_text())
     remote = Path(pilot["overrides"]["save_trigger_sentinel"]).parent
     directory = base / "strategy-space-618407"
+    message = (
+        f"AMD shared space has recovered since baseline {source['job_id']}. Resume tcs-async-rl-recon "
+        f"from {baseline}/matched-review-handoff.json and PLAN_STRATEGY_EFFICIENCY_20261213.md. "
+        "Check current approvals, job registry, VM and AMD storage, queues, frozen Bedrock controls and input hashes. "
+        "Only the single approved 12-hour strategy pilot and its matched final screen remain. "
+        "No checkpoint deletion, duplicate submission, benchmark retest or additional training. "
+        "This read-only storage notification has not launched anything."
+    )
+    return probe(base, directory, remote, thread, message, audit["amd"]["required_bytes"], pilot, invoke)
+
+
+def check_extension(base, *, invoke=subprocess.run):
+    """Wake the verified owner for the single remaining continuation. Never submit."""
+    audit = json.loads((HERE / "evidence/strategy_repair_closure_20261220.json").read_text())
+    source = base / "runs" / audit["run"]
+    job, thread = repair_owner(source)
+    state = json.loads((source / "handoff-state.json").read_text())
+    config = json.loads((HERE / "rl_strategy_bedrock_v4.json").read_text())
+    remote = Path(config["overrides"]["save_trigger_sentinel"]).parent
+    if not (
+        job == audit["job"] == state["job_id"]
+        and thread == audit["owner"]
+        and json.loads((source / "thread-notification-config.json").read_text())["completion_enabled"]
+        and state["phase"] == "finished"
+        and state["status"] == "COMPLETED"
+        and state["runtime_acceptance_passed"]
+        and state["gcs_results"] == audit["verified_archives"]["results"]
+        and audit["closure_passed"]
+        and audit["progress"]["signal"] == "progress"
+        and config["resume"]["source_run"] == source.name
+        and str(config["resume"]["iteration"]) == audit["checkpoint"]["tracker"]
+        and remote.name == config["artifact_archive"]["run_id"]
+    ):
+        raise ValueError("Continuation source or owner changed")
+    model = model_inputs(json.loads((HERE / config["training_config"]).read_text()), base_dir=HERE)
+    required = storage_required(config, remote, model["text_parameters"] + model["mtp_parameters"])
+    minutes = audit["chronological"]["remaining_whole_minutes_after_finalization"]
+    message = (
+        f"AMD space recovered after completed strategy job {job}. Resume tcs-async-rl-recon from "
+        f"{source}/conditional-budget.json, the December 20 plan in PLAN_STRATEGY_EFFICIENCY_20261213.md "
+        f"and strategy_repair_closure_20261220.json. Only the final {minutes} whole minutes remain "
+        "under the 24-hour total. Recheck all Slurm elapsed times, prior receipts and intents, current "
+        "storage, queues, original checkpoint and optimizer, progress, input hashes and six controls. "
+        "If still eligible, submit the single approved continuation with rl_strategy_bedrock_v4.json, "
+        "record it immediately and verify continuous supervision, quiet hooks and two-hour reviews. "
+        "Preserve every checkpoint and held-out exclusion. No screen, benchmark, deletion or duplicate. "
+        "This authorized read-only observer submitted nothing."
+    )
+    return probe(base, base / f"strategy-space-{job}", remote, thread, message, required, config, invoke)
+
+
+def probe(base, directory, remote, thread, message, required, config, invoke):
     directory.mkdir(exist_ok=True)
     intent = directory / "wake-intent.json"
     if intent.exists() or (base / "runs" / remote.name).exists():
@@ -54,21 +111,13 @@ def check(base, *, invoke=subprocess.run):
     state = {
         "at": datetime.datetime.now(datetime.UTC).isoformat(),
         "amd_free": int(available),
-        "amd_required": audit["amd"]["required_bytes"],
+        "amd_required": required,
         "vm_free": shutil.disk_usage(base).free,
-        "vm_required": VM_STARTUP_RESERVE_BYTES,
+        "vm_required": vm_startup_reserve(config),
     }
     _atomic_bytes(directory / "last-check.json", (json.dumps(state, indent=2) + "\n").encode())
     if state["amd_free"] < state["amd_required"]:
         return "waiting for AMD storage"
-    message = (
-        f"AMD shared space has recovered since baseline {source['job_id']}. Resume tcs-async-rl-recon "
-        f"from {baseline}/matched-review-handoff.json and PLAN_STRATEGY_EFFICIENCY_20261213.md. "
-        "Check current approvals, job registry, VM and AMD storage, queues, frozen Bedrock controls and input hashes. "
-        "Only the single approved 12-hour strategy pilot and its matched final screen remain. "
-        "No checkpoint deletion, duplicate submission, benchmark retest or additional training. "
-        "This read-only storage notification has not launched anything."
-    )
     # An uncertain queue delivery must be reconciled before another attempt.
     with intent.open("x") as output:
         json.dump({"thread": thread, "message": message, **state}, output, indent=2)
@@ -86,4 +135,10 @@ def check(base, *, invoke=subprocess.run):
 
 
 if __name__ == "__main__":
-    print(check(BASE))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--watch-extension", action="store_true")
+    if parser.parse_args().watch_extension:
+        while check_extension(BASE) == "waiting for AMD storage":
+            time.sleep(600)
+    else:
+        print(check(BASE))

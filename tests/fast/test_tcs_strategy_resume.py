@@ -104,3 +104,76 @@ def test_repair_reads_local_vram(tmp_path):
     _sample_vram(tmp_path, stop, drm=tmp_path)
     stop.wait.assert_called_once_with(2)
     assert json.loads((tmp_path / "trainer-vram.jsonl").read_text())["used_bytes"] == {"card1": 2345678}
+
+
+def test_final_continuation_uses_actual_source_and_remaining_whole_minutes(tmp_path):
+    from experiments.tcs_async_rl.resource_guard import duration_seconds
+    from experiments.tcs_async_rl.strategy_progress import remaining_minutes
+
+    root = Path(__file__).resolve().parents[2] / "experiments/tcs_async_rl"
+    new, training = load_configs(root / "rl_strategy_bedrock_v4.json")
+    old, parent = load_configs(root / new["parent_configuration"]["file"])
+    audit = json.loads((root / "evidence/strategy_repair_closure_20261220.json").read_text())
+    assert audit["closure_passed"] and audit["progress"]["signal"] == "progress"
+    minutes = remaining_minutes(*audit["chronological"]["allocation_seconds"].values())
+    assert duration_seconds(new["allocation"]["walltime"]) == minutes * 60 == 598 * 60
+    assert new["scope"]["maximum_gpu_hours"] == new["allocation"]["gpus"] * minutes / 60
+    assert new["allocation"] == {**old["allocation"], "walltime": "09:58:00"}
+    assert new["resource_stop"] == old["resource_stop"] and new["resource_stop"]["walltime_margin_seconds"] == 7200
+    assert new["resume"]["source_run"] == old["artifact_archive"]["run_id"] == audit["run"]
+    assert new["resume"]["iteration"] == int(audit["checkpoint"]["tracker"]) == audit["last_publication"]["step"]
+    assert initial_optimizer_updates(new) == audit["updates_in_lineage"] == 51
+    assert new["resume"]["checkpoint_root"] == str(Path(old["overrides"]["save_trigger_sentinel"]).parent / "checkpoints")
+    for key in ("dataset_sha256", "dataset_file", "dataset_contract", "online_group_filter", "judge_config",
+                "judge_qualification", "verify_tiled_head", "inference_repair"):
+        assert new[key] == old[key]
+    assert training == parent and new["scope"]["heldout_reads"] == 0
+    validate_judge_qualification(new, root)
+    run = new["artifact_archive"]["run_id"]
+    args, _ = resolved_args(new, training, work_dir=tmp_path, run_dir=tmp_path / run, run_id=run)
+    assert args["load"] == new["resume"]["checkpoint_root"] and args["save"] != args["load"]
+    assert args["num_rollout"] == new["scope"]["optimizer_updates"] + initial_optimizer_updates(new)
+    assert new["overrides"] == {
+        **old["overrides"],
+        "save_trigger_sentinel": old["overrides"]["save_trigger_sentinel"].replace(audit["run"], run),
+        "rm_url": "http://127.0.0.1:18543/score",
+    }
+    assert not {"--finetune", "--no-load-optim", "--no-load-rng", "--reset-rollout-state"} & set(native_argv(args))
+
+
+def test_final_space_notification_checks_owner_and_never_submits(tmp_path):
+    import subprocess
+    from unittest.mock import Mock
+
+    import pytest
+
+    from experiments.tcs_async_rl.strategy_storage_wake import HERE, check_extension
+
+    audit = json.loads((HERE / "evidence/strategy_repair_closure_20261220.json").read_text())
+    source = tmp_path / "runs" / audit["run"]
+    source.mkdir(parents=True)
+    meta = dict(session_uuid=audit["owner"], job_id=audit["job"])
+    (source / "submission.json").write_text(json.dumps(meta))
+    (source / "thread-notification-config.json").write_text(
+        json.dumps(dict(**meta, kind="strategy_resume", thread_id=audit["owner"], completion_enabled=True))
+    )
+    (source / "conditional-budget.json").write_text(json.dumps(dict(**meta, repair_authorized=True, run=source.name)))
+    state = dict(job_id=audit["job"], phase="finished", status="COMPLETED", runtime_acceptance_passed=True,
+                 gcs_results=audit["verified_archives"]["results"])
+    path = source / "handoff-state.json"
+    path.write_text(json.dumps({**state, "phase": "pending"}))
+    call = Mock(side_effect=[subprocess.CompletedProcess([], 0, value, "") for value in
+                             ["90696450047", "90696450048", "Queued"]])
+    with pytest.raises(ValueError, match="source or owner"):
+        check_extension(tmp_path, invoke=call)
+    call.assert_not_called()
+    path.write_text(json.dumps(state))
+    assert check_extension(tmp_path, invoke=call) == "waiting for AMD storage"
+    check = json.loads((tmp_path / f"strategy-space-{audit['job']}/last-check.json").read_text())
+    assert check["vm_required"] == 2816 * 2**20
+    assert check_extension(tmp_path, invoke=call) == "storage notification attempted"
+    assert check_extension(tmp_path, invoke=call) == "already handled"
+    assert [c.args[0][0] for c in call.call_args_list] == ["ssh", "ssh", "codex"]
+    assert all("df -B1" in c.args[0][-1] for c in call.call_args_list[:2])
+    assert call.call_args.args[0][:4] == ["codex", "queue", "--thread", audit["owner"]]
+    assert "598" in call.call_args.args[0][-2]

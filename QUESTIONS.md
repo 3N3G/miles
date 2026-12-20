@@ -1,5 +1,11 @@
 # Open questions
 
+## 2026-12-20 — AMD rollout copies for the last strategy allocation
+
+May I archive the [8,040 top-level rollout files from 14 completed runs](experiments/tcs_async_rl/evidence/strategy_amd_space_proposal_20261220.json) to Flame and remove only those AMD copies after full verification?
+
+I recommend this option if AMD space stays below the checkpoint reserve. It could recover 29,888,590,757 bytes. Verify each source hash in a CPU allocation, restore every byte from its pinned generation and recheck the originals before removal. Exclude all checkpoints, trackers, individual answers and grades. Prior AMD approval covered other runs. The alternative is to wait for shared space to recover. This question blocks only the optional cleanup. It does not block the approved continuation if enough space returns independently.
+
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 
 - Question: use the prepared32-question training-eligible development panel with8answers per question before and after training?

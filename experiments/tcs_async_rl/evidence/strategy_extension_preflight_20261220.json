@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-20T19:49:18.840477+00:00",
+  "source": "strategy-rl-bedrock-v3",
+  "config_sha256": "2a8a2216246223c6bdff0ff763b9539b08002971490817e98f4ed9ef85d623a2",
+  "question_identity": "123ce0681e85eba01f580719267577938532ebb5af427ed392173f992e90b398",
+  "difficulty": {
+    "medium": 23,
+    "hard": 151
+  },
+  "heldout_cohorts": [
+    "FOCS_2026",
+    "STOC_2026"
+  ],
+  "heldout_rows": 0,
+  "validation_overlap": 0,
+  "papers": 159,
+  "prior_jobs": [
+    "619291|FAILED|13438",
+    "619900|FAILED|795",
+    "620431|COMPLETED|36244"
+  ],
+  "unresolved_submission": false,
+  "first_new_id": 51,
+  "source_files": 15,
+  "source_bytes": 60735411147,
+  "source_iteration": 50,
+  "vm_free": 3011563520,
+  "amd_available": 77456060416,
+  "amd_required": 90696450048,
+  "amd_pass": false,
+  "paid_controls": "deferred until storage passes",
+  "submission": false
+}

@@ -1,0 +1,68 @@
+{
+  "source_root": "/work1/aviralkumar/geney/tcs-async-rl/runs",
+  "status": "Proposed only. Require explicit approval before removal.",
+  "inventory": "/home/ubuntu/.cache/miles/tcs-async-rl/strategy-finish-20261220/amd-top-level.txt",
+  "inventory_sha256": "01df08ad849c2c24458c89e839bbe502d950e05f738d1ae9b32c0554958b57ed",
+  "relative_pattern": "RUN/rollout_data/rollout-N.pt or RUN/rollout_data/rollout-N.jsonl.gz with decimal N",
+  "runs": {
+    "easy-overfit-v12": {
+      "files": 80,
+      "bytes": 2031336912
+    },
+    "easy-overfit-v15": {
+      "files": 50,
+      "bytes": 2072494447
+    },
+    "easy-overfit-v16": {
+      "files": 28,
+      "bytes": 999152600
+    },
+    "easy-overfit-v17": {
+      "files": 20,
+      "bytes": 2694888796
+    },
+    "easy-overfit-v9": {
+      "files": 54,
+      "bytes": 1466958487
+    },
+    "medium-hard-group8-v1": {
+      "files": 16,
+      "bytes": 2899178517
+    },
+    "strategy-rl-bedrock-v1": {
+      "files": 30,
+      "bytes": 2608855097
+    },
+    "strategy-rl-bedrock-v3": {
+      "files": 72,
+      "bytes": 7819777241
+    },
+    "toy-gsm-cispo-long-s1701-v1": {
+      "files": 1348,
+      "bytes": 1192768131
+    },
+    "toy-gsm-cispo-long-s1702-v1": {
+      "files": 1112,
+      "bytes": 1025500924
+    },
+    "toy-gsm-cispo-long-s1703-v1": {
+      "files": 1314,
+      "bytes": 1266336660
+    },
+    "toy-gsm-grpo-long-s1701-v1": {
+      "files": 1438,
+      "bytes": 1376122735
+    },
+    "toy-gsm-grpo-long-s1702-v1": {
+      "files": 1424,
+      "bytes": 1425881128
+    },
+    "toy-gsm-grpo-long-s1703-v1": {
+      "files": 1054,
+      "bytes": 1009339082
+    }
+  },
+  "files": 8040,
+  "size_bytes": 29888590757,
+  "excluded": "All checkpoints, trackers, subdirectories, per-answer files, grades and other data. Verify source identities and restored SHA256 before any authorized removal."
+}

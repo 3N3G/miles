@@ -40,8 +40,7 @@ def invoke_upload(argv, *, capture_output, text, timeout, env):
         return subprocess.CompletedProcess(argv, child.returncode, stdout, stderr)
 
 
-def require_vm_startup_space(directory, *, config=None):
-    """Reject a new GPU submission before the VM lacks room for monitoring."""
+def vm_startup_reserve(config=None):
     minimum = VM_STARTUP_RESERVE_BYTES
     if config and config.get("resource_stop", {}).get("monitor_vm_storage"):
         archive = config["artifact_archive"]
@@ -52,6 +51,12 @@ def require_vm_startup_space(directory, *, config=None):
         # The strategy pilot used about 387 MiB in 13,438 seconds. Budget 1,280 MiB for
         # 12 hours, plus room for the synchronized save and the trace transfer floor.
         minimum = VM_SAVE_RESERVE_BYTES + 1280 * 2**20
+    return minimum
+
+
+def require_vm_startup_space(directory, *, config=None):
+    """Reject a new GPU submission before the VM lacks room for monitoring."""
+    minimum = vm_startup_reserve(config)
     free = shutil.disk_usage(directory).free
     if free < minimum:
         raise RuntimeError(

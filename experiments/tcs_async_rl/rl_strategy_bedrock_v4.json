@@ -1,0 +1,169 @@
+{
+  "status": "approved_conditional_strategy_continuation_20261220",
+  "mode": "rl_smoke",
+  "job_name": "tcs-strat-ext4",
+  "host_python": "/usr/bin/python3.12",
+  "training_config": "config.luna_high_20261124.json",
+  "container_config": "qualification.proposed.json",
+  "allocation": {
+    "partition": "mi3508x",
+    "account": "aviralkumar",
+    "qos": "alloc_aviralkumar_09082026_09302027",
+    "nodes": 1,
+    "gpus": 8,
+    "cpus_per_task": 64,
+    "walltime": "09:58:00"
+  },
+  "overrides": {
+    "rollout_batch_size": 16,
+    "global_batch_size": 128,
+    "async_max_concurrent_samples": 168,
+    "rollout_skip_special_tokens": false,
+    "save_interval": 1,
+    "seed": 20261124,
+    "max_position_embeddings": 98304,
+    "custom_rm_path": "experiments.tcs_async_rl.reward_hook.reward",
+    "rm_url": "http://127.0.0.1:18543/score",
+    "use_wandb": true,
+    "wandb_mode": "offline",
+    "wandb_project": "tcs-async-rl",
+    "disable_wandb_random_suffix": true,
+    "wandb_always_use_train_step": true,
+    "use_tensorboard": true,
+    "check_weight_update_equal": true,
+    "wandb_team": "geney",
+    "custom_rollout_log_function_path": "experiments.tcs_async_rl.cap_penalty.log_rollout",
+    "custom_megatron_post_save_hook_path": "experiments.tcs_async_rl.rl_artifacts.retain_latest_checkpoint",
+    "check_weight_update_skip_list": [
+      "visual."
+    ],
+    "observe_training_entropy": true,
+    "use_kl_loss": true,
+    "kl_loss_coef": 0.0,
+    "kl_loss_type": "low_var_kl",
+    "observe_update_direction_steps": [
+      0,
+      1,
+      5,
+      10,
+      20,
+      40,
+      80,
+      120,
+      200,
+      400,
+      1000
+    ],
+    "use_checkpoint_opt_param_scheduler": true,
+    "save_trigger_sentinel": "/work1/aviralkumar/geney/tcs-async-rl/runs/strategy-rl-bedrock-v4/checkpoint-request",
+    "single_checkpoint": true,
+    "rollout_seed": 20261124,
+    "reset_rollout_state": false,
+    "stop_after_save_trigger": true,
+    "log_inference_engine_weight_checksums": true,
+    "custom_reward_post_process_path": "experiments.tcs_async_rl.cap_penalty.post_process",
+    "save_on_rollout_failure": true,
+    "n_samples_per_prompt": 8,
+    "rollout_temperature": 1.0,
+    "rollout_top_p": 1.0,
+    "rollout_top_k": -1,
+    "num_rollout": 10000,
+    "dynamic_sampling_filter_path": "experiments.tcs_async_rl.medium_hard_filter.filter_group",
+    "sglang_max_running_requests": 56,
+    "max_tokens_per_gpu": 65536,
+    "log_probs_backend": "fused_lm_head",
+    "lm_head_logits_dtype": "model"
+  },
+  "scope": {
+    "purpose": "Continue the same 174 proof strategy prompts from iteration 50 after 51 completed updates.",
+    "prompt_count": 174,
+    "optimizer_updates": 9949,
+    "heldout_reads": 0,
+    "maximum_gpu_hours": 79.73333333333333,
+    "judge_usd_cap": null,
+    "judge_location": "VM loopback service through SSH; provider credentials remain on VM",
+    "interpretation": "One training seed. Measure progress on complete prefilter training passes only. No validation or test generation.",
+    "minimum_varied_groups": 1,
+    "retained_checkpoints": 1
+  },
+  "dataset_file": "/work1/aviralkumar/geney/tcs-async-rl/inputs/strategy-train-v1.json",
+  "dataset_sha256": "d3aba79b4f089ab543a7019352010ffe3dbb98fa1a1681250d96437ec0c36ca7",
+  "artifact_compression": "gzip",
+  "incremental_archive": true,
+  "judge_config": "judge_reference_v5_bedrock_20261217.json",
+  "wandb_metrics_source": "native_vm",
+  "archive_interval_seconds": 600,
+  "judge_qualification": {
+    "selection": {
+      "file": "evidence/long236_judge_selection_20261125.json",
+      "sha256": "0d72c85b0d81799d22641f2c365c1c845272224b2c18979c6cff7ed859abb4c8"
+    },
+    "comparison": {
+      "file": "evidence/long236_judge_comparison_20261125.json",
+      "sha256": "588332738a41584c7ca66b0f3790236dccd45e6ae3660dfa7e8a04bacb4e981b"
+    },
+    "controls": {
+      "file": "evidence/long236_judge_controls_20261125.json",
+      "sha256": "4ce3adb7856fab1ef33bdbbd362617bcbf51fe9a23a9fd32a10ffc70622fe35f"
+    },
+    "user_acceptance": {
+      "file": "evidence/strategy_judge_train_scope_20261213.json",
+      "sha256": "374a36063f90733dc2a19d4790ccbbfedd179e9097768f403416a3547ec065aa"
+    },
+    "runtime_config_sha256": "76a18fc5667f1261a3a1bd5ecf94c555cd0fb87f30836e85e8b157039752c51e",
+    "training_config_sha256": "2344da3a1dc6b08dd73e9ac8be86ad092ab6a1417ba62ed073d47c2f3a177427",
+    "prompt_sha256": "8a3f737f10d43655d2cf6b64b7990d3841b75b0d5f8b6ad88971a3c351610926"
+  },
+  "resource_stop": {
+    "walltime_margin_seconds": 7200,
+    "judge_stop_usd": null,
+    "monitor_vm_storage": true
+  },
+  "dataset_contract": {
+    "questions": 174,
+    "difficulties": [
+      "medium",
+      "hard"
+    ],
+    "difficulty_counts": {
+      "medium": 23,
+      "hard": 151
+    }
+  },
+  "require_consumed_trace_for_metrics": true,
+  "parent_configuration": {
+    "file": "rl_strategy_bedrock_v3.json",
+    "purpose": "Use the last verified optimizer and asynchronous state for the final conditional allocation."
+  },
+  "checkpoint_policy_note": "One final or synchronized failure checkpoint with a two-hour save reserve.",
+  "inference_repair": {
+    "protocol": "recorded_model_stop_or_cap_final_only_v4",
+    "source_configuration": "rl_easy_medium_group8_v1.json",
+    "reason": "A real EOS at74971 tokens without </think> is an empty model answer. Aborted/unknown inference remains an error. Same original rubric and zero-substitution prohibition."
+  },
+  "online_group_filter": {
+    "group_size": 8,
+    "reject_all_exact_zero": true,
+    "success_threshold_for_selection_only": 5,
+    "reject_success_count_at_least": 7,
+    "training_reward": "unchanged0\u20137",
+    "scores_1_to_4_retained": true,
+    "additional_attempts_after_zero_group": 0,
+    "after_rejection": "fresh prompt from shuffled dataset; no immediate retry",
+    "permanent_question_exclusion": false
+  },
+  "artifact_archive": {
+    "backend": "gcs",
+    "project": "miles",
+    "run_id": "strategy-rl-bedrock-v4",
+    "raw_before_grading": true,
+    "restore_before_vm_eviction": true,
+    "final_weights_before_results": true
+  },
+  "resume": {
+    "checkpoint_root": "/work1/aviralkumar/geney/tcs-async-rl/runs/strategy-rl-bedrock-v3/checkpoints",
+    "source_run": "strategy-rl-bedrock-v3",
+    "iteration": 50
+  },
+  "verify_tiled_head": true
+}
