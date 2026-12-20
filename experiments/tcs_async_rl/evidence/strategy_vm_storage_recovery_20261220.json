@@ -1,0 +1,597 @@
+{
+  "job": {
+    "job_id": "620431",
+    "submitted_at_utc": "2026-12-19T18:36:57.120414+00:00",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "source_commit": "cd94f90ae745bf6eedb53e33be1a0e32bf286be0",
+    "remote_run_dir": "/work1/aviralkumar/geney/tcs-async-rl/runs/strategy-rl-bedrock-v3",
+    "checkout": "/work1/aviralkumar/geney/tcs-async-rl/checkouts/strategy-rl-bedrock-v3",
+    "config": "experiments/tcs_async_rl/rl_strategy_bedrock_v3.json"
+  },
+  "alert": {
+    "job_id": "620431",
+    "phase": "RUNNING",
+    "updates": 20,
+    "since": 1797772937.359268,
+    "checked": 1797773417.401418,
+    "issues": [
+      "under 2 GiB free on the VM"
+    ],
+    "free": 2144063488
+  },
+  "free_before_packages": 2144497664,
+  "free_after_pip": 2270384128,
+  "free_after_uv": 2577817600,
+  "cold_storage": {
+    "verified_utc": "2026-12-20T13:35:44.111518+00:00",
+    "vm_free_before": 2476331008,
+    "closed_runs": {
+      "medium-hard-group8-v1": "602200",
+      "easy-medium-group8-v3": "586789"
+    },
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-vm-cold-cache-20261220-v1/results/179f874330f74dc2a76119e346d97ab43cc9120bb8ac67f152f42b5e48835b7b.tar#1797773720551937",
+    "tar_sha256": "179f874330f74dc2a76119e346d97ab43cc9120bb8ac67f152f42b5e48835b7b",
+    "inventory_sha256": "2053e9cb145915be61e287a06f6551006bd0d1d0e3d9444ca436202082a0d916",
+    "local_copy": "/home/ubuntu/.cache/miles/tcs-async-rl/strategy-repair-20261219/space-20261220-1330/closed-runs.zip",
+    "local_sha256": "e8dd1e1ff76ce7090a54c141a5b379b6e1e7b7cb6cffcb0e0ef71a42c0b24868",
+    "local_allocated": 28065792,
+    "box_readback": {
+      "verified": "2026-12-20T13:33:23.359258+00:00",
+      "bytes": 67108864,
+      "sha256": "1c2b95218c128e5712011ac02792f87e0fccefbdb4f46fdec6970251f1a0908f",
+      "remote": "cmu-box:miles-checkpoints/verification-20261130/01a1ed24-1032-7731-910b-824f484f5f71/multipart.bin",
+      "source": "64MiB random binary file",
+      "protocol": "Rclone Box multipart upload followed by a full download and SHA256 comparison",
+      "rclone_version": "v1.76.0",
+      "bytes_on_disk": 67108864,
+      "files": [
+        "/home/ubuntu/.cache/miles/tcs-async-rl/runs/box-storage-check-20261130-v1/payload.bin",
+        "/home/ubuntu/.cache/miles/tcs-async-rl/runs/box-storage-check-20261130-v1/restored.bin"
+      ]
+    },
+    "files": 23978,
+    "bytes": 70548369,
+    "allocated": 161644544,
+    "counts": {
+      "medium-hard-group8-v1/rollout_data": 5872,
+      "medium-hard-group8-v1/gcs-stages": 11780,
+      "easy-medium-group8-v3/rollout_data": 6197,
+      "easy-medium-group8-v3/first-batch-trace-audit.json": 1,
+      "easy-medium-group8-v3/review-0713-trace-audit.json": 1,
+      "easy-medium-group8-v3/review-0920-trace-audit.json": 1,
+      "easy-medium-group8-v3/review-1125-trace-audit.json": 1,
+      "easy-medium-group8-v3/review-1331-trace-audit.json": 1,
+      "easy-medium-group8-v3/terminal-trace-audit.json": 1,
+      "easy-medium-group8-v3/archive-readbacks": 123
+    },
+    "empty_staging_directories": 11780,
+    "empty_directory_bytes": 48250880,
+    "net_blocks_recovered_bytes": 248938496,
+    "vm_free_after": 2753077248
+  },
+  "storage_operations": [
+    "Cleared 102 cached pip HTTP downloads and pruned uv cached packages under its lock. Installed environments preserved.",
+    "For two completed Miles runs, compared every file with a full restore of a generation-pinned GCS archive and a local ZIP. Kept both. Removed only verified loose copies and empty staging directories.",
+    "Verified the SHA256 of the 64 MiB random test object on Box. Removed the two local hard links. Kept the Box object.",
+    "No active or source run files, checkpoints, submissions or services changed. Shared VM space can fluctuate."
+  ],
+  "checked_at_utc": "2026-12-20T13:36:27.320222+00:00",
+  "vm_free_bytes": 2729775104,
+  "vm_early_save_margin_bytes": 1119162368,
+  "time_to_hard_limit_seconds": 22439,
+  "prorated_remaining_bytes": 697155463,
+  "estimate_method": "Linear share of the existing 1280 MiB per 12 h allowance. Other workloads, temporary transfers and finalization can change free space.",
+  "health": {
+    "at": "2026-12-20T13:36:24.429326+00:00",
+    "handoff": {
+      "phase": "watching_rl",
+      "job_id": "620431",
+      "scheduler": {
+        "state": "RUNNING",
+        "exit_code": "0:0",
+        "elapsed": "05:46:11",
+        "start_cluster_time": "2026-12-20T01:50:10",
+        "end_cluster_time": "Unknown"
+      },
+      "observed_at_utc": "2026-12-20T13:36:21.277265+00:00",
+      "reward_service_alive": true,
+      "reward_tunnel_alive": true,
+      "monitor_pid": 1093338,
+      "vm_free_bytes": 2727608320,
+      "training": {
+        "valid_updates": 20,
+        "skipped_updates": 0,
+        "nonfinite_steps": []
+      }
+    },
+    "resource_guard": {
+      "at_utc": "2026-12-20T13:36:11.812914+00:00",
+      "scheduler": {
+        "state": "RUNNING",
+        "exit_code": "0:0",
+        "elapsed": "05:46:01",
+        "start_cluster_time": "2026-12-20T01:50:10",
+        "end_cluster_time": "Unknown"
+      },
+      "job_id": "620431",
+      "observed": {
+        "elapsed_seconds": 20761,
+        "spent_reserved_usd": 7.6931242300000005,
+        "free_bytes": 144909807616,
+        "vm_free_bytes": 2717446144
+      },
+      "limits": {
+        "vm_free_bytes": 1610612736,
+        "elapsed_seconds": 36000,
+        "spent_reserved_usd": null,
+        "free_bytes": 90696450048
+      },
+      "reason": null
+    },
+    "vm_free_bytes": 2727231488,
+    "service_pids": {
+      "supervisor": 1093338,
+      "scorer": 1092004,
+      "gpu-memory": 1218027,
+      "health": 1094374,
+      "resource_guard": 1093351,
+      "reward_tunnel": 1093348
+    },
+    "scorer": {
+      "ready": true,
+      "protocol_version": 4,
+      "question_key": "123ce0681e85eba01f580719267577938532ebb5af427ed392173f992e90b398",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high"
+    },
+    "supervisor_exit_hook": true,
+    "first_observer": {
+      "observed_at_utc": "2026-12-20T08:15:07.688274+00:00",
+      "job_id": "620431",
+      "training": {
+        "valid_updates": 1,
+        "skipped_updates": 0,
+        "nonfinite_steps": []
+      },
+      "scheduler_queries": 0,
+      "gpu_jobs_submitted": 0
+    },
+    "review_timer": "miles-strategy-rl-bedrock-v3-review-20261220-135010.timer",
+    "review_local": "Sun 2026-12-20 08:50:10 EST",
+    "review_cutoff": 29,
+    "save_request_due_utc": "2026-12-20T17:50:10+00:00",
+    "slurm_deadline_utc": "2026-12-20T19:50:10+00:00",
+    "gpu": {
+      "samples": 337,
+      "at": "2026-12-20T13:35:40.762922+00:00",
+      "total_GiB_per_device": 287.98,
+      "peak_used_GiB_by_device": [
+        75.35,
+        74.58,
+        185.11,
+        185.09,
+        185.06,
+        185.08,
+        185.09,
+        185.11
+      ],
+      "busy_percent_latest": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "two_second_peak_GiB": {
+        "card0": 75.35,
+        "card16": 185.11,
+        "card24": 185.09,
+        "card32": 185.06,
+        "card40": 185.09,
+        "card48": 185.09,
+        "card56": 185.11,
+        "card8": 74.58
+      },
+      "two_second_samples": 10320,
+      "last_vram_sample_utc": "2026-12-20T13:36:21.258013+00:00",
+      "first_vram_sample_utc": "2026-12-20T07:52:15.916519+00:00",
+      "sampling_max_gap_s": 2.022586
+    },
+    "engine": {
+      "decode_log_rows": 3984,
+      "min_running": 1,
+      "max_running": 56,
+      "peak_token_fraction": 0.5,
+      "peak_mamba_fraction": 0.06,
+      "peak_decode_queue": 41,
+      "post_serving_log_hits": {
+        "retract": 0,
+        "out of memory": 0,
+        "traceback": 0,
+        "connectionerror": 0,
+        "oomerror": 0
+      },
+      "connection_refused_before_service": 8,
+      "limits": "Ray deduplicates log lines. Memory and running requests are samples.",
+      "tokens_per_engine": 5732351,
+      "extra_slots_over_full_contexts": 227327,
+      "context": 98304,
+      "concurrency": 168,
+      "warnings": {
+        "http health check failed": 19,
+        "unhealthy": 0,
+        "/generate http/1.1\" 5": 0,
+        "/health http/1.1\" 200": 679,
+        "spill failed": 0,
+        "over 95% full": 2040
+      }
+    },
+    "history": {
+      "actor_cell00000_rank00000.jsonl": {
+        "size": 930568,
+        "sha256": "3292d0c847672eb1a07debbf27cce49df89f7ede245f153dedabc5f41cf39634",
+        "events": 55
+      },
+      "actor_cell00000_rank00001.jsonl": {
+        "size": 896251,
+        "sha256": "5a5b2515451455a64964aa9e2f22e0677e18ed611707888041b3c75f389b05a0",
+        "events": 6
+      },
+      "inference_controller.jsonl": {
+        "size": 1494616,
+        "sha256": "93594b0fecf1aa78102867db54997efcd62b36575c65d08c06279c9b95efaf7b",
+        "events": 18
+      },
+      "main.jsonl": {
+        "size": 5266435,
+        "sha256": "503db0a7454b0c041686ef0ca933b57641441f5cb5ef99db36b178142ff08cb9",
+        "events": 21
+      },
+      "rollout_executor.jsonl": {
+        "size": 863043,
+        "sha256": "e41ac5ea5934602c6f3df88de12401af44fa3428dcfab529218b0bb243b919df",
+        "events": 35
+      },
+      "trainer_controller_actor.jsonl": {
+        "size": 824138,
+        "sha256": "5b1e7acbb404510267f9149f21c87c6163be244fc7e9dec8f25d5783aa84ac8d",
+        "events": 20
+      },
+      "worker_manager.jsonl": {
+        "size": 1007564,
+        "sha256": "30c4e2d384d00fdb74f9e66c25f50c9e8aff1680fa7571757e74198461cef464",
+        "events": 6
+      }
+    },
+    "excluded_ids": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "source_last": {
+      "at": "2026-12-19T03:32:07.358247Z",
+      "id": 14,
+      "tensor_records": [
+        1416,
+        1416,
+        1416
+      ],
+      "sha256": "3073de0df0a435b0f18cfbf4c4331f7b54487cca2763276dc53efd2974855754"
+    },
+    "restore_checks": [
+      {
+        "at": "2026-12-20T07:55:43.759898Z",
+        "id": 14,
+        "tensor_records": [
+          1416,
+          1416,
+          1416
+        ],
+        "sha256": "3073de0df0a435b0f18cfbf4c4331f7b54487cca2763276dc53efd2974855754"
+      },
+      {
+        "at": "2026-12-20T07:55:45.841626Z",
+        "id": 14,
+        "tensor_records": [
+          1416,
+          1416,
+          1416
+        ],
+        "sha256": "3073de0df0a435b0f18cfbf4c4331f7b54487cca2763276dc53efd2974855754"
+      }
+    ],
+    "first_publication": {
+      "at": "2026-12-20T08:12:35.427294Z",
+      "id": 15,
+      "tensor_records": [
+        1416,
+        1416,
+        1416
+      ],
+      "sha256": "8377ca9ce0c8b9f546564206f47bfe33ee74196ef105fe08aa46678c08d796e8"
+    },
+    "wandb": {
+      "native_metrics_sha256": "965162d20a9dc3e29cde2958abdd42d25bd62faae10a41e9c117ffd5e0b8b3e4",
+      "verified_points": 20,
+      "wandb_state": "running",
+      "history_rows": 20,
+      "finalization_pending": false,
+      "last_verified_optimizer_step": 34
+    },
+    "wandb_native_id": "261220-075222-633-native",
+    "offline_writers": 3,
+    "parity": {
+      "elapsed": 67.93527426896617,
+      "event": "succeeded",
+      "sha256": "11ab21e69527af857b0e93631c584899c03ffc00c81026a8eb0545f0d3646810"
+    },
+    "storage_at_start": {
+      "elapsed_seconds": 752,
+      "spent_reserved_usd": 0.11977053,
+      "free_bytes": 153255346176,
+      "vm_free_bytes": 2796965888
+    },
+    "health_observer": {
+      "job_id": "620431",
+      "phase": "RUNNING",
+      "updates": 20,
+      "since": 1797772937.359268,
+      "checked": 1797773777.619956,
+      "issues": [],
+      "free": 2721218560
+    }
+  },
+  "wandb": {
+    "observed_at_utc": "2026-12-20T13:35:03.162311+00:00",
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261220-075222-633-native",
+    "state": "running",
+    "history_rows": 20,
+    "optimizer_rows": 20,
+    "checked": 2106,
+    "errors": [],
+    "axes": [
+      {
+        "_step": 0,
+        "audit/optimizer_step": 15,
+        "audit/train/step": 15,
+        "audit/rollout/step": 15,
+        "audit/rollout/episode_raw_reward": 1.15625,
+        "audit/perf/train_time": 630.4526624679565,
+        "audit/perf/rollout_time": 368.38367986679077,
+        "audit/perf/step_time": 1012.4307823181152
+      },
+      {
+        "_step": 1,
+        "audit/optimizer_step": 16,
+        "audit/train/step": 16,
+        "audit/rollout/step": 16,
+        "audit/rollout/episode_raw_reward": 1.4453125,
+        "audit/perf/train_time": 780.8007462024689,
+        "audit/perf/rollout_time": 259.1844754219055,
+        "audit/perf/step_time": 1053.649789571762
+      },
+      {
+        "_step": 2,
+        "audit/optimizer_step": 17,
+        "audit/train/step": 17,
+        "audit/rollout/step": 17,
+        "audit/rollout/episode_raw_reward": 0.765625,
+        "audit/perf/train_time": 760.822212934494,
+        "audit/perf/rollout_time": 180.2919774055481,
+        "audit/perf/step_time": 954.9806454181671
+      },
+      {
+        "_step": 3,
+        "audit/optimizer_step": 18,
+        "audit/train/step": 18,
+        "audit/rollout/step": 18,
+        "audit/rollout/episode_raw_reward": 1.1640625,
+        "audit/perf/train_time": 718.3619074821472,
+        "audit/perf/rollout_time": 3.35526967048645,
+        "audit/perf/step_time": 735.0933859348297
+      },
+      {
+        "_step": 4,
+        "audit/optimizer_step": 19,
+        "audit/train/step": 19,
+        "audit/rollout/step": 19,
+        "audit/rollout/episode_raw_reward": 1.1796875,
+        "audit/perf/train_time": 728.4725339412689,
+        "audit/perf/rollout_time": 3.2945010662078857,
+        "audit/perf/step_time": 745.3206136226654
+      },
+      {
+        "_step": 5,
+        "audit/optimizer_step": 20,
+        "audit/train/step": 20,
+        "audit/rollout/step": 20,
+        "audit/rollout/episode_raw_reward": 1.296875,
+        "audit/perf/train_time": 1031.8069860935211,
+        "audit/perf/rollout_time": 3.635317087173462,
+        "audit/perf/step_time": 1050.1243574619293
+      },
+      {
+        "_step": 6,
+        "audit/optimizer_step": 21,
+        "audit/train/step": 21,
+        "audit/rollout/step": 21,
+        "audit/rollout/episode_raw_reward": 0.953125,
+        "audit/perf/train_time": 880.1170415878296,
+        "audit/perf/rollout_time": 4.2400524616241455,
+        "audit/perf/step_time": 901.2959022521973
+      },
+      {
+        "_step": 7,
+        "audit/optimizer_step": 22,
+        "audit/train/step": 22,
+        "audit/rollout/step": 22,
+        "audit/rollout/episode_raw_reward": 0.9375,
+        "audit/perf/train_time": 836.535799741745,
+        "audit/perf/rollout_time": 3.982374429702759,
+        "audit/perf/step_time": 856.104279756546
+      },
+      {
+        "_step": 8,
+        "audit/optimizer_step": 23,
+        "audit/train/step": 23,
+        "audit/rollout/step": 23,
+        "audit/rollout/episode_raw_reward": 1.5234375,
+        "audit/perf/train_time": 955.2371423244476,
+        "audit/perf/rollout_time": 4.596134662628174,
+        "audit/perf/step_time": 977.4192497730255
+      },
+      {
+        "_step": 9,
+        "audit/optimizer_step": 24,
+        "audit/train/step": 24,
+        "audit/rollout/step": 24,
+        "audit/rollout/episode_raw_reward": 1.515625,
+        "audit/perf/train_time": 858.693986415863,
+        "audit/perf/rollout_time": 4.550720453262329,
+        "audit/perf/step_time": 880.4059524536133
+      },
+      {
+        "_step": 10,
+        "audit/optimizer_step": 25,
+        "audit/train/step": 25,
+        "audit/rollout/step": 25,
+        "audit/rollout/episode_raw_reward": 1.1171875,
+        "audit/perf/train_time": 891.0437958240509,
+        "audit/perf/rollout_time": 7.282018661499023,
+        "audit/perf/step_time": 915.568850517273
+      },
+      {
+        "_step": 11,
+        "audit/optimizer_step": 26,
+        "audit/train/step": 26,
+        "audit/rollout/step": 26,
+        "audit/rollout/episode_raw_reward": 1.03125,
+        "audit/perf/train_time": 869.0718777179718,
+        "audit/perf/rollout_time": 4.683614253997803,
+        "audit/perf/step_time": 891.1339557170868
+      },
+      {
+        "_step": 12,
+        "audit/optimizer_step": 27,
+        "audit/train/step": 27,
+        "audit/rollout/step": 27,
+        "audit/rollout/episode_raw_reward": 1.109375,
+        "audit/perf/train_time": 935.096529006958,
+        "audit/perf/rollout_time": 5.0117902755737305,
+        "audit/perf/step_time": 958.6333124637604
+      },
+      {
+        "_step": 13,
+        "audit/optimizer_step": 28,
+        "audit/train/step": 28,
+        "audit/rollout/step": 28,
+        "audit/rollout/episode_raw_reward": 1.4140625,
+        "audit/perf/train_time": 887.3338947296143,
+        "audit/perf/rollout_time": 4.714281797409058,
+        "audit/perf/step_time": 909.5447347164154
+      },
+      {
+        "_step": 14,
+        "audit/optimizer_step": 29,
+        "audit/train/step": 29,
+        "audit/rollout/step": 29,
+        "audit/rollout/episode_raw_reward": 1.0078125,
+        "audit/perf/train_time": 995.9819204807281,
+        "audit/perf/rollout_time": 126.55232882499695,
+        "audit/perf/step_time": 1141.4146966934204
+      },
+      {
+        "_step": 15,
+        "audit/optimizer_step": 30,
+        "audit/train/step": 30,
+        "audit/rollout/step": 30,
+        "audit/rollout/episode_raw_reward": 1.1015625,
+        "audit/perf/train_time": 946.8993072509766,
+        "audit/perf/rollout_time": 88.64207863807678,
+        "audit/perf/step_time": 1056.8224093914032
+      },
+      {
+        "_step": 16,
+        "audit/optimizer_step": 31,
+        "audit/train/step": 31,
+        "audit/rollout/step": 31,
+        "audit/rollout/episode_raw_reward": 1.609375,
+        "audit/perf/train_time": 1090.3612821102142,
+        "audit/perf/rollout_time": 182.61678314208984,
+        "audit/perf/step_time": 1292.6737315654755
+      },
+      {
+        "_step": 17,
+        "audit/optimizer_step": 32,
+        "audit/train/step": 32,
+        "audit/rollout/step": 32,
+        "audit/rollout/episode_raw_reward": 1.4921875,
+        "audit/perf/train_time": 1019.9869236946106,
+        "audit/perf/rollout_time": 5.288600444793701,
+        "audit/perf/step_time": 1044.1812024116516
+      },
+      {
+        "_step": 18,
+        "audit/optimizer_step": 33,
+        "audit/train/step": 33,
+        "audit/rollout/step": 33,
+        "audit/rollout/episode_raw_reward": 1.4140625,
+        "audit/perf/train_time": 948.9748508930206,
+        "audit/perf/rollout_time": 5.071852445602417,
+        "audit/perf/step_time": 972.6252162456512
+      },
+      {
+        "_step": 19,
+        "audit/optimizer_step": 34,
+        "audit/train/step": 34,
+        "audit/rollout/step": 34,
+        "audit/rollout/episode_raw_reward": 1.296875,
+        "audit/perf/train_time": 1015.7937829494476,
+        "audit/perf/rollout_time": 5.251067161560059,
+        "audit/perf/step_time": 1040.2067077159882
+      }
+    ],
+    "metric_metadata": [
+      {
+        "1": "audit/optimizer_step",
+        "6": [
+          3
+        ],
+        "7": []
+      },
+      {
+        "2": "audit/*",
+        "5": 1,
+        "6": [
+          1
+        ],
+        "7": []
+      }
+    ]
+  },
+  "prior_review_sha256": "e9ca01c1165385c535bbd8ed8a5f4db710cc30e2ee1a329846c4f21426e5a55e",
+  "review": {
+    "next_utc": "2026-12-20T13:50:10+00:00",
+    "cutoff": 29,
+    "thread": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "timer": "miles-strategy-rl-bedrock-v3-review-20261220-135010.timer",
+    "unchanged": true
+  },
+  "scope": "Storage repair only. Review all IDs starting at 30 at the scheduled wake. No plateau decision, budget change or transfer claim."
+}
