@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 620431 is COMPLETED Jobs: hpcfund/620431 COMPLETED; hpcfund/619900 FAILED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 saved iteration 50 after 36 updates. All 6,267 grades and 3,786 W&B values verified. Hard training score rose 0.116/7. Archiving continues. Jobs: hpcfund/620431 COMPLETED; hpcfund/619900 FAILED
+  Next: Verify 6,303 secondary traces, official acceptance and full checkpoint then results restores. Check storage, controls and queues before any conditional 598-minute continuation. Pre
 
 ## Next / blocked
 

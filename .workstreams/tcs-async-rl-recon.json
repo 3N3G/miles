@@ -11107,15 +11107,22 @@
       "actor": "codex",
       "summary": "RL job 620431 is COMPLETED",
       "revision": 1207
+    },
+    {
+      "id": "e383afea-2045-42bf-b6ac-c3599e86daa4",
+      "at": "2026-12-20T18:04:31.009516Z",
+      "actor": "codex",
+      "summary": "620431 saved iteration 50 after 36 updates. All 6,267 grades and 3,786 W&B values verified. Hard training score rose 0.116/7. Archiving continues.",
+      "revision": 1208
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "RL job 620431 is COMPLETED",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "620431 saved iteration 50 after 36 updates. All 6,267 grades and 3,786 W&B values verified. Hard training score rose 0.116/7. Archiving continues.",
+  "nextAction": "Verify 6,303 secondary traces, official acceptance and full checkpoint then results restores. Check storage, controls and queues before any conditional 598-minute continuation. Preserve checkpoints and evaluation exclusions.",
   "owner": "Codex",
-  "revision": 1207,
-  "updatedAt": "2026-12-20T17:56:08.230978Z"
+  "revision": 1208,
+  "updatedAt": "2026-12-20T18:04:31.009516Z"
 }
