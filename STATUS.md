@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 requested a synchronized save at 10:00:31 elapsed. Updates through 49 reached all three engines. All 3,686 W&B values match. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
-  Next: Verify checkpoint and actual progress. Audit all samples since review 04. Check time and terminal gates before any continuation.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 620431 is COMPLETED Jobs: hpcfund/620431 COMPLETED; hpcfund/619900 FAILED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 

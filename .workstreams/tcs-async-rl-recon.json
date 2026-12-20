@@ -1477,7 +1477,7 @@
     {
       "id": "620431",
       "cluster": "hpcfund",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     },
     {
       "id": "619900",
@@ -11100,15 +11100,22 @@
       "actor": "codex",
       "summary": "620431 requested a synchronized save at 10:00:31 elapsed. Updates through 49 reached all three engines. All 3,686 W&B values match.",
       "revision": 1206
+    },
+    {
+      "id": "9fd34def-4a39-4577-b0c7-739caea47f72",
+      "at": "2026-12-20T17:56:08.230978Z",
+      "actor": "codex",
+      "summary": "RL job 620431 is COMPLETED",
+      "revision": 1207
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "620431 requested a synchronized save at 10:00:31 elapsed. Updates through 49 reached all three engines. All 3,686 W&B values match.",
-  "nextAction": "Verify checkpoint and actual progress. Audit all samples since review 04. Check time and terminal gates before any continuation.",
+  "summary": "RL job 620431 is COMPLETED",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 1206,
-  "updatedAt": "2026-12-20T17:51:55.968152Z"
+  "revision": 1207,
+  "updatedAt": "2026-12-20T17:56:08.230978Z"
 }
