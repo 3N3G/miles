@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 audited through 42. Paired hard training score rose 0.129/7. Judge errors and caps limit interpretation. Next review 12:50 Eastern. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
-  Next: Inspect the save request and IDs 43 onward. Recheck the latest complete window and real proof credit. No new allocation until all progress and finalization gates pass.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 running through 48. The second VM alert cleared. Checking finalization space and the review timer. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
+  Next: Protect the save margin and verify native metrics and W&B without advancing review cutoff 42.
 
 ## Next / blocked
 
