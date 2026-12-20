@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 620431 is queued for iteration 14 recovery. Six judge controls and 410 CPU tests passed. Supervisor, guard, health and wake hooks verified. Jobs: hpcfund/620431 PENDING; hpcfund/619900 FAILED
-  Next: On allocation check GPU head parity, memory, restored state and update 15. Arm the two-hour reviews. Follow the December 19 repair and cumulative 24-hour plateau rule. No additiona
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 620431 is RUNNING Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 
