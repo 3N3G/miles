@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Submitted CPU 621582 to rehash and remove only the 8,040 approved, restored AMD batches. Jobs: hpcfund/621582 SUBMITTED; hpcfund/621570 COMPLETED
-  Next: Verify all protected files and recovered space. Recheck source, queues, budget and controls before the final training launch.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Removed 8,040 verified AMD batches, freeing 29.89 GB. All protected entries and checkpoints matched. Cleanup evidence restored. Jobs: hpcfund/621582 COMPLETED; hpcfund/621570 COMPLETED
+  Next: Recheck the 598-minute budget, iteration 50, space, queues and six live controls before submitting the single remaining allocation.
 
 ## Next / blocked
 
