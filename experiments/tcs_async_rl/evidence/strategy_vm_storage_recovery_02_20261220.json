@@ -1,0 +1,1013 @@
+{
+  "job": {
+    "job_id": "620431",
+    "submitted_at_utc": "2026-12-19T18:36:57.120414+00:00",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "source_commit": "cd94f90ae745bf6eedb53e33be1a0e32bf286be0",
+    "remote_run_dir": "/work1/aviralkumar/geney/tcs-async-rl/runs/strategy-rl-bedrock-v3",
+    "checkout": "/work1/aviralkumar/geney/tcs-async-rl/checkouts/strategy-rl-bedrock-v3",
+    "config": "experiments/tcs_async_rl/rl_strategy_bedrock_v3.json"
+  },
+  "checked_utc": "2026-12-20T17:44:06.692101+00:00",
+  "alerts": [
+    {
+      "job_id": "620431",
+      "phase": "RUNNING",
+      "updates": 34,
+      "since": 1797787518.742552,
+      "checked": 1797788238.804992,
+      "issues": [
+        "under 2 GiB free on the VM"
+      ],
+      "free": 2097180672
+    },
+    {
+      "job_id": "620431",
+      "phase": "RUNNING",
+      "updates": 35,
+      "since": 1797788359.035854,
+      "checked": 1797788419.040712,
+      "issues": [
+        "under 2 GiB free on the VM"
+      ],
+      "free": 2110070784
+    }
+  ],
+  "guard_before": {
+    "at_utc": "2026-12-20T17:37:58.745904+00:00",
+    "scheduler": {
+      "state": "RUNNING",
+      "exit_code": "0:0",
+      "elapsed": "09:47:48",
+      "start_cluster_time": "2026-12-20T01:50:10",
+      "end_cluster_time": "Unknown"
+    },
+    "job_id": "620431",
+    "observed": {
+      "elapsed_seconds": 35268,
+      "spent_reserved_usd": 13.09039512,
+      "free_bytes": 138599956480,
+      "vm_free_bytes": 2272616448
+    },
+    "limits": {
+      "vm_free_bytes": 1610612736,
+      "elapsed_seconds": 36000,
+      "spent_reserved_usd": null,
+      "free_bytes": 90696450048
+    },
+    "reason": null
+  },
+  "vm_free_bytes": 2278952960,
+  "storage": {
+    "remaining_to_slurm_seconds": 7582,
+    "staged_trace_bytes": 105578580,
+    "transfer_floor_bytes": 1073741824,
+    "save_floor_bytes": 1610612736,
+    "remaining_growth_bytes": 235564541,
+    "results_staging_estimate": 614608896,
+    "live_slack_bytes": 432775683,
+    "post_snapshot_slack_bytes": 119473158,
+    "notes": "Prorate 1280 MiB through the hard limit. Budget the growth twice during a full local results copy. Estimate that copy from current blocks excluding trace files and cloud receipts. Give no credit for releasing current traces. Final weights stream from AMD. This estimate excludes other workloads and unexpected temporary transfers."
+  },
+  "client_cache": {
+    "checked_utc": "2026-12-20T17:43:09.571439+00:00",
+    "free_before": 2141458432,
+    "base": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/.wandb-clients",
+    "inventory_sha256": "81507a6bc2a084764bc515765c1e2b042b15b45a8d23581052cac2ad18e82066",
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-vm-cold-cache-20261220-v2/results/b70a90d31f9e8492cc745ab0a5fa7c834b9ea177f70e26ef7a1771dedf0063bf.tar#1797788570667208",
+    "tar_sha256": "b70a90d31f9e8492cc745ab0a5fa7c834b9ea177f70e26ef7a1771dedf0063bf",
+    "full_restore": true,
+    "zip_path": "/home/ubuntu/.cache/miles/tcs-async-rl/strategy-repair-20261219/space-20261220-1737/clients.zip",
+    "zip_sha256": "87c39c05614e54c5a082a5bb5260f75c2fc493e3305027621e3e04c5a36effbb",
+    "zip_allocated": 32563200,
+    "owners": {
+      "cap-penalty-236-v1": "FAILED",
+      "easy-medium-236-v1": "FAILED",
+      "easy-medium-236-v2": "COMPLETED",
+      "easy-medium-group8-v3": "COMPLETED",
+      "easy-overfit-v10": "FAILED",
+      "easy-overfit-v12": "COMPLETED",
+      "easy-overfit-v15": "TIMEOUT",
+      "easy-overfit-v16": "CANCELLED",
+      "easy-overfit-v17": "COMPLETED",
+      "medium-hard-group8-v1": "COMPLETED",
+      "toy-cd-3b-qualification-v2": "verified_archive",
+      "toy-cd-4b-mixed-cispo-s1701-v3": "verified_archive",
+      "toy-cd-4b-mixed-giveup-cispo-s1701-v3": "verified_archive",
+      "toy-cd-4b-mixed-giveup-grpo-s1701-v3": "verified_archive",
+      "toy-cd-4b-mixed-grpo-s1701-v3": "verified_archive",
+      "toy-cd-4b-solvable-cispo-s1701-v3": "verified_archive",
+      "toy-cd-4b-solvable-grpo-s1701-v3": "verified_archive",
+      "toy-cd-4b-solvable-std-cispo-s1701-v5": "verified_archive",
+      "toy-cd-4b-solvable-std-grpo-s1701-v5": "verified_archive",
+      "toy-cd-qualification-v3": "verified_archive",
+      "toy-cd-qualification-v5": "verified_archive",
+      "toy-cd-qwen35-4b-fp32head-qualification-v2": "verified_archive",
+      "toy-cd-qwen35-4b-qualification-v1": "verified_archive",
+      "toy-cd-qwen35-4b-qualification-v3": "verified_archive",
+      "toy-gsm-checkpoint-reload-v2": "verified_archive",
+      "toy-gsm-cispo-b512-s1701-v1": "verified_archive",
+      "toy-gsm-cispo-det-s1701-v1": "verified_archive",
+      "toy-gsm-cispo-ent1e3-s1701-v1": "verified_archive",
+      "toy-gsm-cispo-kl1e2-s1701-v1": "verified_archive",
+      "toy-gsm-cispo-long-s1701-v1": "verified_archive",
+      "toy-gsm-cispo-long-s1702-v1": "verified_archive",
+      "toy-gsm-cispo-long-s1703-v1": "verified_archive",
+      "toy-gsm-cispo-lr1e5-s1701-v1": "verified_archive",
+      "toy-gsm-cispo-overfit64-s1701-v2": "verified_archive",
+      "toy-gsm-cispo-s1701-v1": "verified_archive",
+      "toy-gsm-cispo-s1702-v1": "verified_archive",
+      "toy-gsm-cispo-s1703-v1": "verified_archive",
+      "toy-gsm-cispo-tokenmean-s1701-v1": "verified_archive",
+      "toy-gsm-cispo-tokenmean-s1702-v1": "verified_archive",
+      "toy-gsm-cispo-tokenmean-s1703-v1": "verified_archive",
+      "toy-gsm-deterministic-s1701-v1": "verified_archive",
+      "toy-gsm-deterministic-s1702-v1": "verified_archive",
+      "toy-gsm-fp32head-qualification-v1": "verified_archive",
+      "toy-gsm-grpo-b512-s1701-v1": "verified_archive",
+      "toy-gsm-grpo-det-s1701-v1": "verified_archive",
+      "toy-gsm-grpo-ent1e3-s1701-v1": "verified_archive",
+      "toy-gsm-grpo-kl1e2-s1701-v1": "verified_archive",
+      "toy-gsm-grpo-long-s1701-v1": "verified_archive",
+      "toy-gsm-grpo-long-s1702-v1": "verified_archive",
+      "toy-gsm-grpo-long-s1703-v1": "verified_archive",
+      "toy-gsm-grpo-lr1e5-s1701-v1": "verified_archive",
+      "toy-gsm-grpo-overfit64-s1701-v1": "verified_archive",
+      "toy-gsm-grpo-s1701-v1": "verified_archive",
+      "toy-gsm-grpo-s1702-v1": "verified_archive",
+      "toy-gsm-grpo-s1703-v1": "verified_archive",
+      "toy-gsm-grpo-tokenmean-s1701-v1": "verified_archive",
+      "toy-gsm-grpo-tokenmean-s1702-v1": "verified_archive",
+      "toy-gsm-grpo-tokenmean-s1703-v1": "verified_archive"
+    },
+    "files": 12858,
+    "allocated": 123101184,
+    "bytes": 87889394,
+    "runs": {
+      "cap-penalty-236-v1": 678,
+      "easy-medium-236-v1": 918,
+      "easy-medium-236-v2": 612,
+      "easy-medium-group8-v3": 1506,
+      "easy-overfit-v10": 6,
+      "easy-overfit-v12": 228,
+      "easy-overfit-v15": 150,
+      "easy-overfit-v16": 96,
+      "easy-overfit-v17": 318,
+      "medium-hard-group8-v1": 1566,
+      "toy-cd-3b-qualification-v2": 15,
+      "toy-cd-4b-mixed-cispo-s1701-v3": 250,
+      "toy-cd-4b-mixed-giveup-cispo-s1701-v3": 230,
+      "toy-cd-4b-mixed-giveup-grpo-s1701-v3": 230,
+      "toy-cd-4b-mixed-grpo-s1701-v3": 245,
+      "toy-cd-4b-solvable-cispo-s1701-v3": 230,
+      "toy-cd-4b-solvable-grpo-s1701-v3": 255,
+      "toy-cd-4b-solvable-std-cispo-s1701-v5": 250,
+      "toy-cd-4b-solvable-std-grpo-s1701-v5": 225,
+      "toy-cd-qualification-v3": 10,
+      "toy-cd-qualification-v5": 5,
+      "toy-cd-qwen35-4b-fp32head-qualification-v2": 35,
+      "toy-cd-qwen35-4b-qualification-v1": 12,
+      "toy-cd-qwen35-4b-qualification-v3": 35,
+      "toy-gsm-checkpoint-reload-v2": 18,
+      "toy-gsm-cispo-b512-s1701-v1": 120,
+      "toy-gsm-cispo-det-s1701-v1": 85,
+      "toy-gsm-cispo-ent1e3-s1701-v1": 95,
+      "toy-gsm-cispo-kl1e2-s1701-v1": 105,
+      "toy-gsm-cispo-long-s1701-v1": 405,
+      "toy-gsm-cispo-long-s1702-v1": 480,
+      "toy-gsm-cispo-long-s1703-v1": 395,
+      "toy-gsm-cispo-lr1e5-s1701-v1": 45,
+      "toy-gsm-cispo-overfit64-s1701-v2": 135,
+      "toy-gsm-cispo-s1701-v1": 50,
+      "toy-gsm-cispo-s1702-v1": 60,
+      "toy-gsm-cispo-s1703-v1": 95,
+      "toy-gsm-cispo-tokenmean-s1701-v1": 65,
+      "toy-gsm-cispo-tokenmean-s1702-v1": 100,
+      "toy-gsm-cispo-tokenmean-s1703-v1": 80,
+      "toy-gsm-deterministic-s1701-v1": 5,
+      "toy-gsm-deterministic-s1702-v1": 5,
+      "toy-gsm-fp32head-qualification-v1": 5,
+      "toy-gsm-grpo-b512-s1701-v1": 110,
+      "toy-gsm-grpo-det-s1701-v1": 105,
+      "toy-gsm-grpo-ent1e3-s1701-v1": 120,
+      "toy-gsm-grpo-kl1e2-s1701-v1": 105,
+      "toy-gsm-grpo-long-s1701-v1": 460,
+      "toy-gsm-grpo-long-s1702-v1": 420,
+      "toy-gsm-grpo-long-s1703-v1": 465,
+      "toy-gsm-grpo-lr1e5-s1701-v1": 50,
+      "toy-gsm-grpo-overfit64-s1701-v1": 135,
+      "toy-gsm-grpo-s1701-v1": 60,
+      "toy-gsm-grpo-s1702-v1": 40,
+      "toy-gsm-grpo-s1703-v1": 75,
+      "toy-gsm-grpo-tokenmean-s1701-v1": 75,
+      "toy-gsm-grpo-tokenmean-s1702-v1": 105,
+      "toy-gsm-grpo-tokenmean-s1703-v1": 80
+    },
+    "free_after": 2264256512,
+    "files_removed": 12858,
+    "net_loose_less_zip_bytes": 90537984
+  },
+  "sparse_checkouts": {
+    "free_before": 2092904448,
+    "trees": [
+      {
+        "path": "/home/ubuntu/.cache/miles/tcs-async-rl/checkouts/strategy-before-bedrock-v1",
+        "head": "558f9e246be4596bd01cf26321ccc4652ab6c65f",
+        "origin_main_contains": true,
+        "clean": true,
+        "original_restore": "git sparse-checkout set --cone experiments/tcs_async_rl"
+      },
+      {
+        "path": "/home/ubuntu/.cache/miles/tcs-async-rl/checkouts/strategy-after-bedrock-v1",
+        "head": "7342d9c8506c4b911ee7abc7691c8f86e763313a",
+        "origin_main_contains": true,
+        "clean": true,
+        "original_restore": "git sparse-checkout set --cone experiments/tcs_async_rl"
+      },
+      {
+        "path": "/home/ubuntu/.cache/miles/tcs-async-rl/checkouts/strategy-rl-bedrock-v2",
+        "head": "969d573510222e59d9b29e380984aedf9d142793",
+        "origin_main_contains": true,
+        "clean": true,
+        "original_restore": "git sparse-checkout set --cone experiments/tcs_async_rl"
+      },
+      {
+        "path": "/home/ubuntu/.cache/miles/tcs-async-rl/checkouts/strategy-rl-bedrock-v1",
+        "head": "558f9e246be4596bd01cf26321ccc4652ab6c65f",
+        "origin_main_contains": true,
+        "clean": true,
+        "original_restore": "git sparse-checkout set --cone experiments/tcs_async_rl"
+      }
+    ],
+    "free_after": 2149629952
+  },
+  "health": {
+    "at": "2026-12-20T17:44:02.580300+00:00",
+    "handoff": {
+      "phase": "watching_rl",
+      "job_id": "620431",
+      "scheduler": {
+        "state": "RUNNING",
+        "exit_code": "0:0",
+        "elapsed": "09:53:02",
+        "start_cluster_time": "2026-12-20T01:50:10",
+        "end_cluster_time": "Unknown"
+      },
+      "observed_at_utc": "2026-12-20T17:43:12.454052+00:00",
+      "reward_service_alive": true,
+      "reward_tunnel_alive": true,
+      "monitor_pid": 1093338,
+      "vm_free_bytes": 2247127040,
+      "training": {
+        "valid_updates": 35,
+        "skipped_updates": 0,
+        "nonfinite_steps": []
+      }
+    },
+    "resource_guard": {
+      "at_utc": "2026-12-20T17:43:48.401105+00:00",
+      "scheduler": {
+        "state": "RUNNING",
+        "exit_code": "0:0",
+        "elapsed": "09:53:38",
+        "start_cluster_time": "2026-12-20T01:50:10",
+        "end_cluster_time": "Unknown"
+      },
+      "job_id": "620431",
+      "observed": {
+        "elapsed_seconds": 35618,
+        "spent_reserved_usd": 13.20715781,
+        "free_bytes": 138531520512,
+        "vm_free_bytes": 2280587264
+      },
+      "limits": {
+        "vm_free_bytes": 1610612736,
+        "elapsed_seconds": 36000,
+        "spent_reserved_usd": null,
+        "free_bytes": 90696450048
+      },
+      "reason": null
+    },
+    "vm_free_bytes": 2278924288,
+    "service_pids": {
+      "supervisor": 1093338,
+      "scorer": 1092004,
+      "gpu-memory": 1218027,
+      "health": 1094374,
+      "resource_guard": 1093351,
+      "reward_tunnel": 1093348
+    },
+    "scorer": {
+      "ready": true,
+      "protocol_version": 4,
+      "question_key": "123ce0681e85eba01f580719267577938532ebb5af427ed392173f992e90b398",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high"
+    },
+    "supervisor_exit_hook": true,
+    "first_observer": {
+      "observed_at_utc": "2026-12-20T08:15:07.688274+00:00",
+      "job_id": "620431",
+      "training": {
+        "valid_updates": 1,
+        "skipped_updates": 0,
+        "nonfinite_steps": []
+      },
+      "scheduler_queries": 0,
+      "gpu_jobs_submitted": 0
+    },
+    "review_timer": "miles-strategy-rl-bedrock-v3-review-20261220-175010.timer",
+    "review_local": "Sun 2026-12-20 12:50:10 EST",
+    "review_cutoff": 42,
+    "save_request_due_utc": "2026-12-20T17:50:10+00:00",
+    "slurm_deadline_utc": "2026-12-20T19:50:10+00:00",
+    "gpu": {
+      "samples": 579,
+      "at": "2026-12-20T17:43:19.057223+00:00",
+      "total_GiB_per_device": 287.98,
+      "peak_used_GiB_by_device": [
+        75.39,
+        74.62,
+        185.11,
+        185.09,
+        185.06,
+        185.08,
+        185.09,
+        185.11
+      ],
+      "busy_percent_latest": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "two_second_peak_GiB": {
+        "card0": 75.39,
+        "card16": 185.11,
+        "card24": 185.09,
+        "card32": 185.06,
+        "card40": 185.09,
+        "card48": 185.09,
+        "card56": 185.11,
+        "card8": 74.62
+      },
+      "two_second_samples": 17724,
+      "last_vram_sample_utc": "2026-12-20T17:43:14.287889+00:00",
+      "first_vram_sample_utc": "2026-12-20T07:52:15.916519+00:00",
+      "sampling_max_gap_s": 2.024679
+    },
+    "engine": {
+      "decode_log_rows": 6874,
+      "min_running": 1,
+      "max_running": 56,
+      "peak_token_fraction": 0.51,
+      "peak_mamba_fraction": 0.06,
+      "peak_decode_queue": 43,
+      "post_serving_log_hits": {
+        "retract": 0,
+        "out of memory": 0,
+        "traceback": 0,
+        "connectionerror": 0,
+        "oomerror": 0
+      },
+      "connection_refused_before_service": 8,
+      "limits": "Ray deduplicates log lines. Memory and running requests are samples.",
+      "tokens_per_engine": 5732351,
+      "extra_slots_over_full_contexts": 227327,
+      "context": 98304,
+      "concurrency": 168,
+      "warnings": {
+        "http health check failed": 29,
+        "unhealthy": 0,
+        "/generate http/1.1\" 5": 0,
+        "/health http/1.1\" 200": 1174,
+        "spill failed": 0,
+        "over 95% full": 3519
+      }
+    },
+    "history": {
+      "actor_cell00000_rank00000.jsonl": {
+        "size": 930568,
+        "sha256": "3292d0c847672eb1a07debbf27cce49df89f7ede245f153dedabc5f41cf39634",
+        "events": 55
+      },
+      "actor_cell00000_rank00001.jsonl": {
+        "size": 896251,
+        "sha256": "5a5b2515451455a64964aa9e2f22e0677e18ed611707888041b3c75f389b05a0",
+        "events": 6
+      },
+      "inference_controller.jsonl": {
+        "size": 1494616,
+        "sha256": "93594b0fecf1aa78102867db54997efcd62b36575c65d08c06279c9b95efaf7b",
+        "events": 18
+      },
+      "main.jsonl": {
+        "size": 5266435,
+        "sha256": "503db0a7454b0c041686ef0ca933b57641441f5cb5ef99db36b178142ff08cb9",
+        "events": 21
+      },
+      "rollout_executor.jsonl": {
+        "size": 863043,
+        "sha256": "e41ac5ea5934602c6f3df88de12401af44fa3428dcfab529218b0bb243b919df",
+        "events": 35
+      },
+      "trainer_controller_actor.jsonl": {
+        "size": 824138,
+        "sha256": "5b1e7acbb404510267f9149f21c87c6163be244fc7e9dec8f25d5783aa84ac8d",
+        "events": 20
+      },
+      "worker_manager.jsonl": {
+        "size": 1007564,
+        "sha256": "30c4e2d384d00fdb74f9e66c25f50c9e8aff1680fa7571757e74198461cef464",
+        "events": 6
+      }
+    },
+    "excluded_ids": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "source_last": {
+      "at": "2026-12-19T03:32:07.358247Z",
+      "id": 14,
+      "tensor_records": [
+        1416,
+        1416,
+        1416
+      ],
+      "sha256": "3073de0df0a435b0f18cfbf4c4331f7b54487cca2763276dc53efd2974855754"
+    },
+    "restore_checks": [
+      {
+        "at": "2026-12-20T07:55:43.759898Z",
+        "id": 14,
+        "tensor_records": [
+          1416,
+          1416,
+          1416
+        ],
+        "sha256": "3073de0df0a435b0f18cfbf4c4331f7b54487cca2763276dc53efd2974855754"
+      },
+      {
+        "at": "2026-12-20T07:55:45.841626Z",
+        "id": 14,
+        "tensor_records": [
+          1416,
+          1416,
+          1416
+        ],
+        "sha256": "3073de0df0a435b0f18cfbf4c4331f7b54487cca2763276dc53efd2974855754"
+      }
+    ],
+    "first_publication": {
+      "at": "2026-12-20T08:12:35.427294Z",
+      "id": 15,
+      "tensor_records": [
+        1416,
+        1416,
+        1416
+      ],
+      "sha256": "8377ca9ce0c8b9f546564206f47bfe33ee74196ef105fe08aa46678c08d796e8"
+    },
+    "wandb": {
+      "native_metrics_sha256": "a9dff1fa61f17a34cc1c366d5ba266d0a9dbbad5a3e8502602425588ed06a035",
+      "verified_points": 35,
+      "wandb_state": "running",
+      "history_rows": 35,
+      "finalization_pending": false,
+      "last_verified_optimizer_step": 49
+    },
+    "wandb_native_id": "261220-075222-633-native",
+    "offline_writers": 3,
+    "parity": {
+      "elapsed": 67.93527426896617,
+      "event": "succeeded",
+      "sha256": "11ab21e69527af857b0e93631c584899c03ffc00c81026a8eb0545f0d3646810"
+    },
+    "storage_at_start": {
+      "elapsed_seconds": 752,
+      "spent_reserved_usd": 0.11977053,
+      "free_bytes": 153255346176,
+      "vm_free_bytes": 2796965888
+    },
+    "health_observer": {
+      "job_id": "620431",
+      "phase": "RUNNING",
+      "updates": 35,
+      "since": 1797788359.035854,
+      "checked": 1797788599.512462,
+      "issues": [],
+      "free": 2270126080
+    }
+  },
+  "wandb": {
+    "observed_at_utc": "2026-12-20T17:38:58.604455+00:00",
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261220-075222-633-native",
+    "state": "running",
+    "history_rows": 35,
+    "optimizer_rows": 35,
+    "checked": 3686,
+    "errors": [],
+    "axes": [
+      {
+        "_step": 0,
+        "audit/optimizer_step": 15,
+        "audit/train/step": 15,
+        "audit/rollout/step": 15,
+        "audit/rollout/episode_raw_reward": 1.15625,
+        "audit/perf/train_time": 630.4526624679565,
+        "audit/perf/rollout_time": 368.38367986679077,
+        "audit/perf/step_time": 1012.4307823181152
+      },
+      {
+        "_step": 1,
+        "audit/optimizer_step": 16,
+        "audit/train/step": 16,
+        "audit/rollout/step": 16,
+        "audit/rollout/episode_raw_reward": 1.4453125,
+        "audit/perf/train_time": 780.8007462024689,
+        "audit/perf/rollout_time": 259.1844754219055,
+        "audit/perf/step_time": 1053.649789571762
+      },
+      {
+        "_step": 2,
+        "audit/optimizer_step": 17,
+        "audit/train/step": 17,
+        "audit/rollout/step": 17,
+        "audit/rollout/episode_raw_reward": 0.765625,
+        "audit/perf/train_time": 760.822212934494,
+        "audit/perf/rollout_time": 180.2919774055481,
+        "audit/perf/step_time": 954.9806454181671
+      },
+      {
+        "_step": 3,
+        "audit/optimizer_step": 18,
+        "audit/train/step": 18,
+        "audit/rollout/step": 18,
+        "audit/rollout/episode_raw_reward": 1.1640625,
+        "audit/perf/train_time": 718.3619074821472,
+        "audit/perf/rollout_time": 3.35526967048645,
+        "audit/perf/step_time": 735.0933859348297
+      },
+      {
+        "_step": 4,
+        "audit/optimizer_step": 19,
+        "audit/train/step": 19,
+        "audit/rollout/step": 19,
+        "audit/rollout/episode_raw_reward": 1.1796875,
+        "audit/perf/train_time": 728.4725339412689,
+        "audit/perf/rollout_time": 3.2945010662078857,
+        "audit/perf/step_time": 745.3206136226654
+      },
+      {
+        "_step": 5,
+        "audit/optimizer_step": 20,
+        "audit/train/step": 20,
+        "audit/rollout/step": 20,
+        "audit/rollout/episode_raw_reward": 1.296875,
+        "audit/perf/train_time": 1031.8069860935211,
+        "audit/perf/rollout_time": 3.635317087173462,
+        "audit/perf/step_time": 1050.1243574619293
+      },
+      {
+        "_step": 6,
+        "audit/optimizer_step": 21,
+        "audit/train/step": 21,
+        "audit/rollout/step": 21,
+        "audit/rollout/episode_raw_reward": 0.953125,
+        "audit/perf/train_time": 880.1170415878296,
+        "audit/perf/rollout_time": 4.2400524616241455,
+        "audit/perf/step_time": 901.2959022521973
+      },
+      {
+        "_step": 7,
+        "audit/optimizer_step": 22,
+        "audit/train/step": 22,
+        "audit/rollout/step": 22,
+        "audit/rollout/episode_raw_reward": 0.9375,
+        "audit/perf/train_time": 836.535799741745,
+        "audit/perf/rollout_time": 3.982374429702759,
+        "audit/perf/step_time": 856.104279756546
+      },
+      {
+        "_step": 8,
+        "audit/optimizer_step": 23,
+        "audit/train/step": 23,
+        "audit/rollout/step": 23,
+        "audit/rollout/episode_raw_reward": 1.5234375,
+        "audit/perf/train_time": 955.2371423244476,
+        "audit/perf/rollout_time": 4.596134662628174,
+        "audit/perf/step_time": 977.4192497730255
+      },
+      {
+        "_step": 9,
+        "audit/optimizer_step": 24,
+        "audit/train/step": 24,
+        "audit/rollout/step": 24,
+        "audit/rollout/episode_raw_reward": 1.515625,
+        "audit/perf/train_time": 858.693986415863,
+        "audit/perf/rollout_time": 4.550720453262329,
+        "audit/perf/step_time": 880.4059524536133
+      },
+      {
+        "_step": 10,
+        "audit/optimizer_step": 25,
+        "audit/train/step": 25,
+        "audit/rollout/step": 25,
+        "audit/rollout/episode_raw_reward": 1.1171875,
+        "audit/perf/train_time": 891.0437958240509,
+        "audit/perf/rollout_time": 7.282018661499023,
+        "audit/perf/step_time": 915.568850517273
+      },
+      {
+        "_step": 11,
+        "audit/optimizer_step": 26,
+        "audit/train/step": 26,
+        "audit/rollout/step": 26,
+        "audit/rollout/episode_raw_reward": 1.03125,
+        "audit/perf/train_time": 869.0718777179718,
+        "audit/perf/rollout_time": 4.683614253997803,
+        "audit/perf/step_time": 891.1339557170868
+      },
+      {
+        "_step": 12,
+        "audit/optimizer_step": 27,
+        "audit/train/step": 27,
+        "audit/rollout/step": 27,
+        "audit/rollout/episode_raw_reward": 1.109375,
+        "audit/perf/train_time": 935.096529006958,
+        "audit/perf/rollout_time": 5.0117902755737305,
+        "audit/perf/step_time": 958.6333124637604
+      },
+      {
+        "_step": 13,
+        "audit/optimizer_step": 28,
+        "audit/train/step": 28,
+        "audit/rollout/step": 28,
+        "audit/rollout/episode_raw_reward": 1.4140625,
+        "audit/perf/train_time": 887.3338947296143,
+        "audit/perf/rollout_time": 4.714281797409058,
+        "audit/perf/step_time": 909.5447347164154
+      },
+      {
+        "_step": 14,
+        "audit/optimizer_step": 29,
+        "audit/train/step": 29,
+        "audit/rollout/step": 29,
+        "audit/rollout/episode_raw_reward": 1.0078125,
+        "audit/perf/train_time": 995.9819204807281,
+        "audit/perf/rollout_time": 126.55232882499695,
+        "audit/perf/step_time": 1141.4146966934204
+      },
+      {
+        "_step": 15,
+        "audit/optimizer_step": 30,
+        "audit/train/step": 30,
+        "audit/rollout/step": 30,
+        "audit/rollout/episode_raw_reward": 1.1015625,
+        "audit/perf/train_time": 946.8993072509766,
+        "audit/perf/rollout_time": 88.64207863807678,
+        "audit/perf/step_time": 1056.8224093914032
+      },
+      {
+        "_step": 16,
+        "audit/optimizer_step": 31,
+        "audit/train/step": 31,
+        "audit/rollout/step": 31,
+        "audit/rollout/episode_raw_reward": 1.609375,
+        "audit/perf/train_time": 1090.3612821102142,
+        "audit/perf/rollout_time": 182.61678314208984,
+        "audit/perf/step_time": 1292.6737315654755
+      },
+      {
+        "_step": 17,
+        "audit/optimizer_step": 32,
+        "audit/train/step": 32,
+        "audit/rollout/step": 32,
+        "audit/rollout/episode_raw_reward": 1.4921875,
+        "audit/perf/train_time": 1019.9869236946106,
+        "audit/perf/rollout_time": 5.288600444793701,
+        "audit/perf/step_time": 1044.1812024116516
+      },
+      {
+        "_step": 18,
+        "audit/optimizer_step": 33,
+        "audit/train/step": 33,
+        "audit/rollout/step": 33,
+        "audit/rollout/episode_raw_reward": 1.4140625,
+        "audit/perf/train_time": 948.9748508930206,
+        "audit/perf/rollout_time": 5.071852445602417,
+        "audit/perf/step_time": 972.6252162456512
+      },
+      {
+        "_step": 19,
+        "audit/optimizer_step": 34,
+        "audit/train/step": 34,
+        "audit/rollout/step": 34,
+        "audit/rollout/episode_raw_reward": 1.296875,
+        "audit/perf/train_time": 1015.7937829494476,
+        "audit/perf/rollout_time": 5.251067161560059,
+        "audit/perf/step_time": 1040.2067077159882
+      },
+      {
+        "_step": 20,
+        "audit/optimizer_step": 35,
+        "audit/train/step": 35,
+        "audit/rollout/step": 35,
+        "audit/rollout/episode_raw_reward": 0.9921875,
+        "audit/perf/train_time": 1081.049637079239,
+        "audit/perf/rollout_time": 5.367487907409668,
+        "audit/perf/step_time": 1106.3753354549408
+      },
+      {
+        "_step": 21,
+        "audit/optimizer_step": 36,
+        "audit/train/step": 36,
+        "audit/rollout/step": 36,
+        "audit/rollout/episode_raw_reward": 1.359375,
+        "audit/perf/train_time": 950.6292824745178,
+        "audit/perf/rollout_time": 4.92032790184021,
+        "audit/perf/step_time": 973.7405958175659
+      },
+      {
+        "_step": 22,
+        "audit/optimizer_step": 37,
+        "audit/train/step": 37,
+        "audit/rollout/step": 37,
+        "audit/rollout/episode_raw_reward": 1.359375,
+        "audit/perf/train_time": 928.6541335582733,
+        "audit/perf/rollout_time": 4.729119300842285,
+        "audit/perf/step_time": 951.1831541061401
+      },
+      {
+        "_step": 23,
+        "audit/optimizer_step": 38,
+        "audit/train/step": 38,
+        "audit/rollout/step": 38,
+        "audit/rollout/episode_raw_reward": 1.0625,
+        "audit/perf/train_time": 1071.315016746521,
+        "audit/perf/rollout_time": 5.450658559799194,
+        "audit/perf/step_time": 1096.6939868927002
+      },
+      {
+        "_step": 24,
+        "audit/optimizer_step": 39,
+        "audit/train/step": 39,
+        "audit/rollout/step": 39,
+        "audit/rollout/episode_raw_reward": 0.96875,
+        "audit/perf/train_time": 956.0609889030457,
+        "audit/perf/rollout_time": 4.9422056674957275,
+        "audit/perf/step_time": 979.4072790145874
+      },
+      {
+        "_step": 25,
+        "audit/optimizer_step": 40,
+        "audit/train/step": 40,
+        "audit/rollout/step": 40,
+        "audit/rollout/episode_raw_reward": 1.0546875,
+        "audit/perf/train_time": 1464.762169599533,
+        "audit/perf/rollout_time": 5.6783411502838135,
+        "audit/perf/step_time": 1490.66898727417
+      },
+      {
+        "_step": 26,
+        "audit/optimizer_step": 41,
+        "audit/train/step": 41,
+        "audit/rollout/step": 41,
+        "audit/rollout/episode_raw_reward": 1.8515625,
+        "audit/perf/train_time": 856.6583466529846,
+        "audit/perf/rollout_time": 4.66446590423584,
+        "audit/perf/step_time": 878.0607311725616
+      },
+      {
+        "_step": 27,
+        "audit/optimizer_step": 42,
+        "audit/train/step": 42,
+        "audit/rollout/step": 42,
+        "audit/rollout/episode_raw_reward": 0.8125,
+        "audit/perf/train_time": 1063.5105159282684,
+        "audit/perf/rollout_time": 4.778723478317261,
+        "audit/perf/step_time": 1086.7224230766296
+      },
+      {
+        "_step": 28,
+        "audit/optimizer_step": 43,
+        "audit/train/step": 43,
+        "audit/rollout/step": 43,
+        "audit/rollout/episode_raw_reward": 1.2265625,
+        "audit/perf/train_time": 913.9719958305359,
+        "audit/perf/rollout_time": 4.876909017562866,
+        "audit/perf/step_time": 936.6924133300781
+      },
+      {
+        "_step": 29,
+        "audit/optimizer_step": 44,
+        "audit/train/step": 44,
+        "audit/rollout/step": 44,
+        "audit/rollout/episode_raw_reward": 1.7734375,
+        "audit/perf/train_time": 1017.2356741428375,
+        "audit/perf/rollout_time": 5.088974952697754,
+        "audit/perf/step_time": 1041.063797712326
+      },
+      {
+        "_step": 30,
+        "audit/optimizer_step": 45,
+        "audit/train/step": 45,
+        "audit/rollout/step": 45,
+        "audit/rollout/episode_raw_reward": 1.578125,
+        "audit/perf/train_time": 988.6434819698334,
+        "audit/perf/rollout_time": 5.332206726074219,
+        "audit/perf/step_time": 1013.2087140083313
+      },
+      {
+        "_step": 31,
+        "audit/optimizer_step": 46,
+        "audit/train/step": 46,
+        "audit/rollout/step": 46,
+        "audit/rollout/episode_raw_reward": 1.25,
+        "audit/perf/train_time": 1009.9980881214142,
+        "audit/perf/rollout_time": 5.195280313491821,
+        "audit/perf/step_time": 1033.936075925827
+      },
+      {
+        "_step": 32,
+        "audit/optimizer_step": 47,
+        "audit/train/step": 47,
+        "audit/rollout/step": 47,
+        "audit/rollout/episode_raw_reward": 1.390625,
+        "audit/perf/train_time": 1035.5166540145874,
+        "audit/perf/rollout_time": 5.144733190536499,
+        "audit/perf/step_time": 1059.7608263492584
+      },
+      {
+        "_step": 33,
+        "audit/optimizer_step": 48,
+        "audit/train/step": 48,
+        "audit/rollout/step": 48,
+        "audit/rollout/episode_raw_reward": 1.40625,
+        "audit/perf/train_time": 914.1736371517181,
+        "audit/perf/rollout_time": 4.982637166976929,
+        "audit/perf/step_time": 936.8279547691345
+      },
+      {
+        "_step": 34,
+        "audit/optimizer_step": 49,
+        "audit/train/step": 49,
+        "audit/rollout/step": 49,
+        "audit/rollout/episode_raw_reward": 2.046875,
+        "audit/perf/train_time": 845.8606865406036,
+        "audit/perf/rollout_time": 4.544372797012329,
+        "audit/perf/step_time": 866.9926908016205
+      }
+    ],
+    "metric_metadata": [
+      {
+        "1": "audit/optimizer_step",
+        "6": [
+          3
+        ],
+        "7": []
+      },
+      {
+        "2": "audit/*",
+        "5": 1,
+        "6": [
+          1
+        ],
+        "7": []
+      }
+    ]
+  },
+  "publications": [
+    {
+      "step": 43,
+      "train_end": "2026-12-20T15:57:11.691565Z",
+      "publication": "2026-12-20T15:57:12.230434Z",
+      "identical_engines": 3,
+      "tensors": 1416,
+      "changed": 460,
+      "by_rank": {
+        "rank0": 230,
+        "rank1": 230
+      },
+      "digest": "00f4ac4f433fe78d93383e29cae744c597016fbe2068004e9e08d12253e415e1",
+      "scalars": 106
+    },
+    {
+      "step": 44,
+      "train_end": "2026-12-20T16:14:32.770173Z",
+      "publication": "2026-12-20T16:14:33.330538Z",
+      "identical_engines": 3,
+      "tensors": 1416,
+      "changed": 450,
+      "by_rank": {
+        "rank0": 225,
+        "rank1": 225
+      },
+      "digest": "0d390dc9981bf681d8aa7c7842cb1bd11ec747f4598993476c69dc9146832004",
+      "scalars": 106
+    },
+    {
+      "step": 45,
+      "train_end": "2026-12-20T16:31:25.858367Z",
+      "publication": "2026-12-20T16:31:26.405380Z",
+      "identical_engines": 3,
+      "tensors": 1416,
+      "changed": 462,
+      "by_rank": {
+        "rank0": 231,
+        "rank1": 231
+      },
+      "digest": "da1fb9a044f472033b3ebc0988aa0d278d8ce3d6fb4b7b909f734ccea670b29c",
+      "scalars": 107
+    },
+    {
+      "step": 46,
+      "train_end": "2026-12-20T16:48:39.855508Z",
+      "publication": "2026-12-20T16:48:40.424337Z",
+      "identical_engines": 3,
+      "tensors": 1416,
+      "changed": 462,
+      "by_rank": {
+        "rank0": 231,
+        "rank1": 231
+      },
+      "digest": "229b6b2cd51000be5636bf59527aeeb4f4c53494e3f6908868fbe4efab5246fe",
+      "scalars": 105
+    },
+    {
+      "step": 47,
+      "train_end": "2026-12-20T17:06:19.597668Z",
+      "publication": "2026-12-20T17:06:20.146363Z",
+      "identical_engines": 3,
+      "tensors": 1416,
+      "changed": 462,
+      "by_rank": {
+        "rank0": 231,
+        "rank1": 231
+      },
+      "digest": "6aff8be64dbcf727132cb1dd51479524710798a27ca67ef69d2f17336f83add4",
+      "scalars": 105
+    },
+    {
+      "step": 48,
+      "train_end": "2026-12-20T17:21:56.462619Z",
+      "publication": "2026-12-20T17:21:56.996626Z",
+      "identical_engines": 3,
+      "tensors": 1416,
+      "changed": 460,
+      "by_rank": {
+        "rank0": 230,
+        "rank1": 230
+      },
+      "digest": "f8c0dba0014e36a9f4a025c04b8a7b2670b3ffa9b829a51e637a5a7b1647d409",
+      "scalars": 105
+    },
+    {
+      "step": 49,
+      "train_end": "2026-12-20T17:36:23.456482Z",
+      "publication": "2026-12-20T17:36:24.020301Z",
+      "identical_engines": 3,
+      "tensors": 1416,
+      "changed": 460,
+      "by_rank": {
+        "rank0": 230,
+        "rank1": 230
+      },
+      "digest": "b416065a61465cc0169099efff5205959ffb77b6bb600c26e18459de0c2b52aa",
+      "scalars": 105
+    }
+  ],
+  "native_sha256": "a9dff1fa61f17a34cc1c366d5ba266d0a9dbbad5a3e8502602425588ed06a035",
+  "review": {
+    "due_utc": "2026-12-20T17:50:10+00:00",
+    "unit": "miles-strategy-rl-bedrock-v3-review-20261220-175010",
+    "cutoff": 42,
+    "sample_sha256": "79cc57d8937f6e7914d9cea11a92df9e38148ae436ab33093b12985d22a55565",
+    "unchanged": true
+  },
+  "notes": [
+    "The first warning cleared before intervention. uv cache prune --ci reclaimed 112 MiB of downloads temporarily. The cache refilled. A follow-up warning coincided with a 105,578,580-byte rollout file staged by the normal 600-second archive cycle.",
+    "Switched four unused, clean, detached checkouts to smaller sparse views at their original commits on origin/main. An in-use reward service checkout was excluded. No running checkout was touched.",
+    "Archived earlier W&B writer caches from 58 closed or archive-verified runs. Excluded all strategy runs, the latest writer per run, symlinks and debug logs. Restored every file from generation-pinned Flame and checked a second local ZIP. Only then removed the matching loose copies. Online W&B data is unchanged.",
+    "The local sync receipt lagged by one update during the first check. Its digest matched the first 34 rows. The next sync matched all 35 rows and the W&B readback. No publication or nonfinite failures.",
+    "Leave the two-hour review unchanged, starting at 43. Inspect the guard, save and progress there. No other allocation, restart, checkpoint change, recipe change or evaluation."
+  ]
+}
