@@ -11023,15 +11023,22 @@
       "actor": "codex",
       "summary": "620431 through step 21. Verified 1,464 new grades and 896 consumed answers. No complete new pass yet. Next review 06:50 Eastern.",
       "revision": 1195
+    },
+    {
+      "id": "71c7c06f-ed68-49b9-b3cc-54d701a76810",
+      "at": "2026-12-20T11:52:08.641531Z",
+      "actor": "codex",
+      "summary": "620431 published updates 22–29 to all three engines. W&B caught up and matched all 1,585 scalars.",
+      "revision": 1196
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "620431 through step 21. Verified 1,464 new grades and 896 consumed answers. No complete new pass yet. Next review 06:50 Eastern.",
-  "nextAction": "Audit IDs 22 onward and exact new generation IDs against review-01. Track caps, length, storage and proof quality. Apply the full-pass progress rule within 24 total hours.",
+  "summary": "620431 published updates 22–29 to all three engines. W&B caught up and matched all 1,585 scalars.",
+  "nextAction": "Verify generated and consumed scores, cap rates, cloud receipts and the complete-pass rule. Preserve the two-hour cadence.",
   "owner": "Codex",
-  "revision": 1195,
-  "updatedAt": "2026-12-20T09:59:08.596432Z"
+  "revision": 1196,
+  "updatedAt": "2026-12-20T11:52:08.641531Z"
 }
