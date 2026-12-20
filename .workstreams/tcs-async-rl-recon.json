@@ -11213,15 +11213,22 @@
       "actor": "codex",
       "summary": "RL job 621589 is PENDING",
       "revision": 1220
+    },
+    {
+      "id": "1f38d4ec-b82b-4f8a-adaf-62957eda1c04",
+      "at": "2026-12-20T23:17:13.650040Z",
+      "actor": "codex",
+      "summary": "AMD 621589 queued from iteration 50 after verified cleanup. Six controls and supervision checks passed.",
+      "revision": 1221
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "RL job 621589 is PENDING",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "AMD 621589 queued from iteration 50 after verified cleanup. Six controls and supervision checks passed.",
+  "nextAction": "Wait for the allocation hook. Arm two-hour reviews from actual start. Check parity, optimizer 51, carried grades and all three engines. Stop after the final allocation or confirmed plateau. No evaluation.",
   "owner": "Codex",
-  "revision": 1220,
-  "updatedAt": "2026-12-20T23:15:39.489113Z"
+  "revision": 1221,
+  "updatedAt": "2026-12-20T23:17:13.650040Z"
 }
