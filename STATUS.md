@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 running through 49. VM free 2.12 GiB. All 12,858 archived cache files restored and 3,686 W&B values verified. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
-  Next: At 12:50 Eastern inspect save progress and VM staging space. Review IDs 43 onward from the unchanged cutoff and check the latest complete paired window.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 requested a synchronized save at 10:00:31 elapsed. Updates through 49 reached all three engines. All 3,686 W&B values match. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
+  Next: Verify checkpoint and actual progress. Audit all samples since review 04. Check time and terminal gates before any continuation.
 
 ## Next / blocked
 
