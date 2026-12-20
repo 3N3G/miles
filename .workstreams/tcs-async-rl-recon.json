@@ -11044,15 +11044,22 @@
       "actor": "codex",
       "summary": "620431 continues after a VM storage alert. Free space rose above 2.4 GiB. The 1.5 GiB save threshold held.",
       "revision": 1198
+    },
+    {
+      "id": "7bb313df-0260-4465-85b1-bd48f52b31fc",
+      "at": "2026-12-20T13:36:42.106891Z",
+      "actor": "codex",
+      "summary": "620431 running. VM recovered to 2.54 GiB free. All 2,106 W&B values through ID 34 agree. Review at 08:50 Eastern.",
+      "revision": 1199
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "620431 continues after a VM storage alert. Free space rose above 2.4 GiB. The 1.5 GiB save threshold held.",
-  "nextAction": "Add space from verified inactive Miles copies. Preserve the 08:50 Eastern review and its cutoff at 29.",
+  "summary": "620431 running. VM recovered to 2.54 GiB free. All 2,106 W&B values through ID 34 agree. Review at 08:50 Eastern.",
+  "nextAction": "Review IDs 30 onward and exact new generations from review-02. Watch caps, disk, proof quality and full passes within 24 total hours.",
   "owner": "Codex",
-  "revision": 1198,
-  "updatedAt": "2026-12-20T13:33:05.570036Z"
+  "revision": 1199,
+  "updatedAt": "2026-12-20T13:36:42.106891Z"
 }

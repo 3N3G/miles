@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 continues after a VM storage alert. Free space rose above 2.4 GiB. The 1.5 GiB save threshold held. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
-  Next: Add space from verified inactive Miles copies. Preserve the 08:50 Eastern review and its cutoff at 29.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 running. VM recovered to 2.54 GiB free. All 2,106 W&B values through ID 34 agree. Review at 08:50 Eastern. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
+  Next: Review IDs 30 onward and exact new generations from review-02. Watch caps, disk, proof quality and full passes within 24 total hours.
 
 ## Next / blocked
 
