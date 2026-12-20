@@ -11121,15 +11121,22 @@
       "actor": "codex",
       "summary": "620431 saved iteration 50. All 12,754 answer upload and restore records match, including 104 carried answers. Trace archiving continues.",
       "revision": 1209
+    },
+    {
+      "id": "0df0bbe9-8611-4b38-adc9-1918eab80ac6",
+      "at": "2026-12-20T19:32:54.684282Z",
+      "actor": "codex",
+      "summary": "RL job 620431 ended COMPLETED; acceptance True",
+      "revision": 1210
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "620431 saved iteration 50. All 12,754 answer upload and restore records match, including 104 carried answers. Trace archiving continues.",
-  "nextAction": "Keep the 14:50 Eastern fallback and exit hook. Verify 6,303 traces and full weights then results with terminal-verify.py. Recheck storage and controls before any 598-minute extension.",
+  "summary": "RL job 620431 ended COMPLETED; acceptance True",
+  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
   "owner": "Codex",
-  "revision": 1209,
-  "updatedAt": "2026-12-20T18:07:49.889527Z"
+  "revision": 1210,
+  "updatedAt": "2026-12-20T19:32:54.684282Z"
 }

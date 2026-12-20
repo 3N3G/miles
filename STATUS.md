@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 saved iteration 50. All 12,754 answer upload and restore records match, including 104 carried answers. Trace archiving continues. Jobs: hpcfund/620431 COMPLETED; hpcfund/619900 FAILED
-  Next: Keep the 14:50 Eastern fallback and exit hook. Verify 6,303 traces and full weights then results with terminal-verify.py. Recheck storage and controls before any 598-minute extensi
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 620431 ended COMPLETED; acceptance True Jobs: hpcfund/620431 COMPLETED; hpcfund/619900 FAILED
+  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
 
 ## Next / blocked
 
