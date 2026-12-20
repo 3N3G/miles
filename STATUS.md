@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Approved cleanup of 8,040 backed-up batches. Rechecking all source hashes before removal. Jobs: hpcfund/621570 COMPLETED; hpcfund/620431 COMPLETED
+  Next: Verify protected files and space, then check the six controls and launch gates for the last 598 minutes.
 
 ## Next / blocked
 
@@ -12,8 +13,7 @@
 
 ## Waiting on user
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Flame verified all 8,040 files. AMD is 13.25 GB short. No cleanup or training launch. Space watcher active. Jobs: hpcfund/621570 COMPLETED; hpcfund/620431 COMPLETED
-  Next: Approve the 29.89 GB AMD cleanup or wait for space. Recheck source hashes before removal and run six controls before launch.
+- Nothing recorded.
 
 ## Finished
 

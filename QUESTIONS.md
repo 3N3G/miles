@@ -1,13 +1,5 @@
 # Open questions
 
-## 2026-12-20 — AMD rollout copies for the last strategy allocation
-
-May I remove only the [8,040 verified AMD batch files from 14 finished runs](experiments/tcs_async_rl/evidence/strategy_amd_space_proposal_20261220.json) and their temporary staging links?
-
-The [full Flame readback](experiments/tcs_async_rl/evidence/strategy_rollout_archive_20261220.json) matched every source hash. All originals remain on AMD. I recommend reclaiming these 29.89 GB after rechecking the pinned generation, active use and all source hashes. Keep every checkpoint, tracker, individual answer and grade. Earlier AMD approval covered different files.
-
-The alternative is to wait for shared space. AMD has 77.45 GB free against 90.70 GB required. The ten-minute watcher remains active. This decision blocks only the cleanup. The approved continuation can proceed independently if space recovers and the remaining checks pass.
-
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 
 - Question: use the prepared32-question training-eligible development panel with8answers per question before and after training?
@@ -533,3 +525,7 @@ After seeing the matched result, the researcher requested “resume the training
 ## Answered 2026-12-19 — repair and supervise the failed strategy continuation
 
 The researcher requested automatic repairs and continued training while away, allowing batch changes if needed. Keep the cumulative 24-hour ceiling and the existing plateau check. The [repair](experiments/tcs_async_rl/PLAN_STRATEGY_EFFICIENCY_20261213.md#december-19-supervised-repair) changes how the trainer processes tokens. It preserves 16 groups of eight answers per update. No new evaluation is included.
+
+## 2026-12-20 — AMD rollout copies for the last strategy allocation
+
+The researcher answered “cool if theyre backed up delete it” after the [Flame readback](experiments/tcs_async_rl/evidence/strategy_rollout_archive_20261220.json) verified all 8,040 batch files. This [approval](experiments/tcs_async_rl/evidence/strategy_rollout_cleanup_approval_20261220.json) covers only the [14-run inventory](experiments/tcs_async_rl/evidence/strategy_amd_space_proposal_20261220.json) and its staging links. Recheck the pinned generation, active jobs and every source hash. Preserve all checkpoints, trackers, individual answers and grades.

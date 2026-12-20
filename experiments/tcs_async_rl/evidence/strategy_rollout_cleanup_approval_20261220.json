@@ -1,0 +1,12 @@
+{
+  "user_decision": "cool if theyre backed up delete it",
+  "date": "2026-12-20",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "action": "Remove only the original AMD batch files in the verified inventory and their staging links after a fresh source rehash.",
+  "archive": "strategy-rollouts-20261220-v1",
+  "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rollouts-20261220-v1/graded/b528778716e5ca808bdae70eca25664e80e0d8c046f7f4f50f9c6feca58dbb8a.tar#1797807519036762",
+  "count": 8040,
+  "size_bytes": 29888590757,
+  "proof_sha256": "dcb4a2c1e81738d175ee7467d428590785e2aa678b5411bfee594c1645e5d666",
+  "protected": "All checkpoints, trackers, individual answers, grades and other files."
+}
