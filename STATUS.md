@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 cleared reference scoring. All 3 engines matched iteration 14. Verified 104 carried and 24 new rewards for update 15. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
-  Next: Check actual optimizer completion, new weights, memory and W&B. Keep the 04:50 Eastern review cutoff at 14.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): 620431 published update 15 on all 3 engines. All 104 W&B scalars and 128 grades matched. Update 16 started. Jobs: hpcfund/620431 RUNNING; hpcfund/619900 FAILED
+  Next: The verified 04:50 Eastern timer covers every new ID from 15 and all generation records since allocation. Include the 104 carried answers only for consumption. Check proofs and ful
 
 ## Next / blocked
 
