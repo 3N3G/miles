@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 622045 queued from verified checkpoint 54 for 8h49m. All six grader controls and supervision checks passed. Jobs: hpcfund/622045 PENDING; hpcfund/621589 FAILED
-  Next: Wait for the allocation hook. Verify restored state and first new update 55. Arm two-hour reviews from startup. Keep all checkpoints.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 622045 remains queued from checkpoint 54. The interrupted run report verifies four updates and two graded examples. Jobs: hpcfund/621589 FAILED; hpcfund/622045 PENDING
+  Next: Wait for the allocation wake. Verify optimizer 55, carried grades and all three engines. Schedule reviews two hours from allocation.
 
 ## Next / blocked
 
