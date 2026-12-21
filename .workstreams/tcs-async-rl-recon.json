@@ -1477,7 +1477,7 @@
     {
       "id": "621589",
       "cluster": "hpcfund",
-      "status": "PENDING"
+      "status": "RUNNING"
     },
     {
       "id": "621582",
@@ -11220,15 +11220,22 @@
       "actor": "codex",
       "summary": "AMD 621589 queued from iteration 50 after verified cleanup. Six controls and supervision checks passed.",
       "revision": 1221
+    },
+    {
+      "id": "ad6fa87a-777a-407d-a3e8-206fdee43f7b",
+      "at": "2026-12-21T01:48:32.975387Z",
+      "actor": "codex",
+      "summary": "RL job 621589 is RUNNING",
+      "revision": 1222
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "AMD 621589 queued from iteration 50 after verified cleanup. Six controls and supervision checks passed.",
-  "nextAction": "Wait for the allocation hook. Arm two-hour reviews from actual start. Check parity, optimizer 51, carried grades and all three engines. Stop after the final allocation or confirmed plateau. No evaluation.",
+  "summary": "RL job 621589 is RUNNING",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 1221,
-  "updatedAt": "2026-12-20T23:17:13.650040Z"
+  "revision": 1222,
+  "updatedAt": "2026-12-21T01:48:32.975387Z"
 }

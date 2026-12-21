@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 621589 queued from iteration 50 after verified cleanup. Six controls and supervision checks passed. Jobs: hpcfund/621589 PENDING; hpcfund/621582 COMPLETED
-  Next: Wait for the allocation hook. Arm two-hour reviews from actual start. Check parity, optimizer 51, carried grades and all three engines. Stop after the final allocation or confirmed
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 621589 is RUNNING Jobs: hpcfund/621589 RUNNING; hpcfund/621582 COMPLETED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 
