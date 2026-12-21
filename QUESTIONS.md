@@ -1,5 +1,15 @@
 # Open questions
 
+## 2026-12-21 — Optional VM space for the strategy run
+
+Should we compress two inactive Claude Code versions, 2.1.332 and 2.1.336, or leave them installed?
+The [storage check](experiments/tcs_async_rl/evidence/strategy_pending_storage_20261221.json) found 2.22 GB free after cleanup.
+That clears the 2 GiB warning but falls short of the original 2.95 GB submission reserve.
+The two files occupy 794 MB before compression.
+If still unused, I recommend compressing them locally and verifying a full restore, both hashes and executable permissions.
+Only then would I remove the two uncompressed copies. Current and active versions stay in place.
+This decision affects only software outside Miles. Training and monitoring can proceed.
+
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 
 - Question: use the prepared32-question training-eligible development panel with8answers per question before and after training?

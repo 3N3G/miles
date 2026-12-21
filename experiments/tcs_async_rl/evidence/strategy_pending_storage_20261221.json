@@ -1,0 +1,146 @@
+{
+  "job_id": "622045",
+  "owner": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "run": "strategy-rl-bedrock-v5",
+  "as_of_utc": "2026-12-21T09:39:58.556511+00:00",
+  "initial": {
+    "job_id": "622045",
+    "phase": "PENDING",
+    "updates": 0,
+    "since": 1797826841.065018,
+    "checked": 1797845442.964831,
+    "issues": [
+      "under 2 GiB free on the VM"
+    ],
+    "free": 1755234304
+  },
+  "after": {
+    "job_id": "622045",
+    "phase": "PENDING",
+    "updates": 0,
+    "since": 1797826841.065018,
+    "checked": 1797845983.00293,
+    "issues": [],
+    "free": 2220404736
+  },
+  "source_commit": "f2e6b5860d4642f38e00bb7c08cecced198053d9",
+  "storage_snapshots": {
+    "before_uv": 1873043456,
+    "after_uv": 2178125824,
+    "current": 2220380160,
+    "notice": 2147483648,
+    "safety_stop": 1610612736,
+    "submission_reserve": 2952790016
+  },
+  "uv": "Removed 11903 files (284.6MiB)",
+  "closed_files": {
+    "retained": [
+      "diagnostics/easy-medium-236-v1-audit-view/archive-index.json",
+      "diagnostics/easy-overfit-v17-batch128/runtime-acceptance.json"
+    ],
+    "archived_files": 2376,
+    "at": "2026-12-21T09:37:09.907266+00:00",
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-vm-closed-results-20261221-v1/results/4ed0989846bf1ea39172c8e9767b70a5669715f6f51f41c1a6a4be4e5f9262ab.tar#1797845789922283",
+    "sha256_verified": true,
+    "source": "/home/ubuntu/.cache/miles/tcs-async-rl",
+    "inventory": "9ad46c9dd21d39fa553d13ed412bb154cd8fe85fb4a35522bcba6cbb941e7b17",
+    "files": 2374,
+    "bytes": 202661870,
+    "allocated": 207589376,
+    "zip": "/home/ubuntu/.cache/miles/tcs-async-rl/strategy-vm-20261221/results.zip",
+    "zip_size": 38701482,
+    "zip_sha256": "9610838d9c08592edc4808093d9e517480186aca719d153ab8470611fd59108c",
+    "runs": 240,
+    "free_before": 1916174336,
+    "free_after": 2122776576,
+    "completed": "2026-12-21T09:37:11.264106+00:00"
+  },
+  "zip_copies": {
+    "base": "/home/ubuntu/.cache/miles/tcs-async-rl",
+    "files": {
+      "strategy-repair-20261219/space-20261220-1330/closed-runs.zip": {
+        "size": 28065056,
+        "sha256": "e8dd1e1ff76ce7090a54c141a5b379b6e1e7b7cb6cffcb0e0ef71a42c0b24868",
+        "ino": 4985123,
+        "mtime": 1797773738724522644,
+        "originals": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-vm-cold-cache-20261220-v1/results/179f874330f74dc2a76119e346d97ab43cc9120bb8ac67f152f42b5e48835b7b.tar#1797773720551937"
+      },
+      "strategy-repair-20261219/space-20261220-1737/clients.zip": {
+        "size": 32562823,
+        "sha256": "87c39c05614e54c5a082a5bb5260f75c2fc493e3305027621e3e04c5a36effbb",
+        "ino": 4990582,
+        "mtime": 1797788586043219532,
+        "originals": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-vm-cold-cache-20261220-v2/results/b70a90d31f9e8492cc745ab0a5fa7c834b9ea177f70e26ef7a1771dedf0063bf.tar#1797788570667208"
+      },
+      "strategy-transport-20261220/clients/clients.zip": {
+        "size": 9046767,
+        "sha256": "87cf7388a94b2f709a08081c685101e7329ac40dd515b15b8075aa955ab88bb7",
+        "ino": 4985191,
+        "mtime": 1797823691142307107,
+        "originals": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-closed-clients-20261220-v1/results/ec13a3423aebbc02a8a01f2bc5e0cc9a8aaec4caa14fca05d9d71a506085c970.tar#1797823686493593"
+      },
+      "strategy-transport-20261220/dated/metadata.zip": {
+        "size": 28787036,
+        "sha256": "f090c6f2b465c840bae8f2fb18d550fa6a83a2077c040ea411d61e32d33584a5",
+        "ino": 4985206,
+        "mtime": 1797825238310636926,
+        "originals": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-transport-vm-closed-grades-20261220-v1/results/818ae2b529df25f766880c54b9624f6a577b671f08a96e7ebac45d705b2956df.tar#1797825262750803"
+      }
+    },
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-vm-cold-zips-20261221-v1/results/d404ce4614549ed1228f2a39cb8d5bae4e7c9591a19b7b6af06e258145900558.tar#1797845871278244",
+    "restored": 98461682,
+    "sha256_verified": true,
+    "before": 2122444800,
+    "after": 2220908544
+  },
+  "restore_instructions": "The local results ZIP and the first Flame archive use paths relative to the Miles cache root in closed_files.source. The other Flame archive contains four complete ZIPs under their original paths. Each old ZIP has a .zip.flame.json pointer. Restore into a new directory. Both archives passed complete SHA256 readbacks.",
+  "queue_state": {
+    "state": "PENDING",
+    "exit_code": "0:0",
+    "elapsed": "00:00:00",
+    "start_cluster_time": "Unknown",
+    "end_cluster_time": "Unknown"
+  },
+  "hooks_mocked": [
+    "allocation",
+    "first_update",
+    "terminal",
+    "exit"
+  ],
+  "pids_unchanged": {
+    "supervisor": 2340641,
+    "first-update": 2340645,
+    "queued-capacity": 2340649,
+    "scorer": 2338816,
+    "health": 2340715
+  },
+  "checked_guard": {
+    "at_utc": "2026-12-21T09:39:55.142763+00:00",
+    "scheduler": {
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "start_cluster_time": "Unknown",
+      "end_cluster_time": "Unknown"
+    },
+    "job_id": "622045"
+  },
+  "observer": {
+    "job_id": "622045",
+    "phase": "PENDING",
+    "updates": 0,
+    "since": 1797826841.065018,
+    "checked": 1797845983.00293,
+    "issues": [],
+    "free": 2220404736
+  },
+  "eligible": [
+    "mi3508x"
+  ],
+  "budget": {
+    "charged": 54620,
+    "requested": 31740,
+    "limit": 86400
+  },
+  "limits": "Only the warning has cleared. Available space remains below the original submission reserve. Other users of this VM may consume space. Keep the save guard and health observer. Verify again at allocation, arm two-hour reviews from the actual start, and preserve all prior checkpoints. No changes to training or other projects."
+}
