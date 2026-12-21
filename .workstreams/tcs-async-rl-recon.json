@@ -11370,15 +11370,22 @@
       "actor": "codex",
       "summary": "AMD 622045 is queued. The VM disk alert cleared after two verified Flame restores. Supervision remains healthy.",
       "revision": 1241
+    },
+    {
+      "id": "dc58c56a-b157-4695-accf-27a9a254b173",
+      "at": "2026-12-21T09:52:54.936059Z",
+      "actor": "codex",
+      "summary": "User approved local compression of two inactive Claude Code executables. Preserve all chats.",
+      "revision": 1242
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "AMD 622045 is queued. The VM disk alert cleared after two verified Flame restores. Supervision remains healthy.",
-  "nextAction": "Recheck VM headroom at allocation. Verify update 55, carried grades and all engines, then review every two hours. Preserve all checkpoints.",
+  "summary": "AMD 622045 remains queued. Verifying two inactive executables for an approved VM cleanup.",
+  "nextAction": "Test a full restore before removing the two loose binaries. Preserve open sessions and chat history. Recheck the disk and monitoring.",
   "owner": "Codex",
-  "revision": 1241,
-  "updatedAt": "2026-12-21T09:41:49.994092Z"
+  "revision": 1242,
+  "updatedAt": "2026-12-21T09:52:54.936059Z"
 }
