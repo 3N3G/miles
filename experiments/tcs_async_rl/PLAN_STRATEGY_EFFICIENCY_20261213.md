@@ -149,7 +149,7 @@ Before submission verify the 15 original checkpoint files, tracker 54, all three
 
 ### December 20 verified retry from iteration 54
 
-The [failure audit](evidence/strategy_transport_closure_20261220.json) confirmed all 15 original checkpoint files and all 3,427 results files. The scorer drained. All 415 training values matched the failed W&B run. None of the 38 grades recovered from Flame entered an optimizer update. The four updates covered 64 different questions. No new full pass or matched evaluation was available.
+The [interrupted training report](STRATEGY_INTERRUPTION_20261220.md) covers the four new updates and two proof checks. The [failure audit](evidence/strategy_transport_closure_20261220.json) confirmed all 15 original checkpoint files and all 3,427 results files. The scorer drained. All 415 training values matched the failed W&B run. None of the 38 grades recovered from Flame entered an optimizer update. The four updates covered 64 different questions. No new full pass or matched evaluation was available.
 
 After the [approved checkpoint 7 cleanup](evidence/checkpoint7_eviction_20261220.json), shared space varied between 44.63 and 105.48 GB. The [launch check](evidence/strategy_transport_launch_20261220.json) measured 105.38 GB. Checkpoint 14 remains intact. Both reference controls scored 7/7. Both empty and both irrelevant controls scored 0/7. All 12 raw and graded control archives passed full restore.
 
