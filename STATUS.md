@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 621589 started. GPU parity passed. Review timer verified for 10:48 pm Eastern. Jobs: hpcfund/621589 RUNNING; hpcfund/621582 COMPLETED
-  Next: Check all three restored engines and 128 carried grades. Verify first publication 51 and use the full two-hour review cutoff. No evaluation.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 621589 restored iteration 50 on all three engines. All 128 carried grades match. Update 51 is training. Jobs: hpcfund/621589 RUNNING; hpcfund/621582 COMPLETED
+  Next: First-update hook owns the next check. Use first-update-audit for ID 51, all carried, 127 scheduled microbatches, no new prefilter metric. Verify actual publication, W&B, filter th
 
 ## Next / blocked
 
