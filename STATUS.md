@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Checkpoint 7 cleanup approved. Its pinned Flame copy matches the original 15-file restore receipt. Jobs: hpcfund/621589 FAILED; hpcfund/621582 COMPLETED
-  Next: Compare fresh source hashes on AMD. Remove the four approved copies only. Verify 54 and resume within 529 minutes.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): CPU job 621987 will compare all 15 AMD source hashes to Flame before removing only the four iteration 7 files. Jobs: hpcfund/621987 SUBMITTED; hpcfund/621589 FAILED
+  Next: Check the receipt, protected state and free space. Keep the checkpoint 54 supervisor in charge of its transfer.
 
 ## Next / blocked
 

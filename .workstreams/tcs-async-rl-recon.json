@@ -1475,6 +1475,11 @@
   ],
   "jobs": [
     {
+      "id": "621987",
+      "cluster": "hpcfund",
+      "status": "SUBMITTED"
+    },
+    {
       "id": "621589",
       "cluster": "hpcfund",
       "status": "FAILED"
@@ -11276,15 +11281,22 @@
       "actor": "codex",
       "summary": "Checkpoint 7 cleanup approved. Its pinned Flame copy matches the original 15-file restore receipt.",
       "revision": 1229
+    },
+    {
+      "id": "45822c67-e3d6-4a4b-a5d2-995c5f561555",
+      "at": "2026-12-21T03:47:38.750291Z",
+      "actor": "codex",
+      "summary": "CPU job 621987 will compare all 15 AMD source hashes to Flame before removing only the four iteration 7 files.",
+      "revision": 1230
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "Checkpoint 7 cleanup approved. Its pinned Flame copy matches the original 15-file restore receipt.",
-  "nextAction": "Compare fresh source hashes on AMD. Remove the four approved copies only. Verify 54 and resume within 529 minutes.",
+  "summary": "CPU job 621987 will compare all 15 AMD source hashes to Flame before removing only the four iteration 7 files.",
+  "nextAction": "Check the receipt, protected state and free space. Keep the checkpoint 54 supervisor in charge of its transfer.",
   "owner": "Codex",
-  "revision": 1229,
-  "updatedAt": "2026-12-21T03:45:55.291000Z"
+  "revision": 1230,
+  "updatedAt": "2026-12-21T03:47:38.750291Z"
 }
