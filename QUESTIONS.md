@@ -1,15 +1,5 @@
 # Open questions
 
-## 2026-12-20 — Space for the repair after AMD 621589
-
-May I remove the four AMD files under `medium-hard-group8-v1/checkpoints/iter_0000007` after verifying each source hash?
-The earlier cleanup covered only the named rollout batches. It excluded checkpoints.
-I recommend keeping iteration 7 in Flame and releasing its 60,577,362,992-byte AMD duplicate only if space still blocks the retry.
-The complete 15-file archive passed a restore. I checked that generation 1796830921055520 still exists.
-I would preserve the tracker, rollout state, all strategy checkpoints and every other file.
-The alternative is to wait for shared space to recover.
-AMD reported 44.78 GB available against 90.70 GB required. This blocks the next allocation only.
-
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 
 - Question: use the prepared32-question training-eligible development panel with8answers per question before and after training?
@@ -539,3 +529,7 @@ The researcher requested automatic repairs and continued training while away, al
 ## 2026-12-20 — AMD rollout copies for the last strategy allocation
 
 The researcher answered “cool if theyre backed up delete it” after the [Flame readback](experiments/tcs_async_rl/evidence/strategy_rollout_archive_20261220.json) verified all 8,040 batch files. This [approval](experiments/tcs_async_rl/evidence/strategy_rollout_cleanup_approval_20261220.json) covers only the [14-run inventory](experiments/tcs_async_rl/evidence/strategy_amd_space_proposal_20261220.json) and its staging links. Recheck the pinned generation, active jobs and every source hash. Preserve all checkpoints, trackers, individual answers and grades.
+
+## Answered 2026-12-20 — Space for the repair after AMD 621589
+
+The researcher approved removing only [the AMD copy of medium/hard checkpoint 7](experiments/tcs_async_rl/evidence/checkpoint7_eviction_approval_20261220.json) after verifying its Flame backup. Compare all 15 source hashes. Remove the four iteration files only. Preserve the tracker, rollout state and all other checkpoints. Resume training from verified iteration 54 within the remaining time.
