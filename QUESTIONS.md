@@ -1,15 +1,5 @@
 # Open questions
 
-## 2026-12-21 — Optional VM space for the strategy run
-
-Should we compress two inactive Claude Code versions, 2.1.332 and 2.1.336, or leave them installed?
-The [storage check](experiments/tcs_async_rl/evidence/strategy_pending_storage_20261221.json) found 2.22 GB free after cleanup.
-That clears the 2 GiB warning but falls short of the original 2.95 GB submission reserve.
-The two files occupy 794 MB before compression.
-If still unused, I recommend compressing them locally and verifying a full restore, both hashes and executable permissions.
-Only then would I remove the two uncompressed copies. Current and active versions stay in place.
-This decision affects only software outside Miles. Training and monitoring can proceed.
-
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 
 - Question: use the prepared32-question training-eligible development panel with8answers per question before and after training?
@@ -547,3 +537,10 @@ The researcher approved removing only [the AMD copy of medium/hard checkpoint 7]
 ## Resolved 2026-12-20 — Shared space after checkpoint 7 cleanup
 
 The [cleanup](experiments/tcs_async_rl/evidence/checkpoint7_eviction_20261220.json) freed 60.58 GB. During the [checkpoint 54 restore](experiments/tcs_async_rl/evidence/strategy_transport_closure_20261220.json), available shared storage fell from 105.48 GB to 44.63 GB. The cause is unknown. I asked about removing checkpoint 14. Shared space returned to 105.38 GB at 11:18 p.m. Eastern, above the 90.70 GB reserve. No decision is needed. Keep checkpoint 14 and all other remaining checkpoints. There was no further deletion approval.
+
+## Answered 2026-12-21 — Optional VM space for the strategy run
+
+After the [disk alert](experiments/tcs_async_rl/evidence/strategy_pending_storage_20261221.json), the researcher approved compressing two inactive Claude Code versions if all chats stayed intact.
+I restored 2.1.332 and 2.1.336 from the local archive and checked both SHA-256 hashes and executable permissions.
+I then removed only the two uncompressed copies. All existing transcript files and both running sessions remained in place.
+The VM holds the archive and verification record under `~/.local/share/claude-version-backups/20261221/`.
