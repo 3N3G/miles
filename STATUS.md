@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): CPU job 621987 will compare all 15 AMD source hashes to Flame before removing only the four iteration 7 files. Jobs: hpcfund/621987 SUBMITTED; hpcfund/621589 FAILED
-  Next: Check the receipt, protected state and free space. Keep the checkpoint 54 supervisor in charge of its transfer.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): All 15 checkpoint 7 hashes matched Flame. Removing four approved files freed 60.58 GB on AMD. Jobs: hpcfund/621987 COMPLETED; hpcfund/621589 FAILED
+  Next: Verify checkpoint 54 and results restores, then run six controls and continue within 529 minutes.
 
 ## Next / blocked
 
