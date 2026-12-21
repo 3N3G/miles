@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 622045 remains queued. Verifying two inactive executables for an approved VM cleanup. Jobs: hpcfund/622045 PENDING; hpcfund/621589 FAILED
-  Next: Test a full restore before removing the two loose binaries. Preserve open sessions and chat history. Recheck the disk and monitoring.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 622045 is queued. The VM has 3.65 GB free, above the 2.95 GB reserve. Monitoring is healthy. Jobs: hpcfund/622045 PENDING; hpcfund/621589 FAILED
+  Next: Recheck free space at allocation. Verify update 55, carried grades and all three engines. Review every two hours from the actual start.
 
 ## Next / blocked
 
