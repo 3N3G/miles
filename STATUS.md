@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Verified 64 carried grades for checkpoint 54. Both machines have the repair staged. The original transfer is active. Jobs: hpcfund/621589 FAILED; hpcfund/621987 COMPLETED
-  Next: Confirm the full weights and results restores. Verify storage and controls before resuming at optimizer step 55.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 621589 ended FAILED; acceptance False Jobs: hpcfund/621589 FAILED; hpcfund/621987 COMPLETED
+  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
 
 ## Next / blocked
 
