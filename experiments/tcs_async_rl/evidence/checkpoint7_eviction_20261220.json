@@ -1,0 +1,85 @@
+{
+  "job": "621987",
+  "run": "checkpoint7-flame-eviction-20261220-v1",
+  "slurm": "621987|COMPLETED|0:0|132|cpu=16,mem=1M,node=1",
+  "result": {
+    "approval": {
+      "iteration": 7,
+      "checkpoint_root": "/work1/aviralkumar/geney/tcs-async-rl/runs/medium-hard-group8-v1/checkpoints",
+      "files": {
+        "iter_0000007/.metadata": {
+          "size": 544955,
+          "sha256": "2a447468cac3d8960526edf33bb34937629257f8522a6db22dea6f08c529b6ff"
+        },
+        "iter_0000007/__0_0.distcp": {
+          "size": 30288822928,
+          "sha256": "5538af4f3f9a70e2ae9352b241fd60f4db1b918333fe7677fc65c2feee43ab31"
+        },
+        "iter_0000007/__1_0.distcp": {
+          "size": 30287995046,
+          "sha256": "391049ce4d601b2b758d09f42163d73ef506fb974bce6ed0dd7fe8c4ed2e3056"
+        },
+        "iter_0000007/metadata.json": {
+          "size": 63,
+          "sha256": "56b32e2dfbc0255db319bddf6880c9dfd3475135ca8d5ace23b8a6a384ed63c6"
+        }
+      },
+      "backup_kind": "flame_gcs",
+      "backup_receipt_sha256": "164ec946fc426e041623a67a2f03ee05a5dc9f5e5ab95909ba912e1e5afffcd3",
+      "backup_uri": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/weights/0a474c053a7291f53a5480a3f4007035cb0f84165a74e2c754e50ca7d61fbc62.tar#1796830921055520",
+      "verified_utc": "2026-12-21T03:45:46.329853+00:00",
+      "generation_metadata": {
+        "crc32c": "ne39yw==",
+        "generation": "1796830921055520",
+        "md5Hash": "5Cvp7My28XTjCxFVnjtqgw==",
+        "name": "research-artifacts/miles/medium-hard-group8-v1/weights/0a474c053a7291f53a5480a3f4007035cb0f84165a74e2c754e50ca7d61fbc62.tar",
+        "size": "60677416960",
+        "timeCreated": "2026-12-09T15:42:01.083000+00:00"
+      },
+      "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+      "delete_after_verified_backup": true,
+      "user_quote": "Yeah delete the AMD copy of checkpoint 7 if it's backed up in Flame and keep training from 54 once that's verified",
+      "scope": "Only the four archived AMD files in medium-hard-group8-v1 iteration 7. Preserve all other files and require full SHA256 matches for all 15 originals on AMD."
+    },
+    "removed_files": {
+      "iter_0000007/.metadata": {
+        "bytes": 544955,
+        "sha256": "2a447468cac3d8960526edf33bb34937629257f8522a6db22dea6f08c529b6ff"
+      },
+      "iter_0000007/__0_0.distcp": {
+        "bytes": 30288822928,
+        "sha256": "5538af4f3f9a70e2ae9352b241fd60f4db1b918333fe7677fc65c2feee43ab31"
+      },
+      "iter_0000007/__1_0.distcp": {
+        "bytes": 30287995046,
+        "sha256": "391049ce4d601b2b758d09f42163d73ef506fb974bce6ed0dd7fe8c4ed2e3056"
+      },
+      "iter_0000007/metadata.json": {
+        "bytes": 63,
+        "sha256": "56b32e2dfbc0255db319bddf6880c9dfd3475135ca8d5ace23b8a6a384ed63c6"
+      }
+    },
+    "preserved_files": 11,
+    "backup_verification": {
+      "destination": "gs://cmu-gpucloud-geney/research-artifacts/miles/medium-hard-group8-v1/weights/0a474c053a7291f53a5480a3f4007035cb0f84165a74e2c754e50ca7d61fbc62.tar#1796830921055520",
+      "verified_files": 15,
+      "verified_bytes": 60677399699
+    },
+    "at_utc": "2026-12-21T03:49:51.117228+00:00",
+    "removed_directory": "/work1/aviralkumar/geney/tcs-async-rl/runs/medium-hard-group8-v1/checkpoints/iter_0000007",
+    "removed_bytes": 60577362992,
+    "protected_files_verified": true,
+    "remote_weight_backup_exists": true,
+    "free_bytes_before": 44668502016,
+    "free_bytes_after": 105482539008
+  },
+  "protected_shards_unchanged": [
+    14,
+    50,
+    54,
+    22
+  ],
+  "tracker_retained": 7,
+  "archive": "gs://cmu-gpucloud-geney/research-artifacts/miles/checkpoint7-flame-eviction-20261220-v1/results/aae48db6b4b7c126a9bd9c92e4b2328c2ab5003edd236d6441009acde018e724.tar#1797825109174164",
+  "fully_restored": 9
+}
