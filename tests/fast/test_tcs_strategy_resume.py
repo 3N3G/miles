@@ -177,3 +177,40 @@ def test_final_space_notification_checks_owner_and_never_submits(tmp_path):
     assert all("df -B1" in c.args[0][-1] for c in call.call_args_list[:2])
     assert call.call_args.args[0][:4] == ["codex", "queue", "--thread", audit["owner"]]
     assert "598" in call.call_args.args[0][-2]
+
+
+def test_transport_repair_keeps_the_failed_recipe_and_charges_all_attempts(tmp_path):
+    from experiments.tcs_async_rl.resource_guard import duration_seconds
+    from experiments.tcs_async_rl.strategy_progress import remaining_minutes
+
+    root = Path(__file__).resolve().parents[2] / "experiments/tcs_async_rl"
+    new, training = load_configs(root / "rl_strategy_bedrock_v5.json")
+    old, parent = load_configs(root / new["parent_configuration"]["file"])
+    audit = json.loads((root / "evidence/strategy_transport_interruption_20261220.json").read_text())
+    assert not audit["runtime_passed"] and audit["job"] == "621589"
+    elapsed = audit["elapsed_by_job"]
+    assert len(elapsed) == 4 and sum(elapsed.values()) == 54620
+    minutes = remaining_minutes(*elapsed.values())
+    assert duration_seconds(new["allocation"]["walltime"]) == minutes * 60 == 529 * 60
+    assert new["allocation"] == {**old["allocation"], "walltime": "08:49:00"}
+    assert new["scope"]["maximum_gpu_hours"] == new["allocation"]["gpus"] * minutes / 60
+    assert new["resource_stop"]["walltime_margin_seconds"] == 7200
+    assert new["resume"]["source_run"] == old["artifact_archive"]["run_id"] == audit["run"]
+    assert new["resume"]["iteration"] == int(audit["checkpoint"]["tracker"]) == audit["publications"][-1]["optimizer"]
+    assert new["resume"]["checkpoint_root"] == str(Path(old["overrides"]["save_trigger_sentinel"]).parent / "checkpoints")
+    assert initial_optimizer_updates(new) == 55 and training == parent
+    assert not new["scope"]["heldout_reads"]
+    for k in old.keys() - {"status", "job_name", "allocation", "overrides", "scope", "parent_configuration",
+                           "artifact_archive", "resume"}:
+        assert new[k] == old[k]
+    validate_judge_qualification(new, root)
+    run = new["artifact_archive"]["run_id"]
+    assert new["artifact_archive"] == {**old["artifact_archive"], "run_id": run}
+    args, _ = resolved_args(new, training, work_dir=tmp_path, run_dir=tmp_path / run, run_id=run)
+    assert args["load"] == new["resume"]["checkpoint_root"] and args["save"] != args["load"]
+    assert args["num_rollout"] == new["scope"]["optimizer_updates"] + initial_optimizer_updates(new)
+    assert new["overrides"] == {
+        **old["overrides"],
+        "save_trigger_sentinel": old["overrides"]["save_trigger_sentinel"].replace(audit["run"], run),
+        "rm_url": "http://127.0.0.1:18544/score",
+    }
