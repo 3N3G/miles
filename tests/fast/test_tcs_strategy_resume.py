@@ -214,3 +214,58 @@ def test_transport_repair_keeps_the_failed_recipe_and_charges_all_attempts(tmp_p
         "save_trigger_sentinel": old["overrides"]["save_trigger_sentinel"].replace(audit["run"], run),
         "rm_url": "http://127.0.0.1:18544/score",
     }
+
+
+def test_transport_space_wake_only_for_verified_failure_and_unsubmitted_repair(tmp_path, monkeypatch):
+    import subprocess
+    from unittest.mock import Mock
+
+    import pytest
+
+    from experiments.tcs_async_rl import strategy_storage_wake as wake
+
+    closure = "evidence/strategy_transport_closure_20261220.json"
+    audit = json.loads((wake.HERE / closure).read_text())
+    source = tmp_path / "runs" / audit["run"]
+    source.mkdir(parents=True)
+    meta = dict(session_uuid=audit["owner"], job_id=audit["job"])
+    (source / "submission.json").write_text(json.dumps(meta))
+    (source / "thread-notification-config.json").write_text(
+        json.dumps(dict(**meta, kind="strategy_resume", thread_id=audit["owner"], completion_enabled=True))
+    )
+    (source / "conditional-budget.json").write_text(json.dumps(dict(**meta, repair_authorized=True, run=source.name)))
+    state = dict(job_id=audit["job"], phase="finished", status="FAILED", runtime_acceptance_passed=False,
+                 gcs_results=audit["verified_archives"]["results"])
+    path = source / "handoff-state.json"
+    path.write_text(json.dumps(state))
+    sha256 = wake.file_sha256
+    canonical = sha256(path)
+
+    def digest(file):
+        if file == path and sha256(file) == canonical:
+            return audit["closure_handoff_sha256"]
+        return sha256(file)
+
+    monkeypatch.setattr(wake, "file_sha256", digest)
+    call = Mock(side_effect=[subprocess.CompletedProcess([], 0, value, "") for value in
+                             ["44631089152", "90696450048", "Queued"]])
+
+    def check():
+        return wake.check_extension(tmp_path, transport_repair=True, invoke=call)
+
+    path.write_text(json.dumps({**state, "status": "COMPLETED"}))
+    with pytest.raises(ValueError, match="source or owner"):
+        check()
+    path.write_text(json.dumps(state))
+    run = source.parent / "strategy-rl-bedrock-v5"
+    run.mkdir()
+    assert check() == "already handled"
+    call.assert_not_called()
+    run.rmdir()
+    assert check() == "waiting for AMD storage"
+    assert check() == "storage notification attempted"
+    assert check() == "already handled"
+    assert [c.args[0][0] for c in call.call_args_list] == ["ssh", "ssh", "codex"]
+    argv = call.call_args.args[0]
+    assert argv[:4] == ["codex", "queue", "--thread", audit["owner"]]
+    assert all(word in argv[-2] for word in ("621589", "checkpoint 54", "529", "rl_strategy_bedrock_v5.json"))

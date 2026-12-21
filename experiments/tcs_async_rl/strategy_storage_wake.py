@@ -52,24 +52,42 @@ def check(base, *, invoke=subprocess.run):
     return probe(base, directory, remote, thread, message, audit["amd"]["required_bytes"], pilot, invoke)
 
 
-def check_extension(base, *, invoke=subprocess.run):
+def check_extension(base, *, transport_repair=False, invoke=subprocess.run):
     """Wake the verified owner for the single remaining continuation. Never submit."""
-    audit = json.loads((HERE / "evidence/strategy_repair_closure_20261220.json").read_text())
+    closure = "strategy_transport_closure_20261220.json" if transport_repair else "strategy_repair_closure_20261220.json"
+    audit = json.loads((HERE / "evidence" / closure).read_text())
     source = base / "runs" / audit["run"]
     job, thread = repair_owner(source)
     state = json.loads((source / "handoff-state.json").read_text())
-    config = json.loads((HERE / "rl_strategy_bedrock_v4.json").read_text())
+    recipe = "rl_strategy_bedrock_v5.json" if transport_repair else "rl_strategy_bedrock_v4.json"
+    config = json.loads((HERE / recipe).read_text())
     remote = Path(config["overrides"]["save_trigger_sentinel"]).parent
+    if transport_repair:
+        valid_run = (
+            state["status"] == audit["runtime_status"] == "FAILED"
+            and state["runtime_acceptance_passed"] is audit["runtime_confirmed"] is False
+            and file_sha256(source / "handoff-state.json") == audit["closure_handoff_sha256"]
+            and file_sha256(HERE / recipe) == audit["repair_config_sha256"]
+            and audit["scorer_drained"] == {"drained": True, "pending": 0}
+            and audit["checkpoint"]["tracker"] == "54"
+            and audit["chronological"]["remaining_whole_minutes_after_finalization"] == 529
+        )
+        description = "interrupted strategy job"
+    else:
+        valid_run = (
+            state["status"] == "COMPLETED"
+            and state["runtime_acceptance_passed"]
+            and audit["progress"]["signal"] == "progress"
+        )
+        description = "completed strategy job"
     if not (
         job == audit["job"] == state["job_id"]
         and thread == audit["owner"]
         and json.loads((source / "thread-notification-config.json").read_text())["completion_enabled"]
         and state["phase"] == "finished"
-        and state["status"] == "COMPLETED"
-        and state["runtime_acceptance_passed"]
+        and valid_run
         and state["gcs_results"] == audit["verified_archives"]["results"]
         and audit["closure_passed"]
-        and audit["progress"]["signal"] == "progress"
         and config["resume"]["source_run"] == source.name
         and str(config["resume"]["iteration"]) == audit["checkpoint"]["tracker"]
         and remote.name == config["artifact_archive"]["run_id"]
@@ -79,16 +97,22 @@ def check_extension(base, *, invoke=subprocess.run):
     required = storage_required(config, remote, model["text_parameters"] + model["mtp_parameters"])
     minutes = audit["chronological"]["remaining_whole_minutes_after_finalization"]
     message = (
-        f"AMD space recovered after completed strategy job {job}. Resume tcs-async-rl-recon from "
+        f"AMD space recovered after {description} {job}. Resume tcs-async-rl-recon from "
         f"{source}/conditional-budget.json, the December 20 plan in PLAN_STRATEGY_EFFICIENCY_20261213.md "
-        f"and strategy_repair_closure_20261220.json. Only the final {minutes} whole minutes remain "
+        f"and {closure}. Only the final {minutes} whole minutes remain "
         "under the 24-hour total. Recheck all Slurm elapsed times, prior receipts and intents, current "
         "storage, queues, original checkpoint and optimizer, progress, input hashes and six controls. "
-        "If still eligible, submit the single approved continuation with rl_strategy_bedrock_v4.json, "
+        f"If still eligible, submit the single approved continuation with {recipe}, "
         "record it immediately and verify continuous supervision, quiet hooks and two-hour reviews. "
         "Preserve every checkpoint and held-out exclusion. No screen, benchmark, deletion or duplicate. "
         "This authorized read-only observer submitted nothing."
     )
+    if transport_repair:
+        message += (
+            f" Read {source}/terminal-audit/handoff.json. Checkpoint 7 cleanup completed. "
+            "The researcher authorized this repair from checkpoint 54. Keep the failed status. "
+            "Preserve all 2026 FOCS/STOC and validation exclusions. Do not repeat the cleanup."
+        )
     return probe(base, base / f"strategy-space-{job}", remote, thread, message, required, config, invoke)
 
 
@@ -136,9 +160,12 @@ def probe(base, directory, remote, thread, message, required, config, invoke):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--watch-extension", action="store_true")
-    if parser.parse_args().watch_extension:
-        while check_extension(BASE) == "waiting for AMD storage":
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--watch-extension", action="store_true")
+    mode.add_argument("--watch-transport-repair", action="store_true")
+    args = parser.parse_args()
+    if args.watch_extension or args.watch_transport_repair:
+        while check_extension(BASE, transport_repair=args.watch_transport_repair) == "waiting for AMD storage":
             time.sleep(600)
     else:
         print(check(BASE))
