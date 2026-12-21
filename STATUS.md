@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD now has 105.38 GB free. Checkpoint 14 stays. Testing six controls for the approved repair from 54. Jobs: hpcfund/621589 FAILED; hpcfund/621987 COMPLETED
+  Next: Submit once after all controls and archive checks pass. Verify the allocation watcher and first-update hook.
 
 ## Next / blocked
 
@@ -12,8 +13,7 @@
 
 ## Waiting on user
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Checkpoint 54 passed both restores. Shared AMD space fell to 44.63 GB after checkpoint 7 cleanup. A quota watcher is active. Jobs: hpcfund/621589 FAILED; hpcfund/621987 COMPLETED
-  Next: Resume from 54 when AMD reaches 90.70 GB and all controls pass. Keep checkpoint 14 unless its removal is approved.
+- Nothing recorded.
 
 ## Finished
 
