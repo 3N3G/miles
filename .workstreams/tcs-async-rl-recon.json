@@ -11262,15 +11262,22 @@
       "actor": "codex",
       "summary": "AMD 621589 saved iteration 54 after a grader connection reset. Four new updates match all three engines and 415 W&B values.",
       "revision": 1227
+    },
+    {
+      "id": "aa8dc2fc-5085-4bca-a4d8-fc368ed69c94",
+      "at": "2026-12-21T03:30:23.430939Z",
+      "actor": "codex",
+      "summary": "AMD 621589 failed after update 54. All 512 training grades match. The supervisor is retrying the checkpoint upload across SSH interruptions.",
+      "revision": 1228
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
-  "state": "running",
-  "summary": "AMD 621589 saved iteration 54 after a grader connection reset. Four new updates match all three engines and 415 W&B values.",
-  "nextAction": "Reconcile lost grade replies, verify full checkpoint and result restores, and test bounded reconnection. Check AMD space before a repair within 529 minutes.",
+  "state": "needs-you",
+  "summary": "AMD 621589 failed after update 54. All 512 training grades match. The supervisor is retrying the checkpoint upload across SSH interruptions.",
+  "nextAction": "Verify the original weights restore before results. The 529-minute repair needs 90.70 GB on AMD. Check the pending checkpoint 7 decision and the 10:48 p.m. review.",
   "owner": "Codex",
-  "revision": 1227,
-  "updatedAt": "2026-12-21T03:05:02.780925Z"
+  "revision": 1228,
+  "updatedAt": "2026-12-21T03:30:23.430939Z"
 }

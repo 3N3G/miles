@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 621589 saved iteration 54 after a grader connection reset. Four new updates match all three engines and 415 W&B values. Jobs: hpcfund/621589 FAILED; hpcfund/621582 COMPLETED
-  Next: Reconcile lost grade replies, verify full checkpoint and result restores, and test bounded reconnection. Check AMD space before a repair within 529 minutes.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -13,7 +12,8 @@
 
 ## Waiting on user
 
-- Nothing recorded.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 621589 failed after update 54. All 512 training grades match. The supervisor is retrying the checkpoint upload across SSH interruptions. Jobs: hpcfund/621589 FAILED; hpcfund/621582 COMPLETED
+  Next: Verify the original weights restore before results. The 529-minute repair needs 90.70 GB on AMD. Check the pending checkpoint 7 decision and the 10:48 p.m. review.
 
 ## Finished
 
