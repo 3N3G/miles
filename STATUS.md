@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD now has 105.38 GB free. Checkpoint 14 stays. Testing six controls for the approved repair from 54. Jobs: hpcfund/621589 FAILED; hpcfund/621987 COMPLETED
-  Next: Submit once after all controls and archive checks pass. Verify the allocation watcher and first-update hook.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Submitted final strategy allocation 622045 from iteration 54 for up to 8h49m Jobs: hpcfund/622045 SUBMITTED; hpcfund/621589 FAILED
+  Next: Verify supervised queue and start hook. Audit first resumed update 55, inherited groups, publications, W&B and two-hour reviews. No new evaluation.
 
 ## Next / blocked
 
