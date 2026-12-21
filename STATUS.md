@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 622045 is queued with healthy monitors. Recovering VM space after the low disk alert. Jobs: hpcfund/622045 PENDING; hpcfund/621589 FAILED
-  Next: Check the space consumed by other workloads and reclaim safe VM cache without touching checkpoints or active services.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 622045 is queued. The VM disk alert cleared after two verified Flame restores. Supervision remains healthy. Jobs: hpcfund/622045 PENDING; hpcfund/621589 FAILED
+  Next: Recheck VM headroom at allocation. Verify update 55, carried grades and all engines, then review every two hours. Preserve all checkpoints.
 
 ## Next / blocked
 

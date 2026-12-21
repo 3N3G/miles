@@ -11363,15 +11363,22 @@
       "actor": "codex",
       "summary": "AMD 622045 is queued with healthy monitors. Recovering VM space after the low disk alert.",
       "revision": 1240
+    },
+    {
+      "id": "07480d2b-5b3f-4f85-b59d-e0b4487dabe5",
+      "at": "2026-12-21T09:41:49.994092Z",
+      "actor": "codex",
+      "summary": "AMD 622045 is queued. The VM disk alert cleared after two verified Flame restores. Supervision remains healthy.",
+      "revision": 1241
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "AMD 622045 is queued with healthy monitors. Recovering VM space after the low disk alert.",
-  "nextAction": "Check the space consumed by other workloads and reclaim safe VM cache without touching checkpoints or active services.",
+  "summary": "AMD 622045 is queued. The VM disk alert cleared after two verified Flame restores. Supervision remains healthy.",
+  "nextAction": "Recheck VM headroom at allocation. Verify update 55, carried grades and all engines, then review every two hours. Preserve all checkpoints.",
   "owner": "Codex",
-  "revision": 1240,
-  "updatedAt": "2026-12-21T09:31:35.892652Z"
+  "revision": 1241,
+  "updatedAt": "2026-12-21T09:41:49.994092Z"
 }
