@@ -2,7 +2,6 @@ import gzip
 import hashlib
 import json
 import os
-import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -126,7 +125,6 @@ class HookFailureEvidenceTests(unittest.IsolatedAsyncioTestCase):
             def post(self, *args, **kwargs):
                 return Response()
 
-        fake_http = SimpleNamespace(ClientSession=Session, ClientTimeout=lambda **kwargs: None)
         sample = SimpleNamespace(
             response="thinking</think>answer",
             status=SimpleNamespace(value="completed"),
@@ -138,7 +136,7 @@ class HookFailureEvidenceTests(unittest.IsolatedAsyncioTestCase):
                 rm_url="http://127.0.0.1:18491/score",
                 save_debug_rollout_data=str(Path(directory) / "rollout-{rollout_id}.pt"),
             )
-            with patch.dict(sys.modules, {"aiohttp": fake_http}):
+            with patch("aiohttp.ClientSession", Session):
                 with self.assertRaisesRegex(RuntimeError, "HTTP 502"):
                     await reward(args, sample)
             files = list((Path(directory) / "completed_samples").glob("*.generated.json"))

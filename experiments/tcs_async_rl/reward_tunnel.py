@@ -49,8 +49,13 @@ def allocation(job_id, expected_name, expected_user):
 def ssh_command(target, *, forward_port=None):
     command = [
         "ssh",
-        "-J",
-        "amd",
+        # A jump host can still borrow the login master even when the final
+        # connection is private. Isolate scoring from bulk archive transfers.
+        "-o",
+        "ProxyCommand=ssh -T -o BatchMode=yes -o ControlMaster=no -o ControlPath=none "
+        "-o ConnectTimeout=20 -W %h:%p amd",
+        "-o",
+        "ConnectTimeout=20",
         "-o",
         f"HostName={target[1]}",
         "-o",

@@ -4,8 +4,10 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
+from experiments.tcs_async_rl.gcs_run_archive import AnswerArchive
+from experiments.tcs_async_rl.reward_hook import _post_score
 from experiments.tcs_async_rl.reward_hook import prepare_smoke_row, question_key, scoring_request, validate_reward
 from experiments.tcs_async_rl.reward_service import Scorer, make_app
 
@@ -82,6 +84,67 @@ class RewardHookTests(unittest.TestCase):
 
 
 class RewardServiceTests(unittest.IsolatedAsyncioTestCase):
+    async def test_lost_reply_reuses_one_grade_and_both_archive_receipts(self):
+        from aiohttp import ClientSession, web
+        from aiohttp.test_utils import TestServer
+
+        bodies, stages = [], []
+
+        def publish(item, receipts):
+            stages.append(item["stage"])
+            return {"restore_verified": True, "receipt": item["id"]}
+
+        async def handle(request):
+            bodies.append(await request.read())
+            result = await scorer.score(json.loads(bodies[-1]))
+            if len(bodies) == 1:
+                request.transport.abort()
+            return web.json_response(result)
+
+        with tempfile.TemporaryDirectory() as directory:
+            scorer = self.scorer(directory)
+            scorer.config = {"grading_method": "reference_guided"}
+            scorer.archiver = AnswerArchive(Path(directory) / "archive", "test", publish=publish)
+            body = json.dumps(dict(question_key=scorer.question_key, final_answer="proof", raw_generation={"index": 8})).encode()
+            app = web.Application()
+            app.router.add_post("/score", handle)
+            with (
+                patch("experiments.tcs_async_rl.reward_service.grade_one", return_value={"candidate": {"score": 3}}) as judge,
+                patch("experiments.tcs_async_rl.reward_hook._TRANSPORT_DELAYS", (0,)),
+                patch("experiments.tcs_async_rl.reward_hook.secrets.randbelow", return_value=0),
+            ):
+                async with TestServer(app) as server, ClientSession() as session:
+                    result = await _post_score(session, server.make_url("/score"), body)
+            self.assertEqual(result["reward"], 3)
+            self.assertEqual(bodies, [body, body])
+            self.assertEqual(stages, ["raw", "graded"])
+            judge.assert_awaited_once()
+
+    async def test_transport_exhaustion_propagates_and_http_errors_stop_immediately(self):
+        import aiohttp
+
+        errors = [
+            aiohttp.ClientOSError(104, "reset"),
+            aiohttp.ClientConnectorError(None, ConnectionRefusedError()),
+            aiohttp.ServerDisconnectedError(),
+            aiohttp.ClientPayloadError(),
+        ]
+        session = Mock()
+        session.post.side_effect = errors
+        with patch("experiments.tcs_async_rl.reward_hook._TRANSPORT_DELAYS", (1, 2, 4)), patch("asyncio.sleep") as pause:
+            with self.assertRaises(aiohttp.ClientPayloadError):
+                await _post_score(session, "local", b"same")
+        self.assertEqual(pause.await_count, 3)
+        self.assertEqual(session.post.call_count, 4)
+        for status in (422, 502, 503):
+            session = Mock()
+            response = AsyncMock()
+            response.__aenter__.return_value.status = status
+            session.post.return_value = response
+            with self.assertRaisesRegex(RuntimeError, f"HTTP {status}"):
+                await _post_score(session, "local", b"same")
+            session.post.assert_called_once()
+
     def scorer(self, directory):
         # Avoid credentials and paid calls. Exercise the live scoring path with a fake judge.
         scorer = Scorer.__new__(Scorer)

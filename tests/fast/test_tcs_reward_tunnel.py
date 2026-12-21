@@ -48,6 +48,12 @@ class RewardTunnelTests(unittest.TestCase):
         self.assertIn("HostName=k007-003", argv)
         self.assertIn("ControlMaster=no", argv)
         self.assertIn("ControlPath=none", argv)
+        proxy, = [arg for arg in argv if arg.startswith("ProxyCommand=")]
+        self.assertIn("ControlMaster=no", proxy)
+        self.assertIn("ControlPath=none", proxy)
+        self.assertTrue(proxy.endswith("-W %h:%p amd"))
+        self.assertNotIn("-J", argv)
+        self.assertIn("ConnectTimeout=20", argv)
         self.assertIn("StrictHostKeyChecking=accept-new", argv)
         self.assertNotIn("StrictHostKeyChecking=no", argv)
         self.assertNotIn("-A", argv)
