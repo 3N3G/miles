@@ -1,0 +1,868 @@
+{
+  "stage": "Training active. No published new update at this cutoff.",
+  "launch": {
+    "job_id": "621589",
+    "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+    "commit": "948419a68ace0560a873c10f03c7454187308dd6",
+    "source": {
+      "weights": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v3/weights/c800bd9fb392134b3aa1de0d25a00e7f610b7d446ac8d3e1736ab3bb5c08e7d3.tar#1797794340683544",
+      "results": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v3/results/d99fa7aa1669630a1c3d0005fa6e8a47cfcb59538e6e167745c195ac71f521c6.tar#1797795165393410"
+    },
+    "source_run": "strategy-rl-bedrock-v3",
+    "run": "strategy-rl-bedrock-v4",
+    "source_checkpoint": 50,
+    "source_tree_hashes": {
+      "data_source": "bb4ed2f20d5e059f00aa6b21530a78178e10e53f0f8bc95f9c7b31fbd9620ecd",
+      "executor": "07c7431cf6005e7d8f367d79e995f63e2f9b981a37e3437b795d058f9af4308b",
+      "generate_rollout": "6cd688085d800f71775d6bb5b9f8e21b242e14354d3464e97ad725e54e902d00"
+    },
+    "cursor": {
+      "sample_index": 9064,
+      "sample_group_index": 1133,
+      "epoch_id": 6,
+      "sample_offset": 89
+    },
+    "previously_consumed": 4608,
+    "buffered_groups": 16,
+    "buffered_ids": [
+      1077,
+      1084,
+      1086,
+      1090,
+      1097,
+      1095,
+      1100,
+      1094,
+      1109,
+      1103,
+      1099,
+      1105,
+      1098,
+      1102,
+      1106,
+      1108
+    ],
+    "original_grades_linked": 128,
+    "buffered_score_counts": {
+      "0.0": 53,
+      "1.0": 29,
+      "2.0": 24,
+      "4.0": 10,
+      "5.0": 4,
+      "3.0": 8
+    },
+    "buffered_tokens_by_version": {
+      "48": 1442573,
+      "49": 6138300,
+      "47": 58699,
+      "50": 545991
+    },
+    "buffered_reused_consumed": 0,
+    "running_at_save": 23,
+    "other_retry_groups": 0,
+    "retry_samples_with_prior_grade": 139,
+    "config": "2a8a2216246223c6bdff0ff763b9539b08002971490817e98f4ed9ef85d623a2",
+    "dataset": "d3aba79b4f089ab543a7019352010ffe3dbb98fa1a1681250d96437ec0c36ca7",
+    "train_jsonl": "3d0f0652a138aea7fc42468333c4a47b6c79d77fb26a4a728efb932f251a442c",
+    "judge_prompt_sha256": "8a3f737f10d43655d2cf6b64b7990d3841b75b0d5f8b6ad88971a3c351610926",
+    "questions": 174,
+    "difficulty": {
+      "medium": 23,
+      "hard": 151
+    },
+    "papers": 159,
+    "validation_overlap": 0,
+    "heldout_rows": 0,
+    "all_overrides_verified": true,
+    "changed_args": [
+      "load",
+      "prompt_data",
+      "rm_url",
+      "save",
+      "save_debug_event_data",
+      "save_debug_rollout_data",
+      "save_trigger_sentinel",
+      "tb_experiment_name",
+      "tb_project_name",
+      "wandb_dir",
+      "wandb_group",
+      "wandb_run_id"
+    ],
+    "optimizer_reset": false,
+    "rollout_reset": false,
+    "run_id": "261221-015029-703",
+    "native": {
+      "finetune": false,
+      "no_load_optim": null,
+      "no_load_rng": null,
+      "use_checkpoint_opt_param_scheduler": true,
+      "override_opt_param_scheduler": false,
+      "reset_optimizer_states": false,
+      "reset_rollout_state": false,
+      "lr": 1e-06,
+      "vocab_size": 248320,
+      "padded_vocab_size": 248320,
+      "lm_head_logits_dtype": "model",
+      "log_probs_backend": "fused_lm_head",
+      "log_probs_chunk_size": 512,
+      "max_tokens_per_gpu": 65536,
+      "global_batch_size": 128,
+      "n_samples_per_prompt": 8,
+      "tensor_model_parallel_size": 2,
+      "sequence_parallel": true,
+      "optimizer": "adam",
+      "rollout_max_response_len": 90000,
+      "rollout_temperature": 1.0,
+      "rollout_top_k": -1,
+      "rollout_top_p": 1.0
+    }
+  },
+  "health": {
+    "at": "2026-12-21T01:59:33.820064+00:00",
+    "handoff": {
+      "phase": "watching_rl",
+      "job_id": "621589",
+      "scheduler": {
+        "state": "RUNNING",
+        "exit_code": "0:0",
+        "elapsed": "00:11:09",
+        "start_cluster_time": "2026-12-20T19:48:24",
+        "end_cluster_time": "Unknown"
+      },
+      "observed_at_utc": "2026-12-21T01:59:33.741978+00:00",
+      "reward_service_alive": true,
+      "reward_tunnel_alive": true,
+      "monitor_pid": 2196024,
+      "vm_free_bytes": 2750398464,
+      "training": {
+        "valid_updates": 0,
+        "skipped_updates": 0,
+        "nonfinite_steps": []
+      }
+    },
+    "resource_guard": {
+      "at_utc": "2026-12-21T01:59:08.797994+00:00",
+      "scheduler": {
+        "state": "RUNNING",
+        "exit_code": "0:0",
+        "elapsed": "00:10:44",
+        "start_cluster_time": "2026-12-20T19:48:24",
+        "end_cluster_time": "Unknown"
+      },
+      "job_id": "621589",
+      "observed": {
+        "elapsed_seconds": 644,
+        "spent_reserved_usd": 0.033270930000000004,
+        "free_bytes": 107055554560,
+        "vm_free_bytes": 2754064384
+      },
+      "limits": {
+        "vm_free_bytes": 1610612736,
+        "elapsed_seconds": 28680,
+        "spent_reserved_usd": null,
+        "free_bytes": 90696450048
+      },
+      "reason": null
+    },
+    "vm_free_bytes": 2750377984,
+    "service_pids": {
+      "supervisor": 2196024,
+      "first-update": 2196029,
+      "scorer": 2194404,
+      "gpu-memory": 2214854,
+      "health": 2196105,
+      "resource_guard": 2196037,
+      "reward_tunnel": 2196036
+    },
+    "scorer": {
+      "checked_at": "2026-12-21T01:59:22.717184+00:00",
+      "target": "geney@k007-004",
+      "health": {
+        "ready": true,
+        "protocol_version": 4,
+        "question_key": "123ce0681e85eba01f580719267577938532ebb5af427ed392173f992e90b398",
+        "model": "gpt-6-luna",
+        "reasoning_effort": "high"
+      }
+    },
+    "supervisor_exit_hook": true,
+    "first_observer": {
+      "observed_at_utc": "2026-12-21T01:59:10.069050+00:00",
+      "job_id": "621589",
+      "training": {
+        "valid_updates": 0,
+        "skipped_updates": 0,
+        "nonfinite_steps": []
+      },
+      "scheduler_queries": 0,
+      "gpu_jobs_submitted": 0
+    },
+    "review_timer": "miles-strategy-rl-bedrock-v4-review-20261221-034824.timer",
+    "review_local": "Sun 2026-12-20 22:48:24 EST",
+    "review_cutoff": 50,
+    "save_request_due_utc": "2026-12-21T09:46:24+00:00",
+    "slurm_deadline_utc": "2026-12-21T11:46:24+00:00",
+    "gpu": {
+      "samples": 11,
+      "at": "2026-12-21T01:59:33.027291+00:00",
+      "total_GiB_per_device": 287.98,
+      "peak_used_GiB_by_device": [
+        68.0,
+        66.82,
+        185.1,
+        185.08,
+        185.03,
+        185.06,
+        185.05,
+        185.07
+      ],
+      "busy_percent_latest": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "two_second_peak_GiB": {
+        "card0": 68.0,
+        "card16": 185.1,
+        "card24": 185.08,
+        "card32": 185.03,
+        "card40": 185.05,
+        "card48": 185.05,
+        "card56": 185.07,
+        "card8": 66.82
+      },
+      "two_second_samples": 242
+    },
+    "engine": {
+      "decode_log_rows": 49,
+      "min_running": 48,
+      "max_running": 56,
+      "peak_token_fraction": 0.28,
+      "peak_mamba_fraction": 0.05,
+      "peak_decode_queue": 0,
+      "post_serving_log_hits": {
+        "retract": 0,
+        "out of memory": 0,
+        "traceback": 0,
+        "connectionerror": 0,
+        "oomerror": 0
+      },
+      "connection_refused_before_service": 8,
+      "limits": "Ray deduplicates log lines. Memory and running requests are samples.",
+      "tokens_per_engine": 5732351,
+      "extra_slots_over_full_contexts": 227327,
+      "context": 98304,
+      "concurrency": 168
+    },
+    "history": {
+      "actor_cell00000_rank00000.jsonl": {
+        "size": 2841398,
+        "sha256": "bee7111e28bb48625d66c4db6caa873676a14160972c282981c2dbfbe4f106ea",
+        "events": 176
+      },
+      "actor_cell00000_rank00001.jsonl": {
+        "size": 2917106,
+        "sha256": "ef22689666b314bd19b78c851ac69c9b007edd954ae3dd31b3357eab3519d1f4",
+        "events": 18
+      },
+      "inference_controller.jsonl": {
+        "size": 4470116,
+        "sha256": "1e3d96963e741ed09d63070ed9019dcc87a842797939574a8631d37a0e149300",
+        "events": 58
+      },
+      "main.jsonl": {
+        "size": 17486347,
+        "sha256": "8f4d4259cd9c58127b7cb6b238040338d36cc1da6f8d24ad6dd72cd8162f3fdd",
+        "events": 69
+      },
+      "rollout_executor.jsonl": {
+        "size": 2720862,
+        "sha256": "1d974fb0cc802190065fb5ec32507780c9722e966ce3485c742bd8e9c4f07e65",
+        "events": 117
+      },
+      "trainer_controller_actor.jsonl": {
+        "size": 2587966,
+        "sha256": "1c85b9a9b68009b708fee8425e6b57e9800060cdd7783f4e62ad29c75c212d7f",
+        "events": 66
+      },
+      "worker_manager.jsonl": {
+        "size": 2949278,
+        "sha256": "9db3fe4f443226eda7f9b989638f368010edaedb3cf23a4267c40706cc26142d",
+        "events": 17
+      }
+    },
+    "excluded_ids": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      14,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "source_last": {
+      "at": "2026-12-20T17:53:57.187847Z",
+      "id": 50,
+      "tensor_records": [
+        1416,
+        1416,
+        1416
+      ],
+      "sha256": "cd3c3b69de37b1fa7c5044fe5a089e4156089de98264b0ea0231a1c1dbdcb7bd"
+    },
+    "restore_checks": [
+      {
+        "at": "2026-12-21T01:53:56.777866Z",
+        "id": 50,
+        "tensor_records": [
+          1416,
+          1416,
+          1416
+        ],
+        "sha256": "cd3c3b69de37b1fa7c5044fe5a089e4156089de98264b0ea0231a1c1dbdcb7bd"
+      },
+      {
+        "at": "2026-12-21T01:53:58.857301Z",
+        "id": 50,
+        "tensor_records": [
+          1416,
+          1416,
+          1416
+        ],
+        "sha256": "cd3c3b69de37b1fa7c5044fe5a089e4156089de98264b0ea0231a1c1dbdcb7bd"
+      }
+    ],
+    "wandb": {
+      "phase": "waiting_for_first_complete_update",
+      "verified_points": 0,
+      "finalization_pending": false
+    },
+    "wandb_native_id": "261221-015029-703-native",
+    "offline_writers": 3
+  },
+  "throughput": {
+    "graded_answers": 11,
+    "incomplete_groups": 3,
+    "filter_rejections": {
+      "tcs_eight_exact_zeros": 1
+    },
+    "complete": {
+      "groups": 1,
+      "tokens": 166743,
+      "rejected_tokens": 166743,
+      "retained": 0,
+      "retained_varied": 0,
+      "consumed": 0,
+      "consumed_max_score_counts": {},
+      "consumed_answers_5_plus": 0,
+      "consumed_varied": 0,
+      "consumed_varied_2_plus": 0,
+      "consumed_varied_3_plus": 0
+    },
+    "hard_strategy": {
+      "groups": 1,
+      "tokens": 166743,
+      "rejected_tokens": 166743,
+      "retained": 0,
+      "retained_varied": 0,
+      "consumed": 0,
+      "consumed_max_score_counts": {},
+      "consumed_answers_5_plus": 0,
+      "consumed_varied": 0,
+      "consumed_varied_2_plus": 0,
+      "consumed_varied_3_plus": 0
+    },
+    "published_updates": 0,
+    "gpu_hours": 1.4857498555555557,
+    "updates_per_gpu_hour": 0.0,
+    "consumed_varied_hard_per_gpu_hour": 0.0,
+    "distinct_consumed_varied_hard": 0,
+    "distinct_consumed_varied_hard_2_plus": 0,
+    "observed_at_utc": "2026-12-21T01:59:32.587435+00:00",
+    "pending_at_scan": 3,
+    "errors": [],
+    "real_scores_including_incomplete": {
+      "0": 9,
+      "3": 1,
+      "1": 1
+    },
+    "real_complete_draws": [
+      {
+        "group": 1127,
+        "difficulty": "hard",
+        "subset": "fresh",
+        "scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "keep": false,
+        "rejection": "tcs_eight_exact_zeros",
+        "variance_0_1": 0.0
+      }
+    ],
+    "graded_tokens": 257562,
+    "empty_finals": 0,
+    "caps": 0,
+    "all_linked_to_gcs": true,
+    "controls_excluded": 6,
+    "all_restored_receipt_counts_excluding_controls": {
+      "graded": 11,
+      "raw": 12
+    },
+    "linked_to_native_grade_files": 11,
+    "graded_ids_sha256": "d94933e8f988f6872e630a9cda233b9eda31ca663d686919e0f4f8cab9825602",
+    "note": "The live scan spans a moving directory. Receipts can lead native grades. Group decisions replay the frozen predicate. Require published updates and trace summaries for actual consumption.",
+    "prior_indices_restarted": 10,
+    "prior_identities_same": 0,
+    "prior_generations_reused": 0,
+    "prior_scheduled_ids": 184,
+    "prior_scheduled_ids_with_old_grade": 139,
+    "receipts": "b38177ad8337751373edaab20eff69e0200e1c2dbef337cd8c221d8e2ea60fd3"
+  },
+  "paired": {
+    "c63206ccd51fba4a454a64b4940398a237ac535828e3da1911e4a09fcd8d3e69": {
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/raw/3e1da719067c1f6a062cd51fc229f9cfc9c4e1e276684c8284e0938a6ce37dfb.tar#1797818201233030",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/1e7d28fb41b2517ab448d0ba80bdd13f6b60893df18fd731039784bccbe2540b.tar#1797818214353494"
+    },
+    "ea639ac375f745cab9307dd21c6617147e151c3430d7fcf9646522af8516c0db": {
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/raw/6e6c1143c76406fdda5c737939575708e51604ea088af9a91473c426e6d26a30.tar#1797818354894886",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/78bed6525b8db57339da2cbb7a8757a57899d1251babc67dcf73d3dfa43ea92a.tar#1797818367459122"
+    },
+    "840f2ee8774a44e7a6e575b4bf7a343810cf6d24fdab34d5b01530eabd8af945": {
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/raw/9a022e15172e4dc663bd29167b4dbcc2e8d9a18ac570ec9e5574e4260d0355eb.tar#1797818178201640",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/08dd719c736e9a997ee36513ead1212a00318d35173666ba55974dd86e67c7d4.tar#1797818190218506"
+    },
+    "27ebf8bf6c55505228f0ff1a3f2bf90b662153c4f2651f50c987a8f211355d46": {
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/raw/d30417bc4c7ac8d80603eb30f2a9dd755f9c690a5dcf3dc640f534d4e883f4bd.tar#1797818185975398",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/ee6f03f72192af4a2d54cac6ec25b34b8fd133d28e0f6880a9db2082f5614755.tar#1797818198986077"
+    },
+    "60c94b7b35d157178b4303874d1238ed34c5878ff0d64c53aaa8ed4c214a6058": {
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/raw/76909488664a5a0f138f62079c1b97af6e77acb4f5a73d78d814fba7af92239c.tar#1797818143808475",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/c17f89b810c73ae4287849f7353d94d5a459c25c653c7a46c10a6ae6859a5487.tar#1797818157145427"
+    },
+    "76dda89dc5317ec300ca2039ca96e0f3af88fdf7c41f49ba1f3c9d7f2ee1a072": {
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/raw/641745766876f754adaaf1f998940cb1006ada8755e7e61c8c70971b53fd6fb6.tar#1797818262086092",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/25c43e716d3fc23e88aa568f90a903ec3dc95cc3a3db184774b25c084357cb62.tar#1797818272973069"
+    },
+    "dad1d6cd01776930341d38a86b0049f0715edad42fdca32c0ed978ad464b519f": {
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/raw/072d77c030a9e71a4187549a7c73b319a1b88b6b2e2e499b2f62f5f395604dd2.tar#1797818311520665",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/a3e5327d75ea54ae284c6e801041974353c2a2af51e97ec39ce4a35c12d48c96.tar#1797818359521872"
+    },
+    "a953ca6f085c6ed4f8811f4fff6fe46b6fe5ca776dfbaec26bc4cc70fb65a362": {
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/raw/afabc7deff9aa77028742abd5f8459079d4898201c8e6a29bf0af1d108dcd041.tar#1797818294272368",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/599195b6c8fd4fcf85954be37d53348c3928cc3cf022aeda5bdc34bb712e0dc7.tar#1797818309427270"
+    },
+    "dc74589807898f53554863456e1d25b0d3c327d345e24ef758b5d6beef8cb124": {
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/raw/21db0f5dddc2e25e7fa58a56b16cab3f37c6369faf7b0be9959e6aefe19956ec.tar#1797818338244500",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/7f02aee2a2abe83bd6e8dfcba14626ad3b2b0800b4d19f93e54af04829b75072.tar#1797818365094322"
+    },
+    "a82b76b864a303df3b2cefacbfeaab53eb5d08fb369c8c6023cca1468d1d6dce": {
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/raw/981e8f93f73a9ea86631897dca86901d5f1bfdcd972b66bbebf8d2d6bff8ada6.tar#1797818252235507",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/3ae6d5c9a89b60a37cc09c1dcdacffb51cd6bde0c63a969358eceb3d0aec7d0c.tar#1797818267417047"
+    },
+    "04c0c9a34a815a7ef6d0bedbd43293d797357ee31a9d815978c96a2c6dd0395a": {
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/raw/5cc5f7cc1a1f79acfdb4feb0e52cd263ca67d04d2e3c45baa01c602e7d479124.tar#1797818151500269",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/0ec8c7c1095d6ed502d902a8efae73af3d8c15edafdb0bd950c4b8313e2e8d56.tar#1797818165290509"
+    }
+  },
+  "grade_checks": {
+    "selection": "Shuffle nonempty carried answers sorted by sample ID separately per difficulty with seed 20261221. These checks describe selected training data only.",
+    "hard": {
+      "sample": 8787,
+      "prelabel": 0,
+      "judge": 0,
+      "assessment": "Agree. Maximum packing across all partitions can be positive even for empty requests. This cannot bound an arbitrary request cut. No simplicial shortcut argument.",
+      "pins": {
+        "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v3/raw/77afe2f2bd32b7d05720e7b043fba7063d52702f69a977f503c8df3c08e6cefd.tar#1797788224059315",
+        "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v3/graded/86ef1a5b156fa18f2e4f2ba982462d2755b689364d55ce1ebdf2cb26e16857a0.tar#1797788371137983"
+      }
+    },
+    "medium": {
+      "sample": 8721,
+      "prelabel": 0,
+      "judge": 4,
+      "assessment": "Disagree on what merits partial credit. My first pass checked excerpts. A second check found that the volume decrease and the sum of cut costs are correct for the proposed single chain. The stated runtime argument omits vertex bookkeeping supplied by the judge. The balanced side is abandoned without a conductance guarantee. Recursing on both children breaks the single-chain cost proof. The judge denied the algorithm and final composition. Treat these four points as component credit on an invalid strategy.",
+      "pins": {
+        "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v3/raw/6870584ec2d46122e1cb0dd037cf2c71abee111d93baff8d84bc82c39a3a31da.tar#1797787788806379",
+        "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v3/graded/1614891203725ea7b7affe444b19dfb0604f9c1e4181dc41e09734cf6c57d71a.tar#1797787951086505"
+      }
+    },
+    "edits": 0,
+    "new": {
+      "sample": 9021,
+      "score": 0.0,
+      "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/raw/76909488664a5a0f138f62079c1b97af6e77acb4f5a73d78d814fba7af92239c.tar#1797818143808475",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/c17f89b810c73ae4287849f7353d94d5a459c25c653c7a46c10a6ae6859a5487.tar#1797818157145427",
+      "assessment": "Score known. The answer assumes residual recursion is balanced and gives no high-probability chain bound. Subpolynomial loss need not be near one. Zero is reasonable."
+    }
+  },
+  "progress_monitor": {
+    "passes": [
+      {
+        "run": "strategy-rl-bedrock-v1",
+        "pass_index": 0,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.5736754966887417,
+          "two_plus_fraction": 0.13327814569536423,
+          "five_plus_fraction": 0.004966887417218543
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 2.032608695652174,
+          "two_plus_fraction": 0.47282608695652173,
+          "five_plus_fraction": 0.15217391304347827
+        }
+      },
+      {
+        "run": "strategy-rl-bedrock-v1",
+        "pass_index": 1,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.6109271523178808,
+          "two_plus_fraction": 0.14652317880794702,
+          "five_plus_fraction": 0.0024834437086092716
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 2.4130434782608696,
+          "two_plus_fraction": 0.592391304347826,
+          "five_plus_fraction": 0.1956521739130435
+        }
+      },
+      {
+        "run": "strategy-rl-bedrock-v3",
+        "pass_index": 3,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.7102649006622517,
+          "two_plus_fraction": 0.1837748344370861,
+          "five_plus_fraction": 0.006622516556291391
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 3.1032608695652173,
+          "two_plus_fraction": 0.592391304347826,
+          "five_plus_fraction": 0.34782608695652173
+        }
+      },
+      {
+        "run": "strategy-rl-bedrock-v3",
+        "pass_index": 4,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.7317880794701986,
+          "two_plus_fraction": 0.1870860927152318,
+          "five_plus_fraction": 0.006622516556291391
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 3.130434782608696,
+          "two_plus_fraction": 0.625,
+          "five_plus_fraction": 0.33152173913043476
+        }
+      },
+      {
+        "run": "strategy-rl-bedrock-v3",
+        "pass_index": 5,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.8211920529801324,
+          "two_plus_fraction": 0.21771523178807947,
+          "five_plus_fraction": 0.013245033112582781
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 3.3043478260869565,
+          "two_plus_fraction": 0.657608695652174,
+          "five_plus_fraction": 0.3532608695652174
+        }
+      }
+    ],
+    "current_run": "strategy-rl-bedrock-v4",
+    "windows": [],
+    "action": "insufficient_evidence_to_extend",
+    "limit": "Training only. Overlapping windows and one seed. No inference about transfer or authorization to submit.",
+    "scan_hashes": {
+      "strategy-rl-bedrock-v1": "628afef1308a7ce665e846a96ab23c2f19aa86243c6e84e0553568e73b715ae0",
+      "strategy-rl-bedrock-v2": "a2b880b1c1ea961d898100489e4252885ed50f8cf9e69e885690445a6b2294e0",
+      "strategy-rl-bedrock-v3": "262c1f926e599d62c18f7eb8197bbec25228427cafd976f731c8b3ba80a086e2",
+      "strategy-rl-bedrock-v4": "5e61dca956f869ca51ef2a06e79ff5ebfe74dcd4bcc2f97dc3391f1d6cad48b4"
+    },
+    "allocation_seconds": {
+      "619291": 13438,
+      "619900": 795,
+      "620431": 36244,
+      "621589": 600
+    },
+    "remaining_whole_minutes_after_finalization": null
+  },
+  "operation": {
+    "directory": "/home/ubuntu/.cache/miles/tcs-async-rl/runs/strategy-rl-bedrock-v4/startup-review",
+    "allocation_start_utc": "2026-12-21T01:48:24+00:00",
+    "next_review_utc": "2026-12-21T03:48:24+00:00",
+    "first_new_optimizer_id": 51,
+    "cutoff": 50,
+    "charged_prior": {
+      "619291": 13438,
+      "619900": 795,
+      "620431": 36244
+    },
+    "max_total_allocation_seconds": 86400
+  },
+  "native": {
+    "finetune": false,
+    "no_load_optim": null,
+    "no_load_rng": null,
+    "use_checkpoint_opt_param_scheduler": true,
+    "override_opt_param_scheduler": false,
+    "reset_optimizer_states": false,
+    "reset_rollout_state": false,
+    "lr": 1e-06,
+    "vocab_size": 248320,
+    "padded_vocab_size": 248320,
+    "lm_head_logits_dtype": "model",
+    "log_probs_backend": "fused_lm_head",
+    "log_probs_chunk_size": 512,
+    "max_tokens_per_gpu": 65536,
+    "global_batch_size": 128,
+    "n_samples_per_prompt": 8,
+    "tensor_model_parallel_size": 2,
+    "sequence_parallel": true,
+    "optimizer": "adam",
+    "rollout_max_response_len": 90000,
+    "rollout_temperature": 1.0,
+    "rollout_top_k": -1,
+    "rollout_top_p": 1.0
+  },
+  "gpu_parity": {
+    "elapsed": 61.075436478015035,
+    "event": "succeeded",
+    "sha256": "c33844555388d4a55b00afd6cb0571c99a41dc7175e8f5867cb4c9af098347b9"
+  },
+  "batch": {
+    "total": {
+      "answers": 128,
+      "groups": 16,
+      "distinct_questions": 16,
+      "papers": 16,
+      "reward": 1.2578125,
+      "at_least_two": 46,
+      "at_least_five": 4,
+      "constant_groups": 0,
+      "variance": 0.027722417091836732,
+      "std_within": 0.1526258901141238,
+      "tokens": 8185563,
+      "median": 61689.0,
+      "longest": 90000,
+      "caps": 15,
+      "repetition": 0,
+      "empty_finals": 12
+    },
+    "hard": {
+      "answers": 120,
+      "groups": 15,
+      "distinct_questions": 15,
+      "papers": 15,
+      "reward": 1.225,
+      "at_least_two": 43,
+      "at_least_five": 4,
+      "constant_groups": 0,
+      "variance": 0.02625425170068027,
+      "std_within": 0.14793190660173589,
+      "tokens": 7587041,
+      "median": 61477.5,
+      "longest": 90000,
+      "caps": 13,
+      "repetition": 0,
+      "empty_finals": 11
+    },
+    "hard_fresh": {
+      "answers": 40,
+      "groups": 5,
+      "distinct_questions": 5,
+      "papers": 5,
+      "reward": 0.725,
+      "at_least_two": 8,
+      "at_least_five": 1,
+      "constant_groups": 0,
+      "variance": 0.01792091836734694,
+      "std_within": 0.11855153250050884,
+      "tokens": 2580366,
+      "median": 65665.5,
+      "longest": 90000,
+      "caps": 1,
+      "repetition": 0,
+      "empty_finals": 1
+    },
+    "hard_carry": {
+      "answers": 120,
+      "groups": 15,
+      "distinct_questions": 15,
+      "papers": 15,
+      "reward": 1.225,
+      "at_least_two": 43,
+      "at_least_five": 4,
+      "constant_groups": 0,
+      "variance": 0.02625425170068027,
+      "std_within": 0.14793190660173589,
+      "tokens": 7587041,
+      "median": 61477.5,
+      "longest": 90000,
+      "caps": 13,
+      "repetition": 0,
+      "empty_finals": 11
+    },
+    "hard_history": {
+      "answers": 80,
+      "groups": 10,
+      "distinct_questions": 10,
+      "papers": 10,
+      "reward": 1.475,
+      "at_least_two": 35,
+      "at_least_five": 3,
+      "constant_groups": 0,
+      "variance": 0.030420918367346936,
+      "std_within": 0.1626220936523494,
+      "tokens": 5006675,
+      "median": 59525.0,
+      "longest": 90000,
+      "caps": 12,
+      "repetition": 0,
+      "empty_finals": 10
+    },
+    "medium": {
+      "answers": 8,
+      "groups": 1,
+      "distinct_questions": 1,
+      "papers": 1,
+      "reward": 1.75,
+      "at_least_two": 3,
+      "at_least_five": 0,
+      "constant_groups": 0,
+      "variance": 0.049744897959183666,
+      "std_within": 0.22303564279994278,
+      "tokens": 598522,
+      "median": 78880.0,
+      "longest": 90000,
+      "caps": 2,
+      "repetition": 0,
+      "empty_finals": 1
+    },
+    "medium_history": {
+      "answers": 8,
+      "groups": 1,
+      "distinct_questions": 1,
+      "papers": 1,
+      "reward": 1.75,
+      "at_least_two": 3,
+      "at_least_five": 0,
+      "constant_groups": 0,
+      "variance": 0.049744897959183666,
+      "std_within": 0.22303564279994278,
+      "tokens": 598522,
+      "median": 78880.0,
+      "longest": 90000,
+      "caps": 2,
+      "repetition": 0,
+      "empty_finals": 1
+    },
+    "medium_carry": {
+      "answers": 8,
+      "groups": 1,
+      "distinct_questions": 1,
+      "papers": 1,
+      "reward": 1.75,
+      "at_least_two": 3,
+      "at_least_five": 0,
+      "constant_groups": 0,
+      "variance": 0.049744897959183666,
+      "std_within": 0.22303564279994278,
+      "tokens": 598522,
+      "median": 78880.0,
+      "longest": 90000,
+      "caps": 2,
+      "repetition": 0,
+      "empty_finals": 1
+    }
+  },
+  "first_attempt": {
+    "rollout": 51,
+    "reference_seconds": 160.6,
+    "scheduled_microbatches": 127,
+    "source": "all carried",
+    "restored_grade_count": 128,
+    "advantage_checks": 128,
+    "staleness": 2.1238741916713613,
+    "max_age": 4,
+    "trace": {
+      "path": "/work1/aviralkumar/geney/tcs-async-rl/runs/strategy-rl-bedrock-v4/rollout_data/rollout-51.jsonl.gz",
+      "samples": 128,
+      "sha256": "ca2cbbe7fbaafa40c934e4b19bad58fd265bf1d8a9d3d549576679f0952ca475"
+    }
+  },
+  "limits": [
+    "Both ID 50 broadcasts are restore checks. The previous checkpoint event prefix precedes the last publication. All three engines matched the actual parent publication.",
+    "Flags and checkpoint loader logs support optimizer, RNG and scheduler continuity. Moment tensors and RNG values were not independently compared.",
+    "127 microbatches scheduled. Unfiltered reward absent for an entirely buffered batch. Verify actual accumulation and W&B after publication.",
+    "Initial pre-service connection retries resolved. Optional Git diff capture timed out. Pinned HEAD and clean tracked checkout independently checked.",
+    "Training-only evidence. Overlapping questions, partial groups and one seed cannot establish transfer. Do not combine incomplete passes across attempts."
+  ]
+}
