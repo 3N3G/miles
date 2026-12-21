@@ -4,7 +4,8 @@
 
 ## Running
 
-- Nothing recorded.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Checkpoint 7 cleanup approved. Its pinned Flame copy matches the original 15-file restore receipt. Jobs: hpcfund/621589 FAILED; hpcfund/621582 COMPLETED
+  Next: Compare fresh source hashes on AMD. Remove the four approved copies only. Verify 54 and resume within 529 minutes.
 
 ## Next / blocked
 
@@ -12,8 +13,7 @@
 
 ## Waiting on user
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 621589 failed after update 54. All 512 training grades match. The supervisor is retrying the checkpoint upload across SSH interruptions. Jobs: hpcfund/621589 FAILED; hpcfund/621582 COMPLETED
-  Next: Verify the original weights restore before results. The 529-minute repair needs 90.70 GB on AMD. Check the pending checkpoint 7 decision and the 10:48 p.m. review.
+- Nothing recorded.
 
 ## Finished
 

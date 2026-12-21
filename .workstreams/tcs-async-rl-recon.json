@@ -11269,15 +11269,22 @@
       "actor": "codex",
       "summary": "AMD 621589 failed after update 54. All 512 training grades match. The supervisor is retrying the checkpoint upload across SSH interruptions.",
       "revision": 1228
+    },
+    {
+      "id": "d8cd6610-3f86-4c28-a992-737d7e066c2f",
+      "at": "2026-12-21T03:45:55.291000Z",
+      "actor": "codex",
+      "summary": "Checkpoint 7 cleanup approved. Its pinned Flame copy matches the original 15-file restore receipt.",
+      "revision": 1229
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
-  "state": "needs-you",
-  "summary": "AMD 621589 failed after update 54. All 512 training grades match. The supervisor is retrying the checkpoint upload across SSH interruptions.",
-  "nextAction": "Verify the original weights restore before results. The 529-minute repair needs 90.70 GB on AMD. Check the pending checkpoint 7 decision and the 10:48 p.m. review.",
+  "state": "running",
+  "summary": "Checkpoint 7 cleanup approved. Its pinned Flame copy matches the original 15-file restore receipt.",
+  "nextAction": "Compare fresh source hashes on AMD. Remove the four approved copies only. Verify 54 and resume within 529 minutes.",
   "owner": "Codex",
-  "revision": 1228,
-  "updatedAt": "2026-12-21T03:30:23.430939Z"
+  "revision": 1229,
+  "updatedAt": "2026-12-21T03:45:55.291000Z"
 }
