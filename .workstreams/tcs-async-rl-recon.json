@@ -1475,14 +1475,14 @@
   ],
   "jobs": [
     {
-      "id": "621987",
-      "cluster": "hpcfund",
-      "status": "COMPLETED"
-    },
-    {
       "id": "621589",
       "cluster": "hpcfund",
       "status": "FAILED"
+    },
+    {
+      "id": "621987",
+      "cluster": "hpcfund",
+      "status": "COMPLETED"
     },
     {
       "id": "621582",
@@ -11295,15 +11295,22 @@
       "actor": "codex",
       "summary": "All 15 checkpoint 7 hashes matched Flame. Removing four approved files freed 60.58 GB on AMD.",
       "revision": 1231
+    },
+    {
+      "id": "8cbe5069-fb99-49d0-acfe-ff7c70717319",
+      "at": "2026-12-21T03:56:41.922932Z",
+      "actor": "codex",
+      "summary": "Verified 64 carried grades for checkpoint 54. Both machines have the repair staged. The original transfer is active.",
+      "revision": 1232
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "All 15 checkpoint 7 hashes matched Flame. Removing four approved files freed 60.58 GB on AMD.",
-  "nextAction": "Verify checkpoint 54 and results restores, then run six controls and continue within 529 minutes.",
+  "summary": "Verified 64 carried grades for checkpoint 54. Both machines have the repair staged. The original transfer is active.",
+  "nextAction": "Confirm the full weights and results restores. Verify storage and controls before resuming at optimizer step 55.",
   "owner": "Codex",
-  "revision": 1231,
-  "updatedAt": "2026-12-21T03:52:08.356983Z"
+  "revision": 1232,
+  "updatedAt": "2026-12-21T03:56:41.922932Z"
 }
