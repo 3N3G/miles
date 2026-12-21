@@ -1,5 +1,11 @@
 # Open questions
 
+## 2026-12-20 — Shared space after checkpoint 7 cleanup
+
+The [cleanup](experiments/tcs_async_rl/evidence/checkpoint7_eviction_20261220.json) freed 60.58 GB. During the [checkpoint 54 restore](experiments/tcs_async_rl/evidence/strategy_transport_closure_20261220.json), available shared storage fell from 105.48 GB to 44.63 GB. Checkpoint 7 remains absent. The cause of the drop is unknown.
+
+May I remove just the four original AMD files for strategy checkpoint 14 after checking all 15 hashes against Flame? The pinned generation 1797654279807104 passed the full restore. This would release 60.58 GB. I recommend this option if the shortage persists. Otherwise wait for shared space to recover. Keep every other checkpoint and all tracker and rollout state. Only submission below the 90.70 GB reserve is blocked.
+
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 
 - Question: use the prepared32-question training-eligible development panel with8answers per question before and after training?

@@ -1,0 +1,373 @@
+{
+  "at": "2026-12-21T04:12:19.070428+00:00",
+  "run": "strategy-rl-bedrock-v4",
+  "job": "621589",
+  "owner": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "closure_passed": true,
+  "runtime_confirmed": false,
+  "runtime_status": "FAILED",
+  "checkpoint": {
+    "tracker": "54",
+    "iterations": [
+      {
+        "name": "iter_0000054",
+        "files": 4,
+        "bytes": 60577362993
+      }
+    ]
+  },
+  "weights": {
+    "files": {
+      "iter_0000054/.metadata": {
+        "size": 544956,
+        "sha256": "ed090da1ddc7d9ad8ba15b4d67b64166bb91d9f1bcee5f24bf8d7b6650f4d428"
+      },
+      "iter_0000054/__0_0.distcp": {
+        "size": 30288822928,
+        "sha256": "f77369a6b2f3f991ec9226762f3e843088febe114140aca5ff4b3aca8222227b"
+      },
+      "iter_0000054/__1_0.distcp": {
+        "size": 30287995046,
+        "sha256": "7e3234932f20a48b5385fbd7d5803fed0dcb0c757eed654a65e1690584aa901d"
+      },
+      "iter_0000054/metadata.json": {
+        "size": 63,
+        "sha256": "56b32e2dfbc0255db319bddf6880c9dfd3475135ca8d5ace23b8a6a384ed63c6"
+      },
+      "latest_checkpointed_iteration.txt": {
+        "size": 2,
+        "sha256": "2fca346db656187102ce806ac732e06a62df0dbb2829e511a770556d398e1a6e"
+      },
+      "rollout/54/data_source/state.pt": {
+        "size": 1325,
+        "sha256": "880e0ddd159bc8c3b34cb8a6b32a7fbfc8223a42260ff2566e0b9072e5d261ad"
+      },
+      "rollout/54/debug_events/actor_cell00000_rank00000.jsonl": {
+        "size": 3370602,
+        "sha256": "7e580defa1af02b6b5eebd825b7c41b07ad5017cb13f7647d661278ab6da47a3"
+      },
+      "rollout/54/debug_events/actor_cell00000_rank00001.jsonl": {
+        "size": 3437837,
+        "sha256": "44bc4a3ddd33e3d23277091b9aa349d907e15ca2478ce980e6360f5565dc5357"
+      },
+      "rollout/54/debug_events/inference_controller.jsonl": {
+        "size": 5160148,
+        "sha256": "e960c212e122dbb3382bddbe9dd4a1967d820760fd7ac76ec4ced4184c9623ca"
+      },
+      "rollout/54/debug_events/main.jsonl": {
+        "size": 19607534,
+        "sha256": "fe702160ec3ae2de500cac0ba2a1eeb886621ef6084796b1de42298fb6684f8c"
+      },
+      "rollout/54/debug_events/rollout_executor.jsonl": {
+        "size": 3178168,
+        "sha256": "edf9d09a19cc01b26697edd8c74749614dbe94191ee1ca96fdf8c23167e5403b"
+      },
+      "rollout/54/debug_events/trainer_controller_actor.jsonl": {
+        "size": 3035055,
+        "sha256": "f9850497ebe053faf912e53c6a1934eb57c5cf608fc42ac1fe579c13e3735539"
+      },
+      "rollout/54/debug_events/worker_manager.jsonl": {
+        "size": 3395581,
+        "sha256": "69430da24738ca1f3bb4e23beb7f2128bcca44d9a6bfdf89b00d63a19c882c4d"
+      },
+      "rollout/54/executor/state.pt": {
+        "size": 1261,
+        "sha256": "07c7431cf6005e7d8f367d79e995f63e2f9b981a37e3437b795d058f9af4308b"
+      },
+      "rollout/54/generate_rollout/state.pt": {
+        "size": 59089069,
+        "sha256": "330b2a02f1f7f79b7c1f0efe68e77a0008adaeab1bfc0ad902a675703860e95b"
+      }
+    },
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/weights/86c9abd2439dd939eaecc6da4248a7137ff075d0366cd8747677908507541798.tar#1797825801590510"
+  },
+  "config_sha256": "c067dd48bfffd1ef97c39223d214e3a368b7b651a55d81c6e6f1a849b921f657",
+  "wandb": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261221-015029-703-native",
+    "verified_points": 4,
+    "history_rows": 4,
+    "last_verified_optimizer_step": 54,
+    "scheduler_state": "FAILED",
+    "wandb_state": "failed",
+    "native_metrics_sha256": "fd0cbbe6564d149974272c4d931ffe3ce19e21aab5404226d09f8b323fa8f0ba",
+    "finalization_pending": false,
+    "judge_attempts_without_receipts": 0,
+    "judge_ledger_quiet_seconds": 1616.8636312484741
+  },
+  "verified_archives": {
+    "weights": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/weights/86c9abd2439dd939eaecc6da4248a7137ff075d0366cd8747677908507541798.tar#1797825801590510",
+    "results": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/results/a3854ed8e6046acc53e9c21031f207fcb55bb992c4080209fc8b7eaf454d5949.tar#1797826322032511"
+  },
+  "chronological": {
+    "passes": [
+      {
+        "run": "strategy-rl-bedrock-v1",
+        "pass_index": 0,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.5736754966887417,
+          "two_plus_fraction": 0.13327814569536423,
+          "five_plus_fraction": 0.004966887417218543
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 2.032608695652174,
+          "two_plus_fraction": 0.47282608695652173,
+          "five_plus_fraction": 0.15217391304347827
+        }
+      },
+      {
+        "run": "strategy-rl-bedrock-v1",
+        "pass_index": 1,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.6109271523178808,
+          "two_plus_fraction": 0.14652317880794702,
+          "five_plus_fraction": 0.0024834437086092716
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 2.4130434782608696,
+          "two_plus_fraction": 0.592391304347826,
+          "five_plus_fraction": 0.1956521739130435
+        }
+      },
+      {
+        "run": "strategy-rl-bedrock-v3",
+        "pass_index": 3,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.7102649006622517,
+          "two_plus_fraction": 0.1837748344370861,
+          "five_plus_fraction": 0.006622516556291391
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 3.1032608695652173,
+          "two_plus_fraction": 0.592391304347826,
+          "five_plus_fraction": 0.34782608695652173
+        }
+      },
+      {
+        "run": "strategy-rl-bedrock-v3",
+        "pass_index": 4,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.7317880794701986,
+          "two_plus_fraction": 0.1870860927152318,
+          "five_plus_fraction": 0.006622516556291391
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 3.130434782608696,
+          "two_plus_fraction": 0.625,
+          "five_plus_fraction": 0.33152173913043476
+        }
+      },
+      {
+        "run": "strategy-rl-bedrock-v3",
+        "pass_index": 5,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.8211920529801324,
+          "two_plus_fraction": 0.21771523178807947,
+          "five_plus_fraction": 0.013245033112582781
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 3.3043478260869565,
+          "two_plus_fraction": 0.657608695652174,
+          "five_plus_fraction": 0.3532608695652174
+        }
+      }
+    ],
+    "current_run": "strategy-rl-bedrock-v4",
+    "windows": [],
+    "action": "insufficient_evidence_to_extend",
+    "limit": "Training only. Overlapping windows and one seed. No inference about transfer or authorization to submit.",
+    "scan_hashes": {
+      "strategy-rl-bedrock-v1": "628afef1308a7ce665e846a96ab23c2f19aa86243c6e84e0553568e73b715ae0",
+      "strategy-rl-bedrock-v2": "a2b880b1c1ea961d898100489e4252885ed50f8cf9e69e885690445a6b2294e0",
+      "strategy-rl-bedrock-v3": "262c1f926e599d62c18f7eb8197bbec25228427cafd976f731c8b3ba80a086e2",
+      "strategy-rl-bedrock-v4": "cb041fab91da9183e1d5dfee07395e4846e512d40968d727b7171a5a953f1cda"
+    },
+    "allocation_seconds": {
+      "619291": 13438,
+      "619900": 795,
+      "620431": 36244,
+      "621589": 4143
+    },
+    "remaining_whole_minutes_after_finalization": 529
+  },
+  "restored_files": 3427,
+  "restored_bytes": 109978434,
+  "interruption_audit": "c627ac556b4d69507044ddb3e0c134d057f971fbeafdfc97d3bfe8ad7178c4f2",
+  "matched_wandb_scalars": 415,
+  "verified_weight_files": 15,
+  "verified_weight_bytes": 60677639575,
+  "scorer_drained": {
+    "drained": true,
+    "pending": 0
+  },
+  "secondary": {
+    "checked_at": "2026-12-21T03:11:30.916195+00:00",
+    "expected": 752,
+    "snapshot_files": 752,
+    "files": 752,
+    "receipts": {
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/91cd22123ec91924c5b69e17d1605fe90b116ee93a8cff0b58d7c7cdd7761db4.tar#1797818659868933": {
+        "bytes": 100843520,
+        "files": 1
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/907b84a0d7015791966a7990729fd42689663b8857c3200e8f768a0939293351.tar#1797819298690513": {
+        "bytes": 16711680,
+        "files": 27
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/0f05e9f48579073ad790b7ef51527eec9cda1472fc830e898bca872a34a72b5c.tar#1797819944070480": {
+        "bytes": 93890560,
+        "files": 1
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/7c91b8ff2c9e80aac0cc388b369ca4908a2683408ce8cba6f3417d297da98aee.tar#1797820575117514": {
+        "bytes": 89937920,
+        "files": 1
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/210b8182532ec3b62261ceea90a5535056db5bcd3c14763d515fbe369632e08e.tar#1797821229732578": {
+        "bytes": 16803840,
+        "files": 22
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/7e2f9aebc36ebc25e96fc9ffc884a853fcd3ac12f12f6e7cd7f2cc6df5f0a677.tar#1797821990701124": {
+        "bytes": 96757760,
+        "files": 1
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/92baed0018be571057f9b773c831ea48f9414e1c008b94729a64d38f9c5c0c47.tar#1797822128100485": {
+        "bytes": 16711680,
+        "files": 23
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/97e051b7004a91d530447921175b535ed669e84529d3d9b25db3eb83ff8425f5.tar#1797822259005912": {
+        "bytes": 16793600,
+        "files": 22
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/9f64bd4217f6f22128beae5fe30b24bb6adffa1572b9ac7cb647dc431128d498.tar#1797822269135857": {
+        "bytes": 16762880,
+        "files": 24
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/21a94f0a86ea8f6817af7aa9b774c80c9598a064577ef632eb49e9d27ee2f8e2.tar#1797822280413343": {
+        "bytes": 16732160,
+        "files": 23
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/928ae73596efa046a88f8020fd78a0338e4a937ba1eecc851e096456d0a39844.tar#1797822290368966": {
+        "bytes": 16762880,
+        "files": 23
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/4f3d721ef07cdec9ef97b8f0359417dd9258a5559709d1b7dfac8c03f191f19c.tar#1797822300818455": {
+        "bytes": 16721920,
+        "files": 22
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/f2ae01e820eecce6b4a430329f1caaae264bb09ebcc844432d0a962ea396312d.tar#1797822311948694": {
+        "bytes": 16793600,
+        "files": 26
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/a585dc709baed061b56af176f1fba05f063fd54dbcfa47d64a1b3a2f5a38cbe4.tar#1797822324634828": {
+        "bytes": 16711680,
+        "files": 26
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/41b13819d3225fe9b51810bb586aec64c52fc1e935c0afa0c26c7f504b5b200c.tar#1797822336021226": {
+        "bytes": 16803840,
+        "files": 21
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/5e3d7e1fcc788b77584174e71bbdda642993c04c06aae55ce5e109f1e45930a8.tar#1797822345866016": {
+        "bytes": 16773120,
+        "files": 23
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/ce2fe2f68eff6a0828403492c722aeddfe30489b44b193476d8c35c031d6bd2e.tar#1797822356186685": {
+        "bytes": 16711680,
+        "files": 25
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/3f87e37a2a6652a8ccc038a4f295162cb9068931203e8e9a74b1d2f5a3917153.tar#1797822366402512": {
+        "bytes": 16742400,
+        "files": 23
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/2326b34c544cc7a520ef860ddca836f64955fc170be1d529a98500fecf5e2618.tar#1797822377533396": {
+        "bytes": 16773120,
+        "files": 24
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/f9e490763f04b030ab4913632ab4a55f0d0628c79a5f246f032b49cbf3c5c14f.tar#1797822388322087": {
+        "bytes": 16803840,
+        "files": 23
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/4b0be1776f8012fb3c3e4c2a69209a53d543afb79cde7988897cef569955128c.tar#1797822398169895": {
+        "bytes": 16670720,
+        "files": 23
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/b544430636afd90e4a6330bcba69a3dec6142fa258c72d0118b253fb07caf745.tar#1797822408391630": {
+        "bytes": 16783360,
+        "files": 25
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/7585fa46d56e3b3630610deffa63cf9fda120d39c7c10aba57cfd20c23c4ead7.tar#1797822419997343": {
+        "bytes": 16783360,
+        "files": 22
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/0a55bff44d97a808cecfeef6d2ab02999bbdfa8fc853f184151b64ad40c0c2d5.tar#1797822431215348": {
+        "bytes": 16762880,
+        "files": 22
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/b6950f0941d0ebf037165bbadbcb8d68594c1951de6df8ee6cd0d7fcc4d5fe18.tar#1797822443271665": {
+        "bytes": 16793600,
+        "files": 24
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/46ec2f34a04a52ec553530a15ed927e32f8d0564442e11904d0ac9fe30db318e.tar#1797822453713327": {
+        "bytes": 16732160,
+        "files": 22
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/a54caeb890f42acd3857ba29adcf80048b0425a259db2901299e0169d8482161.tar#1797822464074723": {
+        "bytes": 16793600,
+        "files": 23
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/61a4b361d7581ade9039cedb5462ed0eab9103b23f12c171d10290ea0d1a207b.tar#1797822475157597": {
+        "bytes": 16762880,
+        "files": 22
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/df2e186e16dc389323745c20c33b3c9ada9d31f915504e211abfcd5078f2118c.tar#1797822485409855": {
+        "bytes": 16814080,
+        "files": 27
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/4d1bcd12000c1e4aaed2025bc45c4b9dea594a1a9dd7f3158b7bedda87f727ad.tar#1797822495459052": {
+        "bytes": 16814080,
+        "files": 25
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/ec73665e15185d8d458d4c70f35b2530200520a6fc282b199452137a753b1ddf.tar#1797822505937021": {
+        "bytes": 16752640,
+        "files": 25
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/c9ede9183bc6300ebc28d86c5c99d8a853229799ffd094a955e91f6e056ed874.tar#1797822517320958": {
+        "bytes": 16814080,
+        "files": 22
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/eda63b75ebf0a80bd7888872bf2b56468d6c3f02aea7eef6ee38f32a827665f1.tar#1797822527164118": {
+        "bytes": 16814080,
+        "files": 23
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/f5fe6837c25ae5ec2ea50c4ba40c8bfca3a974d2fb693faa9276cf00b21bc15a.tar#1797822537716671": {
+        "bytes": 16752640,
+        "files": 23
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/48eccc9cda42885a50915416176999b28d43f0c25f6ec08b91bfae808cbc2d3b.tar#1797822548041460": {
+        "bytes": 16680960,
+        "files": 24
+      },
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/fe4ecc466ae9b7c98c81d52ad30e8d26a9382f7a4ab921fe1053e9c821a672aa.tar#1797822557810126": {
+        "bytes": 13864960,
+        "files": 19
+      }
+    }
+  },
+  "independent_receipt_index": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/0183f7ef312d46788bcf76fba289f29811e10412eb48b1f3a6a5ce796ddd52ab.tar#1797823719297642",
+  "original_graded_pairs": 685,
+  "carried_unconsumed": 64,
+  "carried_evidence_sha256": "9c233dd7464860a87f71c9a80d66f10b096de0f6c67b5400b7ab717fa1adca83",
+  "actual_interrupted_job": true,
+  "repair_config_sha256": "3de0b0d1ce6317cc2a147c51559920c263fe6dcaad172a43ad2e4c3e56ffdee9",
+  "cleanup_job": "621987",
+  "reason": "The interruption added no complete pass. The researcher approved repair from checkpoint 54 within the remaining allocation. No new extension or evaluation.",
+  "closure_handoff_sha256": "441fe78a733f4f14cbad3847364b233f9df1929d4bc39fd2c42cf349794ac98a"
+}
