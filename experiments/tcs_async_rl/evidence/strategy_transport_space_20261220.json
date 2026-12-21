@@ -1,0 +1,109 @@
+{
+  "job_id": "621589",
+  "at": "2026-12-21T04:17:19.748254+00:00",
+  "closed": {
+    "weights": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/weights/86c9abd2439dd939eaecc6da4248a7137ff075d0366cd8747677908507541798.tar#1797825801590510",
+    "results": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/results/a3854ed8e6046acc53e9c21031f207fcb55bb992c4080209fc8b7eaf454d5949.tar#1797826322032511"
+  },
+  "cpu_cleanup": "gs://cmu-gpucloud-geney/research-artifacts/miles/checkpoint7-flame-eviction-20261220-v1/results/aae48db6b4b7c126a9bd9c92e4b2328c2ab5003edd236d6441009acde018e724.tar#1797825109174164",
+  "storage_check": {
+    "at": "2026-12-21T04:16:33.971534+00:00",
+    "amd_free": 44628652032,
+    "amd_required": 90696450048,
+    "vm_free": 2979160064,
+    "vm_required": 2952790016
+  },
+  "vm_after": 2998149120,
+  "precheck": {
+    "at": "2026-12-21T04:12:40.360970+00:00",
+    "source": "strategy-rl-bedrock-v4",
+    "config_sha256": "3de0b0d1ce6317cc2a147c51559920c263fe6dcaad172a43ad2e4c3e56ffdee9",
+    "question_identity": "123ce0681e85eba01f580719267577938532ebb5af427ed392173f992e90b398",
+    "difficulty": {
+      "medium": 23,
+      "hard": 151
+    },
+    "heldout_cohorts": [
+      "FOCS_2026",
+      "STOC_2026"
+    ],
+    "heldout_rows": 0,
+    "validation_overlap": 0,
+    "papers": 159,
+    "prior_jobs": [
+      "619291|FAILED|13438",
+      "619900|FAILED|795",
+      "620431|COMPLETED|36244",
+      "621589|FAILED|4143"
+    ],
+    "unresolved_submission": false,
+    "first_new_id": 55,
+    "source_files": 15,
+    "source_bytes": 60677639575,
+    "source_iteration": 54,
+    "vm_free": 2982391808,
+    "amd_available": 44631089152,
+    "amd_required": 90696450048,
+    "amd_pass": false,
+    "paid_controls": "pending",
+    "submission": false
+  },
+  "watcher_unit": "miles-strategy-space-621589.service",
+  "watcher_commit": "e34a3fa374490bf5b11e27d723eca128b433664f",
+  "retired": {
+    "id": "621589",
+    "scope": "Closed fallback and delivered unit only",
+    "at": "2026-12-21T04:15:59.863656+00:00",
+    "verified": {
+      "miles-strategy-rl-bedrock-v4-finalization.service": "inactive",
+      "miles-strategy-rl-bedrock-v4-fallback-20261221-055506.timer": "inactive"
+    },
+    "previous_unit": "/home/ubuntu/.cache/miles/tcs-async-rl/strategy-transport-20261220/miles-strategy-rl-bedrock-v4-finalization.service"
+  },
+  "vm_archives": {
+    "before": 2930839552,
+    "files": 2615,
+    "exact_zip": "/home/ubuntu/.cache/miles/tcs-async-rl/strategy-transport-20261220/cold4.zip",
+    "zip_bytes": 19502836,
+    "zip_sha256": "b010da34af55bf3e985a93ce3a1825ee3c947771ef3c67f32a6f82763a438c25",
+    "full_restore": true,
+    "source_archives": {
+      "strategy-rl-bedrock-v4": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/results/a3854ed8e6046acc53e9c21031f207fcb55bb992c4080209fc8b7eaf454d5949.tar#1797826322032511"
+    },
+    "verified_at": "2026-12-21T04:12:30.193917+00:00",
+    "directory": "/home/ubuntu/.cache/miles/tcs-async-rl/runs",
+    "scope": "Verified closed result duplicates on the VM. The zip preserves their relative paths. No AMD changes, checkpoints, configurations, active runs or chronological terminal scans.",
+    "after": 2982432768
+  },
+  "timer": "read-only quota check every 600 seconds. Wake owner once if AMD has enough space. No automatic submission.",
+  "prior_backup": {
+    "run": "strategy-rl-bedrock-v1",
+    "iteration": 14,
+    "gcs_receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v1/weights/cf7dda7102deec167a026c28ac52808f993cf5261f1be065cb716428a4aedde3.tar#1797654279807104",
+    "size": 60666316800,
+    "generation": "1797654279807104",
+    "restored_files": 15,
+    "full_size": 60666295153,
+    "inventory": {
+      "iter_0000014/.metadata": {
+        "size": 544956,
+        "sha256": "1dba60c9971b99ead754ada26aaf87df1708fd181effcaa9d97257ba50416942"
+      },
+      "iter_0000014/__0_0.distcp": {
+        "size": 30288822928,
+        "sha256": "5963bf4f28bd8ebb75836ce4d38c0b0dc896c301c26b9cfad87b0d1fb0bb84fb"
+      },
+      "iter_0000014/__1_0.distcp": {
+        "size": 30287995046,
+        "sha256": "96b860450dd06a58345a4e1df622468394a2ea72e148848e5553491b3c5f444c"
+      },
+      "iter_0000014/metadata.json": {
+        "size": 63,
+        "sha256": "56b32e2dfbc0255db319bddf6880c9dfd3475135ca8d5ace23b8a6a384ed63c6"
+      }
+    },
+    "approval": false,
+    "source_hashes_pending": true
+  },
+  "submission": false
+}
