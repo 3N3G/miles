@@ -4,8 +4,7 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 621589 ended FAILED; acceptance False Jobs: hpcfund/621589 FAILED; hpcfund/621987 COMPLETED
-  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
+- Nothing recorded.
 
 ## Next / blocked
 
@@ -13,7 +12,8 @@
 
 ## Waiting on user
 
-- Nothing recorded.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Checkpoint 54 passed both restores. Shared AMD space fell to 44.63 GB after checkpoint 7 cleanup. A quota watcher is active. Jobs: hpcfund/621589 FAILED; hpcfund/621987 COMPLETED
+  Next: Resume from 54 when AMD reaches 90.70 GB and all controls pass. Keep checkpoint 14 unless its removal is approved.
 
 ## Finished
 

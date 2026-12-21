@@ -11309,15 +11309,22 @@
       "actor": "codex",
       "summary": "RL job 621589 ended FAILED; acceptance False",
       "revision": 1233
+    },
+    {
+      "id": "21a5447f-0184-4b34-905e-dde0dd5cb9df",
+      "at": "2026-12-21T04:17:34.447902Z",
+      "actor": "codex",
+      "summary": "Checkpoint 54 passed both restores. Shared AMD space fell to 44.63 GB after checkpoint 7 cleanup. A quota watcher is active.",
+      "revision": 1234
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
-  "state": "running",
-  "summary": "RL job 621589 ended FAILED; acceptance False",
-  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
+  "state": "needs-you",
+  "summary": "Checkpoint 54 passed both restores. Shared AMD space fell to 44.63 GB after checkpoint 7 cleanup. A quota watcher is active.",
+  "nextAction": "Resume from 54 when AMD reaches 90.70 GB and all controls pass. Keep checkpoint 14 unless its removal is approved.",
   "owner": "Codex",
-  "revision": 1233,
-  "updatedAt": "2026-12-21T04:12:06.365390Z"
+  "revision": 1234,
+  "updatedAt": "2026-12-21T04:17:34.447902Z"
 }
