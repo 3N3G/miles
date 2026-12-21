@@ -146,3 +146,11 @@ The [repaired client](reward_hook.py) resends the same bytes only on connection 
 The [conditional retry](rl_strategy_bedrock_v5.json) covers the unused part of the same allocation under the supervised repair amendment. All four attempts used 54,620 seconds. The remaining 31,780 seconds allow 529 whole minutes. Request the save after 409 minutes at most. Keep the existing earlier stops and two-hour margin. This is a repair of the failed allocation. There is no further extension after success.
 
 Before submission verify the 15 original checkpoint files, tracker 54, all three asynchronous state hashes, scorer drain, W&B closure, original weights restore and subsequent results restore. Preserve the failed state. Recheck the queue, duplicate submissions, both storage reserves, panel exclusions, pinned inputs and six live controls. Use the original optimizer, scheduler, random state, group filter and training settings. Recheck parity, all three engines and first new ID 55. Keep the same progress and proof checks every two hours. Do not start a new screen or benchmark. No AMD checkpoint removal is authorized by this plan.
+
+### December 20 verified retry from iteration 54
+
+The [failure audit](evidence/strategy_transport_closure_20261220.json) confirmed all 15 original checkpoint files and all 3,427 results files. The scorer drained. All 415 training values matched the failed W&B run. None of the 38 grades recovered from Flame entered an optimizer update. The four updates covered 64 different questions. No new full pass or matched evaluation was available.
+
+After the [approved checkpoint 7 cleanup](evidence/checkpoint7_eviction_20261220.json), shared space varied between 44.63 and 105.48 GB. The [launch check](evidence/strategy_transport_launch_20261220.json) measured 105.38 GB. Checkpoint 14 remains intact. Both reference controls scored 7/7. Both empty and both irrelevant controls scored 0/7. All 12 raw and graded control archives passed full restore.
+
+AMD job 622045 queued for 529 minutes. The supervisor and notification tests passed. Its first expected update is 55. Check the eight buffered groups against their 64 original grades. Keep the 28 groups in flight separate. Start two-hour reviews when the allocation begins.

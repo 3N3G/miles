@@ -1,0 +1,151 @@
+{
+  "time": "2026-12-21T04:21:11.375795+00:00",
+  "job_id": "622045",
+  "scheduler": {
+    "state": "PENDING",
+    "exit_code": "0:0",
+    "elapsed": "00:00:00",
+    "start_cluster_time": "Unknown",
+    "end_cluster_time": "Unknown"
+  },
+  "source_commit": "f2e6b5860d4642f38e00bb7c08cecced198053d9",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "units": {
+    "supervisor": 2340641,
+    "first-update": 2340645,
+    "queued-capacity": 2340649,
+    "scorer": 2338816,
+    "health": 2340715
+  },
+  "health_commit": "f2e6b5860d4642f38e00bb7c08cecced198053d9",
+  "vm_free": 2985402368,
+  "hardware": {
+    "free_bytes": 105381494784,
+    "required_bytes": 90696450048,
+    "parameters": 4326350848
+  },
+  "control_scores": [
+    7.0,
+    0.0,
+    0.0,
+    7.0,
+    0.0,
+    0.0
+  ],
+  "paired_controls": 6,
+  "hooks_dry_run": [
+    "allocation",
+    "first_update",
+    "terminal",
+    "exit"
+  ],
+  "on_success_and_failure": true,
+  "queue_comparison": {
+    "observed_at_utc": "2026-12-21T04:20:39.870513+00:00",
+    "job_id": "622045",
+    "cluster_time": "2026-12-20T22:20:39.828707-06:00",
+    "forecast": "622045 PENDING N/A (Priority)\n",
+    "capacity": "mi3008x up 4-00:00:00 1 down*\nmi3008x up 4-00:00:00 1 alloc\nmi3258x up 4-00:00:00 1 alloc\nmi3508x up 4-00:00:00 3 alloc\nmi3508x up 4-00:00:00 1 down\nmi3501x* up 4-00:00:00 1 down*\nmi3501x* up 4-00:00:00 7 alloc\n",
+    "qualified_partitions": [
+      "mi3508x"
+    ],
+    "comparison": "Only mi3508x fits the qualified eight-GPU topology. Other GPU types are unqualified; mi3501x has one GPU. No compatible alternative queue exists in this recipe.",
+    "job_changes": 0
+  },
+  "guard": {
+    "at_utc": "2026-12-21T04:21:10.888622+00:00",
+    "scheduler": {
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "start_cluster_time": "Unknown",
+      "end_cluster_time": "Unknown"
+    },
+    "job_id": "622045"
+  },
+  "training": {
+    "valid_updates": 0,
+    "skipped_updates": 0,
+    "nonfinite_steps": []
+  },
+  "observer": {
+    "job_id": "622045",
+    "phase": "PENDING",
+    "updates": 0,
+    "since": 1797826841.065018,
+    "checked": 1797826841.065018,
+    "issues": [],
+    "free": 2985627648
+  },
+  "run": "strategy-rl-bedrock-v5",
+  "source_iteration": 54,
+  "first_new_id": 55,
+  "source_files": 15,
+  "source_bytes": 60677639575,
+  "heldout_rows": 0,
+  "validation_overlap": 0,
+  "question_mix": {
+    "medium": 23,
+    "hard": 151
+  },
+  "paper_count": 159,
+  "recipe_sha256": "3de0b0d1ce6317cc2a147c51559920c263fe6dcaad172a43ad2e4c3e56ffdee9",
+  "resolved_sha256": "1a4d424c641e1330ae89a3c23eaedb949a767eda9f7b1cef8d4d4458cf669791",
+  "requested_seconds": 31740,
+  "prior_seconds": {
+    "619291": 13438,
+    "619900": 795,
+    "620431": 36244,
+    "621589": 4143
+  },
+  "restored_control_archives": 12,
+  "control_pins_in_registry": true,
+  "control_acceptance": {
+    "checks": 6,
+    "failures": 0,
+    "blocking_failures": 0,
+    "reference_warnings": [],
+    "selection": {
+      "seed": 20261213,
+      "questions": [
+        "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5",
+        "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf"
+      ],
+      "rule": "Training-eligible subset of the four frozen baseline controls"
+    }
+  },
+  "first_update_observer": {
+    "observed_at_utc": "2026-12-21T04:22:08.977823+00:00",
+    "job_id": "622045",
+    "training": {
+      "valid_updates": 0,
+      "skipped_updates": 0,
+      "nonfinite_steps": []
+    },
+    "scheduler_queries": 0,
+    "gpu_jobs_submitted": 0
+  },
+  "timer": "Arm two hours from actual allocation at the verified start wake. No review while waiting in queue.",
+  "tests": "420 TCS tests passed with the standalone test suite. The global fixture requires Ray outside the VM test environment.",
+  "previous_run_review": {
+    "cutoff": 50,
+    "new_ids": [
+      51,
+      52,
+      53,
+      54
+    ],
+    "archive_audit": "strategy_transport_closure_20261220.json",
+    "findings": "strategy_transport_interruption_20261220.json",
+    "paired_native": 647,
+    "paired_recovered": 38,
+    "raw_only": 63,
+    "restored_vram_records": 2012,
+    "fresh_hard_varied_groups_per_gpu_hour": 4.670528602461984,
+    "proof_checks": [
+      9218,
+      9639
+    ],
+    "progress_signal": "No additional complete pass. No new plateau comparison. Resume under the repair authorization."
+  }
+}
