@@ -11255,15 +11255,22 @@
       "actor": "codex",
       "summary": "RL job 621589 is FAILED",
       "revision": 1226
+    },
+    {
+      "id": "33e9eb52-4f76-4a6e-aa1b-e239344c4ca3",
+      "at": "2026-12-21T03:05:02.780925Z",
+      "actor": "codex",
+      "summary": "AMD 621589 saved iteration 54 after a grader connection reset. Four new updates match all three engines and 415 W&B values.",
+      "revision": 1227
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "RL job 621589 is FAILED",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "AMD 621589 saved iteration 54 after a grader connection reset. Four new updates match all three engines and 415 W&B values.",
+  "nextAction": "Reconcile lost grade replies, verify full checkpoint and result restores, and test bounded reconnection. Check AMD space before a repair within 529 minutes.",
   "owner": "Codex",
-  "revision": 1226,
-  "updatedAt": "2026-12-21T02:59:38.063188Z"
+  "revision": 1227,
+  "updatedAt": "2026-12-21T03:05:02.780925Z"
 }

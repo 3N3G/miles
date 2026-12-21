@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 621589 is FAILED Jobs: hpcfund/621589 FAILED; hpcfund/621582 COMPLETED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 621589 saved iteration 54 after a grader connection reset. Four new updates match all three engines and 415 W&B values. Jobs: hpcfund/621589 FAILED; hpcfund/621582 COMPLETED
+  Next: Reconcile lost grade replies, verify full checkpoint and result restores, and test bounded reconnection. Check AMD space before a repair within 529 minutes.
 
 ## Next / blocked
 
