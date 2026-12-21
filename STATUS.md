@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 621589 restored iteration 50 on all three engines. All 128 carried grades match. Update 51 is training. Jobs: hpcfund/621589 RUNNING; hpcfund/621582 COMPLETED
-  Next: First-update hook owns the next check. Use first-update-audit for ID 51, all carried, 127 scheduled microbatches, no new prefilter metric. Verify actual publication, W&B, filter th
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 621589 published update 51 on all three engines. All 103 W&B values matched. The next batch contains 16 verified fresh groups. Jobs: hpcfund/621589 RUNNING; hpcfund/621582 COMPLETED
+  Next: Keep the 10:48 pm Eastern review and original cutoff 50. Audit all new steps from 51, the 128 carried answers separately and all new generations. Recheck the six pending labels fro
 
 ## Next / blocked
 

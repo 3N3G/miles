@@ -11241,15 +11241,22 @@
       "actor": "codex",
       "summary": "AMD 621589 restored iteration 50 on all three engines. All 128 carried grades match. Update 51 is training.",
       "revision": 1224
+    },
+    {
+      "id": "4e430457-c512-432e-9cb3-32a530b6d2d5",
+      "at": "2026-12-21T02:18:15.233099Z",
+      "actor": "codex",
+      "summary": "AMD 621589 published update 51 on all three engines. All 103 W&B values matched. The next batch contains 16 verified fresh groups.",
+      "revision": 1225
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "AMD 621589 restored iteration 50 on all three engines. All 128 carried grades match. Update 51 is training.",
-  "nextAction": "First-update hook owns the next check. Use first-update-audit for ID 51, all carried, 127 scheduled microbatches, no new prefilter metric. Verify actual publication, W&B, filter throughput, GPU memory and archives. Keep the two-hour timer and cutoff at 50.",
+  "summary": "AMD 621589 published update 51 on all three engines. All 103 W&B values matched. The next batch contains 16 verified fresh groups.",
+  "nextAction": "Keep the 10:48 pm Eastern review and original cutoff 50. Audit all new steps from 51, the 128 carried answers separately and all new generations. Recheck the six pending labels from first-update-audit and the batch 52 secondary archive. No new job or evaluation.",
   "owner": "Codex",
-  "revision": 1224,
-  "updatedAt": "2026-12-21T01:59:35.088991Z"
+  "revision": 1225,
+  "updatedAt": "2026-12-21T02:18:15.233099Z"
 }
