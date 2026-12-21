@@ -144,3 +144,41 @@ class CheckpointBackupTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_flame_eviction_checks_every_hash_and_generation_before_unlink(tmp_path):
+    import pytest
+
+    root = tmp_path / "run/checkpoints"
+    target = root / "iter_0000007"
+    target.mkdir(parents=True)
+    (root / "latest_checkpointed_iteration.txt").write_text("7")
+    (root / "rollout").mkdir()
+    state = root / "rollout/state.pt"
+    state.write_bytes(b"state")
+    for name in (".metadata", "metadata.json", "0.distcp", "1.distcp"):
+        (target / name).write_text(name)
+    _, expected = manifest(root)
+    files = {k: {"size": v["bytes"], "sha256": v["sha256"]} for k, v in expected.items()}
+    name = f"research-artifacts/miles/run/weights/{'a' * 64}.tar"
+    uri = "gs://cmu-gpucloud-geney/" + name + "#123"
+    backup = dict(files=files, restored_file_count=6, restored_file_bytes=sum(v["size"] for v in files.values()),
+                  item=dict(source=str(root), run="run", stage="weights"), restore_verified=True,
+                  receipt=uri, tar_bytes=10240, tar_sha256="a" * 64)
+    receipt = tmp_path / "receipt.json"
+    receipt.write_text(json.dumps(backup))
+    approval = dict(user_quote="after verified backup", checkpoint_root=str(root), iteration=7, session_uuid="owner",
+                    delete_after_verified_backup=True, backup_kind="flame_gcs", backup_uri=uri,
+                    generation_metadata=dict(generation="123", name=name, size="10240"),
+                    files={k: v for k, v in files.items() if k.startswith("iter_")},
+                    backup_receipt_sha256=hashlib.sha256(receipt.read_bytes()).hexdigest())
+    with pytest.raises(ValueError, match="Flame"):
+        evict({**approval, "backup_uri": uri + "4"}, expected, tmp_path / "out", "owner", backup_receipt=receipt)
+    state.write_bytes(b"other")
+    with pytest.raises(ValueError, match="Flame"):
+        evict(approval, manifest(root)[1], tmp_path / "out", "owner", backup_receipt=receipt)
+    assert len(list(target.iterdir())) == 4
+    state.write_bytes(b"state")
+    result = evict(approval, expected, tmp_path / "out", "owner", backup_receipt=receipt)
+    assert result["backup_verification"]["verified_files"] == 6
+    assert not target.exists() and state.read_bytes() == b"state"

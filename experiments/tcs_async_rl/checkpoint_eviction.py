@@ -4,11 +4,39 @@ import argparse
 import datetime
 import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 
 from experiments.tcs_async_rl.checkpoint_backup import manifest
 from experiments.tcs_async_rl.rl_artifacts import file_sha256
+
+
+def verify_flame_backup(root, expected, approval, receipt_path):
+    """Match the entire freshly hashed source to the original generation-pinned restore."""
+    if receipt_path is None or file_sha256(receipt_path) != approval["backup_receipt_sha256"]:
+        raise ValueError("Flame receipt digest changed")
+    backup = json.loads(receipt_path.read_text())
+    generation = approval["generation_metadata"]
+    name = f"research-artifacts/miles/{root.parent.name}/weights/{backup['tar_sha256']}.tar"
+    uri = f"gs://cmu-gpucloud-geney/{name}#{generation['generation']}"
+    files = {k: {"size": v["bytes"], "sha256": v["sha256"]} for k, v in expected.items()}
+    if (
+        not re.fullmatch("[1-9][0-9]*", generation["generation"])
+        or not re.fullmatch("[0-9a-f]{64}", backup["tar_sha256"])
+        or generation["name"] != name
+        or int(generation["size"]) != backup["tar_bytes"]
+        or uri != approval["backup_uri"] or uri != backup["receipt"]
+        or backup["item"]["source"] != str(root)
+        or backup["item"]["run"] != root.parent.name or backup["item"]["stage"] != "weights"
+        or backup["restore_verified"] is not True
+        or backup["restored_file_count"] != len(files)
+        or backup["restored_file_bytes"] != sum(v["size"] for v in files.values())
+        or backup["files"] != files
+        or approval["files"] != {k: files[k] for k in approval["files"]}
+    ):
+        raise ValueError("Flame restore differs from the approved checkpoint")
+    return {"destination": uri, "verified_files": len(files), "verified_bytes": backup["restored_file_bytes"]}
 
 
 def verify_box_backup(root, expected, approval, receipt_path):
@@ -46,6 +74,10 @@ def evict(approval, expected, output, session_uuid, *, backup_receipt=None):
     backed_up = approval.get("delete_after_verified_backup") is True
     if type(iteration) is not int or iteration < 0 or approval["session_uuid"] != session_uuid or (approval.get("delete_without_backup") is not True and not backed_up) or not approval["user_quote"] or root.resolve() != root:
         raise ValueError("Expected the exact recorded local-deletion exception")
+    flame = approval.get("backup_kind") == "flame_gcs"
+    if flame and not backed_up:
+        raise ValueError("Flame eviction requires verified backup approval")
+    initial_stats = {root / name: (root / name).lstat() for name in expected} if flame else {}
     tracked, current = manifest(root)
     if tracked != iteration or current != expected:
         raise ValueError("Checkpoint contents or tracker changed since review")
@@ -60,12 +92,22 @@ def evict(approval, expected, output, session_uuid, *, backup_receipt=None):
     if backed_up:
         if set(approval["files"]) != set(removed) or {str(p.relative_to(root)) for p in target.rglob("*")} != set(removed):
             raise ValueError("Deletion must contain exactly the approved files")
-        backup = verify_box_backup(root, expected, approval, backup_receipt)
+        verify = verify_flame_backup if flame else verify_box_backup
+        backup = verify(root, expected, approval, backup_receipt)
     output.mkdir(parents=True, exist_ok=True)
     intent = {"approval": approval, "removed_files": removed, "preserved_files": len(kept), "backup_verification": backup}
     (output / "eviction-intent.json").write_text(json.dumps(intent, indent=2) + "\n")
     free_before = shutil.disk_usage(root).free
-    shutil.rmtree(target)
+    if flame:
+        for path, original in initial_stats.items():
+            now = path.lstat()
+            if (original.st_ino, original.st_ctime_ns) != (now.st_ino, now.st_ctime_ns) or path.resolve() != path:
+                raise ValueError("Source changed during verification")
+        for name in removed:
+            (root / name).unlink()
+        target.rmdir()
+    else:
+        shutil.rmtree(target)
     for name, item in kept.items():
         path = root / name
         if path.stat().st_size != item["bytes"] or file_sha256(path) != item["sha256"]:
