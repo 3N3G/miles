@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 622045 remains queued from checkpoint 54. The interrupted run report verifies four updates and two graded examples. Jobs: hpcfund/621589 FAILED; hpcfund/622045 PENDING
-  Next: Wait for the allocation wake. Verify optimizer 55, carried grades and all three engines. Schedule reviews two hours from allocation.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 622045 is queued with healthy monitors. Recovering VM space after the low disk alert. Jobs: hpcfund/622045 PENDING; hpcfund/621589 FAILED
+  Next: Check the space consumed by other workloads and reclaim safe VM cache without touching checkpoints or active services.
 
 ## Next / blocked
 

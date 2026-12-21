@@ -1475,14 +1475,14 @@
   ],
   "jobs": [
     {
-      "id": "621589",
-      "cluster": "hpcfund",
-      "status": "FAILED"
-    },
-    {
       "id": "622045",
       "cluster": "hpcfund",
       "status": "PENDING"
+    },
+    {
+      "id": "621589",
+      "cluster": "hpcfund",
+      "status": "FAILED"
     },
     {
       "id": "621987",
@@ -11356,15 +11356,22 @@
       "actor": "codex",
       "summary": "AMD 622045 remains queued from checkpoint 54. The interrupted run report verifies four updates and two graded examples.",
       "revision": 1239
+    },
+    {
+      "id": "4752758a-f258-4c02-bd06-eddd65e710f8",
+      "at": "2026-12-21T09:31:35.892652Z",
+      "actor": "codex",
+      "summary": "AMD 622045 is queued with healthy monitors. Recovering VM space after the low disk alert.",
+      "revision": 1240
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "AMD 622045 remains queued from checkpoint 54. The interrupted run report verifies four updates and two graded examples.",
-  "nextAction": "Wait for the allocation wake. Verify optimizer 55, carried grades and all three engines. Schedule reviews two hours from allocation.",
+  "summary": "AMD 622045 is queued with healthy monitors. Recovering VM space after the low disk alert.",
+  "nextAction": "Check the space consumed by other workloads and reclaim safe VM cache without touching checkpoints or active services.",
   "owner": "Codex",
-  "revision": 1239,
-  "updatedAt": "2026-12-21T04:25:14.754997Z"
+  "revision": 1240,
+  "updatedAt": "2026-12-21T09:31:35.892652Z"
 }
