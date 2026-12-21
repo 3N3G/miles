@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 621589 is RUNNING Jobs: hpcfund/621589 RUNNING; hpcfund/621582 COMPLETED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 621589 started. GPU parity passed. Review timer verified for 10:48 pm Eastern. Jobs: hpcfund/621589 RUNNING; hpcfund/621582 COMPLETED
+  Next: Check all three restored engines and 128 carried grades. Verify first publication 51 and use the full two-hour review cutoff. No evaluation.
 
 ## Next / blocked
 
