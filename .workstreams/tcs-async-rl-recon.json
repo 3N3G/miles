@@ -11426,15 +11426,22 @@
       "actor": "codex",
       "summary": "RL job 622045 ended FAILED; acceptance False",
       "revision": 1249
+    },
+    {
+      "id": "f9734e0b-52d2-413d-9f00-baa44ed34cf3",
+      "at": "2026-12-22T10:20:00.762044Z",
+      "actor": "codex",
+      "summary": "AMD 622045 failed before update 55. Bedrock returned 401 twice. Checkpoint 54 is safe. No retry queued.",
+      "revision": 1250
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
-  "state": "running",
-  "summary": "RL job 622045 ended FAILED; acceptance False",
-  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
+  "state": "needs-you",
+  "summary": "AMD 622045 failed before update 55. Bedrock returned 401 twice. Checkpoint 54 is safe. No retry queued.",
+  "nextAction": "Renew Bedrock access on the VM. Recover 0.67 GB for the launch reserve. Recheck all six controls and both disks before the 521-minute retry.",
   "owner": "Codex",
-  "revision": 1249,
-  "updatedAt": "2026-12-22T10:09:46.272427Z"
+  "revision": 1250,
+  "updatedAt": "2026-12-22T10:20:00.762044Z"
 }
