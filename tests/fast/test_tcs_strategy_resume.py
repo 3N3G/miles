@@ -216,6 +216,44 @@ def test_transport_repair_keeps_the_failed_recipe_and_charges_all_attempts(tmp_p
     }
 
 
+def test_bedrock_access_retry_charges_the_empty_attempt_and_restores_the_last_saved_weights(tmp_path):
+    from experiments.tcs_async_rl.resource_guard import duration_seconds
+    from experiments.tcs_async_rl.strategy_progress import remaining_minutes
+
+    root = Path(__file__).resolve().parents[2] / "experiments/tcs_async_rl"
+    audit = json.loads((root / "evidence/strategy_auth_interruption_20261222.json").read_text())
+    new, training = load_configs(root / "rl_strategy_bedrock_v6.json")
+    old, previous = load_configs(root / new["parent_configuration"]["file"])
+    assert audit["job"] == "622045" and audit["run"] == old["artifact_archive"]["run_id"]
+    assert audit["pending"]["score"] is None and audit["pending"]["http_status"] == 401
+    assert audit["new_updates"] == audit["new_grades"] == 0
+    assert audit["new_checkpoint"] == {"tracker": None, "iterations": []}
+    assert new["resume"] == old["resume"] and new["resume"]["source_run"] == audit["source"]["source_run"]
+    assert new["resume"]["iteration"] == audit["source"]["source_checkpoint"] == 54
+    assert initial_optimizer_updates(new) == 55
+    elapsed = audit["elapsed_by_job"]
+    assert len(elapsed) == 5 and elapsed[audit["job"]] == 464
+    minutes = remaining_minutes(*elapsed.values())
+    assert duration_seconds(new["allocation"]["walltime"]) == minutes * 60 == 521 * 60
+    assert new["allocation"] == {**old["allocation"], "walltime": "08:41:00"}
+    assert new["scope"] == {**old["scope"], "purpose": new["scope"]["purpose"], "maximum_gpu_hours": 8 * minutes / 60}
+    assert minutes * 60 - new["resource_stop"]["walltime_margin_seconds"] == 401 * 60
+    assert training == previous and old.keys() == new.keys()
+    for k in old.keys() - {"status", "job_name", "allocation", "overrides", "scope", "parent_configuration",
+                           "artifact_archive"}:
+        assert new[k] == old[k]
+    run = new["artifact_archive"]["run_id"]
+    assert run == "strategy-rl-bedrock-v6" and new["artifact_archive"] == {**old["artifact_archive"], "run_id": run}
+    assert new["overrides"] == {
+        **old["overrides"],
+        "save_trigger_sentinel": old["overrides"]["save_trigger_sentinel"].replace(audit["run"], run),
+        "rm_url": "http://127.0.0.1:18545/score",
+    }
+    validate_judge_qualification(new, root)
+    args, _ = resolved_args(new, training, work_dir=tmp_path, run_dir=tmp_path / run, run_id=run)
+    assert args["load"] == new["resume"]["checkpoint_root"] and args["save"] != args["load"]
+
+
 def test_transport_space_wake_only_for_verified_failure_and_unsubmitted_repair(tmp_path, monkeypatch):
     import subprocess
     from unittest.mock import Mock

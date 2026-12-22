@@ -1,5 +1,15 @@
 # Open questions
 
+## 2026-12-22 — Bedrock access for the remaining strategy allocation
+
+Can you renew Bedrock access on the VM and tell me when it is ready?
+Use the existing local credential file. Do not send any credential in chat.
+The [interruption audit](experiments/tcs_async_rl/evidence/strategy_auth_interruption_20261222.json) shows two HTTP 401 responses.
+One came from the live judge. The other came from a fresh scorer on a known reference.
+I recommend keeping the same judge and rerunning all six controls after renewal.
+The alternative is to leave training paused at iteration 54.
+This blocks the remaining 521 minutes. No retry or evaluation is queued.
+
 ## 2026-12-22 — More VM space for queued strategy training
 
 May I compress the inactive VS Code Server installations 1.149.1, 1.150.0 and 1.151.0 locally?
@@ -9,6 +19,11 @@ I recommend rechecking that each version is inactive and verifying a full restor
 Keep the newest and active versions, settings, user extensions and chats.
 The alternative is to leave all versions installed and rely on the existing alerts and early save.
 This decision affects only software outside Miles. It does not block monitoring or the submitted job.
+
+The submitted job has since failed on Bedrock access. The next launch needs 2.95 GB free.
+After compressing the unused Claude Code binary, the VM had 2.28 GB free.
+The two other older Claude versions have running processes. I left them and all chats intact.
+The same VS Code compression option above would cover the remaining gap if space stays low.
 
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 

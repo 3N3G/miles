@@ -1,0 +1,540 @@
+{
+  "at": "2026-12-22T10:18:28.662327+00:00",
+  "job": "622045",
+  "run": "strategy-rl-bedrock-v5",
+  "owner": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "machine": "home",
+  "directory": "/home/ubuntu/miles",
+  "source_commit": "f2e6b5860d4642f38e00bb7c08cecced198053d9",
+  "approved_config_sha256": "1a4d424c641e1330ae89a3c23eaedb949a767eda9f7b1cef8d4d4458cf669791",
+  "config_sha256": "3de0b0d1ce6317cc2a147c51559920c263fe6dcaad172a43ad2e4c3e56ffdee9",
+  "closure_handoff_sha256": "1ad0c31c281714a9a37bdf1c703b643be3f1ca0714785cde6fb55e84832ac115",
+  "submitted": "2026-12-21T04:20:36.724048+00:00",
+  "start": "2026-12-22T09:59:55Z",
+  "end": "2026-12-22T10:07:39Z",
+  "scheduler": {
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "elapsed": "00:07:44",
+    "start_cluster_time": "2026-12-22T03:59:55",
+    "end_cluster_time": "2026-12-22T04:07:39"
+  },
+  "runtime_passed": false,
+  "supervisor_phase": "finished",
+  "scorer_drained": {
+    "drained": true,
+    "pending": 0
+  },
+  "source": {
+    "source_run": "strategy-rl-bedrock-v4",
+    "source_checkpoint": 54,
+    "source": {
+      "weights": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/weights/86c9abd2439dd939eaecc6da4248a7137ff075d0366cd8747677908507541798.tar#1797825801590510",
+      "results": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/results/a3854ed8e6046acc53e9c21031f207fcb55bb992c4080209fc8b7eaf454d5949.tar#1797826322032511"
+    },
+    "source_tree_hashes": {
+      "generate_rollout": "330b2a02f1f7f79b7c1f0efe68e77a0008adaeab1bfc0ad902a675703860e95b",
+      "data_source": "880e0ddd159bc8c3b34cb8a6b32a7fbfc8223a42260ff2566e0b9072e5d261ad",
+      "executor": "07c7431cf6005e7d8f367d79e995f63e2f9b981a37e3437b795d058f9af4308b"
+    },
+    "questions": 174,
+    "papers": 159,
+    "validation_overlap": 0,
+    "heldout_rows": 0,
+    "difficulty": {
+      "medium": 23,
+      "hard": 151
+    },
+    "all_overrides_verified": true,
+    "optimizer_reset": false,
+    "rollout_reset": false
+  },
+  "parent_original_restore": {
+    "evidence": "strategy_transport_closure_20261220.json",
+    "verified_files": 15,
+    "verified_bytes": 60677639575,
+    "tracker_verified_after_failure": 54
+  },
+  "parity_test": "test_fused_lm_head[tp2_sp] passed on the allocation",
+  "restored_engine_checks": [
+    {
+      "at": "2026-12-22T10:05:23.374981Z",
+      "id": 54,
+      "tensor_records": [
+        1416,
+        1416,
+        1416
+      ],
+      "sha256": "fb347b217cdf316d55340f5e6481f0ced76017eafa21f28620197fb674e975ee"
+    },
+    {
+      "at": "2026-12-22T10:05:25.447977Z",
+      "id": 54,
+      "tensor_records": [
+        1416,
+        1416,
+        1416
+      ],
+      "sha256": "fb347b217cdf316d55340f5e6481f0ced76017eafa21f28620197fb674e975ee"
+    }
+  ],
+  "parent_engine": {
+    "at": "2026-12-21T02:56:40.167018Z",
+    "id": 54,
+    "tensor_records": [
+      1416,
+      1416,
+      1416
+    ],
+    "sha256": "fb347b217cdf316d55340f5e6481f0ced76017eafa21f28620197fb674e975ee"
+  },
+  "history_prefixes_matched": 7,
+  "engine": {
+    "rows": 24,
+    "max_running": 56,
+    "max_full_fraction": 0.16,
+    "max_mamba_fraction": 0.05,
+    "max_queue": 0,
+    "vram_samples": 173,
+    "peak_GiB": {
+      "card0": 56.78,
+      "card16": 185.11,
+      "card24": 185.09,
+      "card32": 185.03,
+      "card40": 185.05,
+      "card48": 185.05,
+      "card56": 185.07,
+      "card8": 56.77
+    },
+    "oom_hits": 0,
+    "retractions_logged": 0,
+    "matches_in_configuration_only": 6,
+    "tokens_per_engine": 5732351,
+    "extra_slots_over_full_contexts": 227327,
+    "concurrency": 168,
+    "context": 98304,
+    "limits": "Ray deduplicates log lines. Memory and running requests are samples.",
+    "total_GiB_per_card": 287.98
+  },
+  "buffer": {
+    "cursor": {
+      "sample_index": 9688,
+      "sample_group_index": 1211,
+      "epoch_id": 6,
+      "sample_offset": 167
+    },
+    "previously_consumed": 512,
+    "buffered_groups": 8,
+    "original_grades_linked": 64,
+    "buffered_score_counts": {
+      "0.0": 11,
+      "1.0": 23,
+      "2.0": 14,
+      "4.0": 5,
+      "3.0": 3,
+      "7.0": 7,
+      "5.0": 1
+    },
+    "buffered_tokens_by_version": {
+      "52": 270684,
+      "53": 3156043,
+      "54": 536178
+    },
+    "buffered_reused_consumed": 0,
+    "running_at_save": 28,
+    "other_retry_groups": 0,
+    "retry_samples_with_prior_grade": 101
+  },
+  "carried_grades_checked": 64,
+  "carried_answer_checks": {
+    "9355": {
+      "prelabel": {
+        "score": 0,
+        "reason": "The far case cannot be O(delta) from an exact junta across the allowed gaps. No support-uniform farness or adaptive transcript bound follows."
+      },
+      "original_reward": 0.0,
+      "example_id": "ab5bc9f3ab8834340d4d3b77d25a2c230980237afe1c84206d6a0221059dea79",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/b75ca910400e0477dedf79e2fe351dbb20e4944542efa6965ee91073089efb1e.tar#1797820606144581"
+    },
+    "9416": {
+      "prelabel": {
+        "score": 1,
+        "reason": "The variance bound is right. Factorization and exponential Markov give one point. The claimed exponential bound fails, and the proposed optimum can be nonpositive. It does not recover the constants or handle the zero mean. Partial credit on the intermediate claim might also be defensible."
+      },
+      "original_reward": 2.0,
+      "example_id": "8b0baf76149583e1dc7458070d9afaa0887b41f6851946a64b4224190ae2cf54",
+      "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v4/graded/14239f7f79e42a7cbdd8d89d7f9c08755c617ddfe929d5a95944d62bc23308e0.tar#1797820956222390"
+    }
+  },
+  "carried_limit": "Both sampled answers came from the saved parent buffer. Neither entered a new update. No grades changed.",
+  "new_updates": 0,
+  "expected_first_new_id": 55,
+  "new_publications": 0,
+  "new_checkpoint": {
+    "tracker": null,
+    "iterations": []
+  },
+  "wandb": {
+    "phase": "waiting_for_first_complete_update",
+    "verified_points": 0,
+    "finalization_pending": false,
+    "judge_attempts_without_receipts": 0,
+    "judge_ledger_quiet_seconds": 119.76131629943848
+  },
+  "optimizer_limit": "Seven event prefixes were inherited. No new optimizer metric, W&B point, axis or weight update exists.",
+  "new_generations": 1,
+  "new_grades": 0,
+  "new_complete_groups": 0,
+  "consumed": 0,
+  "pending": {
+    "sample_index": 9607,
+    "group_index": 1200,
+    "question_key": "255ff182c38d3627b86932ac96233e7dd3caa31b96024e3a2a75ba14cf7c815c",
+    "score": null,
+    "error_type": "RuntimeError",
+    "http_status": 401,
+    "file_sha256": "fc761bca9585dcec3ff26574fcfa66e8a5df0b198babc81e809bea8107ac06ea",
+    "status": "completed",
+    "response_length": 15938,
+    "source_file": "2f7bf81e55a984abc9074f1187b8af269c2fcf0668d7e171b62b811c450db4f5.generated.json.gz",
+    "judge_outcome_file": "2f7bf81e55a984abc9074f1187b8af269c2fcf0668d7e171b62b811c450db4f5.generated.json.judge-1797934042544918613.json",
+    "example_id": "026703096d2b0ef649325c58100475bacfec63f390b79eb4510083b519d85a49",
+    "judge_identity": "online-35e8300fa064f12b84c61def",
+    "decode_tokens_by_version": {
+      "55": 15938
+    }
+  },
+  "prior_at_same_position": {
+    "sample_index": 9607,
+    "example_id": "d91666f59a2fe28f4cf45866a8777dc75710a5c9a33f502329708d8cbe72c972",
+    "judge_identity": "online-7be450bace2fc0a8ef1b77c6",
+    "response_length": 29155,
+    "score": 7.0
+  },
+  "reason": "Bedrock HTTP 401 on the first training grade propagated through the scorer as HTTP 502. A fresh scorer also received HTTP 401. The provider gave no conclusive reason. No zero or prior reward was substituted.",
+  "note": "The trace version 55 is a decode tag. All engines matched the saved publication 54. The earlier answer at index 9607 differs and cannot supply the missing grade.",
+  "frozen_control_results": {
+    "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5-reference": [
+      7.0
+    ],
+    "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5-empty": [
+      0.0
+    ],
+    "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5-irrelevant": [
+      0.0
+    ],
+    "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf-reference": [
+      7.0
+    ],
+    "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf-empty": [
+      0.0
+    ],
+    "f0b0e975679f0546e9656f3f8966289e8a4e81331201563db010e133939094cf-irrelevant": [
+      0.0
+    ]
+  },
+  "fresh_reference": {
+    "run": "strategy-auth-control-20261222-v1",
+    "check": "same frozen reference control in a new scorer",
+    "question": "5bfa65a3587d85eb31653738a09f1617236ec58dfecefae0e3ddbf09e0629ec5",
+    "prior": 7,
+    "utc": "2026-12-22T10:09:19.712362+00:00",
+    "error": "RuntimeError",
+    "statuses": [
+      401
+    ],
+    "receipts": [
+      "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-auth-control-20261222-v1/raw/d0dd9afdedee5b03dd15bef0330d6e1d699801fa068372203669749aa531624d.tar#1797934161792274"
+    ]
+  },
+  "verified_archives": {
+    "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/raw/b17f1ed3a75ab8180f2c3acf1c24b8f7a4e32361a7e270829a9c446473f19c1c.tar#1797934039909907",
+    "secondary_generated_trace_only": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/graded/0e11612870c36d4e6816230546fc2bbbfdf390b85e7393c5141a47dc119319a6.tar#1797934164379327",
+    "results": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/results/d0681dd07cb0109a7ecaba8b34cd6a1750e39c88b4df96a61a91d02289a81b14.tar#1797934183500178",
+    "controls": {
+      "666b82603793870652fc9b7ec1e3b60e33b59a1682fb5723e673349c1f5c7f48": {
+        "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/raw/62e3627b149c8cb6f91b504f0a3d6fd20e82edf6a06bd434c213027416dc2a17.tar#1797826803988338",
+        "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/graded/e35ffefa146e302123156c7086376bab65b202b02d5150d128e6d41dc21ae80f.tar#1797826811437486"
+      },
+      "dbf263912f9048a9298b7ff42bda0fbd63d188d23703c1c7d3ac4ea4be4c9178": {
+        "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/graded/030f0ffe6df69563762a5d2b36b806c30552c21bdde5a1ad2013bb480f27d6fd.tar#1797826731704128",
+        "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/raw/d0dd9afdedee5b03dd15bef0330d6e1d699801fa068372203669749aa531624d.tar#1797826710301609"
+      },
+      "fa443f84ca80823c0649e6624389248c0b5ae4564735b381abbd17d83c096f83": {
+        "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/graded/0fa3ca9c1e920a0efc165f649bf8d8f0fb4327d269c82dd02cd22c46142ff4bc.tar#1797826758585451",
+        "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/raw/5bef7628fab791c7569f3c35d1b0658f8a38ee687e8a51c894fe97c7655c405a.tar#1797826750817636"
+      },
+      "71230ffab780a0c5bafa6a915c97c08adda0800127f82600307d600652273294": {
+        "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/graded/cc132e1a1a5171a1c6cbee0fa2d9a6a3868ef395fdc99850d017b6c8b57951c7.tar#1797826798884169",
+        "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/raw/95b3c5419929e5a5a07f62899bf63878e3a38a2f093f6ef4f3281b5f704b72da.tar#1797826791226710"
+      },
+      "5bd45fa029161d5ba64396ddcf82119ce2b6209f3f994c2b3fa47176474cdbae": {
+        "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/raw/e1f8f6e3ebf8081cd2916681c76a7c8dc01fcb54b7bdf35a659c6b6f1415cbd3.tar#1797826763818300",
+        "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/graded/537681f4c18378c55dfb9f7ba5bd8e47a85944f9e438697a5df8137c53ac85bf.tar#1797826786115535"
+      },
+      "f292355529b05ca01170aac7f5579534f0a91051d0f6998e3a2dd1cb2935b6da": {
+        "graded": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/graded/cb423ee2d402da8d5208b6cfdacc7f0bfacbbb8c56aa74483f8e9ba7506b0a56.tar#1797826745628654",
+        "raw": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/raw/1a582a0482c690dea7f94f0d8a540f2c64b8705fbac7c63515c78157cbf96e3a.tar#1797826736681907"
+      }
+    },
+    "storage": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-closed-dataset-copies-20261222-v1/results/5a03f6b2f34c712fb5562b92bbff34351bba29ad19d93ede9d0b5ac25e6287a0.tar#1797933967427858"
+  },
+  "independent_full_restores": {
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/graded/537681f4c18378c55dfb9f7ba5bd8e47a85944f9e438697a5df8137c53ac85bf.tar#1797826786115535": {
+      "tar_sha256": "537681f4c18378c55dfb9f7ba5bd8e47a85944f9e438697a5df8137c53ac85bf",
+      "tar_bytes": 71680,
+      "restored_file_count": 1,
+      "restored_file_bytes": 61983
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/graded/e35ffefa146e302123156c7086376bab65b202b02d5150d128e6d41dc21ae80f.tar#1797826811437486": {
+      "tar_sha256": "e35ffefa146e302123156c7086376bab65b202b02d5150d128e6d41dc21ae80f",
+      "tar_bytes": 51200,
+      "restored_file_count": 1,
+      "restored_file_bytes": 46955
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/graded/cc132e1a1a5171a1c6cbee0fa2d9a6a3868ef395fdc99850d017b6c8b57951c7.tar#1797826798884169": {
+      "tar_sha256": "cc132e1a1a5171a1c6cbee0fa2d9a6a3868ef395fdc99850d017b6c8b57951c7",
+      "tar_bytes": 51200,
+      "restored_file_count": 1,
+      "restored_file_bytes": 46981
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/graded/030f0ffe6df69563762a5d2b36b806c30552c21bdde5a1ad2013bb480f27d6fd.tar#1797826731704128": {
+      "tar_sha256": "030f0ffe6df69563762a5d2b36b806c30552c21bdde5a1ad2013bb480f27d6fd",
+      "tar_bytes": 61440,
+      "restored_file_count": 1,
+      "restored_file_bytes": 59265
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/graded/cb423ee2d402da8d5208b6cfdacc7f0bfacbbb8c56aa74483f8e9ba7506b0a56.tar#1797826745628654": {
+      "tar_sha256": "cb423ee2d402da8d5208b6cfdacc7f0bfacbbb8c56aa74483f8e9ba7506b0a56",
+      "tar_bytes": 51200,
+      "restored_file_count": 1,
+      "restored_file_bytes": 44939
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/graded/0fa3ca9c1e920a0efc165f649bf8d8f0fb4327d269c82dd02cd22c46142ff4bc.tar#1797826758585451": {
+      "tar_sha256": "0fa3ca9c1e920a0efc165f649bf8d8f0fb4327d269c82dd02cd22c46142ff4bc",
+      "tar_bytes": 51200,
+      "restored_file_count": 1,
+      "restored_file_bytes": 45023
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/raw/b17f1ed3a75ab8180f2c3acf1c24b8f7a4e32361a7e270829a9c446473f19c1c.tar#1797934039909907": {
+      "tar_sha256": "b17f1ed3a75ab8180f2c3acf1c24b8f7a4e32361a7e270829a9c446473f19c1c",
+      "tar_bytes": 716800,
+      "restored_file_count": 1,
+      "restored_file_bytes": 708119
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/raw/e1f8f6e3ebf8081cd2916681c76a7c8dc01fcb54b7bdf35a659c6b6f1415cbd3.tar#1797826763818300": {
+      "tar_sha256": "e1f8f6e3ebf8081cd2916681c76a7c8dc01fcb54b7bdf35a659c6b6f1415cbd3",
+      "tar_bytes": 10240,
+      "restored_file_count": 1,
+      "restored_file_bytes": 6940
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/raw/62e3627b149c8cb6f91b504f0a3d6fd20e82edf6a06bd434c213027416dc2a17.tar#1797826803988338": {
+      "tar_sha256": "62e3627b149c8cb6f91b504f0a3d6fd20e82edf6a06bd434c213027416dc2a17",
+      "tar_bytes": 10240,
+      "restored_file_count": 1,
+      "restored_file_bytes": 437
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/raw/95b3c5419929e5a5a07f62899bf63878e3a38a2f093f6ef4f3281b5f704b72da.tar#1797826791226710": {
+      "tar_sha256": "95b3c5419929e5a5a07f62899bf63878e3a38a2f093f6ef4f3281b5f704b72da",
+      "tar_bytes": 10240,
+      "restored_file_count": 1,
+      "restored_file_bytes": 421
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/raw/d0dd9afdedee5b03dd15bef0330d6e1d699801fa068372203669749aa531624d.tar#1797826710301609": {
+      "tar_sha256": "d0dd9afdedee5b03dd15bef0330d6e1d699801fa068372203669749aa531624d",
+      "tar_bytes": 10240,
+      "restored_file_count": 1,
+      "restored_file_bytes": 6601
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/raw/1a582a0482c690dea7f94f0d8a540f2c64b8705fbac7c63515c78157cbf96e3a.tar#1797826736681907": {
+      "tar_sha256": "1a582a0482c690dea7f94f0d8a540f2c64b8705fbac7c63515c78157cbf96e3a",
+      "tar_bytes": 10240,
+      "restored_file_count": 1,
+      "restored_file_bytes": 421
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/raw/5bef7628fab791c7569f3c35d1b0658f8a38ee687e8a51c894fe97c7655c405a.tar#1797826750817636": {
+      "tar_sha256": "5bef7628fab791c7569f3c35d1b0658f8a38ee687e8a51c894fe97c7655c405a",
+      "tar_bytes": 10240,
+      "restored_file_count": 1,
+      "restored_file_bytes": 437
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/graded/0e11612870c36d4e6816230546fc2bbbfdf390b85e7393c5141a47dc119319a6.tar#1797934164379327": {
+      "tar_sha256": "0e11612870c36d4e6816230546fc2bbbfdf390b85e7393c5141a47dc119319a6",
+      "tar_bytes": 215040,
+      "restored_file_count": 1,
+      "restored_file_bytes": 204950
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-rl-bedrock-v5/results/d0681dd07cb0109a7ecaba8b34cd6a1750e39c88b4df96a61a91d02289a81b14.tar#1797934183500178": {
+      "tar_sha256": "d0681dd07cb0109a7ecaba8b34cd6a1750e39c88b4df96a61a91d02289a81b14",
+      "tar_bytes": 55398400,
+      "restored_file_count": 499,
+      "restored_file_bytes": 54979484,
+      "members_compared": [
+        "input.jsonl",
+        "archive-index.json",
+        "approved-config.json",
+        "resolved-config.json",
+        "checkpoint-absence.json",
+        "scorer-drained.json",
+        "rl-smoke.log",
+        "runtime-acceptance.json",
+        "wandb-sync.json",
+        "trainer-vram.jsonl",
+        "submission.json",
+        "matched-review-handoff.json"
+      ]
+    },
+    "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-auth-control-20261222-v1/raw/d0dd9afdedee5b03dd15bef0330d6e1d699801fa068372203669749aa531624d.tar#1797934161792274": {
+      "tar_sha256": "d0dd9afdedee5b03dd15bef0330d6e1d699801fa068372203669749aa531624d",
+      "tar_bytes": 10240,
+      "restored_file_count": 1,
+      "restored_file_bytes": 6601
+    }
+  },
+  "archive_scope": "Each pinned tar and every member matched its SHA256. The secondary trace contains an ungraded generation. There is no new weights archive.",
+  "elapsed_by_job": {
+    "619291": 13438,
+    "619900": 795,
+    "620431": 36244,
+    "621589": 4143,
+    "622045": 464
+  },
+  "seconds_charged": 55084,
+  "remaining_seconds": 31316,
+  "whole_minutes": 521,
+  "latest_save_minutes": 401,
+  "progress": {
+    "passes": [
+      {
+        "run": "strategy-rl-bedrock-v1",
+        "pass_index": 0,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.5736754966887417,
+          "two_plus_fraction": 0.13327814569536423,
+          "five_plus_fraction": 0.004966887417218543
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 2.032608695652174,
+          "two_plus_fraction": 0.47282608695652173,
+          "five_plus_fraction": 0.15217391304347827
+        }
+      },
+      {
+        "run": "strategy-rl-bedrock-v1",
+        "pass_index": 1,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.6109271523178808,
+          "two_plus_fraction": 0.14652317880794702,
+          "five_plus_fraction": 0.0024834437086092716
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 2.4130434782608696,
+          "two_plus_fraction": 0.592391304347826,
+          "five_plus_fraction": 0.1956521739130435
+        }
+      },
+      {
+        "run": "strategy-rl-bedrock-v3",
+        "pass_index": 3,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.7102649006622517,
+          "two_plus_fraction": 0.1837748344370861,
+          "five_plus_fraction": 0.006622516556291391
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 3.1032608695652173,
+          "two_plus_fraction": 0.592391304347826,
+          "five_plus_fraction": 0.34782608695652173
+        }
+      },
+      {
+        "run": "strategy-rl-bedrock-v3",
+        "pass_index": 4,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.7317880794701986,
+          "two_plus_fraction": 0.1870860927152318,
+          "five_plus_fraction": 0.006622516556291391
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 3.130434782608696,
+          "two_plus_fraction": 0.625,
+          "five_plus_fraction": 0.33152173913043476
+        }
+      },
+      {
+        "run": "strategy-rl-bedrock-v3",
+        "pass_index": 5,
+        "hard": {
+          "answers": 1208,
+          "raw_reward": 0.8211920529801324,
+          "two_plus_fraction": 0.21771523178807947,
+          "five_plus_fraction": 0.013245033112582781
+        },
+        "medium": {
+          "answers": 184,
+          "raw_reward": 3.3043478260869565,
+          "two_plus_fraction": 0.657608695652174,
+          "five_plus_fraction": 0.3532608695652174
+        }
+      }
+    ],
+    "current_run": "strategy-rl-bedrock-v5",
+    "windows": [],
+    "action": "insufficient_evidence_to_extend",
+    "limit": "Training only. Overlapping windows and one seed. No inference about transfer or authorization to submit.",
+    "scan_hashes": {
+      "strategy-rl-bedrock-v1": "628afef1308a7ce665e846a96ab23c2f19aa86243c6e84e0553568e73b715ae0",
+      "strategy-rl-bedrock-v2": "a2b880b1c1ea961d898100489e4252885ed50f8cf9e69e885690445a6b2294e0",
+      "strategy-rl-bedrock-v3": "262c1f926e599d62c18f7eb8197bbec25228427cafd976f731c8b3ba80a086e2",
+      "strategy-rl-bedrock-v4": "cb041fab91da9183e1d5dfee07395e4846e512d40968d727b7171a5a953f1cda",
+      "strategy-rl-bedrock-v5": "abd3d3232a42335f4d701c3b54966c345af82a5d24eff9da64e058705c5efb02"
+    },
+    "allocation_seconds": {
+      "619291": 13438,
+      "619900": 795,
+      "620431": 36244,
+      "621589": 4143,
+      "622045": 464
+    },
+    "remaining_whole_minutes_after_finalization": 521
+  },
+  "progress_note": "Five earlier complete passes remain unchanged. There is no new window or evidence of progress or plateau.",
+  "amd_free_after_job": 104740605952,
+  "amd_required": 90696450048,
+  "vm_free": 2280161280,
+  "vm_required": 2952790016,
+  "inactive_binary": {
+    "at": "2026-12-22T10:13:57.127773+00:00",
+    "inactive": "2.1.346",
+    "current": "2.1.354",
+    "protected_active": [
+      "2.1.333",
+      "2.1.337"
+    ],
+    "original_bytes": 327739136,
+    "compressed_bytes": 136359214,
+    "verified_stream": true,
+    "before": 2102042624,
+    "after": 2293387264
+  },
+  "retired": {
+    "miles-strategy-rl-bedrock-v5-first-update.service": "inactive",
+    "miles-strategy-rl-bedrock-v5-health.service": "inactive",
+    "miles-strategy-rl-bedrock-v5-supervisor.service": "inactive",
+    "miles-strategy-rl-bedrock-v5-queued-capacity.service": "inactive",
+    "miles-strategy-rl-bedrock-v5-finalization.service": "inactive",
+    "miles-strategy-rl-bedrock-v5-review-20261222-115955.timer": "inactive"
+  },
+  "repair_commit": "775178db4",
+  "repair_config_sha256": "43d832473b7b55a2ace792e9b55a7f28111c3fd15d7e02f46482674da50d0b2a",
+  "retry_submitted": false,
+  "retry_conditions": "Renew Bedrock access. Require six fresh controls, storage, source and holdout checks, live queue review and duplicate checks. Reuse the interrupted final allocation only. No screen or benchmark."
+}

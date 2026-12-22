@@ -154,3 +154,15 @@ The [interrupted training report](STRATEGY_INTERRUPTION_20261220.md) covers the 
 After the [approved checkpoint 7 cleanup](evidence/checkpoint7_eviction_20261220.json), shared space varied between 44.63 and 105.48 GB. The [launch check](evidence/strategy_transport_launch_20261220.json) measured 105.38 GB. Checkpoint 14 remains intact. Both reference controls scored 7/7. Both empty and both irrelevant controls scored 0/7. All 12 raw and graded control archives passed full restore.
 
 AMD job 622045 queued for 529 minutes. The supervisor and notification tests passed. Its first expected update is 55. Check the eight buffered groups against their 64 original grades. Keep the 28 groups in flight separate. Start two-hour reviews when the allocation begins.
+
+### December 22 interruption before the first new grade
+
+[Job 622045](evidence/strategy_auth_interruption_20261222.json) failed after 464 seconds. It passed the two-GPU parity test and restored iteration 54. All three engines matched the parent twice. All 64 buffered answers matched their original grades. No optimizer update, new publication, W&B point or checkpoint followed. The scorer drained. The supervisor finished and runtime acceptance failed. The separate verification read all 16 pinned archives, including 499 results files.
+
+The six controls passed before the 29-hour wait. Bedrock returned HTTP 401 on the first new answer and again on a reference with a fresh scorer. The specific cause remains unknown. The only saved generation reused position 9607 with a different answer. It has 15,938 response tokens. The earlier 29,155-token answer scored 7/7. Keep the new answer ungraded. No complete pass or progress comparison was added.
+
+The [scorer repair](reward_service.py) loads the current Bedrock credential for each new grade. Repeated requests still reuse completed grades. Missing access still fails closed. Tests used a simulated rotation and a missing credential. Live access remains unverified after the change. The [storage check](evidence/strategy_transport_storage_20261222.json) covers the earlier VM archive. At final review AMD had 104.74 GB free and the VM had 2.28 GB. The VM needs 2.95 GB.
+
+The [unsubmitted retry](rl_strategy_bedrock_v6.json) charges all five attempts. They used 55,084 seconds of 86,400. The remaining 31,316 seconds allow 521 whole minutes. Request the synchronized save within 401 minutes. Keep the two-hour reserve and earlier resource and plateau stops. Restore iteration 54 from job 621589. Require optimizer ID 55 first. Preserve the original optimizer, scheduler, asynchronous state, judge, data, group filter, validation papers and 2026 FOCS/STOC exclusion.
+
+Before submission, confirm renewed Bedrock access with all six fresh controls. Verify both storage reserves, source files, input hashes, exclusions, prior submissions and live queues. Recheck the reference if the queue wait is long. Follow the existing two-hour review and final archive checks. Stop after a successful save. No extra evaluation or extension.
