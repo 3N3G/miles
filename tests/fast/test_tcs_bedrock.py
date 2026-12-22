@@ -1,3 +1,4 @@
+import asyncio
 import json
 from unittest.mock import MagicMock, patch
 
@@ -12,7 +13,47 @@ from experiments.tcs_async_rl.judge_client import (
     request_chat,
 )
 from experiments.tcs_async_rl.rl_smoke import validate_judge_qualification
+from experiments.tcs_async_rl.reward_hook import question_key
+from experiments.tcs_async_rl.reward_service import MultiScorer, Scorer
+from experiments.tcs_async_rl.rl_inputs import question_set_key
 from experiments.tcs_async_rl.strategy_pilot import HERE
+
+
+@pytest.mark.parametrize("collection", [False, True])
+def test_bedrock_refreshes_before_new_grades_and_preserves_cached_grades(tmp_path, collection):
+    row = {"problem": "question", "answer": "reference", "rubric": "criteria"}
+    bundle = {"questions": [row], "question_set_key": question_set_key([row])}
+    path = tmp_path / "input.json"
+    path.write_text(json.dumps(bundle if collection else row))
+    source = tmp_path / "unused"
+    service = MultiScorer if collection else Scorer
+    request = {"question_key": question_key(row), "final_answer": "first"}
+    with (
+        patch("experiments.tcs_async_rl.reward_service.load_credentials") as load,
+        patch("experiments.tcs_async_rl.reward_service.grade_one") as grade,
+    ):
+        load.side_effect = [{BEDROCK_VARIABLE: v} for v in ("startup", "after-wait", "rotated")] + [{}]
+        grade.return_value = {"candidate": {"score": 2}}
+        scorer = service(
+            input_file=path,
+            directory=tmp_path / "judging",
+            config_path=HERE / "judge_reference_v5_bedrock_20261217.json",
+            key_file=source,
+        )
+        assert load.call_count == 1
+
+        async def check():
+            first = await scorer.score(request)
+            assert first["reward"] == 2
+            assert await scorer.score(request) == first
+            await scorer.score({**request, "final_answer": "second"})
+            with pytest.raises(KeyError):
+                await scorer.score({**request, "final_answer": "missing credential"})
+
+        asyncio.run(check())
+        assert [c.kwargs["key"] for c in grade.call_args_list] == ["after-wait", "rotated"]
+        assert load.call_count == 4
+        load.assert_called_with(source, variables={BEDROCK_VARIABLE})
 
 
 def test_frozen_route_preserves_scoring_and_solver():

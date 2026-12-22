@@ -11,10 +11,19 @@ from pathlib import Path
 
 from experiments.tcs_async_rl.grade_group import Budget, grade_one
 from experiments.tcs_async_rl.group_inference import final_answer
-from experiments.tcs_async_rl.judge_client import load_credentials
+from experiments.tcs_async_rl.judge_client import BEDROCK_VARIABLE, load_credentials
 from experiments.tcs_async_rl.judge_comparison import judge_settings
 from experiments.tcs_async_rl.reward_hook import REWARD_PROTOCOL_VERSION, question_key
 from experiments.tcs_async_rl.rl_inputs import question_set_key
+
+
+def _service_key(key_file, variable):
+    """Validate once at startup. A Bedrock bearer can rotate while the job queues."""
+    def read():
+        return load_credentials(key_file, variables={variable})[variable]
+
+    initial = read()
+    return read if variable == BEDROCK_VARIABLE else initial
 
 
 class Scorer:
@@ -27,7 +36,7 @@ class Scorer:
         self.directory = directory
         directory.mkdir(parents=True, exist_ok=True)
         variable = self.judge["api_key_env"]
-        self.key = key if key is not None else load_credentials(key_file, variables={variable})[variable]
+        self.key = key if key is not None else _service_key(key_file, variable)
         self.budget = budget if budget is not None else Budget(directory, self.config)
         self.semaphore = semaphore if semaphore is not None else asyncio.Semaphore(self.config["max_concurrency"])
         self.in_flight = {}
@@ -87,6 +96,8 @@ class Scorer:
         if method not in ("anonymous_pair", "reference_guided"):
             raise ValueError("Unknown grading method")
         orders = (False, True) if method == "anonymous_pair" else (False,)
+        # Resolve only for a new grade. Duplicate deliveries reuse the original task.
+        key = self.key() if callable(self.key) else self.key
         grades = await asyncio.gather(
             *(
                 grade_one(
@@ -97,7 +108,7 @@ class Scorer:
                     judge=self.judge,
                     config=self.config,
                     prompt=self.prompt,
-                    key=self.key,
+                    key=key,
                     budget=self.budget,
                     semaphore=self.semaphore,
                     directory=self.directory,
@@ -139,7 +150,7 @@ class MultiScorer:
         self.judge = judge_settings(config_path, config)
         directory.mkdir(parents=True, exist_ok=True)
         variable = self.judge["api_key_env"]
-        key = load_credentials(key_file, variables={variable})[variable]
+        key = _service_key(key_file, variable)
         budget, semaphore = Budget(directory, config), asyncio.Semaphore(config["max_concurrency"])
         self.scorers = {}
         for row in rows:
