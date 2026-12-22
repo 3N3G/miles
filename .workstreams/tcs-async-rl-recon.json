@@ -1477,7 +1477,7 @@
     {
       "id": "622045",
       "cluster": "hpcfund",
-      "status": "PENDING"
+      "status": "RUNNING"
     },
     {
       "id": "621589",
@@ -11398,15 +11398,22 @@
       "actor": "codex",
       "summary": "AMD 622045 is queued. Monitoring is healthy. The VM warning cleared at 2.23 GB free, below the original 2.95 GB reserve.",
       "revision": 1245
+    },
+    {
+      "id": "258666dc-4e31-4058-97e8-ecce846baa08",
+      "at": "2026-12-22T10:00:38.005028Z",
+      "actor": "codex",
+      "summary": "RL job 622045 is RUNNING",
+      "revision": 1246
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "AMD 622045 is queued. Monitoring is healthy. The VM warning cleared at 2.23 GB free, below the original 2.95 GB reserve.",
-  "nextAction": "Recheck VM space at allocation. Verify update 55 and all engines, then review every two hours. Optional VS Code cleanup awaits approval.",
+  "summary": "RL job 622045 is RUNNING",
+  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
   "owner": "Codex",
-  "revision": 1245,
-  "updatedAt": "2026-12-22T08:19:29.306703Z"
+  "revision": 1246,
+  "updatedAt": "2026-12-22T10:00:38.005028Z"
 }

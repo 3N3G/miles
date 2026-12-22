@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 622045 is queued. Monitoring is healthy. The VM warning cleared at 2.23 GB free, below the original 2.95 GB reserve. Jobs: hpcfund/622045 PENDING; hpcfund/621589 FAILED
-  Next: Recheck VM space at allocation. Verify update 55 and all engines, then review every two hours. Optional VS Code cleanup awaits approval.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 622045 is RUNNING Jobs: hpcfund/622045 RUNNING; hpcfund/621589 FAILED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 
