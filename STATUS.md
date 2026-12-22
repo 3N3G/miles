@@ -12,8 +12,8 @@
 
 ## Waiting on user
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Bedrock still returned HTTP 401 on a reference. Verified and plotted strategy rewards for steps 0–54. Training remains paused. Jobs: hpcfund/622045 FAILED; hpcfund/621589 FAILED
-  Next: Renew Bedrock access and recover VM space. Recheck all six controls and both disks before the 521-minute retry from checkpoint 54.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Combining the verified strategy metrics into one W&B run and a dedicated workspace. Training remains paused. Jobs: hpcfund/622045 FAILED; hpcfund/621589 FAILED
+  Next: Check all 55 updates, the earlier workspace metrics and original source histories. Preserve the training blockers.
 
 ## Finished
 
