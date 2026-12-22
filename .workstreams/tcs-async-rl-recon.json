@@ -11405,15 +11405,22 @@
       "actor": "codex",
       "summary": "RL job 622045 is RUNNING",
       "revision": 1246
+    },
+    {
+      "id": "49555548-c43e-423e-b205-8eaf8b0694fc",
+      "at": "2026-12-22T10:02:06.698320Z",
+      "actor": "codex",
+      "summary": "AMD 622045 started. Checking iteration 54, original grades and VM space. First review set for 06:59:55 Eastern.",
+      "revision": 1247
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "RL job 622045 is RUNNING",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "AMD 622045 started. Checking iteration 54, original grades and VM space. First review set for 06:59:55 Eastern.",
+  "nextAction": "Verify live weights, parity, real grades and first publication. Keep the full review cutoff at 54.",
   "owner": "Codex",
-  "revision": 1246,
-  "updatedAt": "2026-12-22T10:00:38.005028Z"
+  "revision": 1247,
+  "updatedAt": "2026-12-22T10:02:06.698320Z"
 }
