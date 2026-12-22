@@ -1,0 +1,58 @@
+{
+  "utc": "2026-12-22T10:07:57.053984+00:00",
+  "run": "strategy-rl-bedrock-v5",
+  "job_id": "622045",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "scope": "Only empty staging folders in older runs and cached toy inputs and qualification answers. No active data, original source datasets, configurations, checkpoints, services or chat files changed.",
+  "storage_guard": {
+    "at_utc": "2026-12-22T10:07:41.309544+00:00",
+    "scheduler": {
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "elapsed": "00:07:44",
+      "start_cluster_time": "2026-12-22T03:59:55",
+      "end_cluster_time": "2026-12-22T04:07:39"
+    },
+    "job_id": "622045"
+  },
+  "empty_only": {
+    "empty_directories": 10000,
+    "recreated": 756,
+    "before": 2099302400,
+    "after": 2166452224,
+    "manifest_sha256": "12e7e5a145e06cb734e12e4154103a72f4eba918f957cf9a7d0ce45b16a85700"
+  },
+  "cache_prune": "uv cache prune --ci reported 79.1 MiB. The cache can refill.",
+  "cache_paths": {
+    "train.jsonl": 213,
+    "responses.jsonl": 3,
+    "validation.jsonl": 81
+  },
+  "verified_zip": {
+    "before": 2154778624,
+    "base": "/home/ubuntu/.cache/miles/tcs-async-rl/runs",
+    "zip": "/home/ubuntu/.cache/miles/tcs-async-rl/strategy-vm-20261222/obsolete/backup/closed.zip",
+    "archive_files": {
+      "closed.zip": {
+        "size": 7616547,
+        "sha256": "30ca0ddd670b9f82854d2f6c089fb0cdc02f5b0f657b8878391ab3919db6c670"
+      },
+      "inventory.json": {
+        "size": 24403,
+        "sha256": "c337e0b360b75308017f4d30f39848e9f54d627c2653dfe735b1b278d3284441"
+      }
+    },
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-closed-dataset-copies-20261222-v1/results/5a03f6b2f34c712fb5562b92bbff34351bba29ad19d93ede9d0b5ac25e6287a0.tar#1797933967427858",
+    "verified": true,
+    "unique": 27,
+    "paths": 297,
+    "allocated": 119975936,
+    "after": 2273419264
+  },
+  "archive_tar_sha256": "5a03f6b2f34c712fb5562b92bbff34351bba29ad19d93ede9d0b5ac25e6287a0",
+  "verified_alias_count": 297,
+  "restore": "Each former cache path has a .archived.json sidecar. Follow its member in closed.zip and compare original_sha256. The pinned Flame tar holds closed.zip and inventory.json. The inventory records all aliases, permissions, timestamps and SHA-256 hashes.",
+  "vm_free": 2272096256,
+  "vm_submission_reserve": 2952790016,
+  "monitor": "The health observer and save guard retain the 2 GiB warning and 1.5 GiB stop. The VM remains below its pre-submission target."
+}
