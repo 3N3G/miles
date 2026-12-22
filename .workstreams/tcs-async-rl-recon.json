@@ -11440,15 +11440,22 @@
       "actor": "codex",
       "summary": "Verify the Bedrock denial and plot all completed strategy updates",
       "revision": 1251
+    },
+    {
+      "id": "2dd7cc5e-3f87-4a96-afe7-0fe71b3efb75",
+      "at": "2026-12-22T17:16:09.938199Z",
+      "actor": "codex",
+      "summary": "Bedrock still returned HTTP 401 on a reference. Verified and plotted strategy rewards for steps 0–54. Training remains paused.",
+      "revision": 1252
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "needs-you",
-  "summary": "Checking Bedrock access and joining verified strategy rewards across 55 optimizer steps. Training remains paused.",
-  "nextAction": "Confirm access and VM storage before any retry. Preserve checkpoint 54 and the remaining 521 minutes.",
+  "summary": "Bedrock still returned HTTP 401 on a reference. Verified and plotted strategy rewards for steps 0–54. Training remains paused.",
+  "nextAction": "Renew Bedrock access and recover VM space. Recheck all six controls and both disks before the 521-minute retry from checkpoint 54.",
   "owner": "Codex",
-  "revision": 1251,
-  "updatedAt": "2026-12-22T17:14:11.512384Z"
+  "revision": 1252,
+  "updatedAt": "2026-12-22T17:16:09.938199Z"
 }
