@@ -7,6 +7,7 @@ from unittest.mock import MagicMock, patch
 from experiments.tcs_async_rl.stitch_history import (
     AXIS, assemble, audit_rows, checked_prefix, lineage, publish, sha256, verify_native,
 )
+from experiments.tcs_async_rl.strategy_history import check_rows, verify_panels
 
 
 def point(step, reward=3):
@@ -15,6 +16,34 @@ def point(step, reward=3):
 
 
 class StitchHistoryTests(unittest.TestCase):
+    def test_strategy_stitch_requires_every_native_metric_and_both_coordinates(self):
+        metric = {"optimizer_step": 0, "rollout/episode_raw_reward": 2, "train/ess_ratio": 0.99}
+        row = {**{"audit/" + k: v for k, v in metric.items()}, AXIS: 1, "return/train": 2}
+        with patch("experiments.tcs_async_rl.strategy_history.PLOTS", {
+            "return/train": ("audit/rollout/episode_raw_reward",),
+        }):
+            self.assertEqual(check_rows([row], [metric]), 3)
+            for key in (AXIS, "audit/train/ess_ratio", "return/train"):
+                with self.assertRaises(ValueError):
+                    check_rows([{**row, key: 0}], [metric])
+
+    def test_strategy_workspace_requires_prior_metrics_and_allows_sparse_new_series(self):
+        chart = {"config": {"xAxis": AXIS, "metrics": ["return/train", "return/trailing_10_updates"]}}
+        spec = {"section": {
+            "runSets": [{"search": {"query": "combined"}}],
+            "panelBankConfig": {"sections": [{"panels": [chart]}]},
+        }}
+        rows = [{"return/train": 2}, {"return/train": 1, "return/trailing_10_updates": 1.5}]
+        counts = verify_panels(spec, rows, "combined", ["return/train"])
+        self.assertEqual(counts, {"return/train": 2, "return/trailing_10_updates": 1})
+        with self.assertRaises(ValueError):
+            verify_panels(spec, rows, "different", ["return/train"])
+        with self.assertRaises(ValueError):
+            verify_panels(spec, rows, "combined", ["policy/entropy"])
+        chart["config"]["xAxis"] = "_step"
+        with self.assertRaises(ValueError):
+            verify_panels(spec, rows, "combined", ["return/train"])
+
     def test_resume_chain_cuts_discarded_parent_updates(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

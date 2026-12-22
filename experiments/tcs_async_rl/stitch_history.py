@@ -161,7 +161,7 @@ def collect(directory, runs, leaf, iteration, overrides, events):
     return {"rows": len(rows), "segments": len(segments), **verified}
 
 
-def render(directory):
+def render(directory, *, caption=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -179,7 +179,8 @@ def render(directory):
             ax.axvline(boundary - .5, color="gray", linestyle="--", linewidth=.8)
         ax.set(title=title, xlabel="Saved optimizer update (one-based)", ylabel=unit, xlim=(1, len(rows)), ylim=limits)
         ax.grid(alpha=.2)
-        fig.text(.5, .01, "Dashed lines: judge or batch changes. Questions vary. Missing metrics remain missing.", ha="center", fontsize=8)
+        fig.text(.5, .01, caption or "Dashed lines indicate judge or batch changes. Missing metrics remain missing.",
+                 ha="center", fontsize=9)
         fig.tight_layout(rect=(0, .04, 1, 1))
         fig.savefig(directory / (metric.replace("/", "-") + ".png"), dpi=160)
         plt.close(fig)
@@ -195,7 +196,7 @@ def checked_prefix(history, expected):
     return len(actual)
 
 
-def publish(directory, name, recover=False):
+def publish(directory, name, recover=False, *, context=None):
     import wandb
 
     rows, segments = read_json(directory / "history.json"), read_json(directory / "lineage.json")
@@ -203,6 +204,9 @@ def publish(directory, name, recover=False):
     identity = {"history_sha256": fingerprint, "lineage_sha256": sha256(directory / "lineage.json"),
                 "native_verification_sha256": sha256(directory / "native-verification.json"),
                 "rows": len(rows), "run_path": "geney/tcs-async-rl/" + name}
+    if context is not None:
+        encoded = json.dumps(context, sort_keys=True, allow_nan=False).encode()
+        identity["context_sha256"] = hashlib.sha256(encoded).hexdigest()
     pending = directory / "wandb-pending.json"
     if pending.exists() and read_json(pending) != identity:
         raise ValueError("Existing publication targets a different immutable history")
@@ -219,17 +223,23 @@ def publish(directory, name, recover=False):
         remote = wandb.Api().run(identity["run_path"])
         if remote.config["history_sha256"] != fingerprint:
             raise ValueError("Cannot resume a different reconstruction")
+        if context is not None and remote.config.get("context_sha256") != identity["context_sha256"]:
+            raise ValueError("Cannot resume with a different run description")
         delivered = checked_prefix(list(remote.scan_history(use_cache=False)), rows)
     write_json(pending, identity)
     client = directory / ".wandb-client"
     client.mkdir(exist_ok=True)
+    config = {"history_sha256": fingerprint, "new_optimizer_updates": 0,
+              "axis_definition": "history/update = original audit/optimizer_step + 1",
+              "saved_history_points": len(rows), "segments": segments}
+    if context is None:
+        config["limitation"] = "Changing questions, judges and batch sizes. Training rewards alone cannot establish learning."
+    else:
+        config.update(context_sha256=identity["context_sha256"], setup=context["setup"], limitation=context["limitation"])
     run = wandb.init(entity="geney", project="tcs-async-rl", id=name, name=name,
                      group="tcs-training-history", job_type="history-reconstruction", dir=str(client),
                      resume="must" if recover else "never", mode="online",
-                     config={"history_sha256": fingerprint, "new_optimizer_updates": 0,
-                             "axis_definition": "history/update = original audit/optimizer_step + 1",
-                             "saved_history_points": len(rows), "segments": segments,
-                             "limitation": "Changing questions, judges and batch sizes. Training reward is not matched evaluation."})
+                     config=config, notes=context["notes"] if context is not None else None)
     run.define_metric(AXIS)
     for prefix in ("audit", "return", "policy", "generation", "history"):
         run.define_metric(prefix + "/*", step_metric=AXIS)
