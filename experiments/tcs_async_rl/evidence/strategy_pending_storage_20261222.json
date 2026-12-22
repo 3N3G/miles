@@ -1,0 +1,142 @@
+{
+  "checked_utc": "2026-12-22T08:19:00.397961+00:00",
+  "job_id": "622045",
+  "run": "strategy-rl-bedrock-v5",
+  "session_uuid": "01a1ed24-1032-7731-910b-824f484f5f71",
+  "source_commit": "f2e6b5860d4642f38e00bb7c08cecced198053d9",
+  "initial_warning": {
+    "job_id": "622045",
+    "phase": "PENDING",
+    "updates": 0,
+    "since": 1797826841.065018,
+    "checked": 1797927229.90495,
+    "issues": [
+      "under 2 GiB free on the VM"
+    ],
+    "free": 2142756864
+  },
+  "after": {
+    "job_id": "622045",
+    "phase": "PENDING",
+    "updates": 0,
+    "since": 1797826841.065018,
+    "checked": 1797927530.304017,
+    "issues": [],
+    "free": 2231476224
+  },
+  "vm_bytes_available": 2231439360,
+  "warning_floor": 2147483648,
+  "save_floor": 1610612736,
+  "submission_reserve": 2952790016,
+  "cache_prune": "Removed 5021 files (78.1MiB)",
+  "packing": [
+    "count: 897",
+    "size: 25.68 MiB",
+    "in-pack: 77189",
+    "packs: 1",
+    "size-pack: 62.45 MiB",
+    "prune-packable: 0",
+    "garbage: 0",
+    "size-garbage: 0 bytes",
+    "count: 9",
+    "size: 44.00 KiB",
+    "in-pack: 78077",
+    "packs: 2",
+    "size-pack: 63.67 MiB",
+    "prune-packable: 0",
+    "garbage: 0",
+    "size-garbage: 0 bytes"
+  ],
+  "git_connectivity_check": true,
+  "archive": {
+    "base": "/home/ubuntu/.cache/miles/tcs-async-rl",
+    "files": {
+      "strategy-vm-20261221/results.zip": {
+        "size": 38701482,
+        "sha256": "9610838d9c08592edc4808093d9e517480186aca719d153ab8470611fd59108c",
+        "ino": 4985513,
+        "mtime": 1797845743868465473,
+        "originals": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-vm-closed-results-20261221-v1/results/4ed0989846bf1ea39172c8e9767b70a5669715f6f51f41c1a6a4be4e5f9262ab.tar#1797845789922283"
+      },
+      "strategy-finish-20261220/stage-cache.zip": {
+        "size": 30226077,
+        "sha256": "d81cb8172228e4947b21c98af9e1b19f10f0bcd894d873280bcccde54a009ecc",
+        "ino": 4991043,
+        "mtime": 1797795498982639494,
+        "originals": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-stage-cache-20261220-v1/results/7a06fb3383469430a25e57958782b6bd900e41285c6d0295f9c727f39911729b.tar#1797795485497379"
+      }
+    },
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-vm-cold-zips-20261222-v1/results/1bbba45b08065671e7ee57e6f38f804f788649a3b5297ff27c57a5daf458afad.tar#1797927382713588",
+    "restored": 68927559,
+    "sha256_verified": true,
+    "before": 2139201536,
+    "after": 2208133120
+  },
+  "restored_original_bytes": 68927559,
+  "archive_tar_sha256": "1bbba45b08065671e7ee57e6f38f804f788649a3b5297ff27c57a5daf458afad",
+  "archive_tar_bytes": 68935680,
+  "local_restore_pointers": "Append .flame.json to each old ZIP path. Stream the pinned tar member and compare its SHA-256 before use.",
+  "status": {
+    "state": "PENDING",
+    "exit_code": "0:0",
+    "elapsed": "00:00:00",
+    "start_cluster_time": "Unknown",
+    "end_cluster_time": "Unknown"
+  },
+  "checked_at_cluster_time": "2026-12-22T02:16:41-06:00",
+  "slurm_forecast": "622045 PENDING 2026-12-22T06:44:47 (Priority)",
+  "qualified_partitions": [
+    "mi3508x"
+  ],
+  "strategy_jobs": 1,
+  "amd_available": 104859979776,
+  "amd_required": 90696450048,
+  "guard": {
+    "at_utc": "2026-12-22T08:17:18.373972+00:00",
+    "scheduler": {
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "start_cluster_time": "Unknown",
+      "end_cluster_time": "Unknown"
+    },
+    "job_id": "622045"
+  },
+  "unchanged_pids": {
+    "supervisor": 2340641,
+    "first-update": 2340645,
+    "queued-capacity": 2340649,
+    "scorer": 2338816,
+    "health": 2340715
+  },
+  "mock_deliveries": [
+    "allocation",
+    "first_update",
+    "terminal",
+    "exit"
+  ],
+  "hooks_on_both_exit_paths": true,
+  "existing_control_scores": [
+    7.0,
+    0.0,
+    0.0,
+    7.0,
+    0.0,
+    0.0
+  ],
+  "live_scoring_health_verified": true,
+  "active_budget": {
+    "used_seconds": 54620,
+    "requested_seconds": 31740,
+    "ceiling_seconds": 86400,
+    "slack_seconds": 40,
+    "progress_recomputed_unchanged": "insufficient_evidence_to_extend",
+    "complete_history_scans": 4
+  },
+  "training": {
+    "valid_updates": 0,
+    "skipped_updates": 0,
+    "nonfinite_steps": []
+  },
+  "limits": "Only the warning cleared. Free space remains below the original submission reserve. The queued run has used no GPU time. Preserve the existing save guard, allocation wake and hourly queue watcher. Check free space again on allocation and arm the two-hour review then. No additional job, new grades, service changes, checkpoint changes or evaluation."
+}

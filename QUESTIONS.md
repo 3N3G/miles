@@ -1,5 +1,15 @@
 # Open questions
 
+## 2026-12-22 — More VM space for queued strategy training
+
+May I compress the inactive VS Code Server installations 1.149.1, 1.150.0 and 1.151.0 locally?
+They occupy about 1.76 GB before compression.
+The [second disk check](experiments/tcs_async_rl/evidence/strategy_pending_storage_20261222.json) found 2.23 GB free against the original 2.95 GB reserve.
+I recommend rechecking that each version is inactive and verifying a full restore before removing its loose files.
+Keep the newest and active versions, settings, user extensions and chats.
+The alternative is to leave all versions installed and rely on the existing alerts and early save.
+This decision affects only software outside Miles. It does not block monitoring or the submitted job.
+
 ## 2026-12-05: Balanced development panel for strategy-versus-writing measurement
 
 - Question: use the prepared32-question training-eligible development panel with8answers per question before and after training?
