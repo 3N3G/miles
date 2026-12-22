@@ -11419,15 +11419,22 @@
       "actor": "codex",
       "summary": "RL job 622045 is FAILED",
       "revision": 1248
+    },
+    {
+      "id": "a7e15d4f-5494-4e96-b2c8-e8954204aab1",
+      "at": "2026-12-22T10:09:46.272427Z",
+      "actor": "codex",
+      "summary": "RL job 622045 ended FAILED; acceptance False",
+      "revision": 1249
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "RL job 622045 is FAILED",
-  "nextAction": "Monitor owned RL logs, optimizer updates, weight publication and saving.",
+  "summary": "RL job 622045 ended FAILED; acceptance False",
+  "nextAction": "Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.",
   "owner": "Codex",
-  "revision": 1248,
-  "updatedAt": "2026-12-22T10:08:06.912839Z"
+  "revision": 1249,
+  "updatedAt": "2026-12-22T10:09:46.272427Z"
 }

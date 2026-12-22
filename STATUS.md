@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 622045 is FAILED Jobs: hpcfund/622045 FAILED; hpcfund/621589 FAILED
-  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 622045 ended FAILED; acceptance False Jobs: hpcfund/622045 FAILED; hpcfund/621589 FAILED
+  Next: Review exact updates, reward traces, weight versions and checkpoint evidence. Diagnose failed acceptance checks before a repair.
 
 ## Next / blocked
 
