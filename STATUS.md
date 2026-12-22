@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 622045 started. Checking iteration 54, original grades and VM space. First review set for 06:59:55 Eastern. Jobs: hpcfund/622045 RUNNING; hpcfund/621589 FAILED
-  Next: Verify live weights, parity, real grades and first publication. Keep the full review cutoff at 54.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): RL job 622045 is FAILED Jobs: hpcfund/622045 FAILED; hpcfund/621589 FAILED
+  Next: Monitor owned RL logs, optimizer updates, weight publication and saving.
 
 ## Next / blocked
 
