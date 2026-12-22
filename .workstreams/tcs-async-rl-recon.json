@@ -11391,15 +11391,22 @@
       "actor": "codex",
       "summary": "A second VM storage warning arrived while job 622045 was queued.",
       "revision": 1244
+    },
+    {
+      "id": "bb017785-2635-4b1f-9e97-77803a4e0f36",
+      "at": "2026-12-22T08:19:29.306703Z",
+      "actor": "codex",
+      "summary": "AMD 622045 is queued. Monitoring is healthy. The VM warning cleared at 2.23 GB free, below the original 2.95 GB reserve.",
+      "revision": 1245
     }
   ],
   "projectId": "understanding",
   "title": "Repair and supervise resumed Qwen 4B strategy training",
   "endpoint": "Audit zero-to-positive validation groups. Continue the interrupted pilot from iteration 14 within the original remaining training time. Preserve both validation panels and the 2026 exclusion.",
   "state": "running",
-  "summary": "AMD 622045 is queued at zero elapsed time. Checking a renewed VM disk warning and monitoring health.",
-  "nextAction": "Recover space without disturbing live sessions, protected results or training. Verify the owner hook and save guard.",
+  "summary": "AMD 622045 is queued. Monitoring is healthy. The VM warning cleared at 2.23 GB free, below the original 2.95 GB reserve.",
+  "nextAction": "Recheck VM space at allocation. Verify update 55 and all engines, then review every two hours. Optional VS Code cleanup awaits approval.",
   "owner": "Codex",
-  "revision": 1244,
-  "updatedAt": "2026-12-22T08:14:37.131420Z"
+  "revision": 1245,
+  "updatedAt": "2026-12-22T08:19:29.306703Z"
 }
