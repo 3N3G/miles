@@ -1,0 +1,113 @@
+{
+  "code_commit": "dd58ba1ea0031c7a3f6a47b3be47f1baf3694017",
+  "gpu_jobs": 0,
+  "new_optimizer_updates": 0,
+  "judge_calls": 0,
+  "wandb": {
+    "history_sha256": "4756bd2e10596f1cdf20e412388e12e9f2d0965d311d868353a10f4a1d8861d6",
+    "lineage_sha256": "ee1e628b21f06a8ecd31c04143008a9c5bf0fe0978d496aedfbe52688fddab11",
+    "native_verification_sha256": "bddf690080ba3ebe0857329a5d9b8c35e870d3a785757a81b994085e6b8bc22c",
+    "rows": 55,
+    "run_path": "geney/tcs-async-rl/strategy-full-history-20261222",
+    "context_sha256": "8b458ca3d7d5f7454d83cd0eb1d879ea70fd65a028d668b4a35490d87c8ce735",
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/strategy-full-history-20261222",
+    "state": "finished",
+    "verified_points": 55
+  },
+  "workspace": {
+    "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl?nw=g4od62kwk3j",
+    "view_id": "VmlldzoxODQ2ODM3MQ==",
+    "view_name": "nw-g4od62kwk3j-v",
+    "axis": "history/update",
+    "original_workspaces_unchanged": 3,
+    "validated_points_by_metric": {
+      "return/train": 55,
+      "return/trailing_10_updates": 46,
+      "policy/entropy": 55,
+      "policy/reference_kl": 55,
+      "audit/train/grad_norm": 55,
+      "audit/train/train_rollout_kl": 55,
+      "generation/response_tokens": 55,
+      "generation/cap_fraction": 55,
+      "audit/rollout/by_difficulty/hard/raw_reward": 55,
+      "audit/rollout/by_difficulty/medium/raw_reward": 48,
+      "audit/rollout/raw_reward_unfiltered": 54,
+      "audit/rollout/cap_penalty/quality_within_group_variance": 55,
+      "audit/rollout/constant_reward_group_fraction": 55,
+      "audit/train/ess_ratio": 55,
+      "audit/train/pg_clipfrac": 55,
+      "audit/train/num_microbatches": 55,
+      "audit/train/lr-pg_0": 55,
+      "audit/rollout/fully_async/max_staleness": 55,
+      "audit/perf/step_time": 55
+    },
+    "prior_chart_metrics": [
+      "audit/train/grad_norm",
+      "audit/train/train_rollout_kl",
+      "generation/cap_fraction",
+      "generation/response_tokens",
+      "policy/entropy",
+      "policy/reference_kl",
+      "return/train"
+    ],
+    "run_state": "finished",
+    "rows": 55
+  },
+  "native": {
+    "native_scalars_checked": 5243,
+    "rows_checked": 55,
+    "files": {
+      "actor_cell00000_rank00000.jsonl": "7e580defa1af02b6b5eebd825b7c41b07ad5017cb13f7647d661278ab6da47a3",
+      "rollout_executor.jsonl": "edf9d09a19cc01b26697edd8c74749614dbe94191ee1ca96fdf8c23167e5403b"
+    }
+  },
+  "audit": {
+    "sources": {
+      "strategy-rl-bedrock-v1": {
+        "state": "failed",
+        "rows": 15,
+        "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261218-235004-725-native"
+      },
+      "strategy-rl-bedrock-v3": {
+        "state": "finished",
+        "rows": 36,
+        "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261220-075222-633-native"
+      },
+      "strategy-rl-bedrock-v4": {
+        "state": "failed",
+        "rows": 4,
+        "url": "https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/261221-015029-703-native"
+      }
+    },
+    "prior_history_rows_unchanged": 137,
+    "prior_spec_unchanged": true,
+    "history_rows": 55,
+    "audit_values": 5807,
+    "unique_audit_metrics": 116,
+    "files_sha256": {
+      "audit-counts.json": "65069c5fac7e72044116d4f9e264085b7199f16c9e663e940b23a045965a9097",
+      "context.json": "94e4e96e04ac22c634cf77399e8228efede74448736e092abbae5583bffd4d52",
+      "discarded-source-updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "generation-cap_fraction.png": "d5e231ed195373f05e8735c623fa664dc18dc9069063e14bdce7efc613621da8",
+      "generation-response_tokens.png": "4cc7ecdb5423c5520243db90a44c50692f8b928d13fd0d4d62cba9f7a994cf1f",
+      "history.json": "4756bd2e10596f1cdf20e412388e12e9f2d0965d311d868353a10f4a1d8861d6",
+      "lineage.json": "ee1e628b21f06a8ecd31c04143008a9c5bf0fe0978d496aedfbe52688fddab11",
+      "native-verification.json": "bddf690080ba3ebe0857329a5d9b8c35e870d3a785757a81b994085e6b8bc22c",
+      "policy-entropy.png": "6ad2b8dfe06ccf74d7da4092eafb9b0d7a975af3575101a6497103b5f680bc89",
+      "policy-reference_kl.png": "6c7a68e53691cadb362a2bb62c4d27f271a8a2afb7bade69e8342b3c105d395b",
+      "return-train.png": "02f26589aab8940603973a3ca21bdf99d5cb5df868499a49101bb4e2c0f31262",
+      "source-exports.json": "402bcebcfa9faebb4da31d05d09eedc4a6bad5358bfbeff6a3a0953db0c855c5"
+    },
+    "config_verified": true,
+    "axes_verified": true,
+    "panels": 17
+  },
+  "archive": {
+    "receipt": "gs://cmu-gpucloud-geney/research-artifacts/miles/strategy-full-history-20261222/results/f7cd4d2fa8fc13c5c0fc13a6ca31b1cc8d64cdf68b61b3a44ca1ef30dfc13da4.tar#1797960245395075",
+    "restore_verified": true,
+    "tar_sha256": "f7cd4d2fa8fc13c5c0fc13a6ca31b1cc8d64cdf68b61b3a44ca1ef30dfc13da4",
+    "tar_bytes": 1187840,
+    "restored_file_count": 17,
+    "restored_file_bytes": 1169898
+  }
+}

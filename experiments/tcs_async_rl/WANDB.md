@@ -1,5 +1,28 @@
 # W&B destination for TCS runs
 
+## Combined proof strategy history
+
+The [strategy workspace](https://forge.coreweave.com/wandb/geney/tcs-async-rl?nw=g4od62kwk3j) selects the
+[combined run](https://forge.coreweave.com/wandb/geney/tcs-async-rl/runs/strategy-full-history-20261222).
+Its 55 saved updates correspond to optimizer IDs 0–54. The three source runs contribute 15, 36 and 4 updates.
+The two attempts without an optimizer update contribute no rows. Training remains paused at checkpoint 54.
+
+Return plots mean raw rubric points for the 128 answers used at each update.
+The trailing ten-update average starts at update 10. The question mix changes across batches.
+The [previous workspace](TCS_HISTORY_OPERATIONS_20261202.md) supplied the seven main metrics.
+Expand **Question mix and filtering**, **Optimization** and **Async performance** for ten additional charts.
+The medium series covers 48 updates. The prefilter series has no observation at update 52.
+The source logs do not separately report sampling entropy or the sampled reference log ratio.
+The workspace shows full-policy entropy and the sampled reference divergence.
+
+The [readback](evidence/strategy_full_history_20261222.json) verifies all 5,807 audit values across 116 metrics.
+It includes the pinned Flame results archive and the full 17-file restore.
+The [history helper](stitch_history.py) checks actor and rollout events against the saved checkpoint.
+The [strategy helper](strategy_history.py) checks the complete audits and the dedicated workspace.
+W&B Config includes common settings and the settings that changed by source under `setup`.
+
+## Project and authentication
+
 The user selected organization `geney-org` on 2026-11-20.
 Its accessible project-owning team is `geney`.
 The verified project is [geney/tcs-async-rl](https://forge.coreweave.com/wandb/geney/tcs-async-rl/workspace).
