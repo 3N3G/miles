@@ -4,8 +4,8 @@
 
 ## Running
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 622045 is queued. The VM has 3.65 GB free, above the 2.95 GB reserve. Monitoring is healthy. Jobs: hpcfund/622045 PENDING; hpcfund/621589 FAILED
-  Next: Recheck free space at allocation. Verify update 55, carried grades and all three engines. Review every two hours from the actual start.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 622045 is queued at zero elapsed time. Checking a renewed VM disk warning and monitoring health. Jobs: hpcfund/622045 PENDING; hpcfund/621589 FAILED
+  Next: Recover space without disturbing live sessions, protected results or training. Verify the owner hook and save guard.
 
 ## Next / blocked
 
