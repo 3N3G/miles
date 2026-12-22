@@ -12,8 +12,8 @@
 
 ## Waiting on user
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): AMD 622045 failed before update 55. Bedrock returned 401 twice. Checkpoint 54 is safe. No retry queued. Jobs: hpcfund/622045 FAILED; hpcfund/621589 FAILED
-  Next: Renew Bedrock access on the VM. Recover 0.67 GB for the launch reserve. Recheck all six controls and both disks before the 521-minute retry.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Checking Bedrock access and joining verified strategy rewards across 55 optimizer steps. Training remains paused. Jobs: hpcfund/622045 FAILED; hpcfund/621589 FAILED
+  Next: Confirm access and VM storage before any retry. Preserve checkpoint 54 and the remaining 521 minutes.
 
 ## Finished
 
