@@ -12,8 +12,8 @@
 
 ## Waiting on user
 
-- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Combining the verified strategy metrics into one W&B run and a dedicated workspace. Training remains paused. Jobs: hpcfund/622045 FAILED; hpcfund/621589 FAILED
-  Next: Check all 55 updates, the earlier workspace metrics and original source histories. Preserve the training blockers.
+- [Repair and supervise resumed Qwen 4B strategy training](.workstreams/tcs-async-rl-recon.json): Verified 55 strategy updates and 17 charts in one W&B workspace. Training is paused at checkpoint 54. Jobs: hpcfund/622045 FAILED; hpcfund/621589 FAILED
+  Next: Renew Bedrock access and recover VM storage. Check both disks and six controls before the 521-minute retry.
 
 ## Finished
 
